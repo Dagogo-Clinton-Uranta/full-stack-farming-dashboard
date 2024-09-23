@@ -1,0 +1,159 @@
+import { Navigate, useRoutes } from 'react-router-dom';
+// layouts
+import DashboardLayout from './layouts/dashboard';
+import SimpleLayout from './layouts/simple';
+
+//SUPERADMIN PAGES
+import LoginPage from './pages/LoginPage';
+import Page404 from './pages/Page404';
+import HomePage from './pages/HomePage';
+
+import RegisterPage from './pages/RegisterPage';
+
+import StudentPage from './pages/StudentPage';
+
+import PitchesPage from './pages/PitchesPage';
+
+import ProfilePage from './pages/ProfilePage';
+
+
+import LogoutPage from './pages/LogoutPage';
+
+import CropProfilePage from './pages/CropProfilePage';
+import FarmerProfilePage from './pages/FarmerProfilePage';
+import ContainersPage from './pages/ContainersPage';
+import ContainerProfilePage from './pages/ContainerProfilePage';
+import AgentProfilePage from './pages/AgentProfilePage';
+import AddDepositPage from './pages/AddDepositPage';
+import ResponsesPage from './pages/ResponsesPage';
+import ViewResponsePage from './pages/ViewResponsesPage';
+import AddFarmerPage from './pages/AddFarmerPage';
+import AddAgentPage from './pages/AddAgentPage';
+
+
+//AGENT PAGES
+import HomePageAgent from './pages/HomePageAgent';
+import LoginPageAgent from './pages/LoginPageAgent';
+import AllFarmersOneAgentPage from './pages/AllFarmersOneAgentPage';
+import LoginPageFarmer from './pages/LoginPageFarmer';
+import HomePageFarmer from './pages/HomePageFarmer';
+import FarmerProductsPage from './pages/FarmerProductsPage';
+import DepositsPage from './pages/DepositsPage';
+import SettingsPage from './pages/SettingsPage';
+
+
+
+export default function Router() {
+  const routes = useRoutes([
+    {
+      path: '/dashboard',
+      element: <DashboardLayout />,
+      children: [
+        { element: <Navigate to="/" />, index: true },
+        { path: 'home', element: <HomePage /> },
+        { path: 'home-agent', element: <HomePageAgent /> },
+        { path: 'home-farmer', element: <HomePageFarmer /> },
+       
+
+        { path: 'deposits', element: <StudentPage /> },
+        { path: 'deposits-farmer', element: <DepositsPage /> },
+        { path: 'add-deposit', element: <AddDepositPage /> },
+        { path: 'add-farmer', element: <AddFarmerPage /> },
+        { path: 'add-agent', element: <AddAgentPage /> },
+        
+        { path: 'crop-profile', element: <CropProfilePage /> },
+        { path: 'farmer-profile', element: <FarmerProfilePage /> },
+        { path: 'farmer-products', element: <FarmerProductsPage /> },
+        {/* path: 'agent-profile', element: <AgentProfilePage /> */},
+
+        { path: 'agent-profile',element: <AgentProfilePage /> ,
+
+
+        children: [
+          {path: ':page',  element: <AgentProfilePage /> }
+        ]
+  },
+
+  { path: 'farmer-settings', element: <SettingsPage /> },
+
+        { path: 'profile', element: <ProfilePage /> },
+        
+        { path: 'containers', element: <ContainersPage /> },
+
+        { path: 'container-profile', element: <ContainerProfilePage /> },
+
+        { path: 'products',element: <PitchesPage /> ,
+
+
+            children: [
+              {path: ':page',  element: <PitchesPage /> }
+            ]
+      },
+
+
+       
+
+      { path: 'all-farmers-one-agent',element: <AllFarmersOneAgentPage /> ,
+
+
+      children: [
+        {path: ':page',  element: <AllFarmersOneAgentPage /> }
+      ]
+},
+
+
+      { path: 'responses',element: <ResponsesPage /> ,
+
+
+      children: [
+        {path: ':page',  element: <ResponsesPage /> }
+      ]
+   },
+    
+   { path: 'view-response', element: <ViewResponsePage /> },
+
+      ],
+    },
+    {
+      path: 'login',
+      element: <LoginPage />,
+    },
+    {
+      path: 'login-agent',
+      element: <LoginPageAgent />,
+    },
+    {
+      path: 'login-farmer',
+      element: <LoginPageFarmer />,
+    },
+    {
+      path: 'logout',
+      element: <LogoutPage />,
+    },
+  
+    {
+      path: 'register',
+      element: <RegisterPage />,
+    },
+    {/*
+      path: '/',
+      index: true, 
+      element: <WelcomePage />,
+  */},
+    {
+      element: <SimpleLayout />,
+      children: [
+        { element: <Navigate to="/login" />, index: true },
+        { element: <Navigate to="/dashboard/home" />, index: true },
+        { path: '404', element: <Page404 /> },
+        { path: '*', element: <Navigate to="/404" /> },
+      ],
+    },
+    {
+      path: '*',
+      element: <Navigate to="/404" replace />,
+    },
+  ]);
+
+  return routes;
+}

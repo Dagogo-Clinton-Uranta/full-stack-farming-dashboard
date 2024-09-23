@@ -1,0 +1,219 @@
+import * as React from 'react';
+import { DataGrid } from '@mui/x-data-grid';
+import { Button, Divider, Grid } from '@mui/material';
+import { Link, useNavigate } from 'react-router-dom';
+
+import redboy from 'src/assets/images/jeansfarmer.jpeg';
+import greenboy from 'src/assets/images/farmer2.jpeg';
+import athlete from 'src/assets/images/farmer3.jpeg';
+import amfootball from 'src/assets/images/farmer4.jpeg';
+
+import noimage from 'src/assets/images/no-image.jpg';
+
+import farmer1 from 'src/assets/images/jeansfarmer.jpeg';
+import farmer2 from 'src/assets/images/farmer2.jpeg';
+import farmer3 from 'src/assets/images/farmer3.jpeg';
+import farmer4 from 'src/assets/images/farmer4.jpeg';
+import farmer5 from 'src/assets/images/farmer5.jpeg';
+import farmer6 from 'src/assets/images/farmer6.jpeg';
+import farmer7 from 'src/assets/images/farmer7.jpeg';
+import farmer8 from 'src/assets/images/farmer8.jpeg';
+import farmer9 from 'src/assets/images/farmer9.jpeg';
+import farmer10 from 'src/assets/images/farmer10.jpeg';
+import { saveFarmerInFocus } from 'src/redux/reducers/group.slice';
+import { useDispatch } from 'react-redux';
+
+
+const columns = [
+  /*{
+    field: 'id',
+    headerName: '#', 
+    width: 250,
+    renderCell: (params) => {
+    },
+  },*/
+  {
+    field: 'farmerName', 
+    headerName: '#Farmer Name',
+    width: 350,
+    height:250,
+    renderCell: (params) => {
+      
+      //const fullName = `${params.row.fName} ${params.row.lName}`;
+      return <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"2.5rem",width:450}}>
+        
+        <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start"}}><div>{/*THE NUMBERS SHOULD GO HERE */}</div>
+         
+         {/*<img src={params.row.image} style ={{height:"50px",width:"60px",borderRadius:"16px"}}/>*/}
+         
+
+        {/* <img src={noimage} 
+        alt='farmer photo'
+       loading='lazy'
+      onLoad={({ currentTarget }) => {
+          currentTarget.onerror = null; 
+          currentTarget.src=`${params.row.image}`;
+       }} 
+       
+
+        onError={({ currentTarget }) => {
+          currentTarget.onerror = null; 
+          currentTarget.src=noimage;
+       }} 
+
+      style ={{height:"50px",width:"60px",borderRadius:"16px"}}/>*/}
+
+         </div>
+      
+       <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",width:"40px",fontSize:"1rem"}}>{params.row.farmerName}</span>
+
+      </div>;
+    },
+  },
+  { field: 'cropType', headerName: 'Crop Type', width: 250,height:450, renderCell: (params) => {
+    return <div style={{fontSize:"1rem"}}>{params.row.cropType}</div>;
+  },  },
+  { field: 'location', headerName: 'Location',  width: 250,height:450, renderCell: (params) => {
+    return <div style={{fontSize:"1rem"}}> {params.row.location}</div>;
+  }, },
+  { field: 'onboardDate', headerName: 'Onboard Date', width: 250,height:450, renderCell: (params) => {
+    return <div style={{fontSize:"1rem"}}>{params.row.onboardDate && params.row.onboardDate }</div>;
+  }, },
+  {
+    field: 'actions',
+    headerName: '',
+    width: 250,
+    height:250,
+  },
+];
+
+export default function FarmerStats({ farmers }) {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const handleActionClick = (student) => {
+    navigate('/dashboard/edit-student', { state: { student } });
+  };
+
+
+  const handleCellClick = (param, event) => {
+    event.defaultMuiPrevented = param.field !== "actions"
+ 
+      console.log("STOPPING PROPAGATIONS!")
+    event.stopPropagation()
+
+  };
+
+
+  return (
+    <div style={{ height: 380, width: '100%' }}>
+      <DataGrid
+        rows={farmers}
+        onCellClick={handleCellClick}
+        columns={columns.map((col,index) => {
+          if (col.field === 'actions') {
+            return {
+              ...col,
+              renderCell: (params) => (
+                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <Button
+                    
+                      onClick={() =>{ 
+                     
+                        
+                        dispatch(saveFarmerInFocus(params.row))
+            
+                        setTimeout(()=>{
+                     
+                        navigate('/dashboard/farmer-profile')
+                       
+                      },
+                        600)
+            
+            
+                        setTimeout(()=>{
+                     
+                         
+                         
+                        },
+                          1000)
+  
+                      }
+                      }
+
+
+
+                   
+
+
+                    variant="contained"
+                    style={{ minWidth: '130px', backgroundColor: "#2DA840", marginRight: '20px' }}
+                  >
+                   View
+                  </Button>
+                  {/* <Button
+                    onClick={() => handleAddResult(params?.row)}
+                    variant="contained"
+                    style={{ minWidth: '85px', backgroundColor: "#000000" }}
+                  >
+                    Add Result
+                  </Button> */}
+                </div>
+              ),
+            };
+          }else if(col.field === 'farmerName'){
+            
+            return {
+              ...col,
+              renderCell: (params) => (
+               
+
+
+              
+                <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"2.5rem",width:450}}>
+        
+                 <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start"}}><div>{/*THE NUMBERS SHOULD GO HERE */}</div>
+
+                  {/*<img src={params.row.image} style ={{height:"50px",width:"60px",borderRadius:"16px"}}/>*/}
+                  
+
+        <img src={params.row.photo} 
+        alt='farmer photo'
+       loading='lazy'
+     
+      
+       onError={({ currentTarget }) => {
+        currentTarget.onerror = null; 
+        currentTarget.src=params.row.index === 0 ? farmer1 : params.row.index === 1 ? farmer2: params.row.index === 2 ? farmer3: params.row.index === 3 ?farmer4 : params.row.index === 4 ?farmer5 : params.row.index === 5 ?farmer6 : params.row.index === 6 ?farmer7 : params.row.index === 7 ? farmer8: params.row.index === 8 ? farmer9: params.row.index === 9 ?farmer10 :farmer10 ;
+     }} 
+
+      style ={{height:"50px",width:"60px",borderRadius:"16px"}}
+      />
+
+                 
+                 </div>
+               
+                <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",width:"40px",fontSize:"1rem"}}>{params.row.farmerName}</span>
+         
+               </div>
+            
+            ),
+
+
+
+            };
+
+
+          }
+          return col;
+        })}
+        initialState={{
+          pagination: {
+            paginationModel: { page: 0, pageSize: 5 },
+          },
+        }}
+        pageSizeOptions={[5, 10]}
+        checkboxSelection
+      />
+    </div>
+  );
+}

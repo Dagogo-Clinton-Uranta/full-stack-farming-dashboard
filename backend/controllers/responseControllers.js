@@ -1,0 +1,349 @@
+import Response from '../models/responseModel.js'
+import asyncHandler from 'express-async-handler'
+//const Response = require('../models/responseModel.js')
+//const asyncHandler = require('express-async-handler')
+import mongoose from 'mongoose'
+//const mongoose = require('mongoose')
+
+//@desc  Fetch all responses in pages
+//@route GET /api/responses
+//@access Public
+
+const getResponses = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+  const pageSize = 10 //i recommend 4 per page,cuz of whats in the frontend
+     const page = Number(req.query.pageNumber) || 1
+
+ const vendorName = req.query.vendorName? req.query.vendorName:" "  //if your vendorName logic is messing up, come and change it to resemble that of keyword, with the empty object
+let count;
+let responses;
+
+  const keyword = req.query.keyword ? {
+   name: {
+     $regex: req.query.keyword,
+     $options:'i' // it means case insensitive 
+   }
+ 
+ }:{}
+ 
+ // I am instructing my getResponses controller to tune it's search, based on if there's a vendor name or not 
+
+//count = await Response.countDocuments(),
+responses = await Response.find({containerName:req.query.containerName})/*.limit(pageSize).skip(pageSize *(page-1))*/
+
+console.log("responses found is --->",responses)
+
+//console.log("count of response docs is --->",count)
+
+
+
+  res.json({responses/*,page,pages:Math.ceil(count/pageSize)*/})
+})
+
+
+
+//@desc  Fetch all responses in one go
+//@route GET /api/responses/all
+//@access Public
+
+const getAllResponses = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+  const pageSize = 10 //i recommend 4 per page,cuz of whats in the frontend
+     const page = Number(req.query.pageNumber) || 1
+
+let count;
+let responses;
+
+ 
+ 
+ // I am instructing my getResponses controller to tune it's search, based on if there's a vendor name or not 
+
+count = await Response.countDocuments(),
+responses = await Response.find()/*.limit(pageSize).skip(pageSize *(page-1))*/ /**watch for if the responses fetching will slow the dbs */
+
+/*console.log("responses is --->",responses)*/
+
+console.log("count of response docs is --->",count)
+
+
+
+  res.json({responses,page,pages:Math.ceil(count/pageSize)})
+})
+
+
+//@desc  Fetch all responses in one go
+//@route GET /api/responses/all
+//@access Public
+
+const getAllResponsesForOneAgent = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+  const pageSize = 10 //i recommend 4 per page,cuz of whats in the frontend
+     const page = Number(req.query.pageNumber) || 1
+
+let count;
+let responses;
+
+ 
+ 
+ // I am instructing my getResponses controller to tune it's search, based on if there's a vendor name or not 
+
+ console.log("agent user id gotten is --->",req.query.agentId)
+
+count = await Response.countDocuments({agent_user_id:new mongoose.Types.ObjectId(req.query.agentId)}),
+responses = await Response.find({agent_user_id:new mongoose.Types.ObjectId(req.query.agentId)})/*.limit(pageSize).skip(pageSize *(page-1))*/ /**watch for if the responses fetching will slow the dbs */
+
+/*console.log("responses is --->",responses)*/
+
+console.log("count of response docs is --->",count)
+
+
+console.log("response doc 1 for thiis agent is  is --->",responses)
+
+
+
+  res.json({responses,page,pages:Math.ceil(count/pageSize)})
+})
+
+
+
+
+//@desc  Fetch all responses in one go
+//@route GET /api/responses/all
+//@access Public
+
+export const getLastThreeResponses = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+ 
+let responses;
+
+responses = await Response.find().sort({ createdAt: -1 }).limit(3)
+console.log(" last 3 responses is --->",responses)
+
+
+  res.json({responses})
+})
+
+//@desc  Create a response
+//@route POST /api/responses
+//@access Private/Admin
+const createResponse = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+   const response = new Response({
+     containerName:req.body.containerName,
+     farmerName:req.body.farmerName,
+     containerNumber:req.body.containerNumber,
+     dateOfArrival:req.body.dateOfArrival,
+     product:req.body.product,
+     quality:req.body.quality,
+     quantity:req.body.quantity,
+    // photo:,
+     cost:req.body.cost,
+     additionalInfo:req.body. additionalInfo,
+   })
+
+   const createdResponse = await response.save()
+    res.status(201).json(createdResponse)
+
+})
+
+
+
+
+
+
+
+
+//@desc  Fetch single response
+//@route GET /api/responses/:id
+//@access Publiccount
+const getResponseById = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+  const objectId = new mongoose.Types.ObjectId(req.params.id)
+  const response = await Response.findById(objectId)
+  if(response){res.json(response)}
+   else{ res.status(404) /*with the custom error handler, if you dont put a res.status, it'll be 500 by default, and you don't have to res.json anymore, it'll just be handled, if yo throw a new error ? please study error handlers */
+   throw new Error('Response not found')}
+})
+
+
+
+const getResponseByPhone = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+  const response= await Response.findOne({phone_number:req.query.phone})
+  const responseAlt= await Response.findOne({phone:req.query.phone})
+
+  console.log("the response with the phone number iss->",response)
+  console.log("the response with the alternate phone number iss->",responseAlt)
+
+
+if(response){
+  res.json(response)
+}
+else if(responseAlt){
+  res.json(responseAlt)
+}else{
+res.status(404) /*with the custom error handler, if you dont put a res.status, it'll be 500 by default, and you don't have to res.json anymore, it'll just be handled, if yo throw a new error ? please study error handlers */
+  throw new Error('Response not found')
+}
+
+})
+
+
+
+//@desc  Delete a response
+//@route DELETE /api/responses/:id
+//@access Private/Admin
+const deleteResponse = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+  const objectId = new mongoose.Types.ObjectId(req.params.id)
+  const response = await Response.findById(objectId)
+  if(response){
+    await response.remove()
+    res.json({message:'Response removed'})
+                                    }
+   else{ res.status(404) /*with the custom error handler, if you dont put a res.status, it'll be 500 by default, and you don't have to res.json anymore, it'll just be handled, if yo throw a new error ? please study error handlers */
+   throw new Error('Response not found')}
+})
+
+
+
+
+
+//@desc  update a response
+//@route PUT /api/responses/:id
+//@access Private/Admin
+const updateResponse = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+  const {name,stageName,outsidePrice,agreedPrice,price,description,brand,image,size,countInStock,vendor,vendorId,vendorAddress, vendorAccountNumber} = req.body
+
+  const objectId = new mongoose.Types.ObjectId(req.params.id)
+  const response= await Response.findById(objectId)
+
+   if(response){
+      response.name = name
+      response.stageName = stageName
+      response.outsidePrice = outsidePrice
+      response.agreedPrice = agreedPrice
+      response.price  = (price*1).toFixed(2)
+      response.description=description
+      response.vendor= vendor
+      response.vendorId= vendorId
+      response.vendorAddress = vendorAddress
+      response.vendorAccountNumber = vendorAccountNumber
+      response.size = size
+      response.brand = brand
+      response.countInStock = countInStock
+      response.image = image
+
+     const updatedResponse = await response.save()
+     res.status(201).json(updatedResponse)
+   }else{
+     res.status(404)
+     throw new Error('Response not found')
+   }
+
+})
+
+
+//@desc  update a responses' count in stock because an order was made
+//@route PUT /api/responses/ordermade
+//@access Public
+const updateResponseStockCount = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+  const {responseIdArray,qtyArray} = req.body
+    
+  console.log(responseIdArray,qtyArray)
+
+ for(let i= 0;i < responseIdArray.length;i++){
+  const objectId = new mongoose.Types.ObjectId(responseIdArray[i])
+  const response = await Response.findById(objectId)
+  
+   await Response.findOneAndUpdate({_id:objectId},{$set:{countInStock: response.countInStock-qtyArray[i] }}, { useFindAndModify: false})
+  
+     } 
+   
+
+})
+
+
+
+
+
+//@desc  Create new review
+//@route POST /api/responses/:id/review
+//@access Private/Admin
+const createResponseReview = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+  const {rating,comment} = req.body
+  console.log(req.body)
+  console.log(req.user.name)
+  
+  const objectId = new mongoose.Types.ObjectId(req.params.id)
+  const response= await Response.findById(objectId)
+
+   if(response){
+      const alreadyReviewed = response.reviews.find(r => r.user.toString() === req.user._id.toString())
+
+      if(alreadyReviewed){
+        res.status(400)
+        throw new Error('Response already reviewed')}
+         
+        let numberRating 
+
+        switch(rating){
+          case'1': numberRating = 1
+          break;
+          case'2': numberRating = 2
+          break;
+          case'3': numberRating = 3
+          break;
+          case'4': numberRating = 4
+          break;
+          case'5': numberRating = 5
+          default:5
+        }
+
+      const review ={
+        name:req.user.name,
+        comment,
+        rating:Number(req.body.rating),
+        user:req.user._id
+      }
+
+      response.reviews.push(review)
+      response.numReviews = response.reviews.length
+      const formingNewAverage = response.reviews.map((item) =>{item.rating})
+
+      /*consider changing this check to not use == , but rather ===*/ 
+      response.rating = formingNewAverage==false?Number(rating):Number(formingNewAverage.reduce((acc,item) =>{item + acc},0)/response.reviews.length)
+      console.log(formingNewAverage)
+      await response.save()
+
+      res.status(201).json({message:'Review added'})
+
+   }else{
+     res.status(404)
+     throw new Error('Response not found')
+   }
+
+})
+
+
+//@desc  Get top rated responses
+//@route GET /api/responses/top
+//@access Public
+const getTopResponses = asyncHandler(async (req,res)=>{
+   res.header("Access-Control-Allow-Origin","*")
+  const responses = await Response.find({}).sort({rating:-1}).limit(3)
+  res.json(responses)
+})
+
+
+export {getResponses,getAllResponses,getAllResponsesForOneAgent,getResponseByPhone, getResponseById,deleteResponse, createResponse, updateResponse, updateResponseStockCount, createResponseReview ,getTopResponses}
+//exports.getResponses = getResponses
+//exports.getResponseById = getResponseById
+//exports.deleteResponse = deleteResponse
+//exports.createResponse = createResponse
+//exports.updateResponse = updateResponse
+//exports.createResponseReview = createResponseReview
+//exports.getTopResponses = getTopResponses

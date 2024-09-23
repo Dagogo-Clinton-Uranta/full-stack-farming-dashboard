@@ -1,0 +1,155 @@
+import * as React from 'react';
+import { DataGrid } from '@mui/x-data-grid';
+import { Button, Divider, Grid } from '@mui/material';
+import { Link, useNavigate } from 'react-router-dom';
+
+import redboy from 'src/assets/images/jeansfarmer.jpeg';
+import greenboy from 'src/assets/images/farmer2.jpeg';
+import athlete from 'src/assets/images/farmer3.jpeg';
+import amfootball from 'src/assets/images/farmer4.jpeg';
+import { saveFarmerInFocus,saveAgentInFocus } from 'src/redux/reducers/group.slice';
+import { fetchFarmersForOneAgent } from 'src/redux/actions/group.action';
+import { useDispatch } from 'react-redux';
+
+
+const columns = [
+  /*{
+    field: 'id',
+    headerName: '#', 
+    width: 250,
+    renderCell: (params) => {
+    },
+  },*/
+  {
+    field: 'fullName', 
+    headerName: '#Agent Name',
+    
+    width: 450,
+    height:250,
+    renderCell: (params) => {
+      
+      const fullName = `${params.row.fName} ${params.row.lName}`;
+      return <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"2.5rem",width:450}}>
+        
+        <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start"}}><div>{/*THE NUMBERS SHOULD GO HERE */}</div> <img src={params.row.image} style ={{height:"50px",width:"60px",borderRadius:"16px"}}/></div>
+      
+       <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",width:"40px",fontSize:"1rem"}}>{params.row.fullName}</span>
+
+      </div>;
+    },
+  },
+  { field: 'email', headerName: 'Email', width: 350,height:450, renderCell: (params) => {
+    return <div style={{fontSize:"1rem"}}>{params.row.email}</div>;
+  },  },
+ /* { field: 'location', headerName: 'Location',  width: 250,height:450, renderCell: (params) => {
+    return <div style={{fontSize:"1.3rem"}}> {params.row.location}</div>;
+  }, },*/
+  { field: 'phone', headerName: 'Phone Number', width: 350,height:450, renderCell: (params) => {
+    return <div style={{fontSize:"1rem"}}>{params.row.phone && params.row.phone }</div>;
+  }, },
+  {
+    field: 'actions',
+    headerName: '',
+    width: 350,
+    height:250,
+  },
+];
+
+export default function AgentStatsLong({ farmers }) {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const handleActionClick = (student) => {
+    navigate('/dashboard/edit-student', { state: { student } });
+  };
+
+  const handleCellClick = (param, event) => {
+    event.defaultMuiPrevented = param.field !== "actions"
+    console.log("STOPPING PROPAGATIONS!")
+    event.stopPropagation()
+    
+    };
+
+  const [loading,setLoading] = React.useState(false)
+
+
+  return (
+    <div style={{ height: 650, width: '100%' }}>
+      <DataGrid
+        onCellClick={handleCellClick}
+        rows={farmers}
+        columns={columns.map((col,index) => {
+          if (col.field === 'actions') {
+            return {
+              ...col,
+              renderCell: (params) => (
+                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <Button
+                    onClick={() =>{ 
+                     
+                      setLoading(params.row.index)
+                      dispatch(saveAgentInFocus(params.row))
+                      console.log("AGENT BEING PASSED IN -->,",params.row)
+                      dispatch(fetchFarmersForOneAgent(params.row.user_id))
+      
+                      setTimeout(()=>{
+                   
+                      navigate('/dashboard/agent-profile')
+                     
+                    },
+                      2000)
+      
+      
+                      setTimeout(()=>{
+                   
+                        setLoading(false)
+                       
+                      },
+                        6000
+                      )
+                    }
+                    }
+                    variant="contained"
+                    style={{ minWidth: '130px', backgroundColor: "#2DA840", marginRight: '20px' }}
+                  >
+                   {loading === index?'Loading...':'View'}
+                  </Button>
+                
+                </div>
+              ),
+            };
+          }else if(col.field === 'fullName'){
+            
+            return {
+              ...col,
+              renderCell: (params) => (
+           
+                <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"2.5rem",width:450}}>
+        
+                 <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start"}}><div>{/*THE NUMBERS SHOULD GO HERE */}</div> <img src={params.row.image} style ={{height:"50px",width:"60px",borderRadius:"16px"}}/></div>
+               
+                <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",width:"40px",fontSize:"1rem"}}>{params.row.fullName}</span>
+         
+               </div>
+            
+            ),
+
+
+
+            };
+
+
+          }
+          return col;
+        })}
+        initialState={{
+          pagination: {
+            paginationModel: { page: 0, pageSize: 10 },
+          },
+        }}
+        pageSizeOptions={[10]}
+        checkboxSelection={false}
+      />
+    </div>
+  );
+}
