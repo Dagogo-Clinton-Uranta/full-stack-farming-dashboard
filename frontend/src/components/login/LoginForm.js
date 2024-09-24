@@ -31,7 +31,7 @@ export default function LoginForm() {
     <>
      <form  onSubmit={userSignin}>
       <Stack spacing={3}>
-        <TextField required name="email" type="text" label="Email address" 
+        <TextField required name="email" type="text" label="Email address / Phone Number" 
         
         InputProps={{
           style:{height:"3rem",padding:"10px"},
@@ -63,7 +63,7 @@ export default function LoginForm() {
         {
         <>
         <Checkbox name="remember" label="Remember me" />
-        <div >
+        <div>
           Remember Me
         </div> 
 
