@@ -29,7 +29,7 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
      dispatch(saveIsSuperAdmin(true))
      dispatch(fetchAllResponses());dispatch(fetchAllFarmers())
      dispatch(saveIsSuperAdmin(true))
-   .then(()=>{setTimeout(()=>{navigate('/dashboard/home')},3000)  })
+    setTimeout(()=>{navigate('/dashboard/home')},3000)
     
   }
   else if(res.data.user && res.data.user.role === "Agent"){
