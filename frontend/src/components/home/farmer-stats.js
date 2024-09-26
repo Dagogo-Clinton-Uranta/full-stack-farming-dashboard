@@ -165,7 +165,7 @@ export default function FarmerStats({ farmers }) {
 
 
                   <span 
-                  style={{color:"green",textDecoration:"underline"}}
+                  style={{cursor:"pointer",color:"green",textDecoration:"underline"}}
                   
                   onClick={() =>{ 
                      

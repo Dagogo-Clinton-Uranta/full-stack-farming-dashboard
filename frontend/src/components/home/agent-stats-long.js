@@ -134,7 +134,7 @@ export default function AgentStatsLong({ farmers }) {
                  }
                 }
                   
-                  style={{color:"green",textDecoration:"underline"}}>
+                  style={{cursor:"pointer",color:"green",textDecoration:"underline"}}>
                     View
                     </span>
                 

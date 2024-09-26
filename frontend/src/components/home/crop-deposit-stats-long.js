@@ -125,7 +125,7 @@ export default function CropDepositStatsLong({ cropDeposits }) {
                    View
                   </Button>*/}
 
-                  <span   style={{color:"green",textDecoration:"underline"}}>View</span>
+                  <span   style={{cursor:"pointer",color:"green",textDecoration:"underline"}}>View</span>
                   {/* <Button
                     onClick={() => handleAddResult(params?.row)}
                     variant="contained"

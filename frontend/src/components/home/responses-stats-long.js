@@ -86,13 +86,13 @@ const columns = [
       </div>;
     },
   },
-  { field: 'agentName', headerName: 'Agent', width: 250,height:450, renderCell: (params) => {
+  { field: 'agentName', headerName: 'Agent', width: 350,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.agentName}</div>;
   },  },
  /* { field: 'location', headerName: 'Location',  width: 250,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}> {params.row.location}</div>;
   }, },*/
-  { field: 'Added On', headerName: 'Onboard Date', width: 250,height:450, renderCell: (params) => {
+  { field: 'Added On', headerName: 'Onboard Date', width: 350,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.createdAt && new Date(params.row.createdAt).toLocaleDateString() }</div>;
   }, },
   {
@@ -206,7 +206,7 @@ export default function ResponsesStatsLong({ farmers }) {
                       }
                   
                   
-                  style={{color:"green",textDecoration:"underline"}}>
+                  style={{cursor:"pointer",color:"green",textDecoration:"underline"}}>
                     View
   
                    </span>

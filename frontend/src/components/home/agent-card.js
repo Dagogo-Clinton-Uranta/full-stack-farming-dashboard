@@ -177,7 +177,7 @@ export default function AgentCard({ headerOne, headerTwo, value, type,image,agen
               View
              </Button>*/
 
-             <span style={{color:"green",textDecoration:"underline"}}>View</span>
+             <span style={{cursor:"pointer",color:"green",textDecoration:"underline"}}>View</span>
           }
 
        </Grid>
