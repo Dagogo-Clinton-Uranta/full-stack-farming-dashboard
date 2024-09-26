@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import { Grid, Container, Typography, Paper, Button, MenuItem, FormControl, Select, Box } from '@mui/material';
+import { Grid, Container, Typography, Paper, Button, MenuItem, FormControl, Select, Box ,Stack, AppBar, Toolbar, IconButton} from '@mui/material';
 import { useEffect, useState } from 'react';
 import { fCurrency, fNumber } from '../utils/formatNumber';
 import { useNavigate } from 'react-router-dom';
@@ -14,15 +14,7 @@ import HomeCoolersCard from 'src/components/home/home-coolers-card';
 import CustomSearchBar from 'src/components/global/CustomSearchBar';
 import DashboardCard from 'src/components/home/dashboard-card';
 
-import TeacherImg from '../assets/images/dashboard/teacher.png';
-import StudentImg from '../assets/images/dashboard/student.png';
-import PieChartCard from 'src/components/home/pie-chart-card';
-import CampaignCard from 'src/components/home/campaign-card';
-import CustomChart from 'src/components/home/custom-chart';
-import { getStudents } from 'src/redux/actions/student.action';
-import StudentFinanceStats from 'src/components/home/student-finance-stats';
-import redboy from 'src/assets/images/redboy.jpeg'
-import jeansfarmer from 'src/assets/images/jeansfarmer.jpeg'
+
 
 import SmallCustomSearchBar from 'src/components/global/SmalllCustomSearchBar';
 import AdditionalInfoCard from 'src/components/home/additional-info-card';
@@ -60,6 +52,7 @@ import horse from 'src/assets/images/horse.jpeg'
 
 import noimage from 'src/assets/images/no-image.jpg'
 import CropDepositStatsLong from 'src/components/home/crop-deposit-stats-long';
+import AgentCard from 'src/components/home/agent-card';
 
 const CHART_HEIGHT = 392;
 const LEGEND_HEIGHT = 72;
@@ -72,9 +65,16 @@ export default function FarmerProfilePage() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
+  const [cropDisplay, setCropDisplay] = useState(true); 
+
+  const handleToggle = (isCrops) => {
+    setCropDisplay(isCrops);
+  };
+
+
   const { myGroups, isLoading,farmerInFocus,currentDepositsToDisplay } = useSelector((state) => state.group);
   //const { students } = useSelector((state) => state.student);
-
+  
   console.log("farmer in focus is PROFILR PAGE-->",farmerInFocus)
 
   const students = [
@@ -119,6 +119,7 @@ export default function FarmerProfilePage() {
 
 
   let updatedCropDeposits = []
+  console.log("crop deposits --->",currentDepositsToDisplay)
 
   currentDepositsToDisplay.forEach((item,index)=>{
 
@@ -274,168 +275,113 @@ export default function FarmerProfilePage() {
         {/* <SearchBox style={{ width: '100%' }} /> */}
 
 
+        <Typography variant="" sx={{color: 'lightgrey', fontSize: '14px' }}>
+       {   
+           <>    
+
+         <span style={{color:"grey"}}>Farmers </span>
+      
+         <span>{`/ ${farmerInFocus && farmerInFocus.name?farmerInFocus.name:farmerInFocus && farmerInFocus.firstName &&farmerInFocus.lastName ?farmerInFocus.firstName + " " + farmerInFocus.lastName :'' }`}</span>
+      
+         </>
+
+         }       
+        {/* Welcome {user?.firstName + " " + user?.lastName}🖐🏽 */}
+        </Typography>
+             
       
         <Grid container spacing={3}>
-          <Grid item xs={12} md={12} lg={6}>
-            <div style={{ background: '#F8F8F8', padding: '10px' }}>
-             {/* <PieChartCard
-                headerOne={'Statistics'}
-                headerTwo={'Profile'}
-                value={'13'}
-                type={'one'}
-              />*/}
 
-       <CampaignCard headerOne={'Statistics'} headerTwo={'Profile'} value={''} type={'one'} image={farmerInFocus?farmerInFocus.photo:farmerInFocus && farmerInFocus.image} index={farmerInFocus && farmerInFocus.index} farmName={''/*'Jenkins Farm'*/} farmerName={farmerInFocus && farmerInFocus.farmerName?farmerInFocus.farmerName:farmerInFocus && farmerInFocus.firstName && farmerInFocus.lastName?farmerInFocus.firstName + " " + farmerInFocus.lastName:"Joe Thomas"} city={farmerInFocus.location?farmerInFocus.location:"Dakur, Senegal"} email={"default@gmail.com"} agentId={farmerInFocus && farmerInFocus.agentAddedId} farmerId={farmerInFocus && farmerInFocus.farmerId} phoneNumber={farmerInFocus && farmerInFocus.phone_number?farmerInFocus.phone_number:"+221 555-380-1000"} />
-            </div>
-          </Grid>
-
-          <Grid item xs={8} md={12} lg={6}>
-            <div style={{ background: '#F8F8F8', padding: '10px' }}>
-              <CampaignCard headerOne={'Statistics'} headerTwo={'Agent'} value={''} type={'two'}  farmName={'Jenkins Farm'} farmerName={"Djibril Cisse"} city={"Dakar, Senegal"} email={"djibril@ufarmx.com"} phoneNumber={"+221 555-123-1000"}  image={noimage}/>
-            </div>
-          </Grid>
-
-
-
+     
           <Grid container spacing={2} style={{marginTop:"2rem"}}>
-          <div style={{ background: '#F8F8F8', paddingLeft: '2rem',width:"100%" }}>
-              <AdditionalInfoCard data={farmerInFocus && farmerInFocus} headerOne={'Statistics'} headerTwo={'Agent'} value={''} type={'two'}  farmName={'Jenkins Farm'} farmerName={"Djibril Cisse"} city={"Dakar, Senegal"} email={"djibril@ufarmx.com"} phoneNumber={"+221 555-123-1000"}  image={redboy}/>
+           <div style={{ background: '#FFFFFF', paddingLeft: '2rem',width:"97%",margin:"0 auto",position:"relative",left:"0.2rem" }}>
+              <AdditionalInfoCard data={farmerInFocus && farmerInFocus} headerOne={'Statistics'} headerTwo={'Profile'} value={''} type={'one'} image={farmerInFocus?farmerInFocus.photo:farmerInFocus && farmerInFocus.image} index={farmerInFocus && farmerInFocus.index} farmName={''/*'Jenkins Farm'*/} farmerName={farmerInFocus && farmerInFocus.farmerName?farmerInFocus.farmerName:farmerInFocus && farmerInFocus.firstName && farmerInFocus.lastName?farmerInFocus.firstName + " " + farmerInFocus.lastName:"Joe Thomas"} city={farmerInFocus.location?farmerInFocus.location:"Dakur, Senegal"} email={"default@gmail.com"} agentId={farmerInFocus && farmerInFocus.agentAddedId} farmerId={farmerInFocus && farmerInFocus.farmerId} phoneNumber={farmerInFocus && farmerInFocus.phone_number?farmerInFocus.phone_number:"+221 555-380-1000"}/>
             </div>
           </Grid>
-
-        {/* 
-          <Grid container spacing={2} style={{marginTop:"0.5rem"}}>
-             First Grid Item 
-          <Grid item xs={12} md={3} lg={3}>
-            <Paper
-              sx={{
-                p: 2,
-                display: 'flex',
-                flexDirection: 'column',
-                height: 100,
-                border: '1px solid #F8F8F8',
-                backgroundColor: '#F8F8F8',
-                borerRadius: '10px',
-              }}
-            >
-              <DashboardCard header={'Total Number of Athletes'} value={'20'} img={TeacherImg} />
-            </Paper>
-          </Grid>
-
-         Second Grid Item 
-          <Grid item xs={12} md={3} lg={3}>
-            <Paper
-              sx={{
-                p: 2,
-                display: 'flex',
-                flexDirection: 'column',
-                height: 100,
-                border: '1px solid #F8F8F8',
-                backgroundColor: '#F8F8F8',
-                borderRadius: '10px',
-              }}
-            >
-              <DashboardCard
-                header={'Total Number of Deals'}
-                value={students?.length ? students?.length : '0'}
-                img={StudentImg}
-              />
-            </Paper>
-          </Grid>
-
-          Third Grid Item 
-          { <Grid item xs={12} md={3} lg={3}>
-          <Paper
-            sx={{
-              p: 2,
-              display: 'flex',
-              flexDirection: 'column',
-              height: 100,
-              border: '1px solid #F8F8F8',
-              backgroundColor: '#F8F8F8',
-              borderRadius: '10px'
-            }}
-          >
-            <DashboardCard header={'Number of Engagements'} value={"2"} img={TeacherImg} />
-          </Paper>
-        </Grid> }
-
-          Fourth Grid Item 
-          <Grid item xs={12} md={3} lg={3}>
-            <Paper
-              sx={{
-                p: 2,
-                display: 'flex',
-                flexDirection: 'column',
-                height: 100,
-                border: '1px solid #F8F8F8',
-                backgroundColor: '#F8F8F8',
-                borderRadius: '10px',
-              }}
-            >
-              <DashboardCard header={'Total Expense'} value={'$60,000'} img={TeacherImg}  />
-            </Paper>
-          </Grid>
-        </Grid>
-            */}
 
         <br />
 
-
-
-          <Grid item /*xs={6}*/ style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
-            <Box sx={{ width: '100%' /*,position:"relative",top:"-1rem",left:"-1rem"*/}}>
-              <Button
-                variant={'contained'}
-                style={{
-                  minHeight: '50px',
-                  minWidth: '180px',
-                  backgroundColor: '#2DA840',
-                  color: '#fff',
-                  border: 'none',
-                  borderRadius: '20px',
-                  marginRight: '4px',
-                }}
-                // onClick={handleOne}
-              >
-               Crops
-              </Button>
-              &nbsp; &nbsp;
-
-              <Button
-                variant={'contained'}
-                style={{
-                  minHeight: '50px',
-                  minWidth: '180px',
-                  backgroundColor: '#21712E',
-                  color: '#fff',
-                  border: 'none',
-                  borderRadius: '20px',
-                  marginRight: '4px',
-                }}
-                // onClick={handleOne}
-              >
-               Deposits
-              </Button>
-
-            </Box>
-
-         
+          <Grid item xs={12} md={12} lg={12}>
+            <div style={{ background: '#FFFFFF', padding: '10px',width:"100%",margin:"0 auto",position:"relative",left:"-1rem" }}>
+              <AgentCard headerOne={'Statistics'} headerTwo={'Agent'} value={''} type={'two'}  farmName={'Jenkins Farm'} farmerName={"Djibril Cisse"} city={"Dakar, Senegal"} email={"djibril@ufarmx.com"} phoneNumber={"+221 555-123-1000"}  image={noimage}/>
+            </div>
           </Grid>
 
 
-          <Grid container spacing={2} sx={{background: '#F8F8F8', padding: '10px'}}>
+
+         <Grid container spacing={2} sx={{background: '#FFFFFF', padding: '10px',width:"98.5%",margin:"0 auto",marginTop:"2rem",position:"relative",left:"-0.3rem"}}>
        
        {/**here 2 */}
          <Grid container spacing={2} sx={{ padding: '10px'}}>
-         <Grid item xs={3} sx={{mb: 0}}>
-       <p style={{fontSize:"24px",fontWeight:"600",position:"relative",top:"-1.2rem",left:"2rem"}}>Crops</p>
+         <Grid item xs={12} sx={{mb: 0,mt:0}}>
+       <p style={{fontSize:"24px",fontWeight:"300",position:"relative",top:"-2.2rem",left:"2rem"}}>Farm Produce and Deposits</p>
+        </Grid>
+
+
+        <Grid item xs={12} sx={{mb: 0}}>
+        
+        <Box display="flex" position="relative" style={{position:"relative",top:"-4.2rem",left:"-1.4rem",backgroundColor:"#F5F5F5",width:"105%" }} mb={3}>
+        
+        <Box
+          onClick={() => handleToggle(true)}
+          sx={{
+            padding: '10px 20px',
+            fontSize: '1.2rem',
+            cursor: 'pointer',
+            position:"relative",
+            left:"2rem",
+            color: cropDisplay ? 'green' : 'grey',
+            fontWeight: cropDisplay ? 'bold' : 'normal',
+            transition: 'color 0.3s ease',
+          }}
+        >
+          Crops
+        </Box>
+        <Box
+          onClick={() => handleToggle(false)}
+          sx={{
+            padding: '10px 20px',
+            fontSize: '1.2rem',
+            cursor: 'pointer',
+            position:"relative",
+            left:"2rem",
+            color: !cropDisplay ? 'green' : 'grey',
+            fontWeight: !cropDisplay ? 'bold' : 'normal',
+            transition: 'color 0.3s ease',
+          }}
+        >
+          Crop Deposits
+        </Box>
+
+        {/* Green underline for active item */}
+        <Box
+          sx={{
+            position: 'absolute',
+            bottom: 0,
+            left:"2rem",
+            height: '4px',
+            backgroundColor: 'green',
+            width: '7rem',
+            
+            transition: 'transform 0.3s ease',
+            transform: cropDisplay ? 'translateX(0)' : 'translateX(120%)',
+          }}
+        >
+
+        </Box>
+       
+
+
+      </Box>
+
+
+
         </Grid>
       
       
       
-       <Grid xs={2} item sx={{mb: 0}}>
-    <FormControl sx={{ minWidth: 140, background: 'white' }}>
+       <Grid xs={2} item sx={{mb: 0,display:{xs:'none'}}}>
+    <FormControl sx={{ minWidth: 140, background: 'white',display:{xs:'none'} }}>
          <Select
            value={selectedClass}
            onChange={(e) => setSelectedClass(e.target.value)}
@@ -459,8 +405,8 @@ export default function FarmerProfilePage() {
        </FormControl>
      </Grid>
   
-    <Grid xs={2} item sx={{mb: 0}}>
-    <FormControl sx={{ minWidth: 140, background: 'white' }}>
+    <Grid xs={2} item sx={{mb: 0,display:{xs:'none'}}}>
+    <FormControl sx={{ minWidth: 140, background: 'white',display:{xs:'none'} }}>
          <Select
            value={selectedSection}
            onChange={(e) => setSelectedSection(e.target.value)}
@@ -484,11 +430,11 @@ export default function FarmerProfilePage() {
      </Grid>
      &nbsp; &nbsp;
 
-     <Box sx={{ width: '20%', marginTop: '1.2%',}}>
+     <Box sx={{ width: '20%', marginTop: '1.2%',display:{xs:'none'}}}>
        <SmallCustomSearchBar   title={"Search Crop"} />
      </Box>
      
-     <Box sx={{ flexGrow: 1}}>
+     <Box sx={{ flexGrow: 1,display:{xs:'none'}}}>
        <Button
          variant="contained"
          style={{ height: '45px', minWidth: '45px', backgroundColor: '#000000',  marginTop: '9.5%' }}
@@ -497,7 +443,7 @@ export default function FarmerProfilePage() {
        </Button>
      </Box>
 
-     <Grid item sx={{mb: 0}}>
+     <Grid item sx={{mb: 0, display:{xs:'none'}}}>
     <FormControl sx={{ minWidth: 140, background: 'white' }}>
          <Select
            value={selectedFilter}
@@ -522,117 +468,17 @@ export default function FarmerProfilePage() {
    </Grid>
    {/*here */}
 
-           <Grid item xs={12} md={12} lg={12} >
-           <div style={{background: '#F8F8F8',  padding: '10px',marginTop:"-2.5rem"}}>
+
+      {cropDisplay ? 
+        <Grid item xs={12} md={12} lg={12} >
+           <div style={{background: '#FFFFFF',  padding: '10px',marginTop:"-6.5rem"}}>
           <CropStats crops={farmersFromDB}/> 
            </div>
            </Grid>
-           
-         </Grid>
 
-
-
-
-         <Grid container spacing={2} sx={{background: '#F8F8F8', padding: '10px',marginTop:"2rem"}}>
-       
-       {/**here 2 */}
-         <Grid container spacing={2} sx={{ padding: '10px'}}>
-         <Grid item xs={3} sx={{mb: 0}}>
-       <p style={{fontSize:"24px",fontWeight:"600",position:"relative",top:"-1.2rem",left:"2rem"}}>Crop Deposits</p>
-        </Grid>
-      
-      
-      
-       <Grid xs={2} item sx={{mb: 0}}>
-    <FormControl sx={{ minWidth: 140, background: 'white' }}>
-         <Select
-           value={selectedClass}
-           onChange={(e) => setSelectedClass(e.target.value)}
-           displayEmpty
-           label=""
-           sx={{
-             height: 45,
-             minWidth: 140,
-             p: 1,
-           }}
-         >
-           <MenuItem value="">
-             Select Type
-           </MenuItem>
-       <MenuItem value={'JSS 1'}>1</MenuItem>
-       <MenuItem value={'JSS 2'}>2</MenuItem>
-       <MenuItem value={'JSS 3'}>3</MenuItem>
-       <MenuItem value={'SS 1'}>4</MenuItem>
-      
-         </Select>
-       </FormControl>
-     </Grid>
-  
-    <Grid xs={2} item sx={{mb: 0}}>
-    <FormControl sx={{ minWidth: 140, background: 'white' }}>
-         <Select
-           value={selectedSection}
-           onChange={(e) => setSelectedSection(e.target.value)}
-           displayEmpty
-           label=""
-           sx={{
-             height: 45,
-             minWidth: 140,
-             p: 1,
-           }}
-         >
-           <MenuItem value="">
-             Select Class
-           </MenuItem>
-           <MenuItem value={1}>1</MenuItem>
-           <MenuItem value={2}>2</MenuItem>
-           <MenuItem value={3}>3</MenuItem>
-          
-         </Select>
-       </FormControl>
-     </Grid>
-     &nbsp; &nbsp;
-
-     <Box sx={{ width: '20%', marginTop: '1.2%',}}>
-       <SmallCustomSearchBar   title={"Search Crop"} />
-     </Box>
-     
-     <Box sx={{ flexGrow: 1}}>
-       <Button
-         variant="contained"
-         style={{ height: '45px', minWidth: '45px', backgroundColor: '#000000',  marginTop: '9.5%' }}
-       >
-         <SearchIcon />
-       </Button>
-     </Box>
-
-     <Grid item sx={{mb: 0}}>
-    <FormControl sx={{ minWidth: 140, background: 'white' }}>
-         <Select
-           value={selectedFilter}
-           onChange={(e) => setSelectedFilter(e.target.value)}
-           displayEmpty
-           label=""
-           sx={{
-             height: 45,
-             minWidth: 120,
-             p: 1,
-           }}
-         >
-           <MenuItem value="">
-             Filter By
-           </MenuItem>
-           <MenuItem value={1}>Option 1</MenuItem>
-           <MenuItem value={2}>Option 2</MenuItem>
-           <MenuItem value={3}>Option 3</MenuItem>
-         </Select>
-       </FormControl>
-     </Grid>
-   </Grid>
-   {/*here */}
-
+          :
            <Grid item xs={12} md={12} lg={12} >
-           <div style={{background: '#F8F8F8',  padding: '10px',marginTop:"-2.5rem"}}>
+           <div style={{background: '#FFFFFF',  padding: '10px',marginTop:"-6.5rem"}}>
          {updatedCropDeposits.length ? <CropDepositStatsLong cropDeposits={updatedCropDeposits}/> 
          :
           "No Deposits for this farmer"
@@ -640,7 +486,7 @@ export default function FarmerProfilePage() {
          }
            </div>
            </Grid>
-           
+        }   
          </Grid>
 
 

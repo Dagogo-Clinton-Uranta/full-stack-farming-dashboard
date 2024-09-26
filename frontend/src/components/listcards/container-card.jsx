@@ -36,6 +36,10 @@ const useStyles = makeStyles((theme) => ({
     padding: theme.spacing(2),
     marginBottom: theme.spacing(2),
     marginTop: theme.spacing(2),
+    flexDirection:'row',
+    [theme.breakpoints.down('sm')]: {
+      flexDirection: 'column', // Change to column for small screens and below
+    },
   },
   text: {
    // width: '80%',
@@ -52,6 +56,16 @@ const useStyles = makeStyles((theme) => ({
     width: '20%',
     marginLeft: 'auto',
   },
+  collection: {
+    fontWeight: 500,
+    fontSize: '3rem', // Default for larger screens
+    [theme.breakpoints.down('sm')]: {
+      fontSize: '1rem', // Smaller font for small screens
+      marginTop: '1rem', // Add margin top for small screens
+      marginBottom: '1rem', // Add margin bottom for small screens
+    },
+  },
+
 }));
 
 const ContainerCard = ({data,index,user,pic,collection,about,signed,containerName}) => {
@@ -130,10 +144,10 @@ const ContainerCard = ({data,index,user,pic,collection,about,signed,containerNam
       </div>
 
 
-      <div style={{ display:"flex",flexDirection:"column",justifyContent:"flex-start",gap:"1px" ,width:"75%",paddingLeft:"8rem"}}>
+      <div style={{ display:"flex",flexDirection:"column",justifyContent:{xs:'center',md:'flex-start'},gap:"1px" ,width:"75%",paddingLeft:{xs:"0rem",lg:"8rem"}}}>
           
           <div style={{fontWeight:"500",fontSize:"1.2rem",marginBottom:"-0.6rem"}}> {about} </div>
-          <div  style={{fontWeight:"500",fontSize:"3rem"}}> {collection} </div>
+          <div className={classes.collection} > {collection} </div>
           <div  style={{fontWeight:"500",fontSize:"1.2rem",marginTop:"-0.6rem"}}> {signed}  </div>
 
 

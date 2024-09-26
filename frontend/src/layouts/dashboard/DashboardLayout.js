@@ -22,7 +22,7 @@ const Main = styled('div')(({ theme }) => ({
   overflow: 'auto',
   minHeight: '100%',
   paddingTop: APP_BAR_MOBILE + 24,
-  backgroundColor: 'white',
+  backgroundColor: '#F5F5F5',
   marginTop:"-20px",
   paddingBottom: theme.spacing(10),
   [theme.breakpoints.up('lg')]: {
@@ -44,6 +44,8 @@ export default function DashboardLayout() {
       <Nav openNav={open} onCloseNav={() => setOpen(false)} />
 
       <Main>
+
+        
         <Outlet />
       </Main>
     </StyledRoot>

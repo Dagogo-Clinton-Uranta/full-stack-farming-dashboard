@@ -81,7 +81,7 @@ export default function CampaignCard({ headerOne, headerTwo, value, type,image,a
       <br />
 
       <Grid container alignItems="center">
-        <Grid item xs={12} style={{ textAlign: 'center',height:"10.5rem",display:"flex", }}>
+        <Grid item xs={12} sm={6} style={{ textAlign: 'center',height:"10.5rem",display:"flex" ,justifyContent:"center"}}>
           
           <img src={image}
 
@@ -93,77 +93,88 @@ export default function CampaignCard({ headerOne, headerTwo, value, type,image,a
           style={{marginLeft:"2rem",marginBottom:"1rem",height:"9rem",width:"11rem",borderRadius:"1.5rem"}} alt="athlete image"/>
        
          
-          <div style={{display:"flex",flexDirection:"column",width:"50%",alignItems:"center",justifyContent:"center",gap:"1rem"}}>
-           
-            <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",textAlign:"left"}}>
-            
          
+        </Grid>
 
 
-            <div> 
-           {farmerName}
-            </div>
+       <Grid xs={12} sm={6}>
+
+       <div style={{display:"flex",flexDirection:"column",width:"100%",alignItems:"center",justifyContent:"center",gap:"1rem"}}>
+           
+           <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",textAlign:"left"}}>
+           
+        
 
 
-            {agentAddedId &&
-            <div> 
-           {agentAddedId}
-            </div>
-          }
+           <div> 
+          {farmerName}
+           </div>
 
 
-            {farmerId &&
-            <div> 
-            {agentId}&nbsp;&nbsp;{farmerId}
-            </div>
+           {agentAddedId &&
+           <div> 
+          {agentAddedId}
+           </div>
          }
-       
-         {type==="one" &&
-            <div>
-           {farmName}
-            </div>
-         }
-            <div>
-            {phoneNumber}
-            </div>
 
 
-            <div>
-            {email}
-            </div>
-
+           {farmerId &&
+           <div> 
+           {agentId}&nbsp;&nbsp;{farmerId}
+           </div>
+        }
+      
         {type==="one" &&
-            <div>
-            {city}
-            </div>
-          }
+           <div>
+          {farmName}
+           </div>
+        }
+           <div>
+           {phoneNumber}
+           </div>
 
-            </div>
 
-            
+           <div>
+           {email}
+           </div>
+
+       {type==="one" &&
+           <div>
+           {city}
+           </div>
+         }
+
+           </div>
 
            
-        {type!=="one" &&
-            <Button
-                variant={'contained'}
-                style={{
-                  minHeight: '30px',
-                  minWidth: '120px',
-                  backgroundColor: '#2DA840',
-                  color: '#fff',
-                  border: 'none',
-                  borderRadius: '5px',
-                  marginRight: '4px',
-                }}
-               onClick={()=>{/*navigate('/dashboard/individual-campaign')*/}}
-              >
-               Contact
-              </Button>
-           }
+
+          
+       {type!=="one" &&
+           <Button
+               variant={'contained'}
+               style={{
+                 minHeight: '30px',
+                 minWidth: '120px',
+                 backgroundColor: '#2DA840',
+                 color: '#fff',
+                 border: 'none',
+                 borderRadius: '5px',
+                 marginRight: '4px',
+               }}
+              onClick={()=>{/*navigate('/dashboard/individual-campaign')*/}}
+             >
+              Contact
+             </Button>
+          }
 
 
-          </div>
-        </Grid>
+         </div>
+
+
+
+
+       </Grid>
+
       </Grid>
       <br />
     </>

@@ -2,6 +2,7 @@ import * as React from 'react';
 import { DataGrid } from '@mui/x-data-grid';
 import { Button, Divider, Grid } from '@mui/material';
 import { Link, useNavigate } from 'react-router-dom';
+import { makeStyles } from '@mui/styles';
 
 import redboy from 'src/assets/images/cropcompany.png';
 import greenboy from 'src/assets/images/cropcompany.png';
@@ -19,7 +20,13 @@ const farmer8 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724866571/f
 const farmer9 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724866573/farmer4_mp8ffo.png"
 const farmer10 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724866573/farmer6_fnwxhj.png"
 
-
+const useStyles = makeStyles({
+  row: {
+  backgroundColor: '#F9F9F9',
+  marginTop:"3px",
+  marginBottom:"3px",
+  },
+  });
 
 const columns = [
   /*{
@@ -65,6 +72,7 @@ const columns = [
 
 export default function CropDepositStats({ cropDeposits }) {
   const navigate = useNavigate();
+  const classes = useStyles();
   const handleActionClick = (student) => {
     navigate('/dashboard/edit-student', { state: { student } });
   };
@@ -75,6 +83,7 @@ export default function CropDepositStats({ cropDeposits }) {
   return (
     <div style={{ height: 380, width: '100%' }}>
       <DataGrid
+        getRowClassName={() => classes.row}
         rows={cropDeposits}
         columns={columns.map((col) => {
           if (col.field === 'actions') {
@@ -82,13 +91,15 @@ export default function CropDepositStats({ cropDeposits }) {
               ...col,
               renderCell: (params) => (
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Button
-                    //onClick={() => handleActionClick(params?.row)}
+                {/*  <Button
+                   
                     variant="contained"
                     style={{ minWidth: '130px', backgroundColor: "#2DA840", marginRight: '20px' }}
                   >
                    View
-                  </Button>
+              </Button> */}
+
+                  <span style={{color:"green",textDecoration:"underline"}}>View</span>
                   {/* <Button
                     onClick={() => handleAddResult(params?.row)}
                     variant="contained"

@@ -10,6 +10,18 @@ import amfootball from 'src/assets/images/farmer4.jpeg';
 import { saveFarmerInFocus,saveAgentInFocus } from 'src/redux/reducers/group.slice';
 import { fetchFarmersForOneAgent } from 'src/redux/actions/group.action';
 import { useDispatch } from 'react-redux';
+import { makeStyles } from '@mui/styles';
+
+
+
+const useStyles = makeStyles({
+  row: {
+  backgroundColor: '#F9F9F9',
+  marginTop:"3px",
+  marginBottom:"3px",
+  },
+  });
+
 
 
 const columns = [
@@ -58,6 +70,7 @@ const columns = [
 export default function AgentStatsLong({ farmers }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const classes = useStyles();
 
   const handleActionClick = (student) => {
     navigate('/dashboard/edit-student', { state: { student } });
@@ -76,6 +89,7 @@ export default function AgentStatsLong({ farmers }) {
   return (
     <div style={{ height: 650, width: '100%' }}>
       <DataGrid
+      getRowClassName={() => classes.row}
         onCellClick={handleCellClick}
         rows={farmers}
         columns={columns.map((col,index) => {
@@ -84,36 +98,45 @@ export default function AgentStatsLong({ farmers }) {
               ...col,
               renderCell: (params) => (
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Button
-                    onClick={() =>{ 
-                     
-                      setLoading(params.row.index)
-                      dispatch(saveAgentInFocus(params.row))
-                      console.log("AGENT BEING PASSED IN -->,",params.row)
-                      dispatch(fetchFarmersForOneAgent(params.row.user_id))
-      
-                      setTimeout(()=>{
-                   
-                      navigate('/dashboard/agent-profile')
-                     
-                    },
-                      2000)
-      
-      
-                      setTimeout(()=>{
-                   
-                        setLoading(false)
-                       
-                      },
-                        6000
-                      )
-                    }
-                    }
+                 {/* <Button
+                  
                     variant="contained"
                     style={{ minWidth: '130px', backgroundColor: "#2DA840", marginRight: '20px' }}
                   >
                    {loading === index?'Loading...':'View'}
-                  </Button>
+                  </Button>*/}
+
+
+                  <span 
+
+                 onClick={() =>{ 
+                                      
+                   setLoading(params.row.index)
+                   dispatch(saveAgentInFocus(params.row))
+                   console.log("AGENT BEING PASSED IN -->,",params.row)
+                   dispatch(fetchFarmersForOneAgent(params.row.user_id))
+                 
+                   setTimeout(()=>{
+                 
+                   navigate('/dashboard/agent-profile')
+                  
+                 },
+                   2000)
+                 
+                 
+                   setTimeout(()=>{
+                 
+                     setLoading(false)
+                    
+                   },
+                     6000
+                   )
+                 }
+                }
+                  
+                  style={{color:"green",textDecoration:"underline"}}>
+                    View
+                    </span>
                 
                 </div>
               ),

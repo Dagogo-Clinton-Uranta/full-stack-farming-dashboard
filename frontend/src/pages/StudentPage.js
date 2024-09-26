@@ -234,7 +234,7 @@ export default function StudentPage() {
 
 
           <Grid item xs={12} md={12} lg={12} >
-           <div style={{background: '#F8F8F8',  padding: '10px',marginTop:"-2.5rem"}}> 
+           <div style={{background: 'white',  padding: '10px',marginTop:"-2.5rem"}}> 
 
             
                 {/**here 2 */}

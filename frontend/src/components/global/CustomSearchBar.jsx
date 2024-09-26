@@ -10,8 +10,8 @@ const useStyles = makeStyles((theme) => ({
     alignItems: 'center',
   },
   searchInput: {
-    /*background: '#F5F5F5',*/
-    backgroundColor:"#FFFFFF",
+    background: '#F2F2F2',
+    /*backgroundColor:"#FFFFFF",*/
     border: '1px solid #00000026',
     padding: '10px',
     borderRadius: '8px',

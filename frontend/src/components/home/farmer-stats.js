@@ -22,7 +22,16 @@ import farmer9 from 'src/assets/images/farmer9.jpeg';
 import farmer10 from 'src/assets/images/farmer10.jpeg';
 import { saveFarmerInFocus } from 'src/redux/reducers/group.slice';
 import { useDispatch } from 'react-redux';
+import { makeStyles } from '@mui/styles';
 
+
+const useStyles = makeStyles({
+  row: {
+  backgroundColor: '#F9F9F9',
+  marginTop:"3px",
+  marginBottom:"3px",
+  },
+  });
 
 const columns = [
   /*{
@@ -90,6 +99,8 @@ const columns = [
 export default function FarmerStats({ farmers }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const classes = useStyles();
+
   const handleActionClick = (student) => {
     navigate('/dashboard/edit-student', { state: { student } });
   };
@@ -109,13 +120,14 @@ export default function FarmerStats({ farmers }) {
       <DataGrid
         rows={farmers}
         onCellClick={handleCellClick}
+        getRowClassName={() => classes.row}
         columns={columns.map((col,index) => {
           if (col.field === 'actions') {
             return {
               ...col,
               renderCell: (params) => (
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Button
+                  {/*<Button
                     
                       onClick={() =>{ 
                      
@@ -149,14 +161,41 @@ export default function FarmerStats({ farmers }) {
                     style={{ minWidth: '130px', backgroundColor: "#2DA840", marginRight: '20px' }}
                   >
                    View
-                  </Button>
-                  {/* <Button
-                    onClick={() => handleAddResult(params?.row)}
-                    variant="contained"
-                    style={{ minWidth: '85px', backgroundColor: "#000000" }}
+                    </Button>*/}
+
+
+                  <span 
+                  style={{color:"green",textDecoration:"underline"}}
+                  
+                  onClick={() =>{ 
+                     
+                        
+                    dispatch(saveFarmerInFocus(params.row))
+        
+                    setTimeout(()=>{
+                 
+                    navigate('/dashboard/farmer-profile')
+                   
+                  },
+                    600)
+        
+        
+                    setTimeout(()=>{
+                 
+                     
+                     
+                    },
+                      1000)
+
+                  }
+                  }
+                  
+                  
+                  
                   >
-                    Add Result
-                  </Button> */}
+                    View
+                    </span>
+                  
                 </div>
               ),
             };

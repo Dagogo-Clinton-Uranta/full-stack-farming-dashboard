@@ -96,7 +96,7 @@ export default function ContainersPage() {
                 variant={'contained'}
                 style={{
                   minHeight: '50px',
-                  minWidth: '180px',
+                  minWidth: '130px',
                   backgroundColor: '#21712E',
                   color: '#fff',
                   border: 'none',
@@ -114,7 +114,7 @@ export default function ContainersPage() {
                 variant={'contained'}
                 style={{
                   minHeight: '50px',
-                  minWidth: '180px',
+                  minWidth: '130px',
                   backgroundColor: '#2DA840',
                   color: '#fff',
                   border: 'none',
@@ -138,7 +138,7 @@ export default function ContainersPage() {
           <br/>
           
         <Grid container spacing={2}>
-            <Grid item xs={8} md={12} lg={12}>
+            <Grid item xs={12} md={12} lg={12}>
               <div style={{background: 'white',  padding: '10px',display:"flex",flexDirection:"column",gap:"1rem"}}>
                {/*activeButton === 'viewStudents' &&  <ViewStudents students={students}/>*/}  
               

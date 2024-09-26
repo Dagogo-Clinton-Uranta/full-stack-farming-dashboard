@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 // @mui
 import { styled, alpha } from '@mui/material/styles';
 import { Box, Link, Button, Drawer, Typography, Avatar, Stack } from '@mui/material';
@@ -17,6 +17,7 @@ import farmerConfig from './farmerConfig';
 import athleteConfig from './athleteConfig';
 import BONLOGO from '../../../assets/images/logo-transparent.png';
 import { useSelector } from 'react-redux';
+import { MdLogout } from 'react-icons/md';
 
 // ----------------------------------------------------------------------
 
@@ -41,7 +42,7 @@ Nav.propTypes = {
 export default function Nav({ openNav, onCloseNav }) {
   const { pathname } = useLocation();
   const {isSuperAdmin,isFarmer,isAgent,isAdmin} = useSelector((state)=> state.group)
-
+  const navigate = useNavigate()
   const isDesktop = useResponsive('up', 'lg');
 
   useEffect(() => {
@@ -90,12 +91,38 @@ export default function Nav({ openNav, onCloseNav }) {
               width: NAV_WIDTH,
               // bgcolor: 'background.default',
               // bgcolor: '#60A1EC',
-              bgcolor: '#21712E',
+             // bgcolor: '#21712E',
+              bgcolor: '#F0F0F0',
+              color:"black",
               borderRightStyle: 'dashed',
             },
           }}
         >
           {renderContent}
+
+          <div style={{color:"white",
+              backgroundColor:"#90C434",
+             margin:"0 auto",
+             marginBottom:"1rem",
+             width:"95%",
+             display:"flex",
+             justifyContent:"center",
+             alignItems:"center",
+             fontSize:"1.2rem",
+             paddingTop:"0.5rem",
+             paddingBottom:"0.5rem",
+             position:"relative",
+             borderRadius:"5px"
+             
+                     }}> 
+             
+              <span onClick={()=>{navigate('/logout')}} style={{position:"relative",left:"-2rem", display:"flex",justifyContent:"center",alignItems:"center"}}>
+              <MdLogout style={{marginRight:"0.3rem"}} />  Logout
+              </span>
+
+              </div>
+
+
         </Drawer>
       ) : (
         <Drawer
@@ -105,7 +132,12 @@ export default function Nav({ openNav, onCloseNav }) {
             keepMounted: true,
           }}
           PaperProps={{
-            sx: { width: NAV_WIDTH },
+            sx: { 
+                width: NAV_WIDTH,
+                //bgcolor: '#21712E',
+                bgcolor: '#F0F0F0',
+                color:"black"
+             },
           }}
         >
           {renderContent}

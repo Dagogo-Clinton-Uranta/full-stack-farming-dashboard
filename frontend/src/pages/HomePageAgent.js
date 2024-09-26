@@ -255,7 +255,7 @@ export default function HomePageAgent() {
             </div>
           </Grid>
 
-          <Grid item xs={8} md={12} lg={6}>
+          <Grid item xs={12} md={12} lg={6}>
             <div style={{ background: '#F8F8F8', padding: '10px' }}>
             <ContainerHomeCard headerOne={'Statistics'} headerTwo={'Container'} value={''} type={'one'} image={cropcompany} farmName={'Jenkins Farm'} farmerName={/*"41°24'12.2\"N 2°10'26.5\"E"*/ "Dakar, Senegal" } city={"Container 1"} email={"jjenkins@gmail.com"} phoneNumber={"+221 555-380-1000"} />
            
@@ -357,7 +357,7 @@ export default function HomePageAgent() {
                 variant={'contained'}
                 style={{
                   minHeight: '50px',
-                  minWidth: '180px',
+                  minWidth: '140px',
                   backgroundColor: '#2DA840',
                   color: '#fff',
                   border: 'none',
@@ -374,7 +374,7 @@ export default function HomePageAgent() {
                 variant={'contained'}
                 style={{
                   minHeight: '50px',
-                  minWidth: '180px',
+                  minWidth: '140px',
                   backgroundColor: '#21712E',
                   color: '#fff',
                   border: 'none',

@@ -1,5 +1,12 @@
 // component
+import { FaPerson } from 'react-icons/fa6';
 import { useSelector } from 'react-redux';
+import { PiShippingContainer } from "react-icons/pi";
+import { FaWpforms } from "react-icons/fa";
+import { FaPowerOff } from "react-icons/fa6";
+import { MdDashboard } from "react-icons/md";
+import { IoPerson } from "react-icons/io5";
+import { MdLogout } from "react-icons/md";
 
 
 
@@ -12,24 +19,24 @@ const navConfig = [
   {
     title: 'Dashboard',
     path: '/dashboard/home',
-    icon: icon('dashboard'),
+    icon: /*icon('dashboard')*/<MdDashboard />,
   },
   {
     title: 'Farmers',
     
     path: `/dashboard/products`,
-    icon: icon('teacher'),
+    icon:<IoPerson />/*icon('teacher')*/,
   },
   {
     title: 'Agents',
     path: '/dashboard/deposits',
-    icon: icon('student'),
+    icon: <FaPerson/> /*icon('student')*/,
   },
  
   {
     title: 'Responses',
     path: '/dashboard/responses',
-    icon: icon('report'),
+    icon: <FaWpforms /> /*icon('report')*/,
   },
  
  
@@ -37,15 +44,10 @@ const navConfig = [
     title: 'Containers',
      path: '/dashboard/containers',
     //path: '#',
-    icon: icon('settings'),
+    icon:<PiShippingContainer /> /*icon('settings')*/,
   },
 
-  {
-    title: 'Logout',
-   path: '/logout',
-   
-    icon: icon('logout'),
-  },
+ 
 ];
 
 export default navConfig;

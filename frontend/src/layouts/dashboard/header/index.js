@@ -14,10 +14,12 @@ import Searchbar2 from './Searchbar2';
 import { useSelector } from 'react-redux';
 import CustomSearchBar from 'src/components/global/CustomSearchBar';
 import { useLocation } from 'react-router-dom';
+import { FaRegBell } from "react-icons/fa6";
+import { BsChatText } from "react-icons/bs";
 
 // ----------------------------------------------------------------------
 
-const NAV_WIDTH = 280;
+const NAV_WIDTH = 250;
 
 const HEADER_MOBILE = 64;
 
@@ -40,6 +42,14 @@ const StyledToolbar = styled(Toolbar)(({ theme }) => ({
     padding: theme.spacing(0, 5),
   },
 }));
+
+const StyledDiv = styled('div')(({ theme }) => ({
+
+  [theme.breakpoints.down('sm')]: {
+   display:"none"
+  },
+}));
+
 
 // ----------------------------------------------------------------------
 
@@ -67,56 +77,38 @@ export default function Header({ onOpenNav }) {
         >
           <Iconify icon="eva:menu-2-fill" />
         </IconButton>
-        <Typography variant="h4" sx={{color: '#000000', fontSize: '36px' }}>
-       <b> {
-       location.pathname === '/dashboard/home'?
-       'Dashboard':
-       location.pathname === '/dashboard/products'?
-       'Farmers':
-       location.pathname === '/dashboard/responses'?
-       'Responses':
-       location.pathname === '/dashboard/deposits'?
-       'Agents':
-
-       location.pathname === '/dashboard/profile'?
-       'Profile':
-
-
-       location.pathname === '/dashboard/containers'?
-       'Containers':
-
-
-       location.pathname === '/dashboard/farmer-profile'?
-       `${farmerInFocus && farmerInFocus.name?farmerInFocus.name:farmerInFocus && farmerInFocus.firstName &&farmerInFocus.lastName ?farmerInFocus.firstName + " " + farmerInFocus.lastName  :'Dashboard' } Profile`
        
-       :
-       
-       'Dashboard'
-       }</b>
-         {/* Welcome {user?.firstName + " " + user?.lastName}🖐🏽 */}
-        </Typography>
 
-        <Box sx={{ flexGrow: 1 }} />
+       
         <Grid item xs={12} sx={{ display: 'flex', alignItems: 'center' }}>
-      <Box sx={{ width: '24rem' }}>
-        <CustomSearchBar  title="Search anything..."/>
+      <Box sx={{ width: {md:'24rem', xs:'15rem'}}}>  
+        <CustomSearchBar  title="Shift + K to search..."/>
+      
       </Box>
       &nbsp; &nbsp;
       <Box sx={{ flexGrow: 1, display: 'flex', justifyContent: 'flex-end' }}>
-        <Button
+        {/*<Button
           variant="contained"
-          style={{ minHeight: '50px', minWidth: '145px', backgroundColor: '#2DA840' }}
+          style={{ minHeight: '50px', width:{xs:'10px',sm:'145px'}, backgroundColor: '#2DA840' }}
         >
           SEARCH
-        </Button>
+        </Button>*/}
       </Box>
     </Grid>
         {/* <Searchbar /> */}
         {/* <Searchbar2 /> */}
         <Box sx={{ flexGrow: 1 }} />
-        <Typography variant="h6" sx={{color: '#000000', fontSize: '16px' }}>
-        {user && user.userType === "business"?"Joe Thomas": user && user.lastName && user.firstName? user.lastName && user.firstName?user.firstName  + " " + user.lastName:"Norman Stevens":"Joe Thomas"} &nbsp;
+        <Typography variant="h6" sx={{color: '#000000', fontSize: '16px',padding:"0.3rem",borderRadius:"50%",backgroundColor:"#F0F0F0" }}>
+        {/*user && user.userType === "business"?"Joe Thomas": user && user.lastName && user.firstName? user.lastName && user.firstName?user.firstName  + " " + user.lastName:"Norman Stevens":"Joe Thomas"*/} &nbsp;
+        <FaRegBell />
         </Typography>
+
+
+        <Typography variant="h6" sx={{color: '#000000', fontSize: '16px',padding:"0.3rem",borderRadius:"50%",backgroundColor:"#F0F0F0",marginLeft:"1rem",marginRight:"1rem"}}>
+        {/*user && user.userType === "business"?"Joe Thomas": user && user.lastName && user.firstName? user.lastName && user.firstName?user.firstName  + " " + user.lastName:"Norman Stevens":"Joe Thomas"*/} &nbsp;
+        <BsChatText />
+        </Typography>
+
         <Stack
           direction="row"
           alignItems="center"

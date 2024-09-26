@@ -8,20 +8,186 @@ import { fCurrency } from 'src/utils/formatNumber';
 import PieChartOne from './pie-chart-one';
 import PieChartTwo from './pie-chart-two';
 import redboy from 'src/assets/images/redboy.jpeg';
+import fakeMaps from 'src/assets/images/fake-maps.jpeg'
+
+import farmer1 from 'src/assets/images/jeansfarmer.jpeg';
+import farmer2 from 'src/assets/images/farmer2.jpeg';
+import farmer3 from 'src/assets/images/farmer3.jpeg';
+import farmer4 from 'src/assets/images/farmer4.jpeg';
+import farmer5 from 'src/assets/images/farmer5.jpeg';
+import farmer6 from 'src/assets/images/farmer6.jpeg';
+import farmer7 from 'src/assets/images/farmer7.jpeg';
+import farmer8 from 'src/assets/images/farmer8.jpeg';
+import farmer9 from 'src/assets/images/farmer9.jpeg';
+import farmer10 from 'src/assets/images/farmer10.jpeg';
+import { FaEnvelope, FaIdCard, FaMapMarker, FaMapMarkerAlt } from 'react-icons/fa';
+import { MdSmartphone } from 'react-icons/md';
 
 function preventDefault(event) {
   event.preventDefault();
 }
 
-export default function AdditionalInfoCard({data/* headerOne, headerTwo, value, type,image,farmerName,farmName,phoneNumber,email,city*/ }) {
+export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId,farmerId,farmerName,farmName,phoneNumber,email,city,index}) {
   const { user } = useSelector((state) => state.auth);
+  console.log("data in farmer-->",data)
   const navigate = useNavigate()
   return (
     <>
       <Grid container alignItems="center" style={{ padding: '10px' }}>
+
+
+      <Grid container alignItems="center">
+        <Grid item xs={6} sm={3} style={{ textAlign: 'center',height:"10.5rem",display:"flex" ,justifyContent:"center"}}>
+          
+          <img src={image}
+
+           onError={({ currentTarget }) => {
+             currentTarget.onerror = null; 
+             currentTarget.src=index === 0 ? farmer1 : index === 1 ? farmer2: index === 2 ? farmer3: index === 3 ?farmer4 : index === 4 ?farmer5 : index === 5 ?farmer6 : index === 6 ?farmer7 : index === 7 ? farmer8: index === 8 ? farmer9: index === 9 ?farmer10 :farmer10 ;
+           }} 
+          
+          style={{position:"relative",top:"1.3rem",marginLeft:"2rem",marginBottom:"1rem",height:"9rem",width:"11rem",borderRadius:"50%"}} alt="farmer image"/>
+       
+         
+         
+        </Grid>
+
+
+       <Grid xs={6} sm={3}>
+
+       <div style={{display:"flex",flexDirection:"column",width:"100%",alignItems:"center",justifyContent:"center",gap:"1rem"}}>
+           
+           <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",textAlign:"left",color:"lightgray"}}>
+           
+        
+
+
+           <Typography variant="h4" sx={{fontFamily:"Poppins",fontWeight:"500",color:"black"}}> 
+          {farmerName}
+           </Typography>
+
+           <div style={{fontSize:"0.8rem",color:"#000000",position:"relative",top:"-0.2rem",marginBottom:"0.5rem"}}>
+           Onboard Date: <b>Sept 23rd, 2024</b> 7:16PM
+           </div>
+
+
+           {agentAddedId &&
+           <div> 
+          {agentAddedId}
+           </div>
+         }
+
+
+           {/*
+           farmerId &&
+           <div> 
+            <FaIdCard style={{fontSize:"1.1rem"}}/>
+            &nbsp;&nbsp;
+           {agentId}&nbsp;&nbsp;{farmerId}
+           </div>
+          */}
+      
+        {type==="one" &&
+           <div>
+          {farmName}
+           </div>
+        }
+           <div>
+           <MdSmartphone style={{fontSize:"1.1rem"}} />
+           &nbsp;&nbsp;
+           {phoneNumber}
+           </div>
+
+
+          
+
+       {type==="one" &&
+          
+           <div>
+            <FaMapMarker style={{fontSize:"1.1rem"}}/>
+            &nbsp;&nbsp;
+           {city}
+           </div>
+         }
+
+
+
+           <div>
+           <FaEnvelope  style={{fontSize:"1.1rem"}} />
+           &nbsp;&nbsp;
+           {/*email*/}
+            -
+           </div>
+
+           </div>
+
+           
+
+          
+       {type!=="one" &&
+           <Button
+               variant={'contained'}
+               style={{
+                 minHeight: '30px',
+                 minWidth: '120px',
+                 backgroundColor: '#2DA840',
+                 color: '#fff',
+                 border: 'none',
+                 borderRadius: '5px',
+                 marginRight: '4px',
+               }}
+              onClick={()=>{/*navigate('/dashboard/individual-campaign')*/}}
+             >
+              Contact
+             </Button>
+          }
+
+
+         </div>
+
+
+
+
+       </Grid>
+
+
+
+       <Grid item xs={6} sm={6} style={{ textAlign: 'center',height:"10.5rem",display:"flex" ,justifyContent:"center"}}>
+          
+
+         <div style={{display:"flex",justifyContent:"center", alignItems:"center",width:"100%",flexDirection:"column"}}> 
+            <div  style={{width:"80%",textAlign:"center"}}>Farm Size/ha </div>   <div  style={{width:"50%",textAlign:"center",fontSize:"1.6rem",fontWeight:"1rem",color:"#000000"}}>{data && data.farmSize && data.farmSize}{/*data.farmSize && !data.farmSize.includes("hect") && " Hectares"*/} </div> 
+           </div>
+
+           <div style={{display:"flex",justifyContent:"center",alignItems:"center",width:"100%",flexDirection:"column"}}> 
+            <div  style={{width:"50%",textAlign:"center"}}>Crops/Livestock </div>   <div  style={{width:"50%",textAlign:"center",fontSize:"1.6rem",fontWeight:"1rem",color:"#000000"}}> 1 </div> 
+           </div>
+
+
+         
+         <div style={{display:"flex",justifyContent:"center",alignItems:"center",width:"100%",flexDirection:"column"}}> 
+            <div  style={{width:"50%",textAlign:"center"}}>Harvests </div>   <div  style={{width:"50%",textAlign:"center",fontSize:"1.6rem",fontWeight:"1rem",color:"#000000"}}>{data && data.lastHarvest && data.lastHarvest}</div> 
+           </div>
+
+          
+       
+         
+         
+        </Grid>
+
+      </Grid>
+
+
+
+
+
+      <br/>
+      <Divider style={{width:"100%"}} />
+      <br/>
+
         <Grid item xs={6}>
-          <Typography color="textPrimary" variant="h6" component="p" style={{ color: '#000000', fontSize: '22.23px' }}>
-            {/*headerOne*/'Additional Info'}
+          <Typography color="textPrimary" variant="h6" component="p" style={{ color: '#000000', fontSize: '22.23px',fontWeight:"100" }}>
+            {/*headerOne*/'Information'}
           </Typography>
           <Typography color="textPrimary" variant="h6" component="p" style={{ color: '#000000', fontSize: '24.33px' }}>
             <b>{/*headerTwo*/}</b>
@@ -61,74 +227,153 @@ export default function AdditionalInfoCard({data/* headerOne, headerTwo, value, 
           </Grid>
         </Grid>
       </Grid>
-      <Divider />
+     
       <br />
 
-      <Grid container alignItems="center"  style={{display:"flex",justifyContent:"center"}}>
-        <Grid item xs={12} style={{ textAlign: 'center',height:"10rem",display:"flex",justifyContent:"center",alignItems:"center",gap:"1rem",width:"90%",fontSize:"1rem" ,paddingLeft:"3rem"}}>
-         
 
-            <div style={{display:"flex",width:"40%",flexDirection:"column",justifyContent:"center",gap:"2rem"}}>
+
+
+
+
+
+      <Grid container  sx={{display:"flex",alignItems:"flex-start",justifyContent:"flex-start",flexDirection:{sm:"row",xs:"column"}}}>
+        
+        <Grid  item xs={12} sm={6.5} sx={{ textAlign: 'center',height:"32rem",display:"flex",justifyContent:"center",alignItems:"center",gap:"1.5rem",width:"100%",fontSize:"1rem" ,paddingLeft:"1rem"}}>
+         
+          
+            <div style={{display:"flex",width:"47%",flexDirection:"column",alignItems:"center",justifyContent:"flex-start",gap:"1.5rem"}}>
             
-            <div style={{display:"flex",justifyContent:"space-between",width:"80%"}}> 
+            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
             <div  style={{width:"50%",textAlign:"left"}}>Age</div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.age && data.age}</div> 
            </div>
 
-           <div style={{display:"flex",justifyContent:"space-between",width:"80%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Harvest Size </div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.lastHarvest && data.lastHarvest} Tons</div> 
+           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <div  style={{width:"50%",textAlign:"left"}}>Gender</div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.gender && data.gender}</div> 
+           </div>
+
+           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <div  style={{width:"50%",textAlign:"left"}}>Phone</div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.phone && data.phone}</div> 
            </div>
 
 
-           <div style={{display:"flex",justifyContent:"space-between",width:"80%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Farm Size </div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.farmSize && data.farmSize}{data.farmSize && !data.farmSize.includes("hect") && " Hectares"} </div> 
+
+           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <div  style={{width:"50%",textAlign:"left"}}>Wife </div>   <div  style={{width:"50%",textAlign:"left"}}>2</div> 
            </div>
 
 
-            </div>
+           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <div  style={{width:"50%",textAlign:"left"}}>Children </div>   <div  style={{width:"50%",textAlign:"left"}}>{5} </div> 
+           </div>
 
-     
 
-          <div style={{display:"flex",flexDirection:"column",width:"40%",alignItems:"center",justifyContent:"center",gap:"2rem",position:"relative",left:"-5rem"}}>
+              
+           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
            
-           <div style={{display:"flex",justifyContent:"space-between",width:"80%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Chemicals</div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.typeOfChemical && data.typeOfChemical}</div> 
-           </div>
-
-           <div style={{display:"flex",justifyContent:"space-between",width:"80%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Organic Farming </div>   <div  style={{width:"50%",textAlign:"left"}} >{data && data.organicFarmingInterest && data.organicFarmingInterest}</div> 
-           </div>
-
-
-           <div style={{display:"flex",justifyContent:"space-between",width:"80%"}}> 
-            <div style={{width:"50%",textAlign:"left"}} >Distribution </div>   <div style={{width:"50%",textAlign:"left"}} >{data && data.market && data.market}</div> 
-           </div>
-
-          </div>
-
-        </Grid>
-
-
-        <Grid item xs={10} style={{ textAlign: 'center',height:"3rem",display:"flex",justifyContent:"flex-start",alignItems:"flex-end",gap:"1rem",fontSize:"1rem",paddingLeft:"3rem",position:"relative",left:"0.5rem"}}>
-         
-           <div style={{display:"flex",flexDirection:"column",width:"100%",alignItems:"flex-start",justifyContent:"flex-start",gap:"2rem",position:"relative",left:"0rem"}}>
+           <div  style={{width:"50%",textAlign:"left"}}> GPS Stamp:&nbsp;&nbsp;&nbsp;  </div> 
             
-           <div style={{display:"flex",justifyContent:"flex-start",width:"100%"}}> 
-            <div style={{width:"100%",textAlign:"left"}} >GPS Stamp:&nbsp;&nbsp;&nbsp;  {data && data.gps
+           <div  style={{width:"50%",textAlign:"left"}}> 
+             {data && data.gps
              && data.gps.split(',').map((item,index)=>(
-             <span style={{marginRight:"1rem"}}> {item}{index !== data.gps.split(',').length ? ',':'.'} </span>
+             <span style={{marginRight:"0rem"}}> {item}{index !== data.gps.split(',').length ? ',':'.'} </span>
 
              ))
 
-             } 
-             
-             
+             }
+
+             </div> 
+        
              </div>  
+
+
+             <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <div  style={{width:"50%",textAlign:"left"}}>FarmingType </div>   <div  style={{width:"50%",textAlign:"left"}}>Organic</div> 
            </div>
 
+
+           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <div  style={{width:"50%",textAlign:"left"}}>Distribution Method </div>   <div  style={{width:"50%",textAlign:"left"}}>Reseller</div> 
            </div>
 
+
+           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <div  style={{width:"50%",textAlign:"left"}}>ID Type </div>   <div  style={{width:"50%",textAlign:"left"}}>-</div> 
+           </div>
+
+
+        </div>
+      
+         {/*THIS IS THE DIVIDER LINE, DONT DELETE */}
+        <div style={{display:"flex",width:"1%",height:"32rem",borderLeft:"1px solid lightgrey",position:"relative"}}>
+        </div> 
+
+         
+        <div style={{display:"flex",width:"47%",flexDirection:"column",alignItems:"center",justifyContent:"flex-start",gap:"1.5rem"}}>
+            
+            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <div  style={{width:"50%",textAlign:"left"}}>Insurance</div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.insurance && data.insurance}</div> 
+           </div>
+
+
+              
+           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+           
+           <div  style={{width:"50%",textAlign:"left"}}> Irrigation:&nbsp;&nbsp;&nbsp;  </div> 
+            
+           <div  style={{width:"50%",textAlign:"left"}}> 
+             {'No'}
+
+             </div> 
+        
+             </div>  
+          
+
+           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <div  style={{width:"50%",textAlign:"left"}}>Crops/Livestock </div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.produce? data.produce:data && data.crop_types? data.crop_types:data && data.what_crop_are_you_farming? data.what_crop_are_you_farming:''  } </div> 
+           </div>
+
+           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <div  style={{width:"50%",textAlign:"left"}}>Farm Size </div>   <div  style={{width:"50%",textAlign:"left"}}>{data.farmSize && data.farmSize}{data.farmSize && !data.farmSize.includes("hect") && " Hectares"} </div> 
+           </div>
+
+
+           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <div  style={{width:"50%",textAlign:"left"}}>Inputs </div>   <div  style={{width:"50%",textAlign:"left"}}>{'Fertilizer'} </div> 
+           </div>
+
+           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <div  style={{width:"50%",textAlign:"left"}}>Fertilizer Type </div>   <div  style={{width:"50%",textAlign:"left"}}>{'NPX-15-15-15'} </div> 
+           </div>
+
+
+           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <div  style={{width:"50%",textAlign:"left"}}>Costs </div>   <div  style={{width:"50%",textAlign:"left"}}>450,000 </div> 
+           </div>
+
+           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <div  style={{width:"50%",textAlign:"left"}}>Farming Experience </div>   <div  style={{width:"50%",textAlign:"left"}}>5 years </div> 
+           </div>
+
+
+           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <div  style={{width:"50%",textAlign:"left",color:"red"}}>Challenges </div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.challenges && data.challenges} </div> 
+           </div>
+
+
+        </div>
+      
 
         </Grid>
+        
+
+
+        <Grid  item xs={12} sm={5.5}  style={{ textAlign: 'center',height:"10rem",display:"flex",justifyContent:"center",alignItems:"flex-start",gap:"1rem",flexDirection:"row",fontSize:"1rem" ,paddingLeft:"3rem"}}>
+        
+          <img src={fakeMaps} style={{borderRadius:"0.5rem",height:"16rem",position:"relative"}} alt="gps stamp google maps" />
+
+        </Grid>
+
+
 
 
       </Grid>

@@ -52,7 +52,17 @@ export default function AccountPopover() {
           }),
         }}
       >
+        {
+        user && user.profilePicture?
         <Avatar  src={user && user.profilePicture?user.profilePicture:(user && user.userType==="business"? hm:redboy)} alt="photoURL" />
+        :
+        user && user.firstName && user.lastName &&
+        <div style={{backgroundColor:"#0A6054",color:"white",fontSize:"0.8rem",padding:"0.5rem",borderRadius:"50%"}}>
+
+        {`${user.firstName.slice(0,1)}${user.lastName.slice(0,1)}`}
+       
+        </div>
+        }
       </IconButton>
       <ArrowDropDownIcon sx={{color: 'black'}} onClick={handleOpen}/>
       <Popover

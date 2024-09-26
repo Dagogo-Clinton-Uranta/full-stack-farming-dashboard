@@ -39,12 +39,7 @@ const agentConfig = [
     icon: icon('settings'),
   },
 
-  {
-    title: 'Logout',
-   path: '/logout',
-   
-    icon: icon('logout'),
-  },
+ 
 ];
 
 export default agentConfig;

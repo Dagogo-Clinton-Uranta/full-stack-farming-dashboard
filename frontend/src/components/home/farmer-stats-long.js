@@ -24,10 +24,21 @@ import farmer10 from 'src/assets/images/farmer10.jpeg';
 
 import { saveFarmerInFocus } from 'src/redux/reducers/group.slice';
 import { useDispatch } from 'react-redux';
+import { makeStyles } from '@mui/styles';
 
 const random = Math.random()*11
 console.log("Math random is-->", random)
 const noimage = Math.random()*11 < 1 ? farmer1 : Math.random()*11 < 2 ? farmer2: Math.random()*11 < 3 ? farmer3: Math.random()*11 < 4 ?farmer4 : Math.random()*11 < 5 ?farmer5 : Math.random()*11 < 6 ?farmer6 : Math.random()*11 < 7 ?farmer7 : Math.random()*11 < 8 ? farmer8: Math.random()*11 < 9 ? farmer9: Math.random()*11 < 10 ?farmer10 :farmer10 
+
+
+const useStyles = makeStyles({
+  row: {
+  backgroundColor: '#F9F9F9',
+  marginTop:"3px",
+  marginBottom:"3px",
+  },
+  });
+
 
 const columns = [
   /*{
@@ -93,7 +104,7 @@ const columns = [
 export default function FarmerStatsLong({ farmers }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  
+  const classes = useStyles();
 
   const handleActionClick = (student) => {
     navigate('/dashboard/edit-student', { state: { student } });
@@ -113,6 +124,7 @@ export default function FarmerStatsLong({ farmers }) {
   return (
     <div style={{ height: 650, width: '100%' }}>
       <DataGrid
+      getRowClassName={() => classes.row}
       onCellClick={handleCellClick}
         rows={farmers}
         
@@ -122,7 +134,7 @@ export default function FarmerStatsLong({ farmers }) {
               ...col,
               renderCell: (params) => (
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Button
+                 {/* <Button
                     onClick={() =>{ 
                      
                       setLoading(true)
@@ -149,7 +161,39 @@ export default function FarmerStatsLong({ farmers }) {
                     style={{ minWidth: '130px', backgroundColor: "#2DA840", marginRight: '20px' }}
                   >
                    {'View'}
-                  </Button>
+                  </Button> */}
+
+                  <span 
+
+                   onClick={() =>{ 
+                                        
+                     setLoading(true)
+                     dispatch(saveFarmerInFocus(params.row))
+                   
+                     setTimeout(()=>{
+                   
+                     navigate('/dashboard/farmer-profile')
+                    
+                   },
+                     600)
+                   
+                   
+                     setTimeout(()=>{
+                   
+                       setLoading(false)
+                      
+                     },
+                       1000)
+                   
+                   }
+                   }
+                  
+                  
+                  style={{color:"green",textDecoration:"underline"}}>
+                    View
+                    </span>
+
+                  
                 
                 </div>
               ),

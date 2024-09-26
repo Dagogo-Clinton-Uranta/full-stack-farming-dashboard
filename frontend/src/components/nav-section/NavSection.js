@@ -51,15 +51,17 @@ function NavItem({ item }) {
       component={RouterLink}
       to={path}
       sx={{
-        color: '#FFFFFF',
+        color: '#000000',
         fontSize: '18px',
-        backgroundColor:  title=== "Deals" && (location.pathname === '/dashboard/individual-campaign') && '#b4dac0',
+        fontWeight: '300',
+        backgroundColor:  title=== "Deals" && (location.pathname === '/dashboard/individual-campaign') && "#0A6054",
         '&.active': {
           color: '#FFFFFF',
           // bgcolor: '#66000000',
-          backgroundColor: path != '#' && '#b4dac0'|| title=== "Deals" && (location.pathname === '/dashboard/individual-campaign') && '#b4dac0',
-          fontWeight: 'fontWeightBold',
+          backgroundColor: path != '#' && '#0A6054'|| title=== "Deals" && (location.pathname === '/dashboard/individual-campaign') && "#0A6054",
+          fontWeight: '300',
           // borderBottomLeftRadius: '26px',
+         
         },
       }}
     >
