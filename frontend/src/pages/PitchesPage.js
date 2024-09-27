@@ -203,9 +203,9 @@ useEffect(()=>{
       <CircularProgress/>
      </center>
   :
-      <Container maxWidth="xl" style={{scale:"1",position:"relative",top:"3.5rem",left:"0rem"}} >
+      <Container maxWidth="xl" style={{scale:"1",position:"relative",top:"-1rem",left:"0rem"}} >
       
-    { /*
+   
      <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{display:"flex",alignItems:"center",justifyContent:"flex-end",marginTop:"0.3rem",paddingRight:"0rem"}}> 
     
           <Button
@@ -228,7 +228,7 @@ useEffect(()=>{
               </Button>
       
 
-      <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
+       <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
             <Box sx={{ width: '100%'}}>
              
 
@@ -257,7 +257,7 @@ useEffect(()=>{
           </Grid>
           <br/>
           
-              */}
+              
 
 
 
