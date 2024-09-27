@@ -262,7 +262,7 @@ useEffect(()=>{
 
 
           <Grid item xs={12} md={12} lg={12} >
-           <div style={{background: 'white', padding: '10px',paddingLeft:"0",paddingRight:"0",marginTop:"-2.5rem",width:"max-content"}}>
+           <div style={{background: 'white', padding: '10px',paddingLeft:"0",paddingRight:"0",marginTop:"-2.5rem",width:"100%"}}>
 
            
               
