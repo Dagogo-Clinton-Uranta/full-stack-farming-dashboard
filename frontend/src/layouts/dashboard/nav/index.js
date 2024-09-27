@@ -106,6 +106,7 @@ export default function Nav({ openNav, onCloseNav }) {
              marginBottom:"1rem",
              width:"95%",
              display:"flex",
+             cursor:"pointer",
              justifyContent:"center",
              alignItems:"center",
              fontSize:"1.2rem",

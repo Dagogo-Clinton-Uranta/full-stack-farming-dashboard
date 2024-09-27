@@ -66,20 +66,20 @@ export default function LoginPage() {
 
         <Container maxWidth="sm" style={{ border: '0px solid red', flex: 2 }}>
           
-        <div  onClick ={()=>{navigate('/')}} style={{fontSize:"2rem",color:"white",fontWeight:"900",color:"#21712E",position:"absolute",top:"1rem",left:"1rem",cursor:"pointer"}}>
-        <FaArrowCircleLeft/>
+        {/*<div  onClick ={()=>{navigate('/')}} style={{fontSize:"2rem",color:"white",fontWeight:"900",color:"#21712E",position:"absolute",top:"1rem",left:"1rem",cursor:"pointer"}}>
+        <FaArrowCircleLeft/>*/}
 
          {/*<div style={{ display: 'flex', justifyContent: 'center', marginBottom: '50px' }}>
           <img src={BONLOGO} width="160" height="160" />
       </div>*/}
        
-      </div>
+      {/*</div>*/}
           
           
           
           <StyledContent>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '50px',position:"relative" }}>
-           {<img style={{position:"absolute",top:"-15rem"}} src={BONLOGO} width="240" height="75" />}
+           {<img style={{position:"absolute",top:"-8rem"}} src={BONLOGO} width="240" height="75" />}
           </div>
            
             {/*<Typography variant="h4" gutterBottom>
