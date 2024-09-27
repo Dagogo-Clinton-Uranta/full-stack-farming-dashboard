@@ -37,7 +37,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
 
       <Grid container alignItems="center">
-        <Grid item xs={6} sm={3} style={{ textAlign: 'center',height:"10.5rem",display:"flex" ,justifyContent:"center"}}>
+        <Grid item xs={6} sm={2} style={{ textAlign: 'center',height:"10.5rem",display:"flex" ,justifyContent:"flex-start",position:"relative",bottom:"0.3rem",left:"-1rem"}}>
           
           <img src={image}
 
@@ -53,9 +53,9 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
         </Grid>
 
 
-       <Grid xs={6} sm={3}>
+       <Grid xs={6} sm={4} style={{display:"flex",flexDirection:"column",width:"100%",alignItems:"center",justifyContent:"flex-start"}}>
 
-       <div style={{display:"flex",flexDirection:"column",width:"100%",alignItems:"center",justifyContent:"center",gap:"1rem"}}>
+       <div style={{display:"flex",flexDirection:"column",width:"100%",alignItems:"flex-start",justifyContent:"center",gap:"1rem",position:"relative"}}>
            
            <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",textAlign:"left",color:"lightgray"}}>
            
@@ -368,10 +368,43 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
 
         <Grid  item xs={12} sm={5.5}  style={{ textAlign: 'center',height:"10rem",display:"flex",justifyContent:"center",alignItems:"flex-start",gap:"1rem",flexDirection:"row",fontSize:"1rem" ,paddingLeft:"3rem"}}>
-        
+         {/*<img src={fakeMaps} style={{borderRadius:"0.5rem",height:"16rem",position:"relative"}} alt="gps stamp google maps" />*/}
         {
         !data.gps ?
-          <img src={fakeMaps} style={{borderRadius:"0.5rem",height:"16rem",position:"relative"}} alt="gps stamp google maps" />
+       
+        <div
+        style={{
+          textDecoration: 'none',
+          overflow: 'hidden',
+          maxWidth: '100%',
+          width: '500px',
+          height: '500px',
+          borderRadius:"1.3rem",
+          borderBottomRadius:"1.3rem"
+        }}
+      >
+        <div
+          id="canvas-for-googlemap"
+          style={{
+            height: '70%',
+            width: '100%',
+            maxWidth: '100%',
+            
+          }}
+        >
+          <iframe
+            style={{
+              height: '100%',
+              width: '100%',
+              border: 0,
+            }}
+            frameBorder="0"
+            src={`https://www.google.com/maps/embed/v1/place?q=+13.1383064,-14.1242743&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
+            allowFullScreen
+          ></iframe>
+        </div>
+       
+         </div>
           :
           <div
       style={{

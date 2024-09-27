@@ -32,6 +32,7 @@ const initialState = {
        isAdmin:false,
        isSuperAdmin:false,
        isFarmer:false,
+       tablesSet:false,
 
 
        currentCropFilter:/.*/ ,
@@ -65,6 +66,9 @@ const groupSlice = createSlice({
       state.currentFarmersToDisplay = action.payload;
   },
 
+  saveTablesSet: (state, action) => {
+    state.tablesSet = action.payload;
+},
 
   saveLoggedInAgent: (state, action) => {
     state.loggedInAgent = action.payload;
@@ -246,6 +250,7 @@ const { actions, reducer } = groupSlice;
 export const {
  saveMyGroup,
  saveAllGroup,
+ saveTablesSet,
  saveAllFarmers,
  saveAllFarmersForThisAgent,
  saveFilteredFarmers,

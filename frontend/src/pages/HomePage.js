@@ -46,7 +46,7 @@ import CropStats from 'src/components/home/crop-stats';
 import ScrollingCampaignCard from 'src/components/home/scrolling-campaign-card';
 import FarmerStats from 'src/components/home/farmer-stats';
 import { fetchFarmersFromPage,fetchAgentsFromPage, sectionFarmersFromPage,fetchLastThreeDeposits } from 'src/redux/actions/group.action';
-import { saveCurrentFarmersToDisplay,saveFilteredFarmers,saveCurrentLocationFilter,saveCurrentCropTypeFilter,saveCurrentCropFilter,saveTotalPagesFarmers } from 'src/redux/reducers/group.slice';
+import { saveCurrentFarmersToDisplay,saveFilteredFarmers,saveCurrentLocationFilter,saveCurrentCropTypeFilter,saveCurrentCropFilter,saveTotalPagesFarmers, saveTablesSet } from 'src/redux/reducers/group.slice';
 
 const CHART_HEIGHT = 392;
 const LEGEND_HEIGHT = 72;
@@ -69,16 +69,28 @@ export default function HomePage() {
   const { myGroups, isLoading,
     currentFarmersToDisplay,currentAgentsToDisplay,
     totalPagesFarmers,allFarmers,filteredFarmers,
-    currentDepositsToDisplay,
+    currentDepositsToDisplay,tablesSet
    } = useSelector((state) => state.group);
   //const { students } = useSelector((state) => state.student);
 
 
+  useEffect(() => {
+ 
+   if(!tablesSet){
+    window.location.reload()
+   }
+  }, [])
+
+ 
 
   useEffect(() => {
  
     dispatch(fetchLastThreeDeposits())
+    dispatch(saveTablesSet(true))
   }, [])
+
+
+
 
 
   useEffect(() => {
