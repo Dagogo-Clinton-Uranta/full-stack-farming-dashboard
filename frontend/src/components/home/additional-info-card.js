@@ -393,7 +393,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
           textDecoration: 'none',
           overflow: 'hidden',
           maxWidth: '100%',
-          width: '500px',
+          width: '400px',
           height: '500px',
           borderRadius:"1.3rem",
           borderBottomRadius:"1.3rem"
@@ -427,7 +427,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
         textDecoration: 'none',
         overflow: 'hidden',
         maxWidth: '100%',
-        width: '500px',
+        width: '400px',
         height: '500px',
         borderRadius:"1.3rem",
         borderBottomRadius:"1.3rem"

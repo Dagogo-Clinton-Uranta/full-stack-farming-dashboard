@@ -197,7 +197,7 @@ if(!page){
         <title> UfarmX </title>
       </Helmet>
 
-      <Container style={{scale:"0.8",position:"relative",top:"0rem"}} maxWidth="xl">
+      <Container style={{scale:"0.9",position:"relative",top:"0rem"}} maxWidth="xl">
         
         {/* <SearchBox style={{ width: '100%' }} /> */}
 

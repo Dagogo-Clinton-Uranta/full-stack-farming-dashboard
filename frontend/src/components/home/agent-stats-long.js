@@ -36,21 +36,21 @@ const columns = [
     field: 'fullName', 
     headerName: '#Agent Name',
     
-    width: 450,
+    width: 500,
     height:250,
     renderCell: (params) => {
       
       const fullName = `${params.row.fName} ${params.row.lName}`;
-      return <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"2.5rem",width:450}}>
+      return <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"2.5rem",width:400}}>
         
         <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start"}}><div>{/*THE NUMBERS SHOULD GO HERE */}</div> <img src={params.row.image} style ={{height:"50px",width:"60px",borderRadius:"16px"}}/></div>
       
-       <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",width:"40px",fontSize:"1rem"}}>{params.row.fullName}</span>
+       <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",fontSize:"1rem"}}>{params.row.fullName}</span>
 
       </div>;
     },
   },
-  { field: 'email', headerName: 'Email', width: 350,height:450, renderCell: (params) => {
+  { field: 'email', headerName: 'Email', width: 400,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.email}</div>;
   },  },
  /* { field: 'location', headerName: 'Location',  width: 250,height:450, renderCell: (params) => {
@@ -62,7 +62,7 @@ const columns = [
   {
     field: 'actions',
     headerName: '',
-    width: 350,
+    width: 200,
     height:250,
   },
 ];
@@ -87,7 +87,7 @@ export default function AgentStatsLong({ farmers }) {
 
 
   return (
-    <div style={{ height: 650, width: '100%' }}>
+    <div style={{ height: 750, width: '100%' }}>
       { !classes.row?
        <CircularProgress/>
      :
@@ -161,7 +161,7 @@ export default function AgentStatsLong({ farmers }) {
               ...col,
               renderCell: (params) => (
            
-                <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"2.5rem",width:450}}>
+                <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"2.5rem",width:400}}>
         
                  <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start"}}><div>{/*THE NUMBERS SHOULD GO HERE */}</div> <img src={params.row.image} style ={{height:"50px",width:"60px",borderRadius:"16px"}}/></div>
                

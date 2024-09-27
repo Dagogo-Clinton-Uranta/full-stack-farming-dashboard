@@ -203,32 +203,33 @@ useEffect(()=>{
       <CircularProgress/>
      </center>
   :
-      <Container maxWidth="xl" style={{scale:"0.8",position:"relative",top:"-3rem"}} >
-        <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{marginTop:"0.3rem",paddingRight:"0rem",position:"relative",right:"2.5rem"}}> 
-     {/*<CustomToggleSwitch activeButton={activeButton} setActiveButton={setActiveButton} handleViewStudentsClick={handleViewStudentsClick} handleAddStudentsClick={handleAddStudentsClick}/>*/}
+      <Container maxWidth="xl" style={{scale:"1",position:"relative",top:"3.5rem",left:"0rem"}} >
+      
+    { /*
+     <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{display:"flex",alignItems:"center",justifyContent:"flex-end",marginTop:"0.3rem",paddingRight:"0rem"}}> 
+    
+          <Button
+              onClick={()=>{navigate('/dashboard/add-farmer')}}
+                variant={'contained'}
+                style={{
+                  minHeight: '50px',
+                  minWidth: '180px',
+                  backgroundColor: '#2DA840',
+                  color: '#fff',
+                  border: 'none',
+                  borderRadius: '20px',
+                  marginRight: '4px',
+                  position:"relative",
+                  bottom:"4px"
+                }}
+               
+              >
+               Add Farmer
+              </Button>
+      
 
-     {
-            <Button
-        onClick={()=>{navigate('/dashboard/add-farmer')}}
-        style={{
-          minHeight: '50px',
-          minWidth: '180px',
-          backgroundColor: '#2DA840',
-          color:'#fff',
-          border: 'none',
-          borderRadius: '20px',
-          marginRight: '4px',
-          marginTop:"0px",
-          marginBottom:"8px",
-        }}
-       
-      >
-        Add Farmer
-      </Button> 
-      }
-
-      <Grid item /*xs={6}*/ style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
-            <Box sx={{ width: '100%' /*,position:"relative",top:"-1rem",left:"-1rem"*/}}>
+      <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
+            <Box sx={{ width: '100%'}}>
              
 
               <Button
@@ -242,7 +243,7 @@ useEffect(()=>{
                   borderRadius: '20px',
                   marginRight: '4px',
                 }}
-                // onClick={handleOne}
+                
               >
                Filter
               </Button>
@@ -256,12 +257,12 @@ useEffect(()=>{
           </Grid>
           <br/>
           
-      
+              */}
 
 
 
           <Grid item xs={12} md={12} lg={12} >
-           <div style={{background: 'white',  padding: '10px',marginTop:"-2.5rem",width:"90rem"}}>
+           <div style={{background: 'white', padding: '10px',paddingLeft:"0",paddingRight:"0",marginTop:"-2.5rem",width:"max-content"}}>
 
            
               

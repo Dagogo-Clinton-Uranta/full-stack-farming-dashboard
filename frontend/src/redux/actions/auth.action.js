@@ -57,7 +57,8 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
      //dispatch(fetchUserData(user.uid, "sigin", navigate, setLoading));
  
    }).then(()=>{
-    notifySuccessFxn("Logged In");
+    setTimeout(()=>{notifySuccessFxn("Logged In")},3000)
+    ;
    })
    .catch((error) => {
     setLoading(false);

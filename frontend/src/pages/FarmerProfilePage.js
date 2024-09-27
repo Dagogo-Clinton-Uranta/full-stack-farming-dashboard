@@ -285,7 +285,7 @@ export default function FarmerProfilePage() {
 </center>
 :
 
-      <Container style={{scale:"0.8",position:"relative",top:"-4rem"}} maxWidth="xl">
+      <Container style={{scale:"0.93",position:"relative",left:"-1rem",top:"-2.2rem"}} maxWidth="xl">
         
         {/* <SearchBox style={{ width: '100%' }} /> */}
 
@@ -492,7 +492,7 @@ export default function FarmerProfilePage() {
            </Grid>
 
           :
-           <Grid item xs={12} md={12} lg={12} >
+           <Grid item xs={12} md={12} lg={12}  >
            <div style={{background: '#FFFFFF',  padding: '10px',marginTop:"-6.5rem"}}>
          {updatedCropDeposits.length ? <CropDepositStatsLong cropDeposits={updatedCropDeposits}/> 
          :

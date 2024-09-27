@@ -188,11 +188,11 @@ export default function StudentPage() {
 </center>
 :
 
-      <Container style={{scale:"0.8",position:"relative",top:"-3rem"}} maxWidth="xl" >
+      <Container style={{scale:"0.9",position:"relative",top:"-4rem",left:"-4rem"}} maxWidth="xl" >
         
           {/* <CustomToggleSwitch activeButton={activeButton} setActiveButton={setActiveButton} handleViewStudentsClick={handleViewStudentsClick} handleAddStudentsClick={handleAddStudentsClick}/>*/}
 
-          <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{marginTop:"0.3rem",paddingRight:"2rem"}}> 
+          <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{marginTop:"0.3rem",paddingRight:"0rem"}}> 
      {/*<CustomToggleSwitch activeButton={activeButton} setActiveButton={setActiveButton} handleViewStudentsClick={handleViewStudentsClick} handleAddStudentsClick={handleAddStudentsClick}/>*/}
 
     
@@ -394,7 +394,7 @@ export default function StudentPage() {
            </div>
            </Grid>
  
-           <PaginateAgents style={{position:"relative"}} pages={totalPagesAgents} page={page} isAdmin={true}/>
+           {/*<PaginateAgents style={{position:"relative"}} pages={totalPagesAgents} page={page} isAdmin={true}/>*/}
           
     
     

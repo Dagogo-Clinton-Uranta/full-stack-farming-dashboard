@@ -158,7 +158,7 @@ export default function ContainerProfilePagePage() {
         <title> UfarmX </title>
       </Helmet>
 
-      <Container style={{scale:"0.8",position:"relative",top:"-3rem"}} maxWidth="xl">
+      <Container style={{scale:"0.9",position:"relative",top:"-3rem"}} maxWidth="xl">
         
         {/* <SearchBox style={{ width: '100%' }} /> */}
 

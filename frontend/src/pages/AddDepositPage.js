@@ -64,7 +64,7 @@ export default function AddDepositPage() {
       <StyledRoot style={{ flexDirection: 'row-reverse' }}>
       
 
-        <Container maxWidth="sm" style={{scale:"0.8",position:"relative",top:"-1rem", border: '0px solid red', flex: 2 }}>
+        <Container maxWidth="sm" style={{scale:"0.9",position:"relative",top:"-1rem", border: '0px solid red', flex: 2 }}>
           
       { /*
         <div  onClick ={()=>{navigate('/')}} style={{fontSize:"2rem",color:"white",fontWeight:"900",color:"#21712E",position:"absolute",top:"1rem",left:"1rem",cursor:"pointer"}}>

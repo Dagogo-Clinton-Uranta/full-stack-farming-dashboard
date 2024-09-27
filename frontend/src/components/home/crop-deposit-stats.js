@@ -38,35 +38,35 @@ const columns = [
   },*/
   {
     field: 'companyName', 
-    headerName: '# Farmer',
+    headerName: 'Crop',
     width: 350,
     renderCell: (params) => {
       //const fullName = `${params.row.fName} ${params.row.lName}`;
-      return <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"2.5rem",width:450,fontSize:"1rem"}}>
+      return <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"2.5rem",width:700,fontSize:"1rem"}}>
         
         <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",fontSize:"1rem"}}><div>{/*THE NUMBERS SHPULD GO HERE */}</div> <img src={params.row.photo?params.row.photo:params.row.index === 0?farmer1:params.row.index === 1?farmer2:params.row.index ===2 ?farmer3:params.row.index ===3 ?farmer4:params.row.index ===4 ?farmer5:farmer6  } style ={{height:"50px",width:"60px",borderRadius:"16px"}}/></div>
       
-       <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",fontSize:"1rem"}}>{params.row.companyName}</span>
+       <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",fontSize:"1rem"}}>{params.row.cropName}</span>
 
       </div>;
     },
   },
 
-  { field: 'crop', headerName: 'Crop', width: 250, renderCell: (params) => {
+ /* { field: 'crop', headerName: 'Crop', width: 250, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.cropName}</div>;
-  },  },
+  },  },*/
 
-  { field: 'earnings', headerName: 'Quantity', width: 250, renderCell: (params) => {
+  { field: 'earnings', headerName: 'Quantity', width: 350, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}} >{params.row.earnings}</div>;
   },  },
-  { field: 'harvestDate', headerName: 'Deposit Date',  width: 250, renderCell: (params) => {
+  { field: 'harvestDate', headerName: 'Deposit Date',  width: 350, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.depositDate}</div>;
   }, },
   
   {
     field: 'actions',
     headerName: '',
-    width: 150,
+    width: 350,
   },
 ];
 
@@ -81,7 +81,7 @@ export default function CropDepositStats({ cropDeposits }) {
 
 
   return (
-    <div style={{ height: 380, width: '100%' }}>
+    <div style={{ height: 450, width: '100%' }}>
      { !classes.row?
        <CircularProgress/>
      :

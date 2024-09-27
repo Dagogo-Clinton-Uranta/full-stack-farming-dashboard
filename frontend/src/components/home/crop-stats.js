@@ -28,7 +28,7 @@ const columns = [
   {
     field: 'cropName', 
     headerName: 'Name',
-    width: 300,
+    width: 220,
     renderCell: (params) => {
       //const fullName = `${params.row.fName} ${params.row.lName}`;
       return <div style={{fontSize:"1rem",display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"1.5rem",width:"60%"}}>
@@ -40,13 +40,13 @@ const columns = [
       </div>;
     },
   },
-  { field: 'cropType', headerName: 'Type', width: 250, renderCell: (params) => {
+  { field: 'cropType', headerName: 'Type', width: 190, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}} >{params.row.cropType}</div>;
   },  },
-  { field: 'lastHarvest', headerName: 'Harvest',  width: 250, renderCell: (params) => {
+  { field: 'lastHarvest', headerName: 'Harvest',  width: 190, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.lastHarvest}</div>;
   }, },
-  { field: 'harvestDate', headerName: 'Harvest Date', width: 250, renderCell: (params) => {
+  { field: 'harvestDate', headerName: 'Harvest Date', width: 190, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.harvestDate && params.row.harvestDate }</div>;
   }, },
   {

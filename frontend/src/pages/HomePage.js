@@ -316,7 +316,7 @@ useEffect(()=>{
         <title> UfarmX </title>
       </Helmet>
 
-      <Container maxWidth="xl" style={{scale:"0.8",position:"relative",top:"-3rem"}}>
+      <Container maxWidth="xl" style={{scale:"0.9",position:"relative",top:"-3rem",left:"-2rem"}}>
         
         {/* <SearchBox style={{ width: '100%' }} /> */}
 
@@ -324,7 +324,7 @@ useEffect(()=>{
       
         <Grid container spacing={3}>
           <Grid item xs={12} md={12} lg={6}>
-            <div style={{ background:'white' /*'#F8F8F8'*/, padding: '10px' }}>
+            <div style={{ background:'white' /*'#F8F8F8'*/, padding: '10px',position:"relative",left:"-2rem" }}>
              {/* <PieChartCard
                 headerOne={'Statistics'}
                 headerTwo={'Profile'}
@@ -337,7 +337,7 @@ useEffect(()=>{
           </Grid>
 
           <Grid item xs={8} md={12} lg={6}>
-            <div style={{ background: 'white' /*'#F8F8F8'*/, padding: '10px' }}>
+            <div style={{ background: 'white' /*'#F8F8F8'*/, padding: '10px',position:"relative",left:"0rem" }}>
               <ScrollingCampaignCard scrollItems={currentAgentsToDisplay} headerOne={'Statistics'} headerTwo={'Agents'} value={''} type={'two'}  farmName={'Jenkins Farm'} farmerName={"Djibril Cisse"} city={"Dakar, Senegal"} email={"default@ufarmx.com"} phoneNumber={"+221 555-123-1000"}  image={redboy}/>
             </div>
           </Grid>
@@ -431,7 +431,7 @@ useEffect(()=>{
 
 
 
-          <Grid item /*xs={6}*/ style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
+          <Grid item /*xs={6}*/ style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem",position:"relative",left:"-1rem" }}>
             <Box sx={{ width: '100%' /*,position:"relative",top:"-1rem",left:"-1rem"*/}}>
               <Button
                 variant={'contained'}

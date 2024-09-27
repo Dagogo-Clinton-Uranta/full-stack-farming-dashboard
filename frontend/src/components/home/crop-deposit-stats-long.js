@@ -63,17 +63,17 @@ const columns = [
     },
   },*/
 
-  { field: 'Crop', headerName: 'Crop', width: 250, renderCell: (params) => {
+  { field: 'Crop', headerName: 'Crop', width: 190, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.cropName}</div>;
   },  },
 
-  { field: 'earnings', headerName: 'Quantity', width: 250, renderCell: (params) => {
+  { field: 'earnings', headerName: 'Quantity', width: 190, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}} >{params.row.earnings}  </div>;
   },  },
-  { field: 'harvestDate', headerName: 'Date',  width: 250, renderCell: (params) => {
+  { field: 'harvestDate', headerName: 'Date',  width: 190, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.depositDate}</div>;
   }, },
-  { field: 'harvestDate', headerName: 'Harvest Date',  width: 250, renderCell: (params) => {
+  { field: 'harvestDate', headerName: 'Harvest Date',  width: 190, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.depositDate}</div>;
   }, },
   
@@ -101,7 +101,7 @@ export default function CropDepositStatsLong({ cropDeposits }) {
 
 
   return (
-    <div style={{ height:cropDeposits.length < 5?300: 400, width: '100%',paddingBottom:"0rem" }}>
+    <div style={{ height:cropDeposits.length < 5?460: 460, width: '100%',paddingBottom:"0rem" }}>
       { !classes.row?
        <CircularProgress/>
      :
