@@ -98,10 +98,12 @@ export default function AgentStatsLong({ farmers }) {
           backgroundColor: '#F9F9F9',
           marginTop:"3px",
           marginBottom:"3px",
-         
+          paddingTop:"2px",
+          paddingBottom:"2px",
+          color:"black"
         },
       }}
-      getRowClassName={(params) => (classes.row)}
+      //getRowClassName={(params) => (classes.row)}
         onCellClick={handleCellClick}
         rows={farmers}
         columns={columns.map((col,index) => {

@@ -92,10 +92,13 @@ export default function CropDepositStats({ cropDeposits }) {
           backgroundColor: '#F9F9F9',
           marginTop:"3px",
           marginBottom:"3px",
+          paddingTop:"2px",
+          paddingBottom:"2px",
+          color:"black"
          
         },
       }}
-        getRowClassName={(params) => (classes.row)}
+        //getRowClassName={(params) => (classes.row)}
         rows={cropDeposits}
         columns={columns.map((col) => {
           if (col.field === 'actions') {
