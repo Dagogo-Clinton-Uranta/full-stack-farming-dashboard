@@ -109,11 +109,18 @@ export default function CropDepositStatsLong({ cropDeposits }) {
       <DataGrid style={{paddingBottom:"0rem"}}
       onCellClick={handleCellClick}
         rows={cropDeposits}
-        getRowClassName={() => (classes.row)}
+        sx={{
+          '& .MuiDataGrid-row': {
+           
+            backgroundColor: '#F9F9F9',
+            marginTop:"3px",
+            marginBottom:"3px",
+           
+          },
+        }}
+        getRowClassName={(params) => (classes.row)}
 
-       /* getRowClassName={(params) =>
-          params.indexRelativeToCurrentPage % 2 === 0 ? classes.row : classes.alternateRow
-        }*/
+       
 
         columns={columns.map((col,index) => {
           if (col.field === 'actions') {

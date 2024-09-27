@@ -327,7 +327,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
         <div style={{display:"flex",width:"47%",flexDirection:"column",alignItems:"center",justifyContent:"flex-start",gap:"1.5rem"}}>
             
             <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Insurance</div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.insurance && data.insurance}</div> 
+            <div  style={{width:"50%",textAlign:"left"}}>Insurance</div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.insurance ?data.insurance:"none"}</div> 
            </div>
 
 

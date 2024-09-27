@@ -86,7 +86,16 @@ export default function CropDepositStats({ cropDeposits }) {
        <CircularProgress/>
      :
       <DataGrid
-        getRowClassName={() => (classes.row)}
+      sx={{
+        '& .MuiDataGrid-row': {
+         
+          backgroundColor: '#F9F9F9',
+          marginTop:"3px",
+          marginBottom:"3px",
+         
+        },
+      }}
+        getRowClassName={(params) => (classes.row)}
         rows={cropDeposits}
         columns={columns.map((col) => {
           if (col.field === 'actions') {

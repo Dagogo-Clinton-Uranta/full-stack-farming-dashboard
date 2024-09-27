@@ -127,7 +127,16 @@ export default function FarmerStatsLong({ farmers }) {
        <CircularProgress/>
      :
       <DataGrid
-      getRowClassName={() => (classes.row)}
+      sx={{
+        '& .MuiDataGrid-row': {
+         
+          backgroundColor: '#F9F9F9',
+          marginTop:"3px",
+          marginBottom:"3px",
+         
+        },
+      }}
+      getRowClassName={(params) => (classes.row)}
       onCellClick={handleCellClick}
         rows={farmers}
         
