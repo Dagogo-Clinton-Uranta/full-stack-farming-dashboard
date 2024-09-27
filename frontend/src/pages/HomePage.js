@@ -316,7 +316,7 @@ useEffect(()=>{
         <title> UfarmX </title>
       </Helmet>
 
-      <Container maxWidth="xl">
+      <Container maxWidth="xl" style={{scale:"0.8",position:"relative",top:"-3rem"}}>
         
         {/* <SearchBox style={{ width: '100%' }} /> */}
 
@@ -324,7 +324,7 @@ useEffect(()=>{
       
         <Grid container spacing={3}>
           <Grid item xs={12} md={12} lg={6}>
-            <div style={{ background: '#F8F8F8', padding: '10px' }}>
+            <div style={{ background:'white' /*'#F8F8F8'*/, padding: '10px' }}>
              {/* <PieChartCard
                 headerOne={'Statistics'}
                 headerTwo={'Profile'}
@@ -337,7 +337,7 @@ useEffect(()=>{
           </Grid>
 
           <Grid item xs={8} md={12} lg={6}>
-            <div style={{ background: '#F8F8F8', padding: '10px' }}>
+            <div style={{ background: 'white' /*'#F8F8F8'*/, padding: '10px' }}>
               <ScrollingCampaignCard scrollItems={currentAgentsToDisplay} headerOne={'Statistics'} headerTwo={'Agents'} value={''} type={'two'}  farmName={'Jenkins Farm'} farmerName={"Djibril Cisse"} city={"Dakar, Senegal"} email={"default@ufarmx.com"} phoneNumber={"+221 555-123-1000"}  image={redboy}/>
             </div>
           </Grid>
@@ -472,7 +472,7 @@ useEffect(()=>{
           </Grid>
 
 
-          <Grid container spacing={2} sx={{background: '#F8F8F8', padding: '10px'}}>
+          <Grid container spacing={2} sx={{background: 'white'/*'#F8F8F8'*/, padding: '10px'}}>
        
        {/**here 2 */}
          <Grid container spacing={2} sx={{ padding: '10px'}}>
@@ -573,7 +573,7 @@ useEffect(()=>{
    {/*here */}
 
            <Grid item xs={12} md={12} lg={12} >
-           <div style={{background: '#F8F8F8',  padding: '10px',marginTop:"-2.5rem"}}>
+           <div style={{background:'white' /*'#F8F8F8'*/,  padding: '10px',marginTop:"-2.5rem"}}>
         { 
         
         farmersFromDB && farmersFromDB.length?  
@@ -597,7 +597,7 @@ useEffect(()=>{
 
 
 
-         <Grid container spacing={2} sx={{background: '#F8F8F8', padding: '10px',marginTop:"2rem"}}>
+         <Grid container spacing={2} sx={{background:'white' /*'#F8F8F8'*/, padding: '10px',marginTop:"2rem"}}>
        
        {/**here 2 */}
          <Grid container spacing={2} sx={{ padding: '10px'}}>
@@ -698,7 +698,7 @@ useEffect(()=>{
    {/*here */}
 
            <Grid item xs={12} md={12} lg={12} >
-           <div style={{background: '#F8F8F8',  padding: '10px',marginTop:"-2.5rem",fontSize:"1rem !important",}}>
+           <div style={{background:'white' /*'#F8F8F8'*/,  padding: '10px',marginTop:"-2.5rem",fontSize:"1rem !important",}}>
         { updatedCropDeposits && <CropDepositStats cropDeposits={updatedCropDeposits}/> }
            </div>
            </Grid>

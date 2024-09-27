@@ -185,7 +185,7 @@ useEffect(()=>{
       <CircularProgress/>
      </center>
   :
-      <Container maxWidth="xl" >
+      <Container style={{scale:"0.8",position:"relative",top:"-3rem"}} maxWidth="xl" >
         <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{marginTop:"0.3rem",paddingRight:"7rem"}}> 
      {/*<CustomToggleSwitch activeButton={activeButton} setActiveButton={setActiveButton} handleViewStudentsClick={handleViewStudentsClick} handleAddStudentsClick={handleAddStudentsClick}/>*/}
 

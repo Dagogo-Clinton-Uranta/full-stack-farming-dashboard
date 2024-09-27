@@ -56,12 +56,14 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
  
      //dispatch(fetchUserData(user.uid, "sigin", navigate, setLoading));
  
+   }).then(()=>{
+    notifySuccessFxn("Logged In");
    })
    .catch((error) => {
     setLoading(false);
     var errorCode = error.code;
     var errorMessage = error.message;
-    notifyErrorFxn(errorMessage);
+   // notifyErrorFxn(errorMessage);
     console.log('Error Code is: ', errorCode, + ' Msg is: ', errorMessage);
     dispatch(loginFailed(errorMessage));
   });

@@ -80,7 +80,7 @@ export default function ContainersPage() {
         <title> UfarmX </title>
       </Helmet>
 
-      <Container maxWidth="xl" >
+      <Container style={{scale:"0.8",position:"relative",top:"0rem"}} maxWidth="xl" >
         
           {/* <CustomToggleSwitch activeButton={activeButton} setActiveButton={setActiveButton} handleViewStudentsClick={handleViewStudentsClick} handleAddStudentsClick={handleAddStudentsClick}/>*/}
 

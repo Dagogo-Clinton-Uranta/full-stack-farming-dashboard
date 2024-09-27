@@ -285,7 +285,7 @@ export default function FarmerProfilePage() {
 </center>
 :
 
-      <Container maxWidth="xl">
+      <Container style={{scale:"0.8",position:"relative",top:"-4rem"}} maxWidth="xl">
         
         {/* <SearchBox style={{ width: '100%' }} /> */}
 

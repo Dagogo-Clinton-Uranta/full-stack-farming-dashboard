@@ -188,7 +188,7 @@ export default function StudentPage() {
 </center>
 :
 
-      <Container maxWidth="xl" >
+      <Container style={{scale:"0.8",position:"relative",top:"-3rem"}} maxWidth="xl" >
         
           {/* <CustomToggleSwitch activeButton={activeButton} setActiveButton={setActiveButton} handleViewStudentsClick={handleViewStudentsClick} handleAddStudentsClick={handleAddStudentsClick}/>*/}
 

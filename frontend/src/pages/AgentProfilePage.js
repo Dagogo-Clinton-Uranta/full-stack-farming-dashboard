@@ -197,7 +197,7 @@ if(!page){
         <title> UfarmX </title>
       </Helmet>
 
-      <Container maxWidth="xl">
+      <Container style={{scale:"0.8",position:"relative",top:"0rem"}} maxWidth="xl">
         
         {/* <SearchBox style={{ width: '100%' }} /> */}
 
@@ -205,7 +205,7 @@ if(!page){
       
         <Grid container spacing={3}>
           <Grid item xs={12} md={12} lg={6}>
-            <div style={{ background: '#F8F8F8', padding: '10px' }}>
+            <div style={{ background:'white' /*'#F8F8F8'*/, padding: '10px' }}>
              {/* <PieChartCard
                 headerOne={'Statistics'}
                 headerTwo={'Profile'}
@@ -218,7 +218,7 @@ if(!page){
           </Grid>
 
           <Grid item xs={8} md={12} lg={6}>
-            <div style={{ background: '#F8F8F8', padding: '10px' }}>
+            <div style={{ background: 'white' /*'#F8F8F8'*/, padding: '10px' }}>
             <ContainerAgentCard headerOne={'Statistics'} headerTwo={'Container'} value={''} type={'one'} image={cropcompany} farmName={'Jenkins Farm'} farmerName={/*"41°24'12.2\"N 2°10'26.5\"E"*/ "Dakar, Senegal" } city={"Container 1"} email={"jjenkins@gmail.com"} phoneNumber={"+221 555-380-1000"} />
            
             </div>
@@ -354,7 +354,7 @@ if(!page){
           </Grid>
 
 
-          <Grid container spacing={2} sx={{background: '#F8F8F8', padding: '10px'}}>
+          <Grid container spacing={2} sx={{background:'white' /*'#F8F8F8'*/, padding: '10px'}}>
        
        {/**here 2 */}
          <Grid container spacing={2} sx={{ padding: '10px'}}>
@@ -453,7 +453,7 @@ if(!page){
    {/*here */}
 
            <Grid item xs={12} md={12} lg={12} >
-           <div style={{background: '#F8F8F8',  padding: '10px',marginTop:"-2.5rem"}}>
+           <div style={{background:'white' /*'#F8F8F8'*/,  padding: '10px',marginTop:"-2.5rem"}}>
         { 
 
         farmersFromDB && farmersFromDB.length ?

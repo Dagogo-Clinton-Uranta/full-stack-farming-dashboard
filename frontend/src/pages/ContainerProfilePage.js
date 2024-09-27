@@ -158,7 +158,7 @@ export default function ContainerProfilePagePage() {
         <title> UfarmX </title>
       </Helmet>
 
-      <Container maxWidth="xl">
+      <Container style={{scale:"0.8",position:"relative",top:"-3rem"}} maxWidth="xl">
         
         {/* <SearchBox style={{ width: '100%' }} /> */}
 
@@ -166,7 +166,7 @@ export default function ContainerProfilePagePage() {
       
         <Grid container spacing={3}>
           <Grid item xs={12} md={12} lg={6}>
-            <div style={{ background: '#F8F8F8', padding: '10px' }}>
+            <div style={{ background: 'white' /*'#F8F8F8'*/, padding: '10px' }}>
              {/* <PieChartCard
                 headerOne={'Statistics'}
                 headerTwo={'Profile'}
@@ -179,7 +179,7 @@ export default function ContainerProfilePagePage() {
           </Grid>
 
           <Grid item xs={8} md={12} lg={6}>
-            <div style={{ background: '#F8F8F8', padding: '10px' }}>
+            <div style={{ background:'white' /*'#F8F8F8'*/, padding: '10px' }}>
               <CampaignCard headerOne={'Statistics'} headerTwo={'Agent'} value={''} type={'two'}  farmName={'Jenkins Farm'} farmerName={"Djibril Cisse"} city={"Dakar, Senegal"} email={"djibril@ufarmx.com"} phoneNumber={"+221 555-123-1000"}  image={redboy}/>
             </div>
           </Grid>
@@ -230,7 +230,7 @@ export default function ContainerProfilePagePage() {
 
          <br/>
 
-         <Grid container spacing={2} sx={{background: '#F8F8F8', padding: '10px',marginTop:"2rem"}}>
+         <Grid container spacing={2} sx={{background:'white' /*'#F8F8F8'*/, padding: '10px',marginTop:"2rem"}}>
        
        {/**here 2 */}
          <Grid container spacing={2} sx={{ padding: '10px'}}>
@@ -329,7 +329,7 @@ export default function ContainerProfilePagePage() {
    {/*here */}
 
            <Grid item xs={12} md={12} lg={12} >
-           <div style={{background: '#F8F8F8',  padding: '10px',marginTop:"-2.5rem"}}>
+           <div style={{background: 'white'/*'#F8F8F8'*/,  padding: '10px',marginTop:"-2.5rem"}}>
           {updatedCropDeposits.length &&  <CropDepositStatsLong cropDeposits={updatedCropDeposits}/> }
            </div>
            </Grid>
@@ -338,7 +338,7 @@ export default function ContainerProfilePagePage() {
 
 
 
-         <Grid container spacing={2} sx={{background: '#F8F8F8', padding: '10px',marginTop:"2rem"}}>
+         <Grid container spacing={2} sx={{background:'white' /*'#F8F8F8'*/, padding: '10px',marginTop:"2rem"}}>
        
        {/**here 2 */}
          <Grid container spacing={2} sx={{ padding: '10px'}}>
@@ -437,7 +437,7 @@ export default function ContainerProfilePagePage() {
    {/*here */}
 
            <Grid item xs={12} md={12} lg={12} >
-           <div style={{background: '#F8F8F8',  padding: '10px',marginTop:"-2.5rem"}}>
+           <div style={{background:'white' /*'#F8F8F8'*/,  padding: '10px',marginTop:"-2.5rem"}}>
           <CropStats crops={crops}/> 
            </div>
            </Grid>
