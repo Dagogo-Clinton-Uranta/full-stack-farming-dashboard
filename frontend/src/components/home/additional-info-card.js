@@ -252,7 +252,23 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
            </div>
 
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Phone</div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.phone && data.phone}</div> 
+            <div  style={{width:"50%",textAlign:"left"}}>Phone</div>  
+            
+             <div  style={{width:"50%",maxWidth:"50%",textAlign:"left"}}>
+              {data && data.phone && !data.phone.includes('/')?
+            
+              data && data.phone
+              :
+             data.phone.split('/').map((item,index)=>(
+             <span style={{marginRight:"0rem"}}> {item}{index !== data.phone.split('/').length ? ',':'.'} </span>
+
+             ))
+
+             }
+              
+              
+              </div> 
+          
            </div>
 
 

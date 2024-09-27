@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { DataGrid } from '@mui/x-data-grid';
-import { Button, Divider, Grid } from '@mui/material';
+import { Button, CircularProgress, Divider, Grid } from '@mui/material';
 import { Link, useNavigate } from 'react-router-dom';
 
 import redboy from 'src/assets/images/jeansfarmer.jpeg';
@@ -117,6 +117,9 @@ export default function FarmerStats({ farmers }) {
 
   return (
     <div style={{ height: 380, width: '100%' }}>
+       { !classes.row?
+       <CircularProgress/>
+     :
       <DataGrid
         rows={farmers}
         onCellClick={handleCellClick}
@@ -253,6 +256,7 @@ export default function FarmerStats({ farmers }) {
         pageSizeOptions={[5, 10]}
         checkboxSelection
       />
+   }
     </div>
   );
 }

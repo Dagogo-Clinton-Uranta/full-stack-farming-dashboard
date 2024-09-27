@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { DataGrid } from '@mui/x-data-grid';
-import { Button, Divider, Grid } from '@mui/material';
+import { Button, CircularProgress, Divider, Grid } from '@mui/material';
 import { Link, useNavigate } from 'react-router-dom';
 import { makeStyles } from '@mui/styles';
 
@@ -78,6 +78,9 @@ export default function CropStats({ crops }) {
 
   return (
     <div style={{ height: crops.length > 3 ?400:400, width: '100%'}}>
+     { !classes.row?
+       <CircularProgress/>
+     :
       <DataGrid
       onCellClick={handleCellClick}
         rows={crops}
@@ -111,6 +114,7 @@ export default function CropStats({ crops }) {
         pageSizeOptions={[5, 10]}
         checkboxSelection
       />
+  }
     </div>
   );
 }

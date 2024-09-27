@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { DataGrid } from '@mui/x-data-grid';
-import { Button, Divider, Grid } from '@mui/material';
+import { Button, CircularProgress, Divider, Grid } from '@mui/material';
 import { Link, useNavigate } from 'react-router-dom';
 
 import redboy from 'src/assets/images/jeansfarmer.jpeg';
@@ -111,6 +111,7 @@ export default function FarmerStatsGpsLong({ farmers }) {
 
   return (
     <div style={{ height: 1050, width: '100%' }}>
+     
       <DataGrid
         rows={farmers}
         rowHeight={70}
@@ -220,6 +221,8 @@ export default function FarmerStatsGpsLong({ farmers }) {
        
         checkboxSelection={false}
       />
+      
     </div>
+      
   );
 }

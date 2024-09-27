@@ -74,12 +74,12 @@ export default function HomePage() {
   //const { students } = useSelector((state) => state.student);
 
 
-  useEffect(() => {
- 
-   if(!tablesSet){
-    window.location.reload()
-   }
-  }, [])
+ // useEffect(() => {
+ //
+ //  if(!tablesSet){
+ //   window.location.reload()
+ //  }
+ // }, [])
 
  
 
