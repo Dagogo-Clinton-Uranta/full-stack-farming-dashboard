@@ -224,7 +224,7 @@ const generatedString =uuidv4()
        <TextField name="farmSize" required label="Farm size" value={farmSize} onChange={(e) => setFarmSize(e.target.value)} InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}/>
         
         <div style={{position:"relative"}}>
-        <TextField
+        <TextField style={{backgroundColor:"white"}}
             name="lname"
             placeholder="Photo"
             component="label"
