@@ -81,6 +81,15 @@ export default function PitchesPage() {
   const [selectedSection, setSelectedSection] = useState(/.*/ );
   const [selectedFilter, setSelectedFilter] = useState(''); /**not using regular expressions here */
   const [selectedLocation, setSelectedLocation] = useState(/.*/ );
+  const [loadingPage,setLoadingPage] = useState(false)
+
+  useEffect(()=>{
+    setTimeout(()=>{
+    setLoadingPage(true)
+    }
+    ,1500)
+    },[])
+    
 
  /* const forcedId =  []
   currentFarmersToDisplay.forEach((item,index)=>{
@@ -189,7 +198,7 @@ useEffect(()=>{
         <title> UfarmX </title>
       </Helmet>
 
-{totalPagesFarmers < 0 ?
+{totalPagesFarmers < 0  || !loadingPage?
      <center style={{display:"flex",justifyContent:"center",alignItems:"center",height:"90vh"}}>
       <CircularProgress/>
      </center>

@@ -69,7 +69,17 @@ export default function StudentPage() {
   const [selectedSection, setSelectedSection] = useState('');
   const [selectedFilter, setSelectedFilter] = useState('');
   const [selectedLocation, setSelectedLocation] = useState(false);
+  const [loadingPage,setLoadingPage] = useState(false)
 
+
+
+      useEffect(()=>{
+      setTimeout(()=>{
+      setLoadingPage(true)
+      }
+      ,1500)
+      },[])
+      
 
   console.log("currentAgents to display ARE-->",currentAgentsToDisplay)
 
@@ -171,6 +181,12 @@ export default function StudentPage() {
       <Helmet>
         <title> UfarmX </title>
       </Helmet>
+
+      {!loadingPage?
+<center style={{display:"flex",justifyContent:"center",alignItems:"center",height:"90vh"}}>
+<CircularProgress/>
+</center>
+:
 
       <Container maxWidth="xl" >
         
@@ -401,6 +417,7 @@ export default function StudentPage() {
 
 
       </Container>
+}
     </>
   );
 }

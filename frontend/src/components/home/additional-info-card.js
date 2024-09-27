@@ -259,7 +259,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
             
               data && data.phone
               :
-             data.phone.split('/').map((item,index)=>(
+              data.phone && data.phone.split('/').map((item,index)=>(
              <span style={{marginRight:"0rem"}}> {item}{index !== data.phone.split('/').length ? ',':'.'} </span>
 
              ))

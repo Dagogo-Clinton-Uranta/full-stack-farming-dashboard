@@ -167,7 +167,7 @@ useEffect(()=>{
     /**THIS USE EFFECT HAS TO BE BEFORE THE PLACE WHERE WE SET FARMERS TO DISPLAY */
        
         
-           dispatch(saveCurrentFarmersToDisplay(allFarmers && allFarmers.slice(0,5)))
+           dispatch(saveCurrentFarmersToDisplay(allFarmers && allFarmers))
            /*dispatch(saveFilteredFarmers(allFarmers && allFarmers.slice(0,10)))*/
            dispatch(saveTotalPagesFarmers(Math.ceil(allFarmers.length/10)))
            console.log('FARMERS CLEARED UP!');

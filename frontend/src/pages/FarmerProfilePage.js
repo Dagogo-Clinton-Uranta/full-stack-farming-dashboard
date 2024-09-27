@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import { Grid, Container, Typography, Paper, Button, MenuItem, FormControl, Select, Box ,Stack, AppBar, Toolbar, IconButton} from '@mui/material';
+import { Grid, Container, Typography, Paper, Button, MenuItem, FormControl, Select, Box ,Stack, AppBar, Toolbar, IconButton, CircularProgress} from '@mui/material';
 import { useEffect, useState } from 'react';
 import { fCurrency, fNumber } from '../utils/formatNumber';
 import { useNavigate } from 'react-router-dom';
@@ -66,6 +66,15 @@ export default function FarmerProfilePage() {
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
   const [cropDisplay, setCropDisplay] = useState(true); 
+  const [loadingPage,setLoadingPage] = useState(false)
+
+  useEffect(()=>{
+    setTimeout(()=>{
+    setLoadingPage(true)
+    }
+    ,1500)
+    },[])
+
 
   const handleToggle = (isCrops) => {
     setCropDisplay(isCrops);
@@ -269,6 +278,12 @@ export default function FarmerProfilePage() {
       <Helmet>
         <title> UfarmX </title>
       </Helmet>
+
+      {!loadingPage?
+<center style={{display:"flex",justifyContent:"center",alignItems:"center",height:"90vh"}}>
+<CircularProgress/>
+</center>
+:
 
       <Container maxWidth="xl">
         
@@ -496,6 +511,8 @@ export default function FarmerProfilePage() {
         
         </Grid>
       </Container>
+  }
     </>
+
   );
 }

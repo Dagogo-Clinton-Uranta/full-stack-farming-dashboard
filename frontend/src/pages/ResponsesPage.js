@@ -84,6 +84,15 @@ export default function ResponsesPage() {
   const [selectedFilter, setSelectedFilter] = useState(''); /**not using regular expressions here */
   const [selectedForm, setSelectedForm] = useState(/.*/ );
   const [selectedAgent, setSelectedAgent] = useState(/.*/ );
+  const [loadingPage,setLoadingPage] = useState(false)
+
+  useEffect(()=>{
+setTimeout(()=>{
+  setLoadingPage(true)
+  }
+   ,1500)
+  },[])
+
   console.log("SELECTED AGENT IS NOW==>",selectedAgent) 
 
  /* const forcedId =  []
@@ -171,7 +180,7 @@ useEffect(()=>{
         <title> UfarmX </title>
       </Helmet>
 
-{totalPagesResponses < 0 ?
+{totalPagesResponses < 0 ||  !loadingPage?
      <center style={{display:"flex",justifyContent:"center",alignItems:"center",height:"90vh"}}>
       <CircularProgress/>
      </center>
