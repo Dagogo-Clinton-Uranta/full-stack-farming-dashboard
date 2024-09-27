@@ -120,7 +120,7 @@ export default function FarmerStats({ farmers }) {
       <DataGrid
         rows={farmers}
         onCellClick={handleCellClick}
-        getRowClassName={() => classes.row}
+        getRowClassName={() => (classes.row)}
         columns={columns.map((col,index) => {
           if (col.field === 'actions') {
             return {

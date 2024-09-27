@@ -125,7 +125,7 @@ export default function ResponsesStatsLong({ farmers }) {
   return (
     <div style={{ height: 650, width: '100%' }}>
       <DataGrid
-      getRowClassName={() => classes.row}
+      getRowClassName={() =>(classes.row)}
       onCellClick={handleCellClick}
         rows={farmers}
         columns={columns.map((col,index) => {

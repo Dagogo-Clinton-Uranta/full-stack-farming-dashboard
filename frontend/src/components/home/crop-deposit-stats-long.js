@@ -105,7 +105,7 @@ export default function CropDepositStatsLong({ cropDeposits }) {
       <DataGrid style={{paddingBottom:"0rem"}}
       onCellClick={handleCellClick}
         rows={cropDeposits}
-        getRowClassName={() => classes.row}
+        getRowClassName={() => (classes.row)}
 
        /* getRowClassName={(params) =>
           params.indexRelativeToCurrentPage % 2 === 0 ? classes.row : classes.alternateRow

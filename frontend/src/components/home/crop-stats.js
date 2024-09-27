@@ -81,7 +81,7 @@ export default function CropStats({ crops }) {
       <DataGrid
       onCellClick={handleCellClick}
         rows={crops}
-        getRowClassName={() => classes.row}
+        getRowClassName={() => (classes.row)}
         columns={columns.map((col) => {
           if (col.field === 'actions') {
             return {

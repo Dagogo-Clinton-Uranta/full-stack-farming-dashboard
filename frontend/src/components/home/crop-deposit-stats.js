@@ -83,7 +83,7 @@ export default function CropDepositStats({ cropDeposits }) {
   return (
     <div style={{ height: 380, width: '100%' }}>
       <DataGrid
-        getRowClassName={() => classes.row}
+        getRowClassName={() => (classes.row)}
         rows={cropDeposits}
         columns={columns.map((col) => {
           if (col.field === 'actions') {
