@@ -93,9 +93,11 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
            </div>
         }
            <div>
-           <MdSmartphone style={{fontSize:"1.1rem"}} />
+           {/*<MdSmartphone style={{fontSize:"1.1rem"}} />*/}
+           <FaIdCard style={{fontSize:"1.1rem"}}/>
            &nbsp;&nbsp;
-           {phoneNumber}
+           {/*phoneNumber*/}
+           {agentId}&nbsp;&nbsp;{farmerId}
            </div>
 
 
