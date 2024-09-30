@@ -20,6 +20,8 @@ import farmer7 from 'src/assets/images/farmer7.jpeg';
 import farmer8 from 'src/assets/images/farmer8.jpeg';
 import farmer9 from 'src/assets/images/farmer9.jpeg';
 import farmer10 from 'src/assets/images/farmer10.jpeg';
+import { saveAgentInFocus } from 'src/redux/reducers/group.slice';
+import { fetchFarmersForOneAgent } from 'src/redux/actions/group.action';
 
 
 function preventDefault(event) {
@@ -29,6 +31,7 @@ function preventDefault(event) {
 export default function AgentCard({ headerOne, headerTwo, value, type,image,agentId,agentAddedId,farmerId,farmerName,farmName,phoneNumber,email,city,index }) {
   const { user } = useSelector((state) => state.auth);
   const navigate = useNavigate()
+  const dispatch = useDispatch()
   console.log("farmer id is -->",farmerId)
   return (
     <>
@@ -177,7 +180,43 @@ export default function AgentCard({ headerOne, headerTwo, value, type,image,agen
               View
              </Button>*/
 
-             <span style={{cursor:"pointer",color:"green",textDecoration:"underline"}}>View</span>
+             <span 
+             
+              
+             onClick={() =>{ 
+                                      
+             
+              dispatch(saveAgentInFocus({
+
+                agentId: "276",
+                email: "default@ufarmx.com",
+                fullName: "Djibril(Test) Cisse",
+                id: "66d8b208661d989dc6815e5b",
+                image: "/static/media/no-image.03721c6a6ddc50778d15.jpg",
+                index: 9,
+                lastHarvest: "30",
+                location: "Dakar Sengal",
+                onboardDate: "16-01-2024",
+                phone: "221773497769",
+                user_id: "66d8b0ad661d989dc6815e5a",
+
+              }))
+             
+              dispatch(fetchFarmersForOneAgent("66d8b0ad661d989dc6815e5a"))
+            
+              setTimeout(()=>{
+            
+              navigate('/dashboard/agent-profile')
+             
+            },
+              0)
+           
+            }
+           }
+             
+             
+             style={{cursor:"pointer",color:"green",textDecoration:"underline"}}>View</span>
+
           }
 
        </Grid>

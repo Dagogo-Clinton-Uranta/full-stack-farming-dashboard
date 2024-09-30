@@ -1,4 +1,5 @@
-import * as React from 'react';
+//import * as React from 'react';
+import {useState,useEffect} from 'react';
 import Typography from '@mui/material/Typography';
 // import Title from './title';
 import { Button, Divider, Grid } from '@mui/material';
@@ -22,6 +23,7 @@ import farmer9 from 'src/assets/images/farmer9.jpeg';
 import farmer10 from 'src/assets/images/farmer10.jpeg';
 import { FaEnvelope, FaIdCard, FaMapMarker, FaMapMarkerAlt } from 'react-icons/fa';
 import { MdSmartphone } from 'react-icons/md';
+import axios from 'axios';
 
 function preventDefault(event) {
   event.preventDefault();
@@ -31,6 +33,45 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
   const { user } = useSelector((state) => state.auth);
   console.log("data in farmer-->",data)
   const navigate = useNavigate()
+
+
+  const [mapsLocation,setMapsLocation] = useState(' ')
+
+
+
+  useEffect(() => {
+ //   const fetchLocationData = async () => {
+ //     try {
+ //       const response = await axios.get(
+ //         `https://nominatim.openstreetmap.org/reverse?format=json&lat=${data.gps.split(',')[0]}&lon=${data.gps.split(',')[1]}&zoom=8&addressdetails=3`
+ //       );
+ //       const returnData = await response.data;
+ //   
+ //       console.log("data from nominatim is --> ",returnData)  
+//
+ //   if (returnData && returnData.display_name) {
+ //     
+ //     setMapsLocation(
+ //      
+ //       returnData.display_name
+ //     );
+ //   }
+ // } catch (error) {
+ //   console.error('Error fetching location data from nominatim:', error);
+ // }
+//};
+//
+//
+ // fetchLocationData();
+
+   console.log("GPS 0-->",data.gps.split(',')[0])
+   console.log("GPS 1-->",data.gps.split(',')[1])
+
+  }, []);
+
+
+
+
   return (
     <>
       <Grid container alignItems="center" style={{ padding: '10px' }}>
@@ -67,7 +108,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
            </Typography>
 
            <div style={{fontSize:"0.8rem",color:"#000000",position:"relative",top:"-0.2rem",marginBottom:"0.5rem"}}>
-           Onboard Date: <b>Sept 23rd, 2024</b> 7:16PM
+           Onboard Date: <b>{data.onboardDate?new Date(data.onboardDate).toDateString():"Sept 23rd, 2024"}</b> 7:16PM
            </div>
 
 
@@ -103,12 +144,16 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
           
 
-       {type==="one" &&
+         {type==="one" &&
           
-           <div>
-            <FaMapMarker style={{fontSize:"1.1rem"}}/>
+           <div  style={{display:"flex",gap:"0rem",marginTop:"0rem",marginBottom:"0rem",justifyContent:"center"}}>
+            <FaMapMarker style={{fontSize:"1.1rem",position:"relative",top:"0.3rem"}}/>
             &nbsp;&nbsp;
-           {city}
+           
+
+              <div style={{maxWidth:"16rem"}}>
+             {data.locationName?data.locationName:"N/A"}
+             </div>
            </div>
          }
 
@@ -158,7 +203,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
           
 
          <div style={{display:"flex",justifyContent:"center", alignItems:"center",width:"100%",flexDirection:"column"}}> 
-            <div  style={{width:"80%",textAlign:"center"}}>Farm Size/ha </div>   <div  style={{width:"50%",textAlign:"center",fontSize:"1.6rem",fontWeight:"1rem",color:"#000000"}}>{data && data.farmSize && data.farmSize}{/*data.farmSize && !data.farmSize.includes("hect") && " Hectares"*/} </div> 
+            <div  style={{width:"80%",textAlign:"center"}}>Farm Size/ha </div>   <div  style={{width:"50%",textAlign:"center",fontSize:"1.6rem",fontWeight:"1rem",color:"#000000"}}>{data && data.farmSize && data.farmSize.slice(0,3)}{/*data.farmSize && !data.farmSize.includes("hect") && " Hectares"*/} </div> 
            </div>
 
            <div style={{display:"flex",justifyContent:"center",alignItems:"center",width:"100%",flexDirection:"column"}}> 
@@ -305,12 +350,12 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
 
              <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>FarmingType </div>   <div  style={{width:"50%",textAlign:"left"}}>Organic</div> 
+            <div  style={{width:"50%",textAlign:"left"}}>FarmingType </div>   <div  style={{width:"50%",textAlign:"left"}}>  {data.organicFarmingInterest?"Organic" :"Non-Organic"} </div> 
            </div>
 
 
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Distribution Method </div>   <div  style={{width:"50%",textAlign:"left"}}>Reseller</div> 
+            <div  style={{width:"50%",textAlign:"left"}}>Distribution Method </div>   <div  style={{width:"50%",textAlign:"left"}}>{data.productSoldTo?data.productSoldTo:"Reseller"}</div> 
            </div>
 
 
@@ -356,20 +401,20 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
 
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Inputs </div>   <div  style={{width:"50%",textAlign:"left"}}>{'Fertilizer'} </div> 
+            <div  style={{width:"50%",textAlign:"left"}}>Inputs </div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.chemicals &&  data.chemicals !== 'no'?'Fertilizer':'None'} </div> 
            </div>
 
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Fertilizer Type </div>   <div  style={{width:"50%",textAlign:"left"}}>{'NPX-15-15-15'} </div> 
+            <div  style={{width:"50%",textAlign:"left"}}>Fertilizer Type </div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.chemicals && data.chemicals !== 'yes' && data.chemicals !== 'no'? data.chemicals:'NPX-15-15-15'} </div> 
            </div>
 
 
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Costs </div>   <div  style={{width:"50%",textAlign:"left"}}>450,000 </div> 
+            <div  style={{width:"50%",textAlign:"left"}}>Costs </div>   <div  style={{width:"50%",textAlign:"left"}}>{data.cost?data.cost.toLocaleString():"450,000"} </div> 
            </div>
 
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Farming Experience </div>   <div  style={{width:"50%",textAlign:"left"}}>5 years </div> 
+            <div  style={{width:"50%",textAlign:"left"}}>Farming Experience </div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.experience?data.experience:"5 years"} </div> 
            </div>
 
 
@@ -451,7 +496,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
             border: 0,
           }}
           frameBorder="0"
-          src={`https://www.google.com/maps/embed/v1/place?q=${data.gps}&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
+          src={`https://www.google.com/maps/embed/v1/place?q=${data.gps.split(',')[0]},${data.gps.split(',')[1]}&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
           allowFullScreen
         ></iframe>
       </div>
