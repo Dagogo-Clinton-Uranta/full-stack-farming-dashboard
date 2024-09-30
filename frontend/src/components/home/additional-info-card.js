@@ -108,7 +108,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
            </Typography>
 
            <div style={{fontSize:"0.8rem",color:"#000000",position:"relative",top:"-0.2rem",marginBottom:"0.5rem"}}>
-           Onboard Date: <b>{data.onboardDate?new Date(data.onboardDate).toDateString():"Sept 23rd, 2024"}</b> 7:16PM
+           Onboard Date: <b>{data.onboardDate && !isNaN(new Date(data.onboardDate).getTime())?new Date(data.onboardDate).toDateString():data.createdAt && !isNaN(new Date(data.createdAt).getTime())?new Date(data.createdAt).toDateString():"Sept 23rd, 2024"}</b> 7:16PM
            </div>
 
 
