@@ -146,7 +146,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
          {type==="one" &&
           
-           <div  style={{display:"flex",gap:"0rem",marginTop:"0rem",marginBottom:"0rem",justifyContent:"center"}}>
+           <div  style={{display:"flex",gap:"0rem",marginTop:"0rem",marginBottom:"0rem",justifyContent:"flex-start"}}>
             <FaMapMarker style={{fontSize:"1.1rem",position:"relative",top:"0.3rem"}}/>
             &nbsp;&nbsp;
            

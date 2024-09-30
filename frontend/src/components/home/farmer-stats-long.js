@@ -88,7 +88,7 @@ const columns = [
     return <div style={{fontSize:"1rem"}}>{params.row.cropType}</div>;
   },  },*/
   { field: 'location', headerName: 'Location',  width: 220,height:450, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}> {params.row.locationName}</div>;
+    return <div style={{fontSize:"1rem"}}> {params.row.locationName.slice(0,15)+"..."}</div>;
   }, },
   { field: 'onboardDate', headerName: 'Onboard Date', width: 220,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.onboardDate && params.row.onboardDate}</div>;

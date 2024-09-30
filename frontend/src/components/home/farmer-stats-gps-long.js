@@ -75,10 +75,10 @@ const columns = [
       </div>;
     },
   },
-  { field: 'cropType', headerName: 'Crop Type', width: 250,height:650, renderCell: (params) => {
+  /*{ field: 'cropType', headerName: 'Crop Type', width: 250,height:650, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.cropType}</div>;
-  },  },
-  { field: 'location', headerName: 'Location',  width: 250,height:650, renderCell: (params) => {
+  },  },*/
+  { field: 'location', headerName: 'Location',  width: 350,height:650, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}> {params.row.location}</div>;
   }, },
   { field: 'gps', headerName: 'GPS',  width: 176,height:550, renderCell: (params) => {
