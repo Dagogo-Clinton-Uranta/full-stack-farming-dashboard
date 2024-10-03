@@ -43,8 +43,8 @@ export default function AgentCard({ headerOne, headerTwo, value, type,image,agen
           </Typography>
              */}
       
-          <Typography color="textPrimary" variant="h6" component="p" style={{  fontSize: '20.33px',fontWeight:"200",paddingLeft:"2rem" }}>
-           {headerTwo}
+          <Typography color="textPrimary" variant="h6" component="p" style={{ fontSize: '22.23px',fontWeight:"200",paddingLeft:"2rem" }}>
+           {headerTwo} 
           </Typography>
         </Grid>
         <Grid

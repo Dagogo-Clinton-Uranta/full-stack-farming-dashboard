@@ -233,7 +233,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
       <br/>
 
         <Grid item xs={6}>
-          <Typography color="textPrimary" variant="h6" component="p" style={{ color: '#000000', fontSize: '22.23px',fontWeight:"100" }}>
+          <Typography color="textPrimary" variant="h6" component="p" style={{ color: '#000000', fontSize: '22.23px',fontWeight:"300" }}>
             {/*headerOne*/'Information'}
           </Typography>
           <Typography color="textPrimary" variant="h6" component="p" style={{ color: '#000000', fontSize: '24.33px' }}>
@@ -285,10 +285,10 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
       <Grid container  sx={{display:"flex",alignItems:"flex-start",justifyContent:"flex-start",flexDirection:{sm:"row",xs:"column"}}}>
         
-        <Grid  item xs={12} sm={6.5} sx={{ textAlign: 'center',height:"36rem",display:"flex",justifyContent:"center",alignItems:"center",gap:"1.5rem",width:"100%",fontSize:"1rem" ,paddingLeft:"1rem"}}>
+        <Grid  item xs={12} sm={7.5} sx={{ textAlign: 'center',height:"36rem",display:"flex",justifyContent:"center",alignItems:"center",gap:"1.5rem",width:"100%",fontSize:"1rem" ,paddingLeft:"1rem"}}>
          
           
-            <div style={{display:"flex",width:"47%",flexDirection:"column",alignItems:"center",justifyContent:"flex-start",gap:"1.5rem"}}>
+            <div style={{scale:"1",display:"flex",width:"47%",flexDirection:"column",alignItems:"center",justifyContent:"flex-start",gap:"1.5rem"}}>
             
             <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
             <div  style={{width:"50%",textAlign:"left"}}>Age</div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.age && data.age}</div> 
@@ -378,19 +378,19 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
         </div> 
 
          
-        <div style={{display:"flex",width:"47%",flexDirection:"column",alignItems:"center",justifyContent:"flex-start",gap:"1.5rem"}}>
+        <div style={{scale:"1",display:"flex",width:"49%",flexDirection:"column",alignItems:"center",justifyContent:"flex-start",gap:"1.5rem"}}>
             
             <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Insurance</div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.insurance ?data.insurance:"none"}</div> 
+            <div  style={{width:"60%",textAlign:"left"}}>Insurance</div>   <div  style={{width:"40%",textAlign:"left"}}>{data && data.insurance ?data.insurance:"none"}</div> 
            </div>
 
 
               
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
            
-           <div  style={{width:"50%",textAlign:"left"}}> Irrigation:&nbsp;&nbsp;&nbsp;  </div> 
+           <div  style={{width:"60%",textAlign:"left"}}> Irrigation:&nbsp;&nbsp;&nbsp;  </div> 
             
-           <div  style={{width:"50%",textAlign:"left"}}> 
+           <div  style={{width:"40%",textAlign:"left"}}> 
              {'No'}
 
              </div> 
@@ -399,38 +399,38 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
           
 
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"35%",textAlign:"left"}}><span>Crops {'/'}Livestock</span> </div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.produce? data.produce:data && data.crop_types? data.crop_types:data && data.what_crop_are_you_farming? data.what_crop_are_you_farming:''  } </div> 
+            <div  style={{width:"60%",textAlign:"left"}}><span>Crops {'/'}Livestock</span> </div>   <div  style={{width:"40%",textAlign:"left"}}>{data && data.produce? data.produce:data && data.crop_types? data.crop_types:data && data.what_crop_are_you_farming? data.what_crop_are_you_farming:''  } </div> 
            </div>
 
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Farm Size </div>   <div  style={{width:"50%",textAlign:"left"}}>{data.farmSize && data.farmSize}{data.farmSize && !data.farmSize.includes("hect") && " Hectares"} </div> 
-           </div>
-
-
-           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Inputs </div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.chemicals &&  data.chemicals !== 'no'?'Fertilizer':'None'} </div> 
-           </div>
-
-           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"30%",textAlign:"left"}}>Pre Production </div>   <div  style={{width:"50%",textAlign:"left"}}>{data.production_level?data.production_level:data.productionSize?data.productionSize:"2 Tons"} </div> 
-           </div>
-
-           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Prev. Chemicals Used</div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.chemicals && data.chemicals !== 'yes' && data.chemicals !== 'no'? data.chemicals:'NPX-15-15-15'} </div> 
+            <div  style={{width:"60%",textAlign:"left"}}>Farm Size </div>   <div  style={{width:"40%",textAlign:"left"}}>{data.farmSize && data.farmSize}{data.farmSize && !data.farmSize.includes("hect") && " Hectares"} </div> 
            </div>
 
 
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Prev. Costs </div>   <div  style={{width:"50%",textAlign:"left"}}>{data.cost?data.cost.toLocaleString():"450,000"} </div> 
+            <div  style={{width:"60%",textAlign:"left"}}>Inputs </div>   <div  style={{width:"40%",textAlign:"left"}}>{data && data.chemicals &&  data.chemicals !== 'no'?'Fertilizer':'None'} </div> 
            </div>
 
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Farming Experience </div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.experience?data.experience:"5 years"} </div> 
+            <div  style={{width:"60%",textAlign:"left"}}>Pre Production </div>   <div  style={{width:"40%",textAlign:"left"}}>{data.production_level?data.production_level:data.productionSize?data.productionSize:"2 Tons"} </div> 
+           </div>
+
+           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <div  style={{width:"60%",textAlign:"left"}}>Prev. Chemicals Used</div>   <div  style={{width:"40%",textAlign:"left"}}>{data && data.chemicals && data.chemicals !== 'yes' && data.chemicals !== 'no'? data.chemicals:'NPX-15-15-15'} </div> 
            </div>
 
 
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left",color:"red"}}>Challenges </div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.challenges && data.challenges} </div> 
+            <div  style={{width:"60%",textAlign:"left"}}>Prev. Costs </div>   <div  style={{width:"40%",textAlign:"left"}}>{data.cost?data.cost.toLocaleString():"450,000"} </div> 
+           </div>
+
+           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <div  style={{width:"60%",textAlign:"left"}}>Farming Experience </div>   <div  style={{width:"40%",textAlign:"left"}}>{data && data.experience?data.experience:"5 years"} </div> 
+           </div>
+
+
+           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <div  style={{width:"60%",textAlign:"left",color:"red"}}>Challenges </div>   <div  style={{width:"40%",textAlign:"left"}}>{data && data.challenges && data.challenges} </div> 
            </div>
 
 
@@ -441,7 +441,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
         
 
 
-        <Grid  item xs={12} sm={5.5}  style={{ textAlign: 'center',height:"10rem",display:"flex",justifyContent:"center",alignItems:"flex-start",gap:"1rem",flexDirection:"row",fontSize:"1rem" ,paddingLeft:"3rem"}}>
+        <Grid  item xs={12} sm={4}  style={{ textAlign: 'center',height:"10rem",display:"flex",justifyContent:"center",alignItems:"flex-start",gap:"1rem",flexDirection:"row",fontSize:"1rem" ,paddingLeft:"3rem"}}>
          {/*<img src={fakeMaps} style={{borderRadius:"0.5rem",height:"16rem",position:"relative"}} alt="gps stamp google maps" />*/}
         {
         !data.gps ?
@@ -473,7 +473,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
               border: 0,
             }}
             frameBorder="0"
-            src={`https://www.google.com/maps/embed/v1/place?q=+13.1383064,-14.1242743&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
+            src={`https://www.google.com/maps/embed/v1/place?q=+13.1383064,-14.1242743&zoom=11&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
             allowFullScreen
           ></iframe>
         </div>
@@ -507,7 +507,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
             border: 0,
           }}
           frameBorder="0"
-          src={`https://www.google.com/maps/embed/v1/place?q=${data.gps.split(',')[0]},${data.gps.split(',')[1]}&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
+          src={`https://www.google.com/maps/embed/v1/place?q=${data.gps.split(',')[0]},${data.gps.split(',')[1]}&zoom=11&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
           allowFullScreen
         ></iframe>
       </div>

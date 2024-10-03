@@ -334,8 +334,8 @@ export default function FarmerProfilePage() {
        
        {/**here 2 */}
          <Grid container spacing={2} sx={{ padding: '10px'}}>
-         <Grid item xs={12} sx={{mb: 0,mt:0}}>
-       <p style={{fontSize:"24px",fontWeight:"300",position:"relative",top:"-2.2rem",left:"2rem"}}>Farm Produce and Deposits</p>
+         <Grid item xs={12} sx={{mb: 0,mt:0,padding:"1rem"}}>
+       <p style={{fontSize: '19.23px',fontWeight:"300",position:"relative",top:"-1.7rem",left:"2rem"}}>Farm Produce and Deposits</p>
         </Grid>
 
 
@@ -347,7 +347,7 @@ export default function FarmerProfilePage() {
           onClick={() => handleToggle(true)}
           sx={{
             padding: '10px 20px',
-            fontSize: '1.2rem',
+            fontSize: '19.23px',
             cursor: 'pointer',
             position:"relative",
             left:"2rem",
@@ -362,7 +362,7 @@ export default function FarmerProfilePage() {
           onClick={() => handleToggle(false)}
           sx={{
             padding: '10px 20px',
-            fontSize: '1.2rem',
+            fontSize: '19.23px',
             cursor: 'pointer',
             position:"relative",
             left:"2rem",
