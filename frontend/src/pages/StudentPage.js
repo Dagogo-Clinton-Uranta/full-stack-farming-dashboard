@@ -48,6 +48,9 @@ import Paginate from 'src/components/buttons/Paginate';
 import AgentStatsLong from 'src/components/home/agent-stats-long';
 import PaginateAgents from 'src/components/buttons/PaginateAgents';
 import SmallCustomSearchBar from 'src/components/global/SmalllCustomSearchBar';
+import { CiFilter } from 'react-icons/ci';
+import { FaPlus } from "react-icons/fa";
+
 
 
 export default function StudentPage() {
@@ -188,55 +191,143 @@ export default function StudentPage() {
 </center>
 :
 
-      <Container style={{scale:"0.9",position:"relative",top:"-4rem",left:"-4rem"}} maxWidth="xl" >
+      <Container style={{scale:"0.9",position:"relative",top:"-5rem",left:"-2rem"}} maxWidth="xl" >
         
           {/* <CustomToggleSwitch activeButton={activeButton} setActiveButton={setActiveButton} handleViewStudentsClick={handleViewStudentsClick} handleAddStudentsClick={handleAddStudentsClick}/>*/}
 
           <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{marginTop:"0.3rem",paddingRight:"0rem"}}> 
      {/*<CustomToggleSwitch activeButton={activeButton} setActiveButton={setActiveButton} handleViewStudentsClick={handleViewStudentsClick} handleAddStudentsClick={handleAddStudentsClick}/>*/}
+  
+     <Grid container spacing={2} alignItems="center" justifyContent="flex-start" style={{display:"flex",alignItems:"flex-start",justifyContent:"flex-start",marginTop:"0.3rem",paddingRight:"0rem"}}> 
+       
+       <Grid item xs={12} style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
 
+         <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
+       
+         <h1 style={{fontWeight:"500",marginBottom:"0rem"}}>Agents</h1>
+         <div>View and manage all agents</div>
+         
+         </div>
+
+
+            <Button
+            onClick={()=>{navigate('/dashboard/add-agent')}}
+                  variant={'contained'}
+                  style={{
+                    minHeight: '50px',
+                    maxWidth: '150px',
+                    backgroundColor: '#0A6054',
+                    // backgroundColor: '#FFFFFF',
+
+                    color: 'white',
+                    border: '1px solid black',
+                    fontWeight:"400",
+                    fontSize:"1.2rem",
+                    borderRadius: '5px',
+                    marginRight: '12px',
+                  }}
+                  
+                >
+                 <FaPlus   style={{marginRight:"0.3rem"}}/>
+                 New Agent
+                </Button>
+  
+       </Grid>
+
+
+     
+         </Grid>
+        
+         
+
+         <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{display:"flex",alignItems:"flex-end",justifyContent:"flex-end",paddingRight:"0rem"}}> 
+         
+         <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",borderRadius:"2rem",padding:"0.5rem" }}>
+        
+             <Box sx={{ width: '100%', marginTop: '0%'}}>
+               <SmallCustomSearchBar   title={"Search Agents"} />
+             </Box>
+          </Grid>
+
+         
+            <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
+            
+
+              <Box sx={{ width: '100%'}}>
+           
+                <Button
+                  variant={'contained'}
+                  style={{
+                    minHeight: '50px',
+                    minWidth: '140px',
+                   // backgroundColor: '#21712E',
+                     backgroundColor: '#FFFFFF',
+
+                    color: 'black',
+                    border: '1px solid black',
+                    fontWeight:"400",
+                    fontSize:"1.3rem",
+                    borderRadius: '5px',
+                    marginRight: '4px',
+                  }}
+                  
+                >
+                 <CiFilter  style={{marginRight:"0.5rem"}}/>
+                 Filters
+                </Button>
+  
+              </Box>
+  
+           
+            </Grid>
+
+
+
+         </Grid>
+         <br/>
     
 
-      <Grid item /*xs={6}*/ style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
-            <Box sx={{ width: '100%' /*,position:"relative",top:"-1rem",left:"-1rem"*/}}>
-   
-              <Button
-              onClick={()=>{navigate('/dashboard/add-agent')}}
-                variant={'contained'}
-                style={{
-                  minHeight: '50px',
-                  minWidth: '180px',
-                  backgroundColor: '#2DA840',
-                  color: '#fff',
-                  border: 'none',
-                  borderRadius: '20px',
-                  marginRight: '4px',
-                }}
-                // onClick={handleOne}
-              >
-               Add Agent
-              </Button>
+      <Grid item /*xs={6}*/ style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "0rem", marginBottom: "0rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
+         {/*   <Box sx={{ width: '100%'}}>
+       
+         //     <Button
+         //     onClick={()=>{navigate('/dashboard/add-agent')}}
+         //       variant={'contained'}
+         //       style={{
+         //         minHeight: '50px',
+         //         minWidth: '180px',
+         //         backgroundColor: '#2DA840',
+         //         color: '#fff',
+         //         border: 'none',
+         //         borderRadius: '20px',
+         //         marginRight: '4px',
+         //       }}
+         //       onClick={handleOne}
+         //     >
+         //      Add Agent
+         //     </Button>
 
 
-              <Button
-                variant={'contained'}
-                style={{
-                  minHeight: '50px',
-                  minWidth: '180px',
-                  backgroundColor: '#21712E',
-                  color: '#fff',
-                  border: 'none',
-                  borderRadius: '20px',
-                  marginRight: '4px',
-                }}
-                // onClick={handleOne}
-              >
-               Filter
-              </Button>
+         //     <Button
+         //       variant={'contained'}
+         //       style={{
+         //         minHeight: '50px',
+         //         minWidth: '180px',
+         //         backgroundColor: '#21712E',
+         //         color: '#fff',
+         //         border: 'none',
+         //         borderRadius: '20px',
+         //         marginRight: '4px',
+         //       }}
+         //       // onClick={handleOne}
+         //     >
+         //      Filter
+         //     </Button>
 
 
 
-            </Box>
+            </Box> 
+                */}
 
          
           </Grid>
@@ -244,23 +335,20 @@ export default function StudentPage() {
 
           </Grid>
 
-         
-          <br/>
-
-
+   
 
           <Grid item xs={12} md={12} lg={12} >
-           <div style={{background: 'white',  padding: '10px',marginTop:"-2.5rem"}}> 
+           <div style={{background: 'white', padding: '0px',marginTop:"-2.5rem",width:"100%"}}> 
 
             
                 {/**here 2 */}
-                <Grid container spacing={2} sx={{ padding: '10px'}}>
+                <Grid container spacing={2} sx={{ padding: '10px',width:"100%"}}>
                   {/*<Grid item xs={3} sx={{mb: 0}}>
                 <p style={{fontSize:"24px",fontWeight:"600",position:"relative",top:"-1.2rem",left:"2rem"}}>Farmers</p>
                  </Grid>*/}
 
 
-                 <Grid xs={2} item sx={{mb: 0}}>
+               {/*  <Grid xs={2} item sx={{mb: 0}}>
              <FormControl sx={{ minWidth: 140, background: 'white'}}>
                   <Select
                     value={selectedLocation}
@@ -286,12 +374,12 @@ export default function StudentPage() {
                    
                   </Select>
                 </FormControl>
-              </Grid>
+                  </Grid> */}
                
                
                
                 <Grid xs={2} item sx={{mb: 0}}>
-             <FormControl sx={{ minWidth: 140, background: 'white',opacity:"0"  }}>
+             <FormControl sx={{ minWidth: 140, background: 'white',opacity:"0" ,display:"none" }}>
                   <Select
                   disabled={"true"}
                     value={selectedClass}
@@ -317,7 +405,7 @@ export default function StudentPage() {
               </Grid>
            
              <Grid xs={2} item sx={{mb: 0}}>
-             <FormControl sx={{ minWidth: 140, background: 'white',opacity:"0" }}>
+             <FormControl sx={{ minWidth: 140, background: 'white',opacity:"0",display:"none" }}>
                   <Select
                   disabled={true}
                     value={selectedSection}
@@ -342,9 +430,11 @@ export default function StudentPage() {
               </Grid>
               &nbsp; &nbsp;
          
+          {/*
               <Box sx={{ width: '20%', marginTop: '1.2%',}}>
                 <SmallCustomSearchBar   title={"Search Crop"} />
               </Box>
+            
               
               <Box sx={{ flexGrow: 1}}>
                 <Button
@@ -354,7 +444,9 @@ export default function StudentPage() {
                   <SearchIcon />
                 </Button>
               </Box>
-         
+           */}
+
+          {/*
               <Grid item sx={{mb: 0}}>
              <FormControl sx={{ minWidth: 140, background: 'white' }}>
                   <Select
@@ -378,6 +470,7 @@ export default function StudentPage() {
                   </Select>
                 </FormControl>
               </Grid>
+            */}
             </Grid>
             {/*here */}
         { agentsFromDB && agentsFromDB.length ?

@@ -55,6 +55,7 @@ import noimage from 'src/assets/images/no-image.jpg';
 import FarmerStatsLong from 'src/components/home/farmer-stats-long';
 import SmallCustomSearchBar from 'src/components/global/SmalllCustomSearchBar';
 import FarmerStatsGpsLong from 'src/components/home/farmer-stats-gps-long';
+import { FaPlus } from 'react-icons/fa6';
 
 
 export default function PitchesPage() {
@@ -211,14 +212,39 @@ useEffect(()=>{
    
      <Grid container spacing={2} alignItems="center" justifyContent="flex-start" style={{display:"flex",alignItems:"flex-start",justifyContent:"flex-start",marginTop:"0.3rem",paddingRight:"0rem"}}> 
        
-        <Grid item xs={6}>
-          <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
-        
-          <h1 style={{fontWeight:"500",marginBottom:"0rem"}}>Farmers</h1>
-          <div>View and manage all farmers</div>
-          
-          </div>
-        </Grid>
+     <Grid item xs={12} style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+
+<div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
+
+<h1 style={{fontWeight:"500",marginBottom:"0rem"}}>Farmers</h1>
+<div>View and manage all farmers</div>
+
+</div>
+
+
+   <Button
+   onClick={()=>{navigate('/dashboard/add-farmer')}}
+         variant={'contained'}
+         style={{
+           minHeight: '50px',
+           maxWidth: '150px',
+           backgroundColor: '#0A6054',
+           // backgroundColor: '#FFFFFF',
+
+           color: 'white',
+           border: '1px solid black',
+           fontWeight:"400",
+           fontSize:"1.1rem",
+           borderRadius: '5px',
+           marginRight: '12px',
+         }}
+         
+       >
+        <FaPlus   style={{marginRight:"0.1rem"}}/>
+        New Farmer
+       </Button>
+
+</Grid>
 
 
        {/*
@@ -269,7 +295,7 @@ useEffect(()=>{
      
       */}
           </Grid>
-          <br/>
+        
           
 
           <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{display:"flex",alignItems:"flex-end",justifyContent:"flex-end",paddingRight:"0rem"}}> 

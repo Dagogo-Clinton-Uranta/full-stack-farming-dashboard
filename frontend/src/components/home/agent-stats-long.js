@@ -87,7 +87,7 @@ export default function AgentStatsLong({ farmers }) {
 
 
   return (
-    <div style={{ height: 750, width: '100%' }}>
+    <div style={{ height: 930, width: '100%' }}>
       { !classes.row?
        <CircularProgress/>
      :
@@ -95,17 +95,38 @@ export default function AgentStatsLong({ farmers }) {
       sx={{
         '& .MuiDataGrid-row': {
          
-          backgroundColor: '#F9F9F9',
-          marginTop:"3px",
-          marginBottom:"3px",
-          paddingTop:"2px",
-          paddingBottom:"2px",
-          color:"black"
+         // marginTop:"3px",
+         // marginBottom:"3px",
+         
+         
+          color:"black",
+          borderColor:"transparent"
+         
+        },
+
+        '& .MuiDataGrid-row:nth-child(even)': {
+          backgroundColor: '#ffffff', // White background for even rows
+        },
+
+        '& .MuiDataGrid-row:nth-child(odd)': {
+          backgroundColor: '#f4f4f4', // Light background for odd rows
+        },
+
+
+        '& .MuiDataGrid-virtualScroller': {
+          overflowY: 'hidden', 
+        },
+        '& .MuiDataGrid-root': {
+          scrollbarWidth: 'none',
+        },
+        '& .MuiDataGrid-root::-webkit-scrollbar': {
+          display: 'none', 
         },
       }}
       //getRowClassName={(params) => (classes.row)}
         onCellClick={handleCellClick}
         rows={farmers}
+        rowHeight={80}
         columns={columns.map((col,index) => {
           if (col.field === 'actions') {
             return {
@@ -148,7 +169,7 @@ export default function AgentStatsLong({ farmers }) {
                  }
                 }
                   
-                  style={{cursor:"pointer",color:"green",textDecoration:"underline"}}>
+                  style={{cursor:"pointer",color:"#90C434",textDecoration:"underline"}}>
                     View
                     </span>
                 

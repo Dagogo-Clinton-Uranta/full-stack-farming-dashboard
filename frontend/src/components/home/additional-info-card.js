@@ -410,7 +410,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
            </div>
 
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"30%",textAlign:"left"}}>Pre Retailer </div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.pre_retailer &&  data.pre_retailer?data.pre_retailer:'Fertilizer salesmenr'} </div> 
+            <div  style={{width:"30%",textAlign:"left"}}>Pre Retailer </div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.pre_retailer &&  data.pre_retailer?data.pre_retailer:'Fertilizer Seller'} </div> 
            </div>
 
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 

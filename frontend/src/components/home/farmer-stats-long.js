@@ -126,7 +126,7 @@ export default function FarmerStatsLong({ farmers }) {
 
 
   return (
-    <div style={{ height: 750, width: '100%' }}>
+    <div style={{ height: 930, width: '100%' }}>
       { !classes.row?
        <CircularProgress/>
      :
@@ -149,6 +149,17 @@ export default function FarmerStatsLong({ farmers }) {
 
         '& .MuiDataGrid-row:nth-child(odd)': {
           backgroundColor: '#f4f4f4', // Light background for odd rows
+        },
+
+
+        '& .MuiDataGrid-virtualScroller': {
+          overflow: 'hidden', // Hides both scrollbars
+        },
+        '& .MuiDataGrid-root': {
+          scrollbarWidth: 'none', // For Firefox
+        },
+        '& .MuiDataGrid-root::-webkit-scrollbar': {
+          display: 'none', // For Chrome, Safari, and Edge
         },
       }}
       //getRowClassName={(params) => (classes.row)}
