@@ -348,7 +348,7 @@ export default function StudentPage() {
                  </Grid>*/}
 
 
-               {/*  <Grid xs={2} item sx={{mb: 0}}>
+                 <Grid xs={2} item sx={{mb: 0}}>
              <FormControl sx={{ minWidth: 140, background: 'white'}}>
                   <Select
                     value={selectedLocation}
@@ -374,12 +374,12 @@ export default function StudentPage() {
                    
                   </Select>
                 </FormControl>
-                  </Grid> */}
+                  </Grid> 
                
                
                
                 <Grid xs={2} item sx={{mb: 0}}>
-             <FormControl sx={{ minWidth: 140, background: 'white',opacity:"0" ,display:"none" }}>
+             <FormControl sx={{ minWidth: 140, background: 'white',opacity:"0" }}>
                   <Select
                   disabled={"true"}
                     value={selectedClass}
@@ -430,7 +430,7 @@ export default function StudentPage() {
               </Grid>
               &nbsp; &nbsp;
          
-          {/*
+          {/*<div style={{opacity:"0"}}>
               <Box sx={{ width: '20%', marginTop: '1.2%',}}>
                 <SmallCustomSearchBar   title={"Search Crop"} />
               </Box>
@@ -444,9 +444,11 @@ export default function StudentPage() {
                   <SearchIcon />
                 </Button>
               </Box>
+              </div>
            */}
 
-          {/*
+          
+             {/*
               <Grid item sx={{mb: 0}}>
              <FormControl sx={{ minWidth: 140, background: 'white' }}>
                   <Select
@@ -454,7 +456,7 @@ export default function StudentPage() {
                     onChange={(e) => setSelectedFilter(e.target.value)}
                     displayEmpty
                     disabled={true}
-                    label=""
+                    label=""s
                     sx={{
                       height: 45,
                       minWidth: 120,
@@ -470,7 +472,7 @@ export default function StudentPage() {
                   </Select>
                 </FormControl>
               </Grid>
-            */}
+               */}
             </Grid>
             {/*here */}
         { agentsFromDB && agentsFromDB.length ?

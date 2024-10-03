@@ -360,14 +360,16 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
 
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>ID Type </div>   <div  style={{width:"50%",textAlign:"left"}}>-</div> 
+            <div  style={{width:"30%",textAlign:"left"}}>Pre. Retailer </div>   <div  style={{width:"50%",textAlign:"left"}}>{data.pre_retailer?data.pre_retailer:"Fertilizer Seller"}</div> 
            </div>
 
 
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"30%",textAlign:"left"}}>Pre. Production </div>   <div  style={{width:"50%",textAlign:"left"}}>{data.production_level?data.production_level:"2 Tons"}</div> 
+            <div  style={{width:"50%",textAlign:"left"}}>ID Type </div>   <div  style={{width:"50%",textAlign:"left"}}>-</div> 
            </div>
 
+
+         
 
         </div>
       
@@ -410,7 +412,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
            </div>
 
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"30%",textAlign:"left"}}>Pre Retailer </div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.pre_retailer &&  data.pre_retailer?data.pre_retailer:'Fertilizer Seller'} </div> 
+            <div  style={{width:"30%",textAlign:"left"}}>Pre Production </div>   <div  style={{width:"50%",textAlign:"left"}}>{data.production_level?data.production_level:data.productionSize?data.productionSize:"2 Tons"} </div> 
            </div>
 
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 

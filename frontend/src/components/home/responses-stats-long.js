@@ -51,7 +51,7 @@ const columns = [
   {
     field: 'formName', 
     headerName: '#Form Name',
-    width: 450,
+    width: 420,
     height:250,
     renderCell: (params) => {
       
@@ -131,15 +131,38 @@ export default function ResponsesStatsLong({ farmers }) {
       sx={{
         '& .MuiDataGrid-row': {
          
-          backgroundColor: '#F9F9F9',
-          marginTop:"3px",
-          marginBottom:"3px",
+         // marginTop:"3px",
+         // marginBottom:"3px",
          
+         
+          color:"black",
+          borderColor:"transparent"
+         
+        },
+
+        '& .MuiDataGrid-row:nth-child(even)': {
+          backgroundColor: '#ffffff', // White background for even rows
+        },
+
+        '& .MuiDataGrid-row:nth-child(odd)': {
+          backgroundColor: '#f4f4f4', // Light background for odd rows
+        },
+
+
+        '& .MuiDataGrid-virtualScroller': {
+          overflowY: 'hidden', 
+        },
+        '& .MuiDataGrid-root': {
+          scrollbarWidth: 'none',
+        },
+        '& .MuiDataGrid-root::-webkit-scrollbar': {
+          display: 'none', 
         },
       }}
       //getRowClassName={(params) =>(classes.row)}
       onCellClick={handleCellClick}
         rows={farmers}
+        rowHeight={80}
         columns={columns.map((col,index) => {
           if (col.field === 'actions') {
             return {
@@ -218,7 +241,7 @@ export default function ResponsesStatsLong({ farmers }) {
                       }
                   
                   
-                  style={{cursor:"pointer",color:"green",textDecoration:"underline"}}>
+                  style={{cursor:"pointer",color:"#90C434",textDecoration:"underline"}}>
                     View
   
                    </span>
