@@ -207,7 +207,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
            </div>
 
            <div style={{display:"flex",justifyContent:"center",alignItems:"center",width:"100%",flexDirection:"column"}}> 
-            <div  style={{width:"50%",textAlign:"center"}}>Crops/Livestock </div>   <div  style={{width:"50%",textAlign:"center",fontSize:"1.6rem",fontWeight:"1rem",color:"#000000"}}> 1 </div> 
+            <div  style={{width:"30%",textAlign:"center"}}>Crops/Livestock </div>   <div  style={{width:"50%",textAlign:"center",fontSize:"1.6rem",fontWeight:"1rem",color:"#000000"}}> 1 </div> 
            </div>
 
 
@@ -285,7 +285,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
       <Grid container  sx={{display:"flex",alignItems:"flex-start",justifyContent:"flex-start",flexDirection:{sm:"row",xs:"column"}}}>
         
-        <Grid  item xs={12} sm={6.5} sx={{ textAlign: 'center',height:"32rem",display:"flex",justifyContent:"center",alignItems:"center",gap:"1.5rem",width:"100%",fontSize:"1rem" ,paddingLeft:"1rem"}}>
+        <Grid  item xs={12} sm={6.5} sx={{ textAlign: 'center',height:"36rem",display:"flex",justifyContent:"center",alignItems:"center",gap:"1.5rem",width:"100%",fontSize:"1rem" ,paddingLeft:"1rem"}}>
          
           
             <div style={{display:"flex",width:"47%",flexDirection:"column",alignItems:"center",justifyContent:"flex-start",gap:"1.5rem"}}>
@@ -364,6 +364,11 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
            </div>
 
 
+           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <div  style={{width:"30%",textAlign:"left"}}>Pre. Production </div>   <div  style={{width:"50%",textAlign:"left"}}>{data.production_level?data.production_level:"2 Tons"}</div> 
+           </div>
+
+
         </div>
       
          {/*THIS IS THE DIVIDER LINE, DONT DELETE */}
@@ -392,7 +397,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
           
 
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Crops/Livestock </div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.produce? data.produce:data && data.crop_types? data.crop_types:data && data.what_crop_are_you_farming? data.what_crop_are_you_farming:''  } </div> 
+            <div  style={{width:"35%",textAlign:"left"}}><span>Crops {'/'}Livestock</span> </div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.produce? data.produce:data && data.crop_types? data.crop_types:data && data.what_crop_are_you_farming? data.what_crop_are_you_farming:''  } </div> 
            </div>
 
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
@@ -405,12 +410,16 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
            </div>
 
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Fertilizer Type </div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.chemicals && data.chemicals !== 'yes' && data.chemicals !== 'no'? data.chemicals:'NPX-15-15-15'} </div> 
+            <div  style={{width:"30%",textAlign:"left"}}>Pre Retailer </div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.pre_retailer &&  data.pre_retailer?data.pre_retailer:'Fertilizer salesmenr'} </div> 
+           </div>
+
+           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <div  style={{width:"50%",textAlign:"left"}}>Prev. Chemicals Used</div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.chemicals && data.chemicals !== 'yes' && data.chemicals !== 'no'? data.chemicals:'NPX-15-15-15'} </div> 
            </div>
 
 
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Costs </div>   <div  style={{width:"50%",textAlign:"left"}}>{data.cost?data.cost.toLocaleString():"450,000"} </div> 
+            <div  style={{width:"50%",textAlign:"left"}}>Prev. Costs </div>   <div  style={{width:"50%",textAlign:"left"}}>{data.cost?data.cost.toLocaleString():"450,000"} </div> 
            </div>
 
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 

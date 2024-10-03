@@ -14,7 +14,7 @@ const useStyles = makeStyles((theme) => ({
     border: '1px solid #00000026',
     padding: '10px',
     borderRadius: '8px',
-    height:"45px",
+    height:"51px",
     // marginRight: theme.spacing(2),
     width: '100%',
     minWidth: '100%',

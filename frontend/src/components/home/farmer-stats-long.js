@@ -50,10 +50,14 @@ const columns = [
   },*/
   {
     field: 'farmerName', 
-    headerName: '#Farmer Name',
+    headerName: 'Farmer',
     width: 450,
     height:250,
     renderCell: (params) => {
+
+      var returnStyle = (params)=>{
+       return params.row.index
+      }
       
       //const fullName = `${params.row.fName} ${params.row.lName}`;
       return <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"2.5rem",width:250}}>
@@ -130,19 +134,27 @@ export default function FarmerStatsLong({ farmers }) {
       sx={{
         '& .MuiDataGrid-row': {
          
-          backgroundColor: '#F9F9F9',
-          marginTop:"3px",
-          marginBottom:"3px",
-          paddingTop:"2px",
-          paddingBottom:"2px",
-          color:"black"
+         // marginTop:"3px",
+         // marginBottom:"3px",
          
+         
+          color:"black",
+          borderColor:"transparent"
+         
+        },
+
+        '& .MuiDataGrid-row:nth-child(even)': {
+          backgroundColor: '#ffffff', // White background for even rows
+        },
+
+        '& .MuiDataGrid-row:nth-child(odd)': {
+          backgroundColor: '#f4f4f4', // Light background for odd rows
         },
       }}
       //getRowClassName={(params) => (classes.row)}
       onCellClick={handleCellClick}
         rows={farmers}
-        
+        rowHeight={80}
         columns={columns.map((col,index) => {
           if (col.field === 'actions') {
             return {
@@ -204,7 +216,7 @@ export default function FarmerStatsLong({ farmers }) {
                    }
                   
                   
-                  style={{cursor:"pointer",color:"green",textDecoration:"underline"}}>
+                  style={{cursor:"pointer",color:"#90C434",textDecoration:"#90C434"}}>
                     View
                     </span>
 

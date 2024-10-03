@@ -8,6 +8,8 @@ import { fetchMyGroups,fetchFarmersFromPage, filterFarmersByCrop, filterFarmersB
 import { fetchUserData } from 'src/redux/actions/auth.action';
 import { saveCurrentFarmersToDisplay,saveFilteredFarmers,saveCurrentLocationFilter,saveCurrentCropTypeFilter,saveCurrentCropFilter,saveTotalPagesFarmers } from 'src/redux/reducers/group.slice';
 
+import { FaFilter } from "react-icons/fa";
+import { CiFilter } from "react-icons/ci";
 
 import merge from 'lodash/merge';
 // @mui
@@ -124,6 +126,7 @@ export default function PitchesPage() {
   
     forcedId.push({
       ...item,
+      index:index,
       id:item.id ? item.id: item._id ? item._id: item.OriginalResponseId ? item.OriginalResponseId:item.name ? item.name: Math.random()
     })
       
@@ -206,8 +209,19 @@ useEffect(()=>{
       <Container maxWidth="xl" style={{scale:"1",position:"relative",top:"-1rem",left:"0rem"}} >
       
    
-     <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{display:"flex",alignItems:"center",justifyContent:"flex-end",marginTop:"0.3rem",paddingRight:"0rem"}}> 
-    
+     <Grid container spacing={2} alignItems="center" justifyContent="flex-start" style={{display:"flex",alignItems:"flex-start",justifyContent:"flex-start",marginTop:"0.3rem",paddingRight:"0rem"}}> 
+       
+        <Grid item xs={6}>
+          <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
+        
+          <h1 style={{fontWeight:"500",marginBottom:"0rem"}}>Farmers</h1>
+          <div>View and manage all farmers</div>
+          
+          </div>
+        </Grid>
+
+
+       {/*
           <Button
               onClick={()=>{navigate('/dashboard/add-farmer')}}
                 variant={'contained'}
@@ -253,12 +267,57 @@ useEffect(()=>{
          
           </Grid>
      
+      */}
+          </Grid>
+          <br/>
+          
+
+          <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{display:"flex",alignItems:"flex-end",justifyContent:"flex-end",paddingRight:"0rem"}}> 
+          
+          <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",borderRadius:"2rem",padding:"0.5rem" }}>
+         
+              <Box sx={{ width: '100%', marginTop: '0%'}}>
+                <SmallCustomSearchBar   title={"Search Farmers"} />
+              </Box>
+           </Grid>
+
+          
+             <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
+             
+
+               <Box sx={{ width: '100%'}}>
+            
+                 <Button
+                   variant={'contained'}
+                   style={{
+                     minHeight: '50px',
+                     minWidth: '140px',
+                    // backgroundColor: '#21712E',
+                      backgroundColor: '#FFFFFF',
+
+                     color: 'black',
+                     border: '1px solid black',
+                     fontWeight:"400",
+                     fontSize:"1.3rem",
+                     borderRadius: '5px',
+                     marginRight: '4px',
+                   }}
+                   
+                 >
+                  <CiFilter  style={{marginRight:"0.5rem"}}/>
+                  Filters
+                 </Button>
+   
+               </Box>
+   
+            
+             </Grid>
+
+
 
           </Grid>
           <br/>
           
-              
-
 
 
           <Grid item xs={12} md={12} lg={12} >
@@ -272,150 +331,159 @@ useEffect(()=>{
                 <p style={{fontSize:"24px",fontWeight:"600",position:"relative",top:"-1.2rem",left:"2rem"}}>Farmers</p>
                  </Grid>*/}
 
+               {
+            //   
+            //     <Grid xs={2} item sx={{mb: 0}}>
+            // <FormControl sx={{ minWidth: 140, background: 'white' }}>
+            //      <Select
+            //        value={selectedLocation}
+            //        onChange={(e) => {setSelectedLocation(e.target.value); dispatch(filterFarmersByLocation(e.target.value,allFarmers,filteredFarmers,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter ))  }}
+            //        displayEmpty
+            //        label=""
+            //        sx={{
+            //          height: 45,
+            //          minWidth: 140,
+            //          p: 1,
+            //        }}
+            //      >
+            //        <MenuItem value="">
+            //          Select Location
+            //        </MenuItem>
+            //
+            //        <MenuItem value={"Sengal"}>Sengal</MenuItem>
+            //        <MenuItem value={"Nigeria"}>Nigeria</MenuItem>
+            //        <MenuItem value={"Cameroon"}>Cameroon</MenuItem>
+            //        <MenuItem value={/.*/ }>Clear Filter</MenuItem>
+            //       
+            //      </Select>
+            //    </FormControl>
+            //  </Grid>
+                }
+               
 
-                 <Grid xs={2} item sx={{mb: 0}}>
-             <FormControl sx={{ minWidth: 140, background: 'white' }}>
-                  <Select
-                    value={selectedLocation}
-                    onChange={(e) => {setSelectedLocation(e.target.value); dispatch(filterFarmersByLocation(e.target.value,allFarmers,filteredFarmers,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter ))  }}
-                    displayEmpty
-                    label=""
-                    sx={{
-                      height: 45,
-                      minWidth: 140,
-                      p: 1,
-                    }}
-                  >
-                    <MenuItem value="">
-                      Select Location
-                    </MenuItem>
-
-                    <MenuItem value={"Sengal"}>Sengal</MenuItem>
-                    <MenuItem value={"Nigeria"}>Nigeria</MenuItem>
-                    <MenuItem value={"Cameroon"}>Cameroon</MenuItem>
-                    <MenuItem value={/.*/ }>Clear Filter</MenuItem>
-                   
-                  </Select>
-                </FormControl>
-              </Grid>
-               
-               
-               
-                <Grid xs={2} item sx={{mb: 0}}>
-             <FormControl sx={{ minWidth: 140, background: 'white' }}>
-                  <Select
-                    value={selectedClass}
-                    onChange={(e) => {setSelectedClass(e.target.value);dispatch(filterFarmersByCropType(e.target.value,allFarmers,filteredFarmers,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter)) }  }
-                    displayEmpty
-                    label=""
-                    sx={{
-                      height: 45,
-                      minWidth: 140,
-                      p: 1,
-                    }}
-                  >
-                    <MenuItem value="">
-                      Select Crop Type
-                    </MenuItem>
-                <MenuItem value={'Cash Crops'}>Cash Crops</MenuItem>
-                <MenuItem value={'Forage Crops'}>Forage Crops</MenuItem>
-                <MenuItem value={'Fibre Crops'}>Fibre Crops</MenuItem>
-                <MenuItem value={'Oil Crops'}>Oil Crops</MenuItem>
-                <MenuItem value={/.*/ }>
-                      Clear Filter
-                    </MenuItem>
-               
-                  </Select>
-                </FormControl>
-              </Grid>
+      {  
+       //         <Grid xs={2} item sx={{mb: 0}}>
+       //      <FormControl sx={{ minWidth: 140, background: 'white' }}>
+       //           <Select
+       //             value={selectedClass}
+       //             onChange={(e) => {setSelectedClass(e.target.value);dispatch(filterFarmersByCropType(e.target.value,allFarmers,filteredFarmers,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter)) }  }
+       //             displayEmpty
+       //             label=""
+       //             sx={{
+       //               height: 45,
+       //               minWidth: 140,
+       //               p: 1,
+       //             }}
+       //           >
+       //             <MenuItem value="">
+       //               Select Crop Type
+       //             </MenuItem>
+       //         <MenuItem value={'Cash Crops'}>Cash Crops</MenuItem>
+       //         <MenuItem value={'Forage Crops'}>Forage Crops</MenuItem>
+       //         <MenuItem value={'Fibre Crops'}>Fibre Crops</MenuItem>
+       //         <MenuItem value={'Oil Crops'}>Oil Crops</MenuItem>
+       //         <MenuItem value={/.*/ }>
+       //               Clear Filter
+       //             </MenuItem>
+       //        
+       //           </Select>
+       //         </FormControl>
+       //       </Grid>
+             } 
            
-             <Grid xs={2} item sx={{mb: 0}}>
-             <FormControl sx={{ minWidth: 140, background: 'white' }}>
-                  <Select
-                    value={selectedSection}
-                    onChange={(e) => {setSelectedSection(e.target.value) ; dispatch(filterFarmersByCrop(e.target.value,allFarmers,filteredFarmers,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter))  } }
-                    displayEmpty
-                    label=""
-                    sx={{
-                      height: 45,
-                      minWidth: 140,
-                      p: 1,
-                    }}
-                  >
-                    <MenuItem value="" disabled={true}>
-                      Select Crop
-                    </MenuItem>
-                    <MenuItem value={/.*/ }>
-                      Clear Filter
-                    </MenuItem>
-                    <MenuItem value={"Mai"}>Maize</MenuItem>
-                    <MenuItem value={"Tomat"}>Tomato</MenuItem>
-                    <MenuItem value={"Potato"}>Potato</MenuItem>
-                    <MenuItem value={"Onion"}>Onions</MenuItem>
-                    <MenuItem value={"mouton"}>Sheep</MenuItem>
-                    <MenuItem value={"Oignon"}>Onions(French)</MenuItem>
-                   
-                    <MenuItem value={"gumbo"}>Gumbo</MenuItem>
-                    <MenuItem value={"Millet"}>Millet</MenuItem>
-                    <MenuItem value={"Okra"}>Okra</MenuItem>
-                    <MenuItem value={"Cocoyam"}>Cocoyam</MenuItem>
-                    <MenuItem value={"Pepper"}>Pepper</MenuItem>
-                    <MenuItem value={"bergine"}>Aubergine</MenuItem>
-                    
-                    <MenuItem value={"ulet"}>Chicken</MenuItem>
-                    <MenuItem value={"Cabbage"}>Cabbage</MenuItem>
-                    <MenuItem value={"vache"}>Cow</MenuItem>
-                   
-                    <MenuItem value={"âne"}>Donkey </MenuItem>
-                    <MenuItem value={"chiévres"}>Goat</MenuItem>
-                    <MenuItem value={"cheavel"}>Horse</MenuItem>
 
-
-
-                
-                   
-                  </Select>
-                </FormControl>
-              </Grid>
-              &nbsp; &nbsp;
-         
-              <Box sx={{ width: '20%', marginTop: '1.2%',}}>
-                <SmallCustomSearchBar   title={"Search Crop"} />
-              </Box>
-              
-              <Box sx={{ flexGrow: 1}}>
-                <Button
-                  variant="contained"
-                  style={{ height: '45px', minWidth: '45px', backgroundColor: '#000000',  marginTop: '6.5%' }}
-                >
-                  <SearchIcon />
-                </Button>
-              </Box>
-         
-              <Grid item sx={{mb: 0}}>
-             <FormControl sx={{ minWidth: 140, background: 'white' }}>
-                  <Select
-                    value={selectedFilter}
-                    onChange={(e) => setSelectedFilter(e.target.value)}
-                    displayEmpty
-                    disabled={true}
-                    label=""
-                    sx={{
-                      height: 45,
-                      minWidth: 120,
-                      p: 1,
-                    }}
-                  >
-                    <MenuItem value="">
-                      Filter By
-                    </MenuItem>
-                    <MenuItem value={1}>Option 1</MenuItem>
-                    <MenuItem value={2}>Option 2</MenuItem>
-                    <MenuItem value={3}>Option 3</MenuItem>
-                  </Select>
-                </FormControl>
-              </Grid>
+        {   
+         //    <Grid xs={2} item sx={{mb: 0}}>
+         //    <FormControl sx={{ minWidth: 140, background: 'white' }}>
+         //         <Select
+         //           value={selectedSection}
+         //           onChange={(e) => {setSelectedSection(e.target.value) ; dispatch(filterFarmersByCrop(e.target.value,allFarmers,filteredFarmers,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter))  } }
+         //           displayEmpty
+         //           label=""
+         //           sx={{
+         //             height: 45,
+         //             minWidth: 140,
+         //             p: 1,
+         //           }}
+         //         >
+         //           <MenuItem value="" disabled={true}>
+         //             Select Crop
+         //           </MenuItem>
+         //           <MenuItem value={/.*/ }>
+         //             Clear Filter
+         //           </MenuItem>
+         //           <MenuItem value={"Mai"}>Maize</MenuItem>
+         //           <MenuItem value={"Tomat"}>Tomato</MenuItem>
+         //           <MenuItem value={"Potato"}>Potato</MenuItem>
+         //           <MenuItem value={"Onion"}>Onions</MenuItem>
+         //           <MenuItem value={"mouton"}>Sheep</MenuItem>
+         //           <MenuItem value={"Oignon"}>Onions(French)</MenuItem>
+         //          
+         //           <MenuItem value={"gumbo"}>Gumbo</MenuItem>
+         //           <MenuItem value={"Millet"}>Millet</MenuItem>
+         //           <MenuItem value={"Okra"}>Okra</MenuItem>
+         //           <MenuItem value={"Cocoyam"}>Cocoyam</MenuItem>
+         //           <MenuItem value={"Pepper"}>Pepper</MenuItem>
+         //           <MenuItem value={"bergine"}>Aubergine</MenuItem>
+         //           
+         //           <MenuItem value={"ulet"}>Chicken</MenuItem>
+         //           <MenuItem value={"Cabbage"}>Cabbage</MenuItem>
+         //           <MenuItem value={"vache"}>Cow</MenuItem>
+         //          
+         //           <MenuItem value={"âne"}>Donkey </MenuItem>
+         //           <MenuItem value={"chiévres"}>Goat</MenuItem>
+         //           <MenuItem value={"cheavel"}>Horse</MenuItem>
+         //
+         //
+         //
+         //       
+         //          
+         //         </Select>
+         //       </FormControl>
+         //     </Grid>
+         //     &nbsp; &nbsp;
+         //
+         //     <Box sx={{ width: '20%', marginTop: '1.2%',}}>
+         //       <SmallCustomSearchBar   title={"Search Crop"} />
+         //     </Box>
+         //     
+         //     <Box sx={{ flexGrow: 1}}>
+         //       <Button
+         //         variant="contained"
+         //         style={{ height: '45px', minWidth: '45px', backgroundColor: '#000000',  marginTop: '6.5%' }}
+         //       >
+         //         <SearchIcon />
+         //       </Button>
+         //     </Box>
+         //
+         //     <Grid item sx={{mb: 0}}>
+         //    <FormControl sx={{ minWidth: 140, background: 'white' }}>
+         //         <Select
+         //           value={selectedFilter}
+         //           onChange={(e) => setSelectedFilter(e.target.value)}
+         //           displayEmpty
+         //           disabled={true}
+         //           label=""
+         //           sx={{
+         //             height: 45,
+         //             minWidth: 120,
+         //             p: 1,
+         //           }}
+         //         >
+         //           <MenuItem value="">
+         //             Filter By
+         //           </MenuItem>
+         //           <MenuItem value={1}>Option 1</MenuItem>
+         //           <MenuItem value={2}>Option 2</MenuItem>
+         //           <MenuItem value={3}>Option 3</MenuItem>
+         //         </Select>
+         //       </FormControl>
+         // 
+        // </Grid>
+        }
             </Grid>
+
+        
             {/*here */}
 
 
