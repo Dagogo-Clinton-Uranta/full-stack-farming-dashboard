@@ -43,7 +43,7 @@ const columns = [
       const fullName = `${params.row.fName} ${params.row.lName}`;
       return <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"2.5rem",width:400}}>
         
-        <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start"}}><div>{/*THE NUMBERS SHOULD GO HERE */}</div> <img src={params.row.image} style ={{height:"50px",width:"60px",borderRadius:"16px"}}/></div>
+        <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start"}}><div>{/*THE NUMBERS SHOULD GO HERE */}</div> <img src={params.row.image} style ={{height:"50px",width:"50px",borderRadius:"50%"}}/></div>
       
        <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",fontSize:"1rem"}}>{params.row.fullName}</span>
 
@@ -184,7 +184,7 @@ export default function AgentStatsLong({ farmers }) {
            
                 <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"2.5rem",width:400}}>
         
-                 <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start"}}><div>{/*THE NUMBERS SHOULD GO HERE */}</div> <img src={params.row.image} style ={{height:"50px",width:"60px",borderRadius:"16px"}}/></div>
+                 <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start"}}><div>{/*THE NUMBERS SHOULD GO HERE */}</div> <img src={params.row.image} style ={{height:"50px",width:"65px",borderRadius:"50%"}}/></div>
                
                 <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",width:"40px",fontSize:"1rem"}}>{params.row.fullName}</span>
          
