@@ -87,7 +87,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
              currentTarget.src=index === 0 ? farmer1 : index === 1 ? farmer2: index === 2 ? farmer3: index === 3 ?farmer4 : index === 4 ?farmer5 : index === 5 ?farmer6 : index === 6 ?farmer7 : index === 7 ? farmer8: index === 8 ? farmer9: index === 9 ?farmer10 :farmer10 ;
            }} 
           
-          style={{position:"relative",top:"1.3rem",marginLeft:"2rem",marginBottom:"1rem",height:"7rem",width:"9rem",borderRadius:"50%"}} alt="farmer image"/>
+          style={{position:"relative",top:"1.3rem",marginLeft:"2rem",marginBottom:"1rem",height:"8rem",width:"8rem",borderRadius:"50%"}} alt="farmer image"/>
        
          
          

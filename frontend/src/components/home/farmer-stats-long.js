@@ -260,7 +260,7 @@ export default function FarmerStatsLong({ farmers }) {
                        currentTarget.src=params.row.index === 0 ? farmer1 : params.row.index === 1 ? farmer2: params.row.index === 2 ? farmer3: params.row.index === 3 ?farmer4 : params.row.index === 4 ?farmer5 : params.row.index === 5 ?farmer6 : params.row.index === 6 ?farmer7 : params.row.index === 7 ? farmer8: params.row.index === 8 ? farmer9: params.row.index === 9 ?farmer10 :farmer10 ;
                     }} 
              
-                   style ={{height:"50px",width:"60px",borderRadius:"16px"}}
+                   style ={{height:"50px",width:"50px",borderRadius:"50%"}}
                    />
                   
                   </div>
