@@ -77,7 +77,7 @@ export default function AddResponseForm() {
   const [loading, setLoading] = useState(false);
 
   const {responseInFocus} =useSelector((state) => state.group);
-  console.log("RESPONSE IN FOCUS-->",responseInFocus)
+  console.log("RESPONSE IN FOCUS--->",responseInFocus)
 
   const [age, setAge] = useState('');
 

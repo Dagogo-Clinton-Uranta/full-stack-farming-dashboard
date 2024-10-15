@@ -26,6 +26,7 @@ import jeansfarmer from 'src/assets/images/jeansfarmer.jpeg'
 import blank from 'src/assets/images/rec.png'
 import noimage from 'src/assets/images/no-image.jpg'
 
+import FeesImg from 'src/assets/images/money_2.png';
 
 
 import farmer1 from 'src/assets/images/jeansfarmer.jpeg';
@@ -47,6 +48,10 @@ import ScrollingCampaignCard from 'src/components/home/scrolling-campaign-card';
 import FarmerStats from 'src/components/home/farmer-stats';
 import { fetchFarmersFromPage,fetchAgentsFromPage, sectionFarmersFromPage,fetchLastThreeDeposits } from 'src/redux/actions/group.action';
 import { saveCurrentFarmersToDisplay,saveFilteredFarmers,saveCurrentLocationFilter,saveCurrentCropTypeFilter,saveCurrentCropFilter,saveTotalPagesFarmers, saveTablesSet } from 'src/redux/reducers/group.slice';
+import ApexChart from 'src/components/home/splineChart';
+import ContainerCard from 'src/components/listcards/container-card-small';
+import cropcompany from 'src/assets/images/cropcompany.jpeg';
+import ContainerCardSmall from 'src/components/listcards/container-card-small';
 
 const CHART_HEIGHT = 392;
 const LEGEND_HEIGHT = 72;
@@ -64,7 +69,13 @@ export default function HomePage() {
   const[loading,setLoading] = useState([])
 
   const[updatedCropDeposits,setUpdatedCropDeposits] = useState([])
+  
+  const[farmersAddedPerMonth,setFarmersAddedPerMonth] = useState([])
+  const[allLandSize,setAllLandSize] = useState(0)
+  const[totalLandForCurrentMonth,setTotalLandForCurrentMonth] = useState([])
+  const[ loadedFarmersPerMonth,setLoadedFarmersPerMonth]= useState(false)
 
+  const[agentsAddedPerMonth,setAgentsAddedPerMonth] = useState([])
 
   const { myGroups, isLoading,
     currentFarmersToDisplay,currentAgentsToDisplay,
@@ -89,6 +100,146 @@ export default function HomePage() {
     dispatch(saveTablesSet(true))
   }, [])
 
+
+  useEffect(()=>{
+
+
+    const data = allFarmers && allFarmers
+    
+    // Function to count createdAt dates per month
+    function countObjectsByMonth(data) {
+      const currentDate = new Date();
+      const results = new Array(8).fill(0); // Initialize an array with 8 zeros for 8 months
+    
+      data.forEach((item) => {
+        const createdAtDate = new Date(item.createdAt);
+        
+        // Loop over the last 8 months (including the current month)
+        for (let i = 0; i < 8; i++) {
+          let comparisonDate = new Date(currentDate.getFullYear(), currentDate.getMonth() - i, 1);
+          
+          if (
+            createdAtDate.getFullYear() === comparisonDate.getFullYear() &&
+            createdAtDate.getMonth() === comparisonDate.getMonth()
+          ) {
+            results[i]++;
+          }
+        }
+      });
+    
+      return results;
+    }
+    
+    const counts = countObjectsByMonth(data);
+    const countsReverse = counts.reverse()
+    
+    console.log("FARMERS ADDED PER MONTH IS --->",countsReverse)
+    setFarmersAddedPerMonth(countsReverse)
+ 
+
+  },[allFarmers])
+
+  useEffect(()=>{
+
+
+  function calculateTotalLand(allFarmers) {
+    let totalLand = 0;
+  
+    allFarmers.forEach(item => {
+      // Check if 'farm_size' or 'farmsize' exists in the object
+      let farmSizeValue = item.farm_size || item.farmsize;
+  
+      if (farmSizeValue) {
+        // Extract the number from the string, ignoring the non-numeric parts
+        let numericValue = parseFloat(farmSizeValue.match(/[0-9]*\.?[0-9]+/)); 
+        if (!isNaN(numericValue)) {
+          totalLand += numericValue;
+        }
+      }
+    });
+  
+    return totalLand;
+  }
+
+
+  const totalLand = calculateTotalLand(allFarmers);
+  setAllLandSize(totalLand)
+
+},[allFarmers])
+
+
+useEffect(()=>{
+
+function calculateTotalLandForCurrentMonth(allFarmers) {
+  let totalLand = 0;
+  const currentMonth = new Date().getMonth(); // Get the current month (0 = January, 11 = December)
+
+  allFarmers.forEach(item => {
+    // Check if 'farm_size' or 'farmsize' exists in the object
+    let farmSizeValue = item.farm_size || item.farmsize;
+
+    // Parse the 'createdAt' property and get the month
+    if (item.createdAt) {
+      const itemDate = new Date(item.createdAt);
+      const itemMonth = itemDate.getMonth();
+
+      // Only proceed if the item's month matches the current month
+      if (itemMonth === currentMonth && farmSizeValue) {
+        // Extract the number from the string, ignoring the non-numeric parts
+        let numericValue = parseFloat(farmSizeValue.match(/[0-9]*\.?[0-9]+/));
+        if (!isNaN(numericValue)) {
+          totalLand += numericValue;
+        }
+      }
+    }
+  });
+
+  return totalLand;
+}
+
+const totalLand = calculateTotalLandForCurrentMonth(allFarmers);
+ setTotalLandForCurrentMonth(totalLand)
+
+},[allFarmers])
+
+
+
+  useEffect(()=>{
+
+
+    const data = currentAgentsToDisplay && currentAgentsToDisplay
+    
+    // Function to count createdAt dates per month
+    function countObjectsByMonth(data) {
+      const currentDate = new Date();
+      const results = new Array(8).fill(0); // Initialize an array with 8 zeros for 8 months
+    
+      data.forEach((item) => {
+        const createdAtDate = new Date(item.createdAt);
+        
+        // Loop over the last 8 months (including the current month)
+        for (let i = 0; i < 8; i++) {
+          let comparisonDate = new Date(currentDate.getFullYear(), currentDate.getMonth() - i, 1);
+          
+          if (
+            createdAtDate.getFullYear() === comparisonDate.getFullYear() &&
+            createdAtDate.getMonth() === comparisonDate.getMonth()
+          ) {
+            results[i]++;
+          }
+        }
+      });
+    
+      return results;
+    }
+    
+    const counts = countObjectsByMonth(data);
+    
+    console.log("AGENTS ADDED PER MONTH IS -->",counts)
+    setAgentsAddedPerMonth(counts)
+ 
+
+  },[currentAgentsToDisplay])
 
 
 
@@ -116,6 +267,8 @@ export default function HomePage() {
 
   setUpdatedCropDeposits(newCropDeposits)
 
+
+
 }, [currentDepositsToDisplay])
 
 
@@ -123,7 +276,7 @@ export default function HomePage() {
 useEffect(()=>{
 
   dispatch(fetchAgentsFromPage(1))
-
+ setTimeout(setLoadedFarmersPerMonth(true),0)
 },[])
 
 
@@ -222,6 +375,8 @@ useEffect(()=>{
   console.log("current agents gotten is-->",currentAgentsToDisplay)
 
   console.log("current farmers  gotten is-->",currentFarmersToDisplay)
+
+  console.log("CURRENT DEPOSITS TO DISPLAY-->",currentDepositsToDisplay)
 
 
   const students = [
@@ -323,24 +478,19 @@ useEffect(()=>{
    {console.log("farmers from DB is now-->",farmersFromDB)}
       
         <Grid container spacing={3}>
-          <Grid item xs={12} md={12} lg={6}>
-            <div style={{ background:'white' /*'#F8F8F8'*/, padding: '10px',position:"relative",left:"-2rem" }}>
-             {/* <PieChartCard
-                headerOne={'Statistics'}
-                headerTwo={'Profile'}
-                value={'13'}
-                type={'one'}
-              />*/}
+         {/* <Grid item xs={12} md={12} lg={6}>
+            <div style={{ background:'white', padding: '10px',position:"relative",left:"-2rem" }}>
+           
 
        <CampaignCard headerOne={'Statistics'} headerTwo={'Profile'} value={''} type={'one'} image={noimage} farmName={'Super Admin'} farmerName={"Joe Thomas"} city={"Dakar, Senegal"} email={"default@gmail.com"} phoneNumber={"+221 555-380-1000"} />
             </div>
-          </Grid>
+          </Grid> */}
 
-          <Grid item xs={8} md={12} lg={6}>
-            <div style={{ background: 'white' /*'#F8F8F8'*/, padding: '10px',position:"relative",left:"0rem" }}>
+         {/* <Grid item xs={8} md={12} lg={6}>
+            <div style={{ background: 'white', padding: '10px',position:"relative",left:"0rem" }}>
               <ScrollingCampaignCard scrollItems={currentAgentsToDisplay} headerOne={'Statistics'} headerTwo={'Agents'} value={''} type={'two'}  farmName={'Jenkins Farm'} farmerName={"Djibril Cisse"} city={"Dakar, Senegal"} email={"default@ufarmx.com"} phoneNumber={"+221 555-123-1000"}  image={redboy}/>
             </div>
-          </Grid>
+          </Grid> */}
 
 
           {/*
@@ -350,126 +500,101 @@ useEffect(()=>{
             </div>
           </Grid>
             */}
-
-        {/* 
-          <Grid container spacing={2} style={{marginTop:"0.5rem"}}>
-             First Grid Item 
-          <Grid item xs={12} md={3} lg={3}>
+ <Grid container spacing={2}>
+          {/* First Grid Item */}
+          <Grid item xs={12} md={4} lg={4}>
             <Paper
               sx={{
-                p: 2,
+                p: 0,
                 display: 'flex',
                 flexDirection: 'column',
-                height: 100,
+                height: 'max-content',
                 border: '1px solid #F8F8F8',
                 backgroundColor: '#F8F8F8',
-                borerRadius: '10px',
+                borderRadius: '10px',
               }}
             >
-              <DashboardCard header={'Total Number of Athletes'} value={'20'} img={TeacherImg} />
+              <DashboardCard header={'Farmer'} value={ currentFarmersToDisplay ?currentFarmersToDisplay.length :'0'} img={TeacherImg} additions={farmersAddedPerMonth ?farmersAddedPerMonth[farmersAddedPerMonth.length-1]:'0'} />
             </Paper>
           </Grid>
 
-         Second Grid Item 
-          <Grid item xs={12} md={3} lg={3}>
+          {/* Second Grid Item */}
+          <Grid item xs={12} md={4} lg={4}>
             <Paper
               sx={{
-                p: 2,
+                p: 0,
                 display: 'flex',
                 flexDirection: 'column',
-                height: 100,
+                height: 'max-content',
                 border: '1px solid #F8F8F8',
                 backgroundColor: '#F8F8F8',
                 borderRadius: '10px',
               }}
             >
               <DashboardCard
-                header={'Total Number of Deals'}
-                value={students?.length ? students?.length : '0'}
+                header={'Agent'}
+                value={ currentAgentsToDisplay ?currentAgentsToDisplay.length :'0'}
                 img={StudentImg}
+                additions={agentsAddedPerMonth ?agentsAddedPerMonth[0]:'0'} 
               />
             </Paper>
           </Grid>
 
-          Third Grid Item 
-          { <Grid item xs={12} md={3} lg={3}>
-          <Paper
-            sx={{
-              p: 2,
-              display: 'flex',
-              flexDirection: 'column',
-              height: 100,
-              border: '1px solid #F8F8F8',
-              backgroundColor: '#F8F8F8',
-              borderRadius: '10px'
-            }}
-          >
-            <DashboardCard header={'Number of Engagements'} value={"2"} img={TeacherImg} />
-          </Paper>
-        </Grid> }
+        
 
-          Fourth Grid Item 
-          <Grid item xs={12} md={3} lg={3}>
+          {/* Fourth Grid Item */}
+          <Grid item xs={12} md={4} lg={4}>
             <Paper
               sx={{
-                p: 2,
+                p: 0,
                 display: 'flex',
                 flexDirection: 'column',
-                height: 100,
+                height: 'max-content',
                 border: '1px solid #F8F8F8',
                 backgroundColor: '#F8F8F8',
+              
                 borderRadius: '10px',
               }}
             >
-              <DashboardCard header={'Total Expense'} value={'$60,000'} img={TeacherImg}  />
+              <DashboardCard header={'Farm'} value={allLandSize?allLandSize.toLocaleString():'2,004'} additions={totalLandForCurrentMonth &&  totalLandForCurrentMonth} img={FeesImg}  />
             </Paper>
           </Grid>
         </Grid>
-            */}
+        <br />
 
         <br />
 
 
-
-          <Grid item /*xs={6}*/ style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem",position:"relative",left:"-1rem" }}>
+     <Grid  xs={12} container spacing={0} style={{display:"flex",justifyContent:"space-between",gap:"0rem"}}>
+          <Grid item xs={8} style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"transparent",borderRadius:"2rem",padding:"0.5rem",position:"relative" }}>
             <Box sx={{ width: '100%' /*,position:"relative",top:"-1rem",left:"-1rem"*/}}>
-              <Button
-                variant={'contained'}
-                style={{
-                  minHeight: '50px',
-                  minWidth: '180px',
-                  backgroundColor: '#2DA840',
-                  color: '#fff',
-                  border: 'none',
-                  borderRadius: '20px',
-                  marginRight: '4px',
-                }}
-                // onClick={handleOne}
-              >
-                Farmers
-              </Button>
-              &nbsp; &nbsp;
-
-              <Button
-                variant={'contained'}
-                style={{
-                  minHeight: '50px',
-                  minWidth: '180px',
-                  backgroundColor: '#21712E',
-                  color: '#fff',
-                  border: 'none',
-                  borderRadius: '20px',
-                  marginRight: '4px',
-                }}
-                // onClick={handleOne}
-              >
-               Deposits
-              </Button>
+             {loadedFarmersPerMonth &&   <ApexChart pointsData={farmersAddedPerMonth && farmersAddedPerMonth}/>}
 
             </Box>
 
          
           </Grid>
+
+
+          <Grid item xs={4} style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"transparent",borderRadius:"2rem",padding:"0.5rem",position:"relative"}}>
+            
+            <Box sx={{ width: '100%' /*,position:"relative",top:"-1rem",left:"-1rem"*/}}>
+            <div style={{background: 'white', height:"23.5rem", padding: '10px',display:"flex",flexDirection:"column",gap:"1rem"}}>
+            <div>Containers</div>
+
+               <ContainerCardSmall pic={cropcompany} collection={'VELIGNARA'} about={"Dakar, Senegal"} signed={`Last Deposit: ${updatedCropDeposits &&updatedCropDeposits[0] && updatedCropDeposits[0].depositDate.replace(/\//g, '-')}`} containerName={'Velignara'}/>
+               <ContainerCardSmall pic={cropcompany} collection={'VELIGNARA'} about={"Dakar, Senegal"} signed={"Last Deposit: 01-01-2024"} containerName={'Velignara'}/>
+               
+              
+              
+                </div>
+
+            </Box>
+
+         
+          </Grid>
+    
+     </Grid>
 
 
           <Grid container spacing={2} sx={{background: 'white'/*'#F8F8F8'*/, padding: '10px'}}>

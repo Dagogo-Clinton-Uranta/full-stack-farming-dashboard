@@ -83,7 +83,7 @@ const columns = [
     return <div style={{fontSize:"1rem"}}>{params.row.cropType}</div>;
   },  },*/
   { field: 'location', headerName: 'Location',  width: 242,height:450, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}> {params.row.locationName.slice(0,12)+"..."}</div>;
+    return <div style={{fontSize:"1rem"}}> {params.row.locationName && params.row.locationName.slice(0,12)+"..."}</div>;
   }, },
   { field: 'onboardDate', headerName: 'Onboard Date', width: 242,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.onboardDate && params.row.onboardDate }</div>;
@@ -126,13 +126,32 @@ export default function FarmerStats({ farmers }) {
         sx={{
           '& .MuiDataGrid-row': {
            
-            backgroundColor: '#F9F9F9',
-            marginTop:"3px",
-            marginBottom:"3px",
-            paddingTop:"2px",
-            paddingBottom:"2px",
-            color:"black"
+           // marginTop:"3px",
+           // marginBottom:"3px",
            
+           
+            color:"black",
+            borderColor:"transparent"
+           
+          },
+  
+          '& .MuiDataGrid-row:nth-child(even)': {
+            backgroundColor: '#ffffff', // White background for even rows
+          },
+  
+          '& .MuiDataGrid-row:nth-child(odd)': {
+            backgroundColor: '#f4f4f4', // Light background for odd rows
+          },
+  
+  
+          '& .MuiDataGrid-virtualScroller': {
+            overflow: 'hidden', // Hides both scrollbars
+          },
+          '& .MuiDataGrid-root': {
+            scrollbarWidth: 'none', // For Firefox
+          },
+          '& .MuiDataGrid-root::-webkit-scrollbar': {
+            display: 'none', // For Chrome, Safari, and Edge
           },
         }}
         //getRowClassName={(params) => (classes.row)}
@@ -240,7 +259,7 @@ export default function FarmerStats({ farmers }) {
         currentTarget.src=params.row.index === 0 ? farmer1 : params.row.index === 1 ? farmer2: params.row.index === 2 ? farmer3: params.row.index === 3 ?farmer4 : params.row.index === 4 ?farmer5 : params.row.index === 5 ?farmer6 : params.row.index === 6 ?farmer7 : params.row.index === 7 ? farmer8: params.row.index === 8 ? farmer9: params.row.index === 9 ?farmer10 :farmer10 ;
      }} 
 
-      style ={{height:"50px",width:"60px",borderRadius:"16px"}}
+      style ={{height:"50px",width:"50px",borderRadius:"50%"}}
       />
 
                  
@@ -266,7 +285,7 @@ export default function FarmerStats({ farmers }) {
           },
         }}
         pageSizeOptions={[5, 10]}
-        checkboxSelection
+        
       />
    }
     </div>

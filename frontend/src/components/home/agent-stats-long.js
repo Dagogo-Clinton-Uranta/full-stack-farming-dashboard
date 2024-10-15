@@ -36,7 +36,7 @@ const columns = [
     field: 'fullName', 
     headerName: '#Agent Name',
     
-    width: 400,
+    width: 320,
     height:250,
     renderCell: (params) => {
       
@@ -50,13 +50,13 @@ const columns = [
       </div>;
     },
   },
-  { field: 'email', headerName: 'Email', width: 300,height:450, renderCell: (params) => {
+  { field: 'email', headerName: 'Email', width: 250,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.email}</div>;
   },  },
  /* { field: 'location', headerName: 'Location',  width: 250,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1.3rem"}}> {params.row.location}</div>;
   }, },*/
-  { field: 'phone', headerName: 'Phone Number', width: 300,height:450, renderCell: (params) => {
+  { field: 'phone', headerName: 'Phone Number', width: 230,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.phone && params.row.phone }</div>;
   }, },
   {

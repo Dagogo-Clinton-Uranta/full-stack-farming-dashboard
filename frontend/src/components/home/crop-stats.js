@@ -87,13 +87,32 @@ export default function CropStats({ crops }) {
         sx={{
           '& .MuiDataGrid-row': {
            
-            backgroundColor: '#F9F9F9',
-            marginTop:"3px",
-            marginBottom:"3px",
-            paddingTop:"2px",
-            paddingBottom:"2px",
-            color:"black"
+           // marginTop:"3px",
+           // marginBottom:"3px",
            
+           
+            color:"black",
+            borderColor:"transparent"
+           
+          },
+  
+          '& .MuiDataGrid-row:nth-child(even)': {
+            backgroundColor: '#ffffff', // White background for even rows
+          },
+  
+          '& .MuiDataGrid-row:nth-child(odd)': {
+            backgroundColor: '#f4f4f4', // Light background for odd rows
+          },
+  
+  
+          '& .MuiDataGrid-virtualScroller': {
+            overflow: 'hidden', // Hides both scrollbars
+          },
+          '& .MuiDataGrid-root': {
+            scrollbarWidth: 'none', // For Firefox
+          },
+          '& .MuiDataGrid-root::-webkit-scrollbar': {
+            display: 'none', // For Chrome, Safari, and Edge
           },
         }}
        // getRowClassName={(params) => (classes.row)}
@@ -124,7 +143,7 @@ export default function CropStats({ crops }) {
           },
         }}
         pageSizeOptions={[5, 10]}
-        checkboxSelection
+        checkboxSelection={false}
       />
   }
     </div>

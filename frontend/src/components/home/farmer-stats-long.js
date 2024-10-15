@@ -51,7 +51,7 @@ const columns = [
   {
     field: 'farmerName', 
     headerName: 'Farmer',
-    width: 450,
+    width: 270,
     height:250,
     renderCell: (params) => {
 
@@ -60,7 +60,7 @@ const columns = [
       }
       
       //const fullName = `${params.row.fName} ${params.row.lName}`;
-      return <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"2.5rem",width:250}}>
+      return <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"0.5rem",width:100}}>
         
         <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start"}}><div>{/*THE NUMBERS SHOULD GO HERE */}</div> 
         
@@ -91,10 +91,10 @@ const columns = [
   /*{ field: 'cropType', headerName: 'Crop Type', width: 180,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.cropType}</div>;
   },  },*/
-  { field: 'location', headerName: 'Location',  width: 220,height:450, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}> {params.row.locationName.slice(0,15)+"..."}</div>;
+  { field: 'location', headerName: 'Location',  width: 420,height:450, renderCell: (params) => {
+    return <div style={{fontSize:"1rem"}}> {params.row.locationName && params.row.locationName.slice(0,35)+"..."}</div>;
   }, },
-  { field: 'onboardDate', headerName: 'Onboard Date', width: 220,height:450, renderCell: (params) => {
+  { field: 'onboardDate', headerName: 'Onboard Date', width: 180,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.onboardDate && params.row.onboardDate}</div>;
   }, },
   {
