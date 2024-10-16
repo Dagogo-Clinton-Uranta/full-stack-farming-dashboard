@@ -12,6 +12,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
 
   saveCurrentResponsesToDisplay,
   saveTotalPagesResponses,
+  saveTotalPagesForms,
   saveCurrentAgentsToDisplay,
   saveTotalPagesDeposits,
   saveCurrentDepositsToDisplay,
@@ -23,13 +24,16 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveAllFarmers,
   saveAllFarmersForThisAgent,
   saveAllResponses,
+  saveAllForms,
   saveAllAgents,
 
   saveFilteredFarmers,
+  saveFilteredForms,
   clearFilteredFarmers,
 
   saveFilteredFarmersForThisAgent,
   saveFilteredResponses,
+  
 
   saveCurrentCropFilter,
   saveCurrentLocationFilter,
@@ -41,8 +45,12 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveTotalPagesFarmersForThisAgent,
   clearCurrentResponsesToDisplay,
   clearFilteredResponses,
+  clearFilteredForms,
+
+
   saveLoggedInAgent,
   saveLoggedInFarmer,
+  saveCurrentFormsToDisplay,
 
 
 } from '../reducers/group.slice';
@@ -753,6 +761,111 @@ export const fetchAllResponses = () => async (dispatch) => {
    dispatch(saveCurrentResponsesToDisplay(responsesFromDBArray/*.slice(0,10)*/));
        dispatch(saveTotalPagesResponses(pageResponses.pages))
        console.log("No responses returned!");
+   }
+ }).catch((error) => {
+   console.log("Error getting document:", error);
+   dispatch(isItLoading(false));
+ });
+
+
+}
+
+
+export const updateFormFields = (id,fields) => async (dispatch) => {
+    
+ 
+
+  await  axios.post(`${baseUrl}/api/forms/`,{id:id,fields:fields}).then((results)=>{
+      console.log("AXIOS REQUEST FOR UPDATING FORMS HAS BEGUN")
+
+   if(results.data.message === "success"){
+    notifySuccessFxn("Form Successfully Updated!")
+   }
+   else{
+
+    notifyErrorFxn("Error updating form, please try again")
+
+   }
+    
+   }).catch((err)=>{
+    console.log("Error getting document:", err);
+   })
+
+}
+
+
+
+export const fetchAllForms = () => async (dispatch) => {
+ 
+
+
+  dispatch(saveCurrentFormsToDisplay([]));
+  dispatch(saveTotalPagesForms(0))
+
+  let allForms ;
+  let allAgents;
+
+
+   await  axios.get(`${baseUrl}/api/forms/all`).then((results)=>{
+
+   allForms  = results.data.forms
+   console.log("ALL FORMS GOTTEN BACK-->",allForms)
+  })
+
+
+   await axios.get(`${baseUrl}/api/agents/all`).then((results)=>{
+
+    allAgents  = results.data.agents
+    console.log("ALL AGENTS GOTTEN BACK-->",allAgents)
+  })
+
+ await axios.get(`${baseUrl}/api/forms/all`)
+   .then((results) => {
+     const pageForms = results.data
+  
+      console.log("results from ALLLLLLLLLL of forms-->",pageForms)
+
+  let formsFromDBArray = []
+
+
+     pageForms && pageForms.forms.forEach((item,index)=>{
+
+     //const matchingForm = allForms.filter((form)=>( form._id === item.form_id))
+
+
+     //const matchingAgent = allAgents.filter((agent)=>(agent.user_id === item.agent_user_id))
+      
+  
+     //console.log('MATCHING AGENT IS--->',matchingAgent)
+     //console.log('MATCHING FORM IS--->',matchingForm)
+      formsFromDBArray.push({
+        ...item,
+        id:item._id?item._id:item.OriginalResponseId? item.OriginalResponseId: "8Gnbs3WPwJ7ZzzvHgORs",
+        //agentName:matchingAgent && matchingAgent[0] &&matchingAgent[0].firstName && matchingAgent[0].lastName  ?matchingAgent[0].firstName + " " + matchingAgent[0].lastName :matchingAgent && matchingAgent[0] &&matchingAgent[0].firstName ?matchingAgent[0].firstName  :"Djibril Cisse",
+        //formName:matchingForm && matchingForm[0]?matchingForm[0].title:null,
+        index:index
+ 
+      })
+
+
+
+  })
+
+
+   if (formsFromDBArray.length > 0) {
+     dispatch(isItLoading(false));
+     console.log("All forms, AFTER BEING CUSTOMIZED WITH AGENT NAME AND FORM NAME ARE--> :", formsFromDBArray);
+  
+     dispatch(saveAllForms(pageForms.forms));
+     dispatch(saveFilteredForms(pageForms.forms));
+
+     dispatch(saveCurrentFormsToDisplay(pageForms.forms/*.slice(0,10)*/));
+     dispatch(saveTotalPagesForms(pageForms.pages))
+   } else {
+       dispatch(isItLoading(false));
+   dispatch(saveCurrentFormsToDisplay(pageForms.forms/*.slice(0,10)*/));
+       dispatch(saveTotalPagesForms(pageForms.pages))
+       console.log("No forms returned!");
    }
  }).catch((error) => {
    console.log("Error getting document:", error);

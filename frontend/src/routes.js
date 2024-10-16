@@ -40,6 +40,8 @@ import HomePageFarmer from './pages/HomePageFarmer';
 import FarmerProductsPage from './pages/FarmerProductsPage';
 import DepositsPage from './pages/DepositsPage';
 import SettingsPage from './pages/SettingsPage';
+import ViewFormsPage from './pages/ViewFormsPage';
+import FormsPage from './pages/FormsPage';
 
 
 
@@ -100,7 +102,7 @@ export default function Router() {
         {path: ':page',  element: <AllFarmersOneAgentPage /> }
       ]
 },
-
+     { path: 'forms',element: <FormsPage /> },
 
       { path: 'responses',element: <ResponsesPage /> ,
 
@@ -111,6 +113,7 @@ export default function Router() {
    },
     
    { path: 'view-response', element: <ViewResponsePage /> },
+   { path: 'view-form', element: <ViewFormsPage /> },
 
       ],
     },

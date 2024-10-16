@@ -3,6 +3,8 @@ import asyncHandler from 'express-async-handler'
 //const Form = require('../models/formModel.js')
 //const asyncHandler = require('express-async-handler')
 import mongoose from 'mongoose'
+
+import Farmer from '../models/farmerModel.js'
 //const mongoose = require('mongoose')
 
 //@desc  Fetch all forms in pages
@@ -126,6 +128,7 @@ const createForm = asyncHandler(async (req,res)=>{
 
 
 
+
 //@desc  Fetch single form
 //@route GET /api/forms/:id
 //@access Publiccount
@@ -186,36 +189,27 @@ const deleteForm = asyncHandler(async (req,res)=>{
 
 
 //@desc  update a form
-//@route PUT /api/forms/:id
-//@access Private/Admin
+//@route POST /api/forms/one
+//@access Public
 const updateForm = asyncHandler(async (req,res)=>{
+ 
+
+
   res.header("Access-Control-Allow-Origin","*")
-  const {name,stageName,outsidePrice,agreedPrice,price,description,brand,image,size,countInStock,vendor,vendorId,vendorAddress, vendorAccountNumber} = req.body
-
-  const objectId = new mongoose.Types.ObjectId(req.params.id)
+  const {id,fields} = req.body
+  console.log('BACKEND FOR FORMS HAS BEEN REACHED--->',id)
+  const objectId = new mongoose.Types.ObjectId(id)
   const form= await Form.findById(objectId)
-
+  console.log('THE FORM FINDING HAS BEGUN',form)
    if(form){
-      form.name = name
-      form.stageName = stageName
-      form.outsidePrice = outsidePrice
-      form.agreedPrice = agreedPrice
-      form.price  = (price*1).toFixed(2)
-      form.description=description
-      form.vendor= vendor
-      form.vendorId= vendorId
-      form.vendorAddress = vendorAddress
-      form.vendorAccountNumber = vendorAccountNumber
-      form.size = size
-      form.brand = brand
-      form.countInStock = countInStock
-      form.image = image
-
-     const updatedForm = await form.save()
-     res.status(201).json(updatedForm)
+      form.fields = fields
+   console.log('THE FORM HAS BEEN FOUND',form)
+     /*const updatedForm =*/ await form.save()
+     res.status(200).json({message:"success"})
    }else{
-     res.status(404)
-     throw new Error('Form not found')
+     //res.status(304)
+    // throw new Error('Form not found')
+     res.status(200).json({message:"failure"})
    }
 
 })

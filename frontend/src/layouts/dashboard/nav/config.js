@@ -7,6 +7,7 @@ import { FaPowerOff } from "react-icons/fa6";
 import { MdDashboard } from "react-icons/md";
 import { IoPerson } from "react-icons/io5";
 import { MdLogout } from "react-icons/md";
+import { AiOutlineForm } from "react-icons/ai";
 
 
 
@@ -39,6 +40,12 @@ const navConfig = [
     icon: <FaWpforms /> /*icon('report')*/,
   },
  
+
+  {
+    title: 'Forms',
+    path: '/dashboard/forms',
+    icon: <AiOutlineForm /> /*icon('report')*/,
+  },
  
   {
     title: 'Containers',

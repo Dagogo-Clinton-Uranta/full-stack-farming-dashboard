@@ -5,7 +5,7 @@ import { notifyErrorFxn, notifySuccessFxn } from 'src/utils/toast-fxn';
 import { clearGroup, saveIsAgent, saveIsFarmer, saveIsSuperAdmin } from '../reducers/group.slice';
 import { clearPitch } from '../reducers/pitch.slice';
 import baseUrl from './baseUrl';
-import { fetchAllFarmers, fetchAllResponses,fetchAgentByPhone,fetchFarmerByPhone } from './group.action';
+import { fetchAllFarmers, fetchAllResponses,fetchAgentByPhone,fetchFarmerByPhone, fetchAllForms } from './group.action';
 import axios from 'axios';
 
 
@@ -27,7 +27,9 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
      console.log("we have refetched all farmers")
      dispatch(fetchAllFarmers())
      dispatch(saveIsSuperAdmin(true))
-     dispatch(fetchAllResponses());dispatch(fetchAllFarmers())
+     dispatch(fetchAllResponses());
+     dispatch(fetchAllForms());
+     dispatch(fetchAllFarmers())
      dispatch(saveIsSuperAdmin(true))
     setTimeout(()=>{navigate('/dashboard/home')},3000)
     

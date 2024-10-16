@@ -3,37 +3,35 @@ import mongoose from 'mongoose'
 
 const Schema = mongoose.Schema
 
-const individualFormsSchema = mongoose.Schema({
-        formNumber:{type: String ,required:true},
+const individualFieldsSchema = mongoose.Schema({
+               id:{type: String ,required:false},
+                key:{type: String ,required:false},
+                type:{type: String ,required:false},
+                name:{type: String ,required:false},
+                prompt:{type: String ,required:false},
+                validations:{
+                isRequired:{type:Boolean, required:false}
+                },
+                isExpanded:{type: Boolean ,required:false},
+
        
-      }, {timestamps:true})
+      }, {timestamps:false})
 
 
 const formsSchema =  mongoose.Schema({
    
-       
-       
-       
-       
-        product:{type:String ,required:false },
-        addiitonalComments:{type:String ,required:false },
-
-        quantity:{type:Number ,required:false ,default:0},
-        quality:{type:String ,required:false},
-        //dateOfArrival : { type : Date, default: Date.now },
-       dateOfArrival : { type : String,  required:true/*default: Date.now*/ },
-        photo:{type:String ,required:false ,default:0},
-        containerNumber:{type:String ,required:false },
-        containerName:{type:String ,required:false },
-        cost:{type:String ,required:false },
-
-
-        containerId:{type:mongoose.Schema.Types.ObjectId,required:false, ref:'containers'},
-        farmerId:{type:mongoose.Schema.Types.ObjectId,required:false, ref:'farmers'},
-        farmerName:{type:String ,required:false },
-
         
-
+        title:{type:String ,required:false},
+        id:{type:String ,required:false},
+        quantity:{type:Number ,required:false},
+        photo:{type:String ,required:false},
+        description:{type:String ,required:false },
+        user_id:{type:mongoose.Schema.Types.ObjectId,required:false, ref:'userdbs'},
+        isPublic:{type:Boolean ,required:false },
+        is_deleted:{type:Boolean ,required:false },
+        agents:    {type: [String] ,required:false}, 
+        sharedWith:{type: [String] ,required:false}, 
+        fields:[individualFieldsSchema],
 
 },{timestamps:true /*you want a createdAt? you add timestamps:true*/})
 
