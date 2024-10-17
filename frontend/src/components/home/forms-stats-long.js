@@ -123,7 +123,7 @@ export default function FormsStatsLong({ forms }) {
 
 
   return (
-    <div style={{ height: 750, width: '100%' }}>
+    <div style={{ height: 950, width: '100%' }}>
      { !classes.row?
        <CircularProgress/>
      :

@@ -999,22 +999,25 @@ export const filterResponsesByForm = (selectedForm, allResponses, filteredRespon
 
   // Create case-insensitive regular expressions for each filter criterion
   const selectedFormFilterRegex = selectedForm ? new RegExp(selectedForm, 'i') : null;
-  console.log("SELECTED FORM FILTER REGEX IS-->",selectedFormFilterRegex)
+  console.log("SELECTED FORM FILTER REGEX IS---->",selectedFormFilterRegex)
+ 
  // const currentCropFilterRegex = new RegExp(currentCropFilter, 'i');
  // const currentCropTypeFilterRegex = new RegExp(currentCropTypeFilter, 'i');
 
   let responsesFilteredByForm = allResponses;
 
-  if (selectedAgent) {
+  
+
+ /* if (selectedAgent ) {  
     // Filter agent selected first
     responsesFilteredByForm = allResponses
       .filter(item => (
-        item.agent_user_id === selectedAgent
+        item.agent_user_id === selectedAgent    //DEAL WITH AGENTS MESSING UP THIS FILTER LATER
       ))
       .filter((item) => (
         item.formName && selectedFormFilterRegex.test(item.formName)
       ));
-  } else {
+  } *//*else {*/
     // Filter by selectedForm and other saved filters
     responsesFilteredByForm = allResponses
      /* .filter(item => (
@@ -1029,8 +1032,8 @@ export const filterResponsesByForm = (selectedForm, allResponses, filteredRespon
       .filter(item => (
         item.formName && selectedFormFilterRegex.test(item.formName)
       ));
-  }
-
+ /* }
+*/
   console.log("FORM O OO-->", responsesFilteredByForm);
 
   if(responsesFilteredByForm.length > 0){

@@ -75,7 +75,7 @@ export default function ResponsesPage() {
     currentCropFilter,
     currentCropTypeFilter
   } = useSelector((state) => state.group);
-  console.log("All agents-->", currentAgentsToDisplay)
+ 
   
    
   const { students } = useSelector((state) => state.student);
@@ -347,7 +347,7 @@ useEffect(()=>{
                  <Grid xs={2} item style={{marginBottom: "0rem",marginRight:"1rem"}}>
              <FormControl sx={{ minWidth: 140,width:"80%" ,background: 'white' }}>
                   <Select
-                    value={selectedForm}
+                    value={selectedForm}                                                           
                 onChange={(e) => {setSelectedForm(e.target.value); dispatch(filterResponsesByForm(e.target.value,allResponses,filteredResponses,page,selectedAgent/*,currentLocationFilter,currentCropFilter,currentCropTypeFilter*/ ))  }}
                     displayEmpty
                     label=""
@@ -370,7 +370,7 @@ useEffect(()=>{
                     <MenuItem value={"Farmer Intake Form"}> Farmer Intake Form (english)</MenuItem>
 
                     <MenuItem value={"Nigeria Data"}>Nigeria Data</MenuItem>
-                    <MenuItem value={"Intake Aug 2024"}>Intake Aug 2024 English</MenuItem>
+                  <MenuItem value={"Intake Aug 2024"}>Intake Aug 2024 English</MenuItem>
                     <MenuItem value={/.*/ }>Clear Filter</MenuItem>
                    
                    

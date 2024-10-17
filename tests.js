@@ -58,10 +58,10 @@ jest.mock('axios');
 const axios = require('axios');
 
 test('mock axios get request', async () => {
-  axios.get.mockResolvedValue({ data: { userId: 1, id: 1, title: 'Post' } });
+  axios.get.mockResolvedValue({ data: [{ dailyEmailUpdates:"lorem ipsum" }] });
 
   const result = await axios.get('/posts/1');
-  expect(result.data.title).toBe('Post');
+  expect(result.data).toBe([{ dailyEmailUpdates:"lorem ipsum" }]);
   expect(axios.get).toHaveBeenCalledWith('/posts/1');
 });
 
