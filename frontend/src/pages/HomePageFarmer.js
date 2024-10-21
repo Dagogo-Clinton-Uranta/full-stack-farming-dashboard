@@ -331,37 +331,36 @@ console.log("crop types array--->",loggedInFarmer.crop_types && loggedInFarmer.c
         <title> UfarmX </title>
       </Helmet>
 
-      <Container maxWidth="xl">
+      <Container maxWidth="xl" style={{position:"relative",left:"2rem"}}>
         
         {/* <SearchBox style={{ width: '100%' }} /> */}
 
 
       
         <Grid container spacing={3}>
-          <Grid item xs={12} md={12} lg={6}>
+         { /*
+         <Grid item xs={12} md={12} lg={6}>
             <div style={{ background: '#F8F8F8', padding: '10px' }}>
-             {/* <PieChartCard
-                headerOne={'Statistics'}
-                headerTwo={'Profile'}
-                value={'13'}
-                type={'one'}
-              />*/}
+            
 
        <CampaignCard headerOne={'Statistics'} headerTwo={'Profile'} value={''} type={'one'} image={jeansfarmer} farmName={''} farmerName={loggedInFarmer && loggedInFarmer.firstName + " " + loggedInFarmer.lastName} city={"Dakar, Senegal"} agentId={loggedInFarmer &&loggedInFarmer.agentAddedId}  farmerId={loggedInFarmer &&loggedInFarmer.farmerId} email={"default@gmail.com"} phoneNumber={loggedInFarmer && loggedInFarmer.phone_number?` ${loggedInFarmer.phone_number}`:loggedInFarmer && loggedInFarmer.phone?` ${loggedInFarmer.phone}`:'+234-12345678'  } />
             </div>
           </Grid>
+         /*}
 
+        {/*
           <Grid item xs={8} md={12} lg={6}>
             <div style={{ background: '#F8F8F8', padding: '10px' }}>
               <CampaignCard headerOne={'Statistics'} headerTwo={'Agent'} value={''} type={'two'}  farmName={'Jenkins Farm'} farmerName={"Djibril Cisse"} city={"Dakar, Senegal"} email={"djibril@ufarmx.com"} phoneNumber={"+221 555-123-1000"}  image={noimage}/>
             </div>
           </Grid>
+            */}
 
 
 
           <Grid container spacing={2} style={{marginTop:"2rem"}}>
-          <div style={{ background: '#F8F8F8', padding: '10px',width:"100%" }}>
-              <AdditionalInfoCard data ={loggedInFarmer && loggedInFarmer} headerOne={'Statistics'} headerTwo={'Agent'} value={''} type={'two'}  farmName={'Jenkins Farm'} farmerName={"Djibril Cisse"} city={"Dakar, Senegal"} email={"djibril@ufarmx.com"} phoneNumber={"+221 555-123-1000"}  image={redboy}/>
+          <div style={{ background: 'white ', padding: '10px',width:"100%" }}>
+              <AdditionalInfoCard data ={loggedInFarmer && loggedInFarmer} headerOne={'Statistics'} headerTwo={'Agent'} value={''} type={'one'}  farmName={'Jenkins Farm'} farmerName={"Djibril Cisse"} city={"Dakar, Senegal"} email={"djibril@ufarmx.com"} phoneNumber={"+221 555-123-1000"}  image={jeansfarmer}/>
             </div>
           </Grid>
 
@@ -444,9 +443,9 @@ console.log("crop types array--->",loggedInFarmer.crop_types && loggedInFarmer.c
         <br />
 
 
-
-          <Grid item /*xs={6}*/ style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
-            <Box sx={{ width: '100%' /*,position:"relative",top:"-1rem",left:"-1rem"*/}}>
+         {/*
+          <Grid item style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
+            <Box sx={{ width: '100%'}}>
               <Button
                 variant={'contained'}
                 style={{
@@ -484,12 +483,13 @@ console.log("crop types array--->",loggedInFarmer.crop_types && loggedInFarmer.c
 
          
           </Grid>
+              */}
 
 
           <Grid container spacing={2} sx={{background: '#F8F8F8', padding: '10px'}}>
        
        {/**here 2 */}
-         <Grid container spacing={2} sx={{ padding: '10px'}}>
+         <Grid container spacing={2} sx={{ padding: '10px',position:"relative",left:"0.5rem"}}>
          <Grid item xs={3} sx={{mb: 0}}>
        <p style={{fontSize:"24px",fontWeight:"600",position:"relative",top:"-1.2rem",left:"2rem"}}>Crops</p>
         </Grid>
@@ -602,7 +602,7 @@ console.log("crop types array--->",loggedInFarmer.crop_types && loggedInFarmer.c
          <Grid container spacing={2} sx={{background: '#F8F8F8', padding: '10px',marginTop:"2.5rem"}}>
        
        {/**here 2 */}
-         <Grid container spacing={2} sx={{ padding: '10px'}}>
+         <Grid container spacing={2} sx={{ padding: '10px',backgroundColor:"white",position:"relative",left:"0.5rem"}}>
          <Grid item xs={3} sx={{mb: 0}}>
        <p style={{fontSize:"24px",fontWeight:"600",position:"relative",top:"-1.2rem",left:"2rem"}}>Crop Deposits</p>
         </Grid>
@@ -707,7 +707,7 @@ console.log("crop types array--->",loggedInFarmer.crop_types && loggedInFarmer.c
    {/*here */}
 
            <Grid item xs={12} md={12} lg={12} >
-           <div style={{background: '#F8F8F8',  padding: '10px',marginTop:"-2.5rem"}}>
+           <div style={{background: '#F8F8F8',  padding: '10px',marginTop:"0.5rem"}}>
         { updatedCropDeposits && updatedCropDeposits.length ?  <CropDepositStats cropDeposits={updatedCropDeposits}/>
           :
           

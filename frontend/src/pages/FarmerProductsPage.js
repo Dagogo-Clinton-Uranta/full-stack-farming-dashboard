@@ -255,7 +255,8 @@ export default function FarmerProductsPage() {
       */}
 
       <Grid item /*xs={6}*/ style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
-            <Box sx={{ width: '100%' /*,position:"relative",top:"-1rem",left:"-1rem"*/}}>
+            
+            {/*<Box sx={{ width: '100%' }}>
               <Button
                 variant={'contained'}
                 style={{
@@ -267,7 +268,7 @@ export default function FarmerProductsPage() {
                   borderRadius: '20px',
                   marginRight: '4px',
                 }}
-                // onClick={handleOne}
+                
               >
                Add Crop
               </Button>
@@ -284,12 +285,12 @@ export default function FarmerProductsPage() {
                   borderRadius: '20px',
                   marginRight: '4px',
                 }}
-                // onClick={handleOne}
+              
               >
                Add Harvest
               </Button>
 
-            </Box>
+            </Box> */}
 
          
           </Grid>
@@ -298,7 +299,7 @@ export default function FarmerProductsPage() {
           </Grid>
           <br/>
           
-        <Grid container spacing={2}>
+        <Grid container spacing={2} >
             <Grid item xs={8} md={12} lg={12}>
               <div style={{background: 'white',  padding: '10px',display:"flex",flexDirection:"column",gap:"1rem"}}>
                {/*activeButton === 'viewStudents' &&  <ViewStudents students={students}/>*/}  
@@ -309,7 +310,7 @@ export default function FarmerProductsPage() {
 
 
                <Grid item xs={12} md={12} lg={12} >
-                <div style={{background: '#F8F8F8',  padding: '10px',marginTop:"-2.5rem"}}>
+                <div style={{background: '#F8F8F8',  padding: '10px',marginTop:"0rem"}}>
               {loggedInFarmer && loggedInFarmer.firstName &&
                <CropStats crops={farmersFromDB}/> 
               }

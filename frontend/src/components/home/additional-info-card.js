@@ -64,8 +64,8 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 //
  // fetchLocationData();
 
-   console.log("GPS 0-->",data.gps.split(',')[0])
-   console.log("GPS 1-->",data.gps.split(',')[1])
+   console.log("GPS 0-->",data.gps && data.gps.split(',')[0])
+   console.log("GPS 1-->",data.gps && data.gps.split(',')[1])
 
   }, []);
 
@@ -104,7 +104,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
 
            <Typography variant="h4" sx={{fontFamily:"Poppins",fontWeight:"500",color:"black"}}> 
-          {farmerName}
+          {data.name}
            </Typography>
 
            <div style={{fontSize:"0.8rem",color:"#000000",position:"relative",top:"-0.2rem",marginBottom:"0.5rem"}}>
@@ -203,7 +203,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
           
 
          <div style={{display:"flex",justifyContent:"center", alignItems:"center",width:"100%",flexDirection:"column"}}> 
-            <div  style={{width:"80%",textAlign:"center"}}>Farm Size/ha </div>   <div  style={{width:"50%",textAlign:"center",fontSize:"1.6rem",fontWeight:"1rem",color:"#000000"}}>{data && data.farmSize && data.farmSize.slice(0,3)}{/*data.farmSize && !data.farmSize.includes("hect") && " Hectares"*/} </div> 
+            <div  style={{width:"80%",textAlign:"center"}}>Farm Size/ha </div>   <div  style={{width:"50%",textAlign:"center",fontSize:"1.6rem",fontWeight:"1rem",color:"#000000"}}>{data && data.farmSize?data.farmSize.slice(0,3):0}{/*data.farmSize && !data.farmSize.includes("hect") && " Hectares"*/} </div> 
            </div>
 
            <div style={{display:"flex",justifyContent:"center",alignItems:"center",width:"100%",flexDirection:"column"}}> 
@@ -213,7 +213,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
          
          <div style={{display:"flex",justifyContent:"center",alignItems:"center",width:"100%",flexDirection:"column"}}> 
-            <div  style={{width:"50%",textAlign:"center"}}>Harvests </div>   <div  style={{width:"50%",textAlign:"center",fontSize:"1.6rem",fontWeight:"1rem",color:"#000000"}}>{data && data.lastHarvest && data.lastHarvest}</div> 
+            <div  style={{width:"50%",textAlign:"center"}}>Harvests </div>   <div  style={{width:"50%",textAlign:"center",fontSize:"1.6rem",fontWeight:"1rem",color:"#000000"}}>{data && data.lastHarvest? data.lastHarvest:0}</div> 
            </div>
 
           
