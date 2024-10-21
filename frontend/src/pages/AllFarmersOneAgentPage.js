@@ -4,10 +4,12 @@ import { useEffect, useState } from 'react';
 import { useNavigate,useParams } from 'react-router-dom';
 
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchMyGroups,fetchFarmersFromPage, filterFarmersByCrop, filterFarmersByLocation, filterFarmersByCropType, sectionFarmersFromPage, fetchFarmersForOneAgent } from 'src/redux/actions/group.action';
+import { fetchMyGroups,fetchFarmersFromPage, filterFarmersByCrop, filterFarmersByLocation, filterFarmersByCropType, sectionFarmersFromPage } from 'src/redux/actions/group.action';
 import { fetchUserData } from 'src/redux/actions/auth.action';
-import { saveCurrentFarmersForThisAgent,saveFilteredFarmers,saveCurrentLocationFilter,saveCurrentCropTypeFilter,saveCurrentCropFilter,saveTotalPagesFarmers } from 'src/redux/reducers/group.slice';
+import { saveCurrentFarmersToDisplay,saveFilteredFarmers,saveCurrentLocationFilter,saveCurrentCropTypeFilter,saveCurrentCropFilter,saveTotalPagesFarmers } from 'src/redux/reducers/group.slice';
 
+import { FaFilter } from "react-icons/fa";
+import { CiFilter } from "react-icons/ci";
 
 import merge from 'lodash/merge';
 // @mui
@@ -52,41 +54,48 @@ import noimage from 'src/assets/images/no-image.jpg';
 
 import FarmerStatsLong from 'src/components/home/farmer-stats-long';
 import SmallCustomSearchBar from 'src/components/global/SmalllCustomSearchBar';
+import FarmerStatsGpsLong from 'src/components/home/farmer-stats-gps-long';
+import { FaPlus } from 'react-icons/fa6';
 
 
-
-export default function AllFarmersOneAgentPage() {
+export default function PitchesPage() {
   const theme = useTheme();
   const { page } = useParams();
-  console.log("PAGE CLICKED IS-->",page)  
-
-
+    
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
   const { 
     myGroups,
      isLoading,
-     currentFarmersForThisAgent,
+     currentFarmersToDisplay,
     totalPagesFarmers,
     allFarmersForThisAgent,
-    filteredFarmersForThisAgent,
+    filteredFarmers,
     currentLocationFilter,
     currentCropFilter,
     currentCropTypeFilter 
   } = useSelector((state) => state.group);
    
   const { students } = useSelector((state) => state.student);
-  const { loggedInAgent } = useSelector((state) => state.group);
 
 
   const [selectedClass, setSelectedClass] = useState(/.*/ );
   const [selectedSection, setSelectedSection] = useState(/.*/ );
   const [selectedFilter, setSelectedFilter] = useState(''); /**not using regular expressions here */
   const [selectedLocation, setSelectedLocation] = useState(/.*/ );
+  const [loadingPage,setLoadingPage] = useState(false)
+
+  useEffect(()=>{
+    setTimeout(()=>{
+    setLoadingPage(true)
+    }
+    ,1500)
+    },[])
+    
 
  /* const forcedId =  []
-  currentFarmersForThisAgent.forEach((item,index)=>{
+  currentFarmersToDisplay.forEach((item,index)=>{
   
     forcedId.push({
       ...item,
@@ -110,16 +119,15 @@ export default function AllFarmersOneAgentPage() {
   const farmer10 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724866573/farmer6_fnwxhj.png"
 
 
- 
-
 
   useEffect(() => {
     /*THIS USE EFFECT IS IMPORTANT TO ASSGIN AN ID SO MUI DATA GRID WILL ACCEPT THE DATA */
   const forcedId =  []
-  currentFarmersForThisAgent &&  currentFarmersForThisAgent.forEach((item,index)=>{
+    currentFarmersToDisplay.forEach((item,index)=>{
   
     forcedId.push({
       ...item,
+      index:index,
       id:item.id ? item.id: item._id ? item._id: item.OriginalResponseId ? item.OriginalResponseId:item.name ? item.name: Math.random()
     })
       
@@ -129,48 +137,44 @@ export default function AllFarmersOneAgentPage() {
 
  
 
-  }, [currentFarmersForThisAgent])
+  }, [currentFarmersToDisplay])
 
 
-
-
-
-
-useEffect(()=>{
-  /**THIS USE EFFECT IS FOR INITIAL LOAD, USUALLY AFTER LOGIN, WITHOUT HAVING SELECTED A PAGE */
-if(!page){
-  dispatch(sectionFarmersFromPage(1,allFarmersForThisAgent,allFarmersForThisAgent)) /*come back and put in filters when you need them */
-
-}else{
-
-  dispatch(sectionFarmersFromPage(page,allFarmersForThisAgent,allFarmersForThisAgent)) 
-}
-
-
-
-},[page,selectedClass,selectedLocation,selectedSection])
 
 
 
 
 //useEffect(()=>{
-//  /**THIS USE EFFECT IS TO CLEAR UP FILTERS ANYTIME THE PAGE IS RELOADED, FOR A FRESH START */
-//  /**THIS USE EFFECT HAS TO BE BELOW THE PAGE ONE SO THAT */
-//     
-//        // dispatch(sectionFarmersFromPage(1,[],allFarmersForThisAgent))
-//        dispatch(saveCurrentCropTypeFilter(/.*/));
-//        dispatch(saveCurrentLocationFilter(/.*/));
-//        dispatch(saveCurrentCropFilter(/.*/));
-//         dispatch(saveCurrentFarmersForThisAgent(allFarmersForThisAgent && allFarmersForThisAgent.slice(0,10)))
-//         dispatch(saveFilteredFarmers(allFarmersForThisAgent && allFarmersForThisAgent.slice(0,10)))
-//         dispatch(saveTotalPagesFarmers(Math.ceil(allFarmersForThisAgent.length/10)))
-//         console.log('FARMERS CLEARED UP!');
-//   
-//    },
-//    [])
+//  /**THIS USE EFFECT IS FOR INITIAL LOAD, USUALLY AFTER LOGIN, WITHOUT HAVING SELECTED A PAGE */
+//if(!page){
+//  dispatch(sectionFarmersFromPage(1,allFarmersForThisAgent,filteredFarmers,"farmers"))
+//}
+//else{
+//  dispatch(sectionFarmersFromPage(page,allFarmersForThisAgent,filteredFarmers,"farmers"))
+//}
+//
+//
+//
+//},[page,selectedClass,selectedLocation,selectedSection])
 
 
 
+
+useEffect(()=>{
+  /**THIS USE EFFECT IS TO CLEAR UP FILTERS ANYTIME THE PAGE IS RELOADED, FOR A FRESH START */
+  /**THIS USE EFFECT HAS TO BE BELOW THE PAGE ONE SO THAT */
+     
+        // dispatch(sectionFarmersFromPage(1,[],allFarmersForThisAgent))
+     return ()=>{
+      dispatch(saveCurrentCropTypeFilter(/.*/));
+        dispatch(saveCurrentLocationFilter(/.*/));
+        dispatch(saveCurrentCropFilter(/.*/));
+      dispatch(saveCurrentFarmersToDisplay(allFarmersForThisAgent && allFarmersForThisAgent/*.slice(0,10)*/  ))
+      dispatch(saveFilteredFarmers(allFarmersForThisAgent && allFarmersForThisAgent/*.slice(0,10)*/ ))
+         dispatch(saveTotalPagesFarmers(Math.ceil(allFarmersForThisAgent.length/10)))
+         console.log('FARMERS CLEARED UP!');
+      }
+    },[])
 
 
 
@@ -198,63 +202,152 @@ if(!page){
         <title> UfarmX </title>
       </Helmet>
 
-{totalPagesFarmers < 0 ?
+{totalPagesFarmers < 0  || !loadingPage?
      <center style={{display:"flex",justifyContent:"center",alignItems:"center",height:"90vh"}}>
       <CircularProgress/>
      </center>
   :
-      <Container maxWidth="xl" >
-       <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{marginTop:"0.3rem",paddingRight:"0rem"}}> 
-{/*<CustomToggleSwitch activeButton={activeButton} setActiveButton={setActiveButton} handleViewStudentsClick={handleViewStudentsClick} handleAddStudentsClick={handleAddStudentsClick}/>*/}
-         
-         <Button
-         style={{
-         minHeight: '50px',
-         minWidth: '180px',
-         backgroundColor: '#2DA840',
-         color:'#fff',
-         border: 'none',
-         borderRadius: '20px',
-         marginRight: '4px',
-         marginTop:"5px",
-         marginBottom:"3px",
-         }}
-         >
-         Filter
-         </Button> 
-         
-         <Grid item /*xs={6}*/ style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.3rem", marginBottom: "1.3rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
-         <Box sx={{ width: '100%' /*,position:"relative",top:"-1rem",left:"-1rem"*/}}>
-         
-         <Button
+      <Container maxWidth="xl" style={{scale:"0.9",position:"relative",top:"-2rem",left:"-2rem"}} >
+      
+   
+     <Grid container spacing={2} alignItems="center" justifyContent="flex-start" style={{display:"flex",alignItems:"flex-start",justifyContent:"flex-start",marginTop:"0.3rem",paddingRight:"0rem"}}> 
+       
+     <Grid item xs={12} style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+
+<div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
+
+<h1 style={{fontWeight:"500",marginBottom:"0rem"}}>Farmers</h1>
+<div>View and manage all farmers</div>
+
+</div>
+
+
+   <Button
+   onClick={()=>{navigate('/dashboard/add-farmer')}}
          variant={'contained'}
          style={{
-         minHeight: '50px',
-         minWidth: '180px',
-         backgroundColor: '#21712E',
-         color: '#fff',
-         border: 'none',
-         borderRadius: '20px',
-         marginRight: '4px',
+           minHeight: '50px',
+           maxWidth: '150px',
+           backgroundColor: '#0A6054',
+           // backgroundColor: '#FFFFFF',
+
+           color: 'white',
+           border: '1px solid black',
+           fontWeight:"400",
+           fontSize:"1.1rem",
+           borderRadius: '5px',
+           marginRight: '12px',
          }}
-         onClick={()=>{navigate('/dashboard/add-farmer')}}
-         >
-         Add Farmer
-         </Button>
          
-         </Box>
-         
-         </Grid>
-         
-         </Grid>
-         <br/>
-          
+       >
+        <FaPlus   style={{marginRight:"0.1rem"}}/>
+        New Farmer
+       </Button>
+
+</Grid>
+
+
+       {/*
+          <Button
+              onClick={()=>{navigate('/dashboard/add-farmer')}}
+                variant={'contained'}
+                style={{
+                  minHeight: '50px',
+                  minWidth: '180px',
+                  backgroundColor: '#2DA840',
+                  color: '#fff',
+                  border: 'none',
+                  borderRadius: '20px',
+                  marginRight: '4px',
+                  position:"relative",
+                  bottom:"4px"
+                }}
+               
+              >
+               Add Farmer
+              </Button>
       
 
+       <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
+            <Box sx={{ width: '100%'}}>
+             
+
+              <Button
+                variant={'contained'}
+                style={{
+                  minHeight: '50px',
+                  minWidth: '180px',
+                  backgroundColor: '#21712E',
+                  color: '#fff',
+                  border: 'none',
+                  borderRadius: '20px',
+                  marginRight: '4px',
+                }}
+                
+              >
+               Filter
+              </Button>
+
+            </Box>
+
+         
+          </Grid>
+     
+      */}
+          </Grid>
+        
+          
+
+          <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{display:"flex",alignItems:"flex-end",justifyContent:"flex-end",paddingRight:"0rem"}}> 
+          
+          <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",borderRadius:"2rem",padding:"0.5rem" }}>
+         
+              <Box sx={{ width: '100%', marginTop: '0%'}}>
+                <SmallCustomSearchBar   title={"Search Farmers"} />
+              </Box>
+           </Grid>
+
+          
+             <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
+             
+
+               <Box sx={{ width: '100%'}}>
+            
+                 <Button
+                   variant={'contained'}
+                   style={{
+                     minHeight: '50px',
+                     minWidth: '140px',
+                    // backgroundColor: '#21712E',
+                      backgroundColor: '#FFFFFF',
+
+                     color: 'black',
+                     border: '1px solid black',
+                     fontWeight:"400",
+                     fontSize:"1.3rem",
+                     borderRadius: '5px',
+                     marginRight: '4px',
+                   }}
+                   
+                 >
+                  <CiFilter  style={{marginRight:"0.5rem"}}/>
+                  Filters
+                 </Button>
+   
+               </Box>
+   
+            
+             </Grid>
+
+
+
+          </Grid>
+          <br/>
+          
 
 
           <Grid item xs={12} md={12} lg={12} >
-           <div style={{background: '#F8F8F8',  padding: '10px',marginTop:"-2.5rem",width:"100rem"}}>
+           <div style={{background: 'white', padding: '10px',paddingLeft:"0",paddingRight:"0",marginTop:"-2.5rem",width:"100%"}}>
 
            
               
@@ -264,12 +357,13 @@ if(!page){
                 <p style={{fontSize:"24px",fontWeight:"600",position:"relative",top:"-1.2rem",left:"2rem"}}>Farmers</p>
                  </Grid>*/}
 
-
+               {
+               
                  <Grid xs={2} item sx={{mb: 0}}>
              <FormControl sx={{ minWidth: 140, background: 'white' }}>
                   <Select
                     value={selectedLocation}
-                    onChange={(e) => {setSelectedLocation(e.target.value); dispatch(filterFarmersByLocation(e.target.value,allFarmersForThisAgent,filteredFarmersForThisAgent,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter ))  }}
+                    onChange={(e) => {setSelectedLocation(e.target.value); dispatch(filterFarmersByLocation(e.target.value,allFarmersForThisAgent,filteredFarmers,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter ))  }}
                     displayEmpty
                     label=""
                     sx={{
@@ -281,7 +375,7 @@ if(!page){
                     <MenuItem value="">
                       Select Location
                     </MenuItem>
-
+            
                     <MenuItem value={"Sengal"}>Sengal</MenuItem>
                     <MenuItem value={"Nigeria"}>Nigeria</MenuItem>
                     <MenuItem value={"Cameroon"}>Cameroon</MenuItem>
@@ -290,14 +384,15 @@ if(!page){
                   </Select>
                 </FormControl>
               </Grid>
+                }
                
-               
-               
+
+      {  
                 <Grid xs={2} item sx={{mb: 0}}>
              <FormControl sx={{ minWidth: 140, background: 'white' }}>
                   <Select
                     value={selectedClass}
-                    onChange={(e) => {setSelectedClass(e.target.value);dispatch(filterFarmersByCropType(e.target.value,allFarmersForThisAgent,filteredFarmersForThisAgent,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter)) }  }
+                    onChange={(e) => {setSelectedClass(e.target.value);dispatch(filterFarmersByCropType(e.target.value,allFarmersForThisAgent,filteredFarmers,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter)) }  }
                     displayEmpty
                     label=""
                     sx={{
@@ -320,94 +415,101 @@ if(!page){
                   </Select>
                 </FormControl>
               </Grid>
+             } 
            
-             <Grid xs={2} item sx={{mb: 0}}>
-             <FormControl sx={{ minWidth: 140, background: 'white' }}>
-                  <Select
-                    value={selectedSection}
-                    onChange={(e) => {setSelectedSection(e.target.value) ; dispatch(filterFarmersByCrop(e.target.value,allFarmersForThisAgent,filteredFarmersForThisAgent,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter))  } }
-                    displayEmpty
-                    label=""
-                    sx={{
-                      height: 45,
-                      minWidth: 140,
-                      p: 1,
-                    }}
-                  >
-                    <MenuItem value="">
-                      Select Crop
-                    </MenuItem>
-                    <MenuItem value={/.*/ }>
-                      Clear Filter
-                    </MenuItem>
-                    <MenuItem value={"Maize"}>Maize</MenuItem>
-                    <MenuItem value={"Tomat"}>Tomato</MenuItem>
-                    <MenuItem value={"Potato"}>Potato</MenuItem>
-                    <MenuItem value={"Onions"}>Onions</MenuItem>
-                    <MenuItem value={"mouton"}>Sheep</MenuItem>
-                    <MenuItem value={"Oignon"}>Onions(French)</MenuItem>
-                    <MenuItem value={"Corn"}>Corn</MenuItem>
-                    <MenuItem value={"Gombo"}>Gombo</MenuItem>
-                    <MenuItem value={"Millet"}>Millet</MenuItem>
-                    <MenuItem value={"Okra"}>Okra</MenuItem>
-                    <MenuItem value={"Cocoyam"}>Cocoyam</MenuItem>
-                    <MenuItem value={"Pepper"}>Pepper</MenuItem>
-                    <MenuItem value={"Bergine"}>Aubergine</MenuItem>
-                    
-                    <MenuItem value={"ulet"}>Chicken</MenuItem>
-                    <MenuItem value={"Cabbage"}>Cabbage</MenuItem>
-                    <MenuItem value={"vache"}>Cow</MenuItem>
+
+        {   
+            <Grid xs={2} item sx={{mb: 0}}>
+            <FormControl sx={{ minWidth: 140, background: 'white' }}>
+                 <Select
+                   value={selectedSection}
+                   onChange={(e) => {setSelectedSection(e.target.value) ; dispatch(filterFarmersByCrop(e.target.value,allFarmersForThisAgent,filteredFarmers,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter))  } }
+                   displayEmpty
+                   label=""
+                   sx={{
+                     height: 45,
+                     minWidth: 140,
+                     p: 1,
+                   }}
+                 >
+                   <MenuItem value="" disabled={true}>
+                     Select Crop
+                   </MenuItem>
+                   <MenuItem value={/.*/ }>
+                     Clear Filter
+                   </MenuItem>
+                   <MenuItem value={"Mai"}>Maize</MenuItem>
+                   <MenuItem value={"Tomat"}>Tomato</MenuItem>
+                   <MenuItem value={"Potato"}>Potato</MenuItem>
+                   <MenuItem value={"Onion"}>Onions</MenuItem>
+                   <MenuItem value={"mouton"}>Sheep</MenuItem>
+                   <MenuItem value={"Oignon"}>Onions(French)</MenuItem>
+                  
+                   <MenuItem value={"gumbo"}>Gumbo</MenuItem>
+                   <MenuItem value={"Millet"}>Millet</MenuItem>
+                   <MenuItem value={"Okra"}>Okra</MenuItem>
+                   <MenuItem value={"Cocoyam"}>Cocoyam</MenuItem>
+                   <MenuItem value={"Pepper"}>Pepper</MenuItem>
+                   <MenuItem value={"bergine"}>Aubergine</MenuItem>
                    
-                    <MenuItem value={"âne"}>Donkey </MenuItem>
-                    <MenuItem value={"chiévres"}>Goat</MenuItem>
-                    <MenuItem value={"cheavel"}>Horse</MenuItem>
-
-
-
-                
-                   
-                  </Select>
-                </FormControl>
-              </Grid>
-              &nbsp; &nbsp;
-         
-              <Box sx={{ width: '20%', marginTop: '1.2%',}}>
-                <SmallCustomSearchBar   title={"Search Crop"} />
-              </Box>
-              
-              <Box sx={{ flexGrow: 1}}>
-                <Button
-                  variant="contained"
-                  style={{ height: '45px', minWidth: '45px', backgroundColor: '#000000',  marginTop: '6.5%' }}
-                >
-                  <SearchIcon />
-                </Button>
-              </Box>
-         
-              <Grid item sx={{mb: 0}}>
-             <FormControl sx={{ minWidth: 140, background: 'white' }}>
-                  <Select
-                    value={selectedFilter}
-                    onChange={(e) => setSelectedFilter(e.target.value)}
-                    displayEmpty
-                    disabled={true}
-                    label=""
-                    sx={{
-                      height: 45,
-                      minWidth: 120,
-                      p: 1,
-                    }}
-                  >
-                    <MenuItem value="">
-                      Filter By
-                    </MenuItem>
-                    <MenuItem value={1}>Option 1</MenuItem>
-                    <MenuItem value={2}>Option 2</MenuItem>
-                    <MenuItem value={3}>Option 3</MenuItem>
-                  </Select>
-                </FormControl>
-              </Grid>
+                   <MenuItem value={"ulet"}>Chicken</MenuItem>
+                   <MenuItem value={"Cabbage"}>Cabbage</MenuItem>
+                   <MenuItem value={"vache"}>Cow</MenuItem>
+                  
+                   <MenuItem value={"âne"}>Donkey </MenuItem>
+                   <MenuItem value={"chiévres"}>Goat</MenuItem>
+                   <MenuItem value={"cheavel"}>Horse</MenuItem>
+        
+        
+        
+               
+                  
+                 </Select>
+               </FormControl>
+             </Grid>
+         //     &nbsp; &nbsp;
+         //
+         //     <Box sx={{ width: '20%', marginTop: '1.2%',}}>
+         //       <SmallCustomSearchBar   title={"Search Crop"} />
+         //     </Box>
+         //     
+         //     <Box sx={{ flexGrow: 1}}>
+         //       <Button
+         //         variant="contained"
+         //         style={{ height: '45px', minWidth: '45px', backgroundColor: '#000000',  marginTop: '6.5%' }}
+         //       >
+         //         <SearchIcon />
+         //       </Button>
+         //     </Box>
+         //
+         //     <Grid item sx={{mb: 0}}>
+         //    <FormControl sx={{ minWidth: 140, background: 'white' }}>
+         //         <Select
+         //           value={selectedFilter}
+         //           onChange={(e) => setSelectedFilter(e.target.value)}
+         //           displayEmpty
+         //           disabled={true}
+         //           label=""
+         //           sx={{
+         //             height: 45,
+         //             minWidth: 120,
+         //             p: 1,
+         //           }}
+         //         >
+         //           <MenuItem value="">
+         //             Filter By
+         //           </MenuItem>
+         //           <MenuItem value={1}>Option 1</MenuItem>
+         //           <MenuItem value={2}>Option 2</MenuItem>
+         //           <MenuItem value={3}>Option 3</MenuItem>
+         //         </Select>
+         //       </FormControl>
+         // 
+        // </Grid>
+        }
             </Grid>
+
+        
             {/*here */}
 
 
@@ -424,7 +526,7 @@ if(!page){
            </div>
            </Grid>
  
-           {/*<Paginate style={{position:"relative"}} pages={totalPagesFarmers} page={page} isAdmin={true} allFarmers={allFarmersForThisAgent} filteredFarmers={filteredFarmersForThisAgent}/>*/}
+           {/*<Paginate style={{position:"relative"}} pages={totalPagesFarmers} page={page} isAdmin={true} allFarmersForThisAgent={allFarmersForThisAgent} filteredFarmers={filteredFarmers}/> */}
 
 
       </Container>

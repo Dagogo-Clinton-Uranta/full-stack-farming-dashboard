@@ -31,7 +31,7 @@ import farmer1 from 'src/assets/images/jeansfarmer.jpeg';
 import farmer2 from 'src/assets/images/farmer2.jpeg';
 import farmer3 from 'src/assets/images/farmer3.jpeg';
 import farmer4 from 'src/assets/images/farmer4.jpeg';
-import cropcompany from 'src/assets/images/cropcompany.png'
+import cropcompany from 'src/assets/images/cropcompany.jpeg'
 
 import SmallCustomSearchBar from 'src/components/global/SmalllCustomSearchBar';
 import AdditionalInfoCard from 'src/components/home/additional-info-card';
@@ -41,6 +41,10 @@ import ScrollingCampaignCard from 'src/components/home/scrolling-campaign-card';
 import FarmerStats from 'src/components/home/farmer-stats';
 import { fetchFarmersFromPage,fetchAgentsFromPage, fetchFarmersForOneAgent } from 'src/redux/actions/group.action';
 import ContainerHomeCard from 'src/components/home/container-home-card';
+
+import FeesImg from 'src/assets/images/money_2.png';
+import ApexChart from 'src/components/home/splineChart';
+import ContainerCardSmall from 'src/components/listcards/container-card-small';
 
 const CHART_HEIGHT = 392;
 const LEGEND_HEIGHT = 72;
@@ -59,7 +63,11 @@ export default function HomePageAgent() {
  
   const[farmersFromDB,setFarmersFromDB] = useState([])
   const[loading,setLoading] = useState(false)
-
+  const[farmersAddedPerMonth,setFarmersAddedPerMonth] = useState([])
+  const[ loadedFarmersPerMonth,setLoadedFarmersPerMonth]= useState(false)
+  const[allLandSize,setAllLandSize] = useState(0)
+  const[totalLandForCurrentMonth,setTotalLandForCurrentMonth] = useState([])
+  const[updatedCropDeposits,setUpdatedCropDeposits] = useState([])
 
   const { myGroups, isLoading,
           currentFarmersToDisplay,
@@ -88,15 +96,48 @@ export default function HomePageAgent() {
   },[])
 
 
-  useEffect(() => {
+  useEffect(()=>{
 
-   
-     
-      //dispatch(fetchFarmersFromPage(1))//
-      dispatch(fetchAgentsFromPage(1))
-     
+    dispatch(fetchAgentsFromPage(1))
+   setTimeout(setLoadedFarmersPerMonth(true),0)
+  },[])
+  
 
-  }, [])
+
+  useEffect(()=>{
+
+    function calculateTotalLandForCurrentMonth(allFarmersForThisAgent) {
+      let totalLand = 0;
+      const currentMonth = new Date().getMonth(); // Get the current month (0 = January, 11 = December)
+    
+      allFarmersForThisAgent.forEach(item => {
+        // Check if 'farm_size' or 'farmsize' exists in the object
+        let farmSizeValue = item.farm_size || item.farmsize;
+    
+        // Parse the 'createdAt' property and get the month
+        if (item.createdAt) {
+          const itemDate = new Date(item.createdAt);
+          const itemMonth = itemDate.getMonth();
+    
+          // Only proceed if the item's month matches the current month
+          if (itemMonth === currentMonth && farmSizeValue) {
+            // Extract the number from the string, ignoring the non-numeric parts
+            let numericValue = parseFloat(farmSizeValue.match(/[0-9]*\.?[0-9]+/));
+            if (!isNaN(numericValue)) {
+              totalLand += numericValue;
+            }
+          }
+        }
+      });
+    
+      return totalLand;
+    }
+    
+    const totalLand = calculateTotalLandForCurrentMonth(allFarmersForThisAgent);
+     setTotalLandForCurrentMonth(totalLand)
+    
+    },[allFarmersForThisAgent])
+    
 
 
   useEffect(()=>{
@@ -187,46 +228,73 @@ export default function HomePageAgent() {
   const [selectedSection, setSelectedSection] = useState('');
   const [selectedFilter, setSelectedFilter] = useState('');
 
+  
+  useEffect(()=>{
 
-  // useEffect(() => {
-  //   if(user?.id == undefined){
-  //    return navigate("/login");
-  //   }
-  //  }, [])
 
- // useEffect(() => {
- //   dispatch(fetchMyTransactions(user?.id));
- //   console.log('Transac Changed.');
- // }, [user]);
+    const data = allFarmersForThisAgent && allFarmersForThisAgent
+    
+    // Function to count createdAt dates per month
+    function countObjectsByMonth(data) {
+      const currentDate = new Date();
+      const results = new Array(8).fill(0); // Initialize an array with 8 zeros for 8 months
+    
+      data.forEach((item) => {
+        const createdAtDate = new Date(item.createdAt);
+        
+        // Loop over the last 8 months (including the current month)
+        for (let i = 0; i < 8; i++) {
+          let comparisonDate = new Date(currentDate.getFullYear(), currentDate.getMonth() - i, 1);
+          
+          if (
+            createdAtDate.getFullYear() === comparisonDate.getFullYear() &&
+            createdAtDate.getMonth() === comparisonDate.getMonth()
+          ) {
+            results[i]++;
+          }
+        }
+      });
+    
+      return results;
+    }
+    
+    const counts = countObjectsByMonth(data);
+    const countsReverse = counts.reverse()
+    
+    console.log("FARMERS ADDED PER MONTH IS --->",countsReverse)
+    setFarmersAddedPerMonth(countsReverse)
+ 
 
-//  useEffect(() => {
-//    dispatch(getStudents());
-//    dispatch(fetchUserData(user?.id));
-//  }, []);
+  },[allFarmersForThisAgent])
 
- { /*const myCoolerGroups = myGroups?.length ? (
-    myGroups
-      .slice(0, 3)
-      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-      .map((group) => {
-        return (
-          <HomeCoolersCard
-            groupId={group.groupId}
-            name={group.groupName}
-            fee={fCurrency(group.amount)}
-            count={`${group.members.length} OF ${group.noOfSavers} SAVERS`}
-            img={group.imageUrl}
-            members={group.members}
-            //isMember={group.members.includes(user?.id)}
-            startDate={group.startDate}
-          />
-        );
-      })
-  ) : (
-    <>
-      <EmptyRowCard msg={'Coolers you have joined will appear here.'} />
-    </>
-  );*/}
+  useEffect(()=>{
+
+
+  function calculateTotalLand(allFarmersForThisAgent) {
+    let totalLand = 0;
+  
+    allFarmersForThisAgent.forEach(item => {
+      // Check if 'farm_size' or 'farmsize' exists in the object
+      let farmSizeValue = item.farm_size || item.farmsize;
+  
+      if (farmSizeValue) {
+        // Extract the number from the string, ignoring the non-numeric parts
+        let numericValue = parseFloat(farmSizeValue.match(/[0-9]*\.?[0-9]+/)); 
+        if (!isNaN(numericValue)) {
+          totalLand += numericValue;
+        }
+      }
+    });
+  
+    return totalLand;
+  }
+
+
+  const totalLand = calculateTotalLand(allFarmersForThisAgent);
+  setAllLandSize(totalLand)
+
+},[allFarmersForThisAgent])
+
 
   return (
     <>
@@ -241,118 +309,96 @@ export default function HomePageAgent() {
 
    {console.log("farmers from DB is now-->",farmersFromDB)}
       
-        <Grid container spacing={3}>
+        <Grid container spacing={3} style={{marginTop:"1rem"}}>
+        {/*
           <Grid item xs={12} md={12} lg={6}>
             <div style={{ background: '#F8F8F8', padding: '10px' }}>
-             {/* <PieChartCard
-                headerOne={'Statistics'}
-                headerTwo={'Profile'}
-                value={'13'}
-                type={'one'}
-              />*/}
+           
 
        <CampaignCard headerOne={'Statistics'} headerTwo={'Profile'} value={'$1300'} type={'one'} image={noimage} farmName={'Agent'} agentAddedId={loggedInAgent && loggedInAgent.agentId && loggedInAgent.agentId} farmerName={loggedInAgent && loggedInAgent.firstName + " " + loggedInAgent.lastName} city={"Dakar, Senegal"} email={"default@gmail.com"} phoneNumber={loggedInAgent && loggedInAgent.phone_number?` ${loggedInAgent.phone_number}`:loggedInAgent && loggedInAgent.phoneNumber?` ${loggedInAgent.phoneNumber}`:'+234-12345678' } />
             </div>
           </Grid>
+        */}
 
+        {/*
           <Grid item xs={12} md={12} lg={6}>
             <div style={{ background: '#F8F8F8', padding: '10px' }}>
-            <ContainerHomeCard headerOne={'Statistics'} headerTwo={'Container'} value={''} type={'one'} image={cropcompany} farmName={'Jenkins Farm'} farmerName={/*"41°24'12.2\"N 2°10'26.5\"E"*/ "Dakar, Senegal" } city={"Container 1"} email={"jjenkins@gmail.com"} phoneNumber={"+221 555-380-1000"} />
+            <ContainerHomeCard headerOne={'Statistics'} headerTwo={'Container'} value={''} type={'one'} image={cropcompany} farmName={'Jenkins Farm'} farmerName={ "Dakar, Senegal" } city={"Container 1"} email={"jjenkins@gmail.com"} phoneNumber={"+221 555-380-1000"} />
            
             </div>
-          </Grid>
+          </Grid> 
+          */}
 
 
-          {/*
-          <Grid container spacing={2} style={{marginTop:"2rem"}}>
-          <div style={{ background: '#F8F8F8', padding: '10px',width:"100%" }}>
-              <AdditionalInfoCard headerOne={'Statistics'} headerTwo={'Agent'} value={''} type={'two'}  farmName={'Jenkins Farm'} farmerName={"Djibril Cisse"} city={"Dakar, Senegal"} email={"djibril@ufarmx.com"} phoneNumber={"+221 555-123-1000"}  image={redboy}/>
-            </div>
-          </Grid>
-            */}
-
-        {/* 
-          <Grid container spacing={2} style={{marginTop:"0.5rem"}}>
-             First Grid Item 
-          <Grid item xs={12} md={3} lg={3}>
+<Grid container spacing={2}>
+          {/* First Grid Item */}
+          <Grid item xs={12} md={6} lg={6}>
             <Paper
               sx={{
-                p: 2,
+                p: 0,
                 display: 'flex',
                 flexDirection: 'column',
-                height: 100,
+                height: 'max-content',
                 border: '1px solid #F8F8F8',
                 backgroundColor: '#F8F8F8',
-                borerRadius: '10px',
+                borderRadius: '10px',
               }}
             >
-              <DashboardCard header={'Total Number of Athletes'} value={'20'} img={TeacherImg} />
+              <DashboardCard header={'Farmer'} value={ currentFarmersToDisplay ?currentFarmersToDisplay.length :'0'} img={TeacherImg} additions={farmersAddedPerMonth ?farmersAddedPerMonth[farmersAddedPerMonth.length-1]:'0'} />
             </Paper>
           </Grid>
 
-         Second Grid Item 
-          <Grid item xs={12} md={3} lg={3}>
+          {/* Second Grid Item */}
+          {/*
+          <Grid item xs={12} md={4} lg={4}>
             <Paper
               sx={{
-                p: 2,
+                p: 0,
                 display: 'flex',
                 flexDirection: 'column',
-                height: 100,
+                height: 'max-content',
                 border: '1px solid #F8F8F8',
                 backgroundColor: '#F8F8F8',
                 borderRadius: '10px',
               }}
             >
               <DashboardCard
-                header={'Total Number of Deals'}
-                value={students?.length ? students?.length : '0'}
+                header={'Agent'}
+                value={ currentAgentsToDisplay ?currentAgentsToDisplay.length :'0'}
                 img={StudentImg}
+                additions={agentsAddedPerMonth ?agentsAddedPerMonth[0]:'0'} 
               />
             </Paper>
           </Grid>
+            */}
+        
 
-          Third Grid Item 
-          { <Grid item xs={12} md={3} lg={3}>
-          <Paper
-            sx={{
-              p: 2,
-              display: 'flex',
-              flexDirection: 'column',
-              height: 100,
-              border: '1px solid #F8F8F8',
-              backgroundColor: '#F8F8F8',
-              borderRadius: '10px'
-            }}
-          >
-            <DashboardCard header={'Number of Engagements'} value={"2"} img={TeacherImg} />
-          </Paper>
-        </Grid> }
-
-          Fourth Grid Item 
-          <Grid item xs={12} md={3} lg={3}>
+          {/* Fourth Grid Item */}
+          <Grid item xs={12} md={6} lg={6}>
             <Paper
               sx={{
-                p: 2,
+                p: 0,
                 display: 'flex',
                 flexDirection: 'column',
-                height: 100,
+                height: 'max-content',
                 border: '1px solid #F8F8F8',
                 backgroundColor: '#F8F8F8',
+              
                 borderRadius: '10px',
               }}
             >
-              <DashboardCard header={'Total Expense'} value={'$60,000'} img={TeacherImg}  />
+              <DashboardCard header={'Farm'} value={allLandSize?allLandSize.toLocaleString():'0'} additions={totalLandForCurrentMonth &&  totalLandForCurrentMonth} img={FeesImg}  />
             </Paper>
           </Grid>
         </Grid>
-            */}
 
         <br />
+        <br/>
 
+    {/*
 
-
-          <Grid item /*xs={6}*/ style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
-            <Box sx={{ width: '100%' /*,position:"relative",top:"-1rem",left:"-1rem"*/}}>
+          <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
+            <Box sx={{ width: '100%' }}>
               <Button
                 variant={'contained'}
                 style={{
@@ -364,7 +410,7 @@ export default function HomePageAgent() {
                   borderRadius: '20px',
                   marginRight: '4px',
                 }}
-                // onClick={handleOne}
+                
               >
                 Farmers
               </Button>
@@ -381,7 +427,7 @@ export default function HomePageAgent() {
                   borderRadius: '20px',
                   marginRight: '4px',
                 }}
-                // onClick={handleOne}
+                
               >
                Deposits
               </Button>
@@ -390,11 +436,47 @@ export default function HomePageAgent() {
 
          
           </Grid>
+              */}
+
+
+
+<Grid  xs={12} container spacing={0} style={{display:"flex",justifyContent:"space-between",gap:"0rem"}}>
+          <Grid item xs={8} style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"transparent",borderRadius:"2rem",padding:"0.5rem",position:"relative" }}>
+            <Box sx={{ width: '100%' /*,position:"relative",top:"-1rem",left:"-1rem"*/}}>
+             {loadedFarmersPerMonth &&   <ApexChart pointsData={farmersAddedPerMonth && farmersAddedPerMonth}/>}
+
+            </Box>
+
+         
+          </Grid>
+
+
+          <Grid item xs={4} style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"transparent",borderRadius:"2rem",padding:"0.5rem",position:"relative"}}>
+            
+            <Box sx={{ width: '100%' /*,position:"relative",top:"-1rem",left:"-1rem"*/}}>
+            <div style={{background: 'white', height:"23.5rem", padding: '10px',display:"flex",flexDirection:"column",gap:"1rem"}}>
+            <div>Containers</div>
+
+               <ContainerCardSmall pic={cropcompany} collection={'VELIGNARA'} about={"Dakar, Senegal"} signed={`Last Deposit: ${updatedCropDeposits &&updatedCropDeposits[0] && updatedCropDeposits[0].depositDate.replace(/\//g, '-')}`} containerName={'Velignara'}/>
+               <ContainerCardSmall pic={cropcompany} collection={'VELIGNARA'} about={"Dakar, Senegal"} signed={"Last Deposit: 01-01-2024"} containerName={'Velignara'}/>
+               
+              
+              
+                </div>
+
+            </Box>
+
+         
+          </Grid>
+    
+     </Grid>
+
+
 
 
           <Grid container spacing={2} sx={{background: '#F8F8F8', padding: '10px'}}>
        
-       {/**here 2 */}
+         {/**here 2 */}
          <Grid container spacing={2} sx={{ padding: '10px'}}>
          <Grid item xs={3} sx={{mb: 0}}>
        <p style={{fontSize:"24px",fontWeight:"600",position:"relative",top:"-1.2rem",left:"2rem"}}>Farmers</p>
@@ -403,9 +485,10 @@ export default function HomePageAgent() {
       
       
        <Grid xs={2} item sx={{mb: 0}}>
-    <FormControl sx={{ minWidth: 140, background: 'white' }}>
+    <FormControl sx={{ minWidth: 140, background: 'white',opacity:"0"  }}>
          <Select
            value={selectedClass}
+           disabled={true}
            onChange={(e) => setSelectedClass(e.target.value)}
            displayEmpty
            label=""
@@ -428,8 +511,9 @@ export default function HomePageAgent() {
      </Grid>
   
     <Grid xs={2} item sx={{mb: 0}}>
-    <FormControl sx={{ minWidth: 140, background: 'white' }}>
+    <FormControl sx={{ minWidth: 140, background: 'white',opacity:"0"  }}>
          <Select
+           disabled={true}
            value={selectedSection}
            onChange={(e) => setSelectedSection(e.target.value)}
            displayEmpty
@@ -459,7 +543,7 @@ export default function HomePageAgent() {
      <Box sx={{ flexGrow: 1}}>
        <Button
          variant="contained"
-         style={{ height: '45px', minWidth: '45px', backgroundColor: '#000000',  marginTop: '9.5%' }}
+         style={{ height: '45px', minWidth: '45px', backgroundColor: '#000000',  marginTop: '9.5%',position:"relative",top:"8px" }}
        >
          <SearchIcon />
        </Button>
@@ -490,20 +574,22 @@ export default function HomePageAgent() {
    </Grid>
    {/*here */}
 
-           <Grid item xs={12} md={12} lg={12} >
-           <div style={{background: '#F8F8F8',  padding: '10px',marginTop:"-2.5rem"}}>
+      <Grid item xs={12} md={12} lg={12} >
+           <div style={{background:'white' /*'#F8F8F8'*/,  padding: '10px',marginTop:"-2.5rem"}}>
         { 
         
-        farmersFromDB &&farmersFromDB.length>0 ?  <FarmerStats  farmers={farmersFromDB}/> 
-        : 
+        farmersFromDB && farmersFromDB.length?  
+        <FarmerStats  farmers={farmersFromDB}/> 
+        :
+       
         loading?
-        <center style={{marginTop:"2rem",marginBottom:"2rem"}}>
+        <center style={{marginTop:"6rem"}}>
         <CircularProgress/>
         </center>
-          :
-         <center style={{marginTop:"2rem",marginBottom:"2rem"}}>
-          No farmers for this Agent
-         </center>
+        : 
+        "No farmers fetched for this agent."
+
+
           }
            </div>
            </Grid>
