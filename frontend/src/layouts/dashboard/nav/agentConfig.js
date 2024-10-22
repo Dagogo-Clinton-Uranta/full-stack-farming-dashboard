@@ -1,5 +1,8 @@
 // component
+import { AiOutlineForm } from 'react-icons/ai';
 import { FaPerson } from 'react-icons/fa6';
+import { MdDashboard } from 'react-icons/md';
+import { PiShippingContainer } from 'react-icons/pi';
 import { useSelector } from 'react-redux';
 
 
@@ -13,21 +16,26 @@ const agentConfig = [
   {
     title: 'Dashboard',
     path: '/dashboard/home-agent',
-    icon: icon('dashboard'),
+    icon: /*icon('dashboard')*/<MdDashboard style={{color:"black"}} />,
   },
   {
     title: 'Farmers',
     
     path: `/dashboard/all-farmers-one-agent`,
-    icon:<FaPerson/> /*icon('teacher')*/,
+    icon:<FaPerson style={{color:"black"}}/> /*icon('teacher')*/,
   },
  
+  {
+    title: 'Forms',
+    path: '/dashboard/forms',
+    icon: <AiOutlineForm style={{color:"black"}}/> /*icon('report')*/,
+  },
 
   {
     title: 'Containers',
      path: '/dashboard/containers',
     //path: '#',
-    icon: icon('settings'),
+    icon: <PiShippingContainer style={{color:"black"}}/>,
   },
 
 ];

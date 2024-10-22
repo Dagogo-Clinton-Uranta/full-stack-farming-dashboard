@@ -82,10 +82,10 @@ const columns = [
   /*{ field: 'cropType', headerName: 'Crop Type', width: 242,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.cropType}</div>;
   },  },*/
-  { field: 'location', headerName: 'Location',  width: 242,height:450, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}> {params.row.locationName && params.row.locationName.slice(0,12)+"..."}</div>;
+  { field: 'location', headerName: 'Location',  width: 420,height:450, renderCell: (params) => {
+    return <div style={{fontSize:"1rem"}}> {params.row.locationName ? params.row.locationName.slice(0,35)+"...":"n/a"}</div>;
   }, },
-  { field: 'onboardDate', headerName: 'Onboard Date', width: 242,height:450, renderCell: (params) => {
+  { field: 'onboardDate', headerName: 'Onboard Date', width: 180,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.onboardDate && params.row.onboardDate }</div>;
   }, },
   {
@@ -249,7 +249,7 @@ export default function FarmerStats({ farmers }) {
                   {/*<img src={params.row.image} style ={{height:"50px",width:"60px",borderRadius:"16px"}}/>*/}
                   
 
-        <img src={params.row.photo} 
+        <img src={params.row.photo?params.row.photo:params.row.image} 
         alt='farmer photo'
        loading='lazy'
      

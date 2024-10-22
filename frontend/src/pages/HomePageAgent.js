@@ -143,17 +143,13 @@ export default function HomePageAgent() {
   useEffect(()=>{
 
 
-    let farmersFromDBArray = [
-
-     
-
-
-    ]
+    let farmersFromDBArray = [ ]
   
-    allFarmersForThisAgent && allFarmersForThisAgent.slice(0,3).forEach((item,index)=>(
+    allFarmersForThisAgent && allFarmersForThisAgent.slice(0,4).forEach((item,index)=>(
   
      
       farmersFromDBArray.push({
+        ...item,
         id:item._id?item._id: "8Gnbs3WPwJ7ZzzvHgORs",
         farmerName:item.name?item.name: "Kayode Moses",
         cropType:"Cash Crops",
@@ -182,7 +178,7 @@ export default function HomePageAgent() {
 
   console.log("current agents  gotten is-->",currentAgentsToDisplay)
 
-  console.log("current farmers  gotten is-->",allFarmersForThisAgent)
+  console.log("current farmers  gotten is--->",allFarmersForThisAgent)
 
 
   const students = [
