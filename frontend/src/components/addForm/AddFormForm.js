@@ -77,7 +77,7 @@ export default function AddFormForm() {
   const [loading, setLoading] = useState(false);
 
   const {formInFocus} =useSelector((state) => state.group);
-  console.log("Form IN FOCUS--->",formInFocus)
+  console.log("Form IN FOCUS------->",formInFocus)
  
 
   const [age, setAge] = useState('');

@@ -18,7 +18,7 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
 
     console.log('res.dat is-->',res.data)
       
-    if(res.data.user && res.data.user.role === "SuperAdmin"){
+    if(res.data.user && res.data.user.role === "SuperAdmin"|| "Admin"){
     
       dispatch(saveIsSuperAdmin(true))
       dispatch(saveIsAgent(false))
