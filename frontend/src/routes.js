@@ -42,6 +42,12 @@ import DepositsPage from './pages/DepositsPage';
 import SettingsPage from './pages/SettingsPage';
 import ViewFormsPage from './pages/ViewFormsPage';
 import FormsPage from './pages/FormsPage';
+import ResponsesPageRegMgr from './pages/ResponsesPageRegMgr';
+import ContainersPageRegMgr from './pages/ContainersPageRegMgr';
+import HomePageRegMgr from './pages/HomePageRegMgr';
+import PitchesPageRegMgr from './pages/PitchesPageRegMgr';
+import StudentPageRegMgr from './pages/StudentPageRegMgr';
+import FormsPageRegMgr from './pages/FormsPageRegMgr';
 
 
 
@@ -53,11 +59,13 @@ export default function Router() {
       children: [
         { element: <Navigate to="/" />, index: true },
         { path: 'home', element: <HomePage /> },
+        { path: 'home-regmgr', element: <HomePageRegMgr /> },
         { path: 'home-agent', element: <HomePageAgent /> },
         { path: 'home-farmer', element: <HomePageFarmer /> },
        
 
         { path: 'deposits', element: <StudentPage /> },
+        { path: 'deposits-regmgr', element: <StudentPageRegMgr /> },
         { path: 'deposits-farmer', element: <DepositsPage /> },
         { path: 'add-deposit', element: <AddDepositPage /> },
         { path: 'add-farmer', element: <AddFarmerPage /> },
@@ -81,6 +89,7 @@ export default function Router() {
         { path: 'profile', element: <ProfilePage /> },
         
         { path: 'containers', element: <ContainersPage /> },
+        { path: 'containers-regmgr', element: <ContainersPageRegMgr /> },
 
         { path: 'container-profile', element: <ContainerProfilePage /> },
 
@@ -91,6 +100,9 @@ export default function Router() {
               {path: ':page',  element: <PitchesPage /> }
             ]
       },
+
+      { path: 'products-regmgr',element: <PitchesPageRegMgr /> },
+
 
 
        
@@ -104,6 +116,8 @@ export default function Router() {
 },
      { path: 'forms',element: <FormsPage /> },
 
+     { path: 'forms-regmgr',element: <FormsPageRegMgr /> },
+
       { path: 'responses',element: <ResponsesPage /> ,
 
 
@@ -111,7 +125,7 @@ export default function Router() {
         {path: ':page',  element: <ResponsesPage /> }
       ]
    },
-    
+   { path: 'responses-regmgr',element: <ResponsesPageRegMgr /> },
    { path: 'view-response', element: <ViewResponsePage /> },
    { path: 'view-form', element: <ViewFormsPage /> },
 

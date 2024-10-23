@@ -15,6 +15,7 @@ import navConfig from './config';
 import agentConfig from './agentConfig';
 import farmerConfig from './farmerConfig';
 import athleteConfig from './athleteConfig';
+import regmgrConfig from './regmgrConfig';
 import BONLOGO from '../../../assets/images/logo-transparent.png';
 import { useSelector } from 'react-redux';
 import { MdLogout } from 'react-icons/md';
@@ -68,7 +69,7 @@ export default function Nav({ openNav, onCloseNav }) {
         </Link>
       </Box>
 
-      <NavSection data={isFarmer?farmerConfig:isAgent?agentConfig:navConfig} />
+      <NavSection data={isFarmer?farmerConfig:isAgent?agentConfig:isAdmin?regmgrConfig:navConfig} />
 
       <Box sx={{ flexGrow: 1 }} />
     </Scrollbar>
