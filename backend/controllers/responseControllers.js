@@ -129,21 +129,22 @@ console.log(" last 3 responses is --->",responses)
 const createResponse = asyncHandler(async (req,res)=>{
   res.header("Access-Control-Allow-Origin","*")
    const response = new Response({
-     containerName:req.body.containerName,
-     farmerName:req.body.farmerName,
-     containerNumber:req.body.containerNumber,
-     dateOfArrival:req.body.dateOfArrival,
-     product:req.body.product,
-     quality:req.body.quality,
-     quantity:req.body.quantity,
-    // photo:,
-     cost:req.body.cost,
-     additionalInfo:req.body. additionalInfo,
+    form_id:new mongoose.Types.ObjectId(req.body.form_id),
+     agent_user_id:req.body.agent_user_id,
+     admin_user_id:new mongoose.Types.ObjectId(req.body.admin_user_id),
+     last_updated_by:new mongoose.Types.ObjectId(req.body.last_updated_by),
+     is_deleted:req.body.is_deleted,
+     responseObject:req.body.responseObject,
+    
    })
 
    const createdResponse = await response.save()
-    res.status(201).json(createdResponse)
-
+    //res.status(201).json(createdResponse)
+    if(createdResponse){
+    res.status(200).json({message:"success"})
+    }else{
+      res.status(200).json({message:"failure"})
+    }
 })
 
 

@@ -61,7 +61,7 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
     dispatch(saveIsFarmer(false))
     console.log("we have acknowledged agent",res.data.user)
      dispatch(fetchAgentByPhone(user.email,navigate,setLoading))
-     
+     dispatch(fetchAllForms());
   }
 
   else if(res.data.user && res.data.user.role === "Farmer"){

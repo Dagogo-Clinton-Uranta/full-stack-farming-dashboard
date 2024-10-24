@@ -48,6 +48,7 @@ import HomePageRegMgr from './pages/HomePageRegMgr';
 import PitchesPageRegMgr from './pages/PitchesPageRegMgr';
 import StudentPageRegMgr from './pages/StudentPageRegMgr';
 import FormsPageRegMgr from './pages/FormsPageRegMgr';
+import FillFormsPage from './pages/FillFormsPage';
 
 
 
@@ -128,6 +129,7 @@ export default function Router() {
    { path: 'responses-regmgr',element: <ResponsesPageRegMgr /> },
    { path: 'view-response', element: <ViewResponsePage /> },
    { path: 'view-form', element: <ViewFormsPage /> },
+   { path: 'fill-form', element: <FillFormsPage /> },
 
       ],
     },

@@ -3,34 +3,21 @@ import mongoose from 'mongoose'
 
 const Schema = mongoose.Schema
 
-const individualResponsesSchema = mongoose.Schema({
-        responseNumber:{type: String ,required:true},
-       
-      }, {timestamps:true})
+
 
 
 const responsesSchema =  mongoose.Schema({
    
-       
-       
-       
-       
-        product:{type:String ,required:false },
-        addiitonalComments:{type:String ,required:false },
-
-        quantity:{type:Number ,required:false ,default:0},
-        quality:{type:String ,required:false},
-        //dateOfArrival : { type : Date, default: Date.now },
-       dateOfArrival : { type : String,  required:true/*default: Date.now*/ },
-        photo:{type:String ,required:false ,default:0},
-        containerNumber:{type:String ,required:false },
-        containerName:{type:String ,required:false },
-        cost:{type:String ,required:false },
 
 
-        containerId:{type:mongoose.Schema.Types.ObjectId,required:false, ref:'containers'},
-        farmerId:{type:mongoose.Schema.Types.ObjectId,required:false, ref:'farmers'},
-        farmerName:{type:String ,required:false },
+        responseObject:{type: mongoose.Schema.Types.Mixed ,required:false },
+        
+        is_deleted:{type:Boolean ,required:false },
+
+        last_updated_by:{type:mongoose.Schema.Types.ObjectId,required:false},
+        form_id:{type:mongoose.Schema.Types.ObjectId,required:false},
+        admin_user_id:{type:mongoose.Schema.Types.ObjectId,required:false},
+        agent_user_id:{type:mongoose.Schema.Types.ObjectId,required:false},
 
         
 

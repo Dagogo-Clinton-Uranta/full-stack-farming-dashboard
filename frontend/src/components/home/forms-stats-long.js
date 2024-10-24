@@ -22,8 +22,8 @@ import farmer10 from 'src/assets/images/farmer10.jpeg';
 
 
 
-import { saveResponseInFocus,clearResponseInFocus, saveFormInFocus, clearFormInFocus } from 'src/redux/reducers/group.slice';
-import { useDispatch } from 'react-redux';
+import { saveResponseInFocus,clearResponseInFocus, saveFormInFocus, clearFormInFocus} from 'src/redux/reducers/group.slice';
+import { useDispatch, useSelector } from 'react-redux';
 import { makeStyles } from '@mui/styles';
 
 const random = Math.random()*11
@@ -108,6 +108,9 @@ export default function FormsStatsLong({ forms }) {
   const dispatch = useDispatch();
   const classes = useStyles();
 
+  const { isAgent } = useSelector((state) => state.group);
+
+
   const handleActionClick = (student) => {
     navigate('/dashboard/edit-student', { state: { student } });
   };
@@ -168,7 +171,7 @@ export default function FormsStatsLong({ forms }) {
             return {
               ...col,
               renderCell: (params) => (
-                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between' ,gap:"5rem"}}>
                  {/* <Button
                     onClick={() =>{ 
                      
@@ -245,7 +248,51 @@ export default function FormsStatsLong({ forms }) {
                     View
   
                    </span>
+
+
+
+            {isAgent &&
+                   <span 
+
+
+                     onClick={() =>{ 
+                                          
+                       setLoading(true)
+                     if(params.row.fields){
+                       dispatch(saveFormInFocus(params.row))
+                      }
+                     else {
+                     
+                     dispatch(clearFormInFocus(params.row))
+                     }
+                     
+                     
+                     
+                       setTimeout(()=>{
+                     
+                       navigate('/dashboard/fill-form')
+                      
+                     },
+                       1200)
+                     
+                     
+                       setTimeout(()=>{
+                     
+                         setLoading(false)
+                        
+                       },
+                         1000)
+                     
+                     }
+                      }
                   
+                  
+                  style={{cursor:"pointer",color:"#90C434",textDecoration:"underline"}}>
+                    Fill
+  
+                   </span>
+                 
+                 }
 
                  
 

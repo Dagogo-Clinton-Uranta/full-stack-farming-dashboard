@@ -78,6 +78,7 @@ export default function FormsPage() {
     currentLocationFilter,
     currentCropFilter,
     currentCropTypeFilter
+    
   } = useSelector((state) => state.group);
   console.log("All agents-->", currentAgentsToDisplay)
   
