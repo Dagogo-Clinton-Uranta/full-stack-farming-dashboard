@@ -141,6 +141,8 @@ export default function FormsStatsLong({ forms }) {
           color:"black",
           borderColor:"transparent"
          
+        },   '& .MuiDataGrid-cell:focus': {
+          outline: 'none', // Removes the blue focus outline
         },
 
         '& .MuiDataGrid-row:nth-child(even)': {
@@ -166,6 +168,7 @@ export default function FormsStatsLong({ forms }) {
       onCellClick={handleCellClick}
         rows={forms}
         rowHeight={80}
+        disableSelectionOnClick
         columns={columns.map((col,index) => {
           if (col.field === 'actions') {
             return {
@@ -256,7 +259,7 @@ export default function FormsStatsLong({ forms }) {
 
 
                      onClick={() =>{ 
-                                          
+                        console.log("PARAMS ROW (FOR FORM) IS -->",params.row)                   
                        setLoading(true)
                      if(params.row.fields){
                        dispatch(saveFormInFocus(params.row))
@@ -269,9 +272,14 @@ export default function FormsStatsLong({ forms }) {
                      
                      
                        setTimeout(()=>{
-                     
+                       
+                        if(params.row.title=== 'Farmer Intake Form (english)'||params.row.title=== 'Velingara Onboard (Français)' ||params.row.title=== 'Velingara (Français) 2'){
+                         
+                          navigate('/dashboard/farmers-intake-fill-form')
+                        }
+                        else{
                        navigate('/dashboard/fill-form')
-                      
+                        }
                      },
                        1200)
                      

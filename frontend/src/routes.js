@@ -49,6 +49,7 @@ import PitchesPageRegMgr from './pages/PitchesPageRegMgr';
 import StudentPageRegMgr from './pages/StudentPageRegMgr';
 import FormsPageRegMgr from './pages/FormsPageRegMgr';
 import FillFormsPage from './pages/FillFormsPage';
+import FarmerIntakeFillFormsPage from './pages/FarmerIntakeFillFormsPage';
 
 
 
@@ -130,6 +131,7 @@ export default function Router() {
    { path: 'view-response', element: <ViewResponsePage /> },
    { path: 'view-form', element: <ViewFormsPage /> },
    { path: 'fill-form', element: <FillFormsPage /> },
+   { path: 'farmers-intake-fill-form', element: <FarmerIntakeFillFormsPage /> },
 
       ],
     },

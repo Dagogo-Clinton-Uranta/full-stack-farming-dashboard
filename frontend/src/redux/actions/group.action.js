@@ -816,6 +816,31 @@ export const submitNewResponse = (response) => async (dispatch) => {
 
 }
 
+export const submitNewResponseIntake = (response,setStep1,setStep2,setStep3) => async (dispatch) => {
+    
+ 
+
+  await  axios.post(`${baseUrl}/api/responses/`,{...response}).then((results)=>{
+      console.log("AXIOS REQUEST FOR ADDING NEW RESPONSE HAS BEGUN")
+
+   if(results.data.message === "success"){
+    notifySuccessFxn("Response Successfully Added!")
+    setStep1(false)
+    setStep2(false)
+    setStep3(true)
+   }
+   else{
+
+    notifyErrorFxn("Error submitting response, please try again")
+
+   }
+    
+   }).catch((err)=>{
+    console.log("Error getting document:", err);
+   })
+
+}
+
 
 
 export const fetchAllForms = () => async (dispatch) => {

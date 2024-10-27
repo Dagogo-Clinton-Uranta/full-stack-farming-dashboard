@@ -36,6 +36,7 @@
     "nodemailer": "^6.5.0",
     "react-apexcharts": "^1.4.1",
     "react-datepicker": "^4.7.0",
+    "react-phone-input-2": "^2.15.1",
     "xoauth2": "^1.2.0"
   },
   "devDependencies": {
