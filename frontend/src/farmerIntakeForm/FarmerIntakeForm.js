@@ -172,6 +172,9 @@ const [step3, setStep3] = useState(false);
  const [farmSizeUnit, setFarmSizeUnit] = useState('');
 
  const [farmLocation, setFarmLocation] = useState('');
+ const [gpsLocation, setGpsLocation] = useState({ latitude: null, longitude: null });
+ const [error, setError] = useState(null);
+
  const [whereDoYouSell, setWhereDoYouSell] = useState('');
  const [irrigation, setIrrigation] = useState(false);
  const [insurance, setInsurance] = useState(false);
@@ -184,8 +187,29 @@ const [step3, setStep3] = useState(false);
  const [challenges, setChallenges] = useState('');
 
 
+const getGeolocation = () =>{
 
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setGpsLocation({
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+        });
+      },
+      (error) => {
+        setError(error.message);
+      }
+    );
 
+    console.log("gps location gotten is-->",gpsLocation)
+  } else {
+    notifyErrorFxn("cannot get location, please try again!")
+    setError('Geolocation is not supported by this browser.');
+
+    console.log("error from gps location is-->",error)
+  }
+}
 
 
   const [password, setPassword] = useState('');
@@ -250,6 +274,7 @@ const [step3, setStep3] = useState(false);
      farmSize,
      farmSizeUnit,
      farmLocation,
+     location:`${gpsLocation.latitude} + "," + ${gpsLocation.longitude}`,
      whereDoYouSell,
      market:whereDoYouSell,
      irrigation,
@@ -813,7 +838,7 @@ const [step3, setStep3] = useState(false);
  <Grid container xs={12} style={{display:"flex",justifyContent:"flex-start",alignItems:"center",gap:"2rem"}} >
 
   <Grid item xs={8}>
-  <Select
+  {/*<Select
           style={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB"}}
          inputProps={{
           style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
@@ -843,11 +868,27 @@ const [step3, setStep3] = useState(false);
   <MenuItem   value={"Cameroon"}>Cameroon</MenuItem>
 
        
-    </Select>
+    </Select>*/}
+
+       <TextField
+          key={"promptKey"}
+          label={'Farm Location(GPS)'}
+          value={gpsLocation.latitude===null && gpsLocation.longitude===null?'': gpsLocation.latitude + ", " + gpsLocation.longitude}
+         //onClick={(e)=>{setCropsLivestock(e.target.value)}}
+          style={{ color: 'black' }}
+          InputLabelProps={{ shrink: true }}
+          InputProps={{
+            style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
+          }}
+          variant="outlined"
+          fullWidth
+          margin="normal"
+        />
     </Grid>
 
     <Grid item xs={2}> 
-      <Button component="label" variant="contained" style={{ minHeight: '45px', minWidth: '110px',color:"#0A6054", backgroundColor: 'white', marginTop: '0px',border:"1px solid #0A6054" }}>
+      <Button onClick={()=>{getGeolocation()}}
+       component="label" variant="contained" style={{ minHeight: '45px', minWidth: '110px',color:"#0A6054", backgroundColor: 'white', marginTop: '0px',border:"1px solid #0A6054" }}>
               <TbCurrentLocation style={{marginRight:"0.5rem",color:"#0A6054"}} /> Get Gps
                
       </Button>
@@ -1391,7 +1432,7 @@ const [step3, setStep3] = useState(false);
 
 
 
-       <div style={{display:"inline-flex"}}>Farm Location(GPS):&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{"13.138, -14.1243"}</span></div>
+       <div style={{display:"inline-flex"}}>Farm Location(GPS):&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{" " + gpsLocation.latitude + ", " + gpsLocation.longitude}</span></div>
 
 
 
