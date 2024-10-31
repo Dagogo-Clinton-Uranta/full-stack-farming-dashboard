@@ -44,6 +44,8 @@ import agentRoutes from './routes/agentRoutes.js'
 import formRoutes from './routes/formRoutes.js'
 //const formRoutes = require('./routes/formRoutes.js')
 
+import adminRoutes from './routes/adminRoutes.js'
+//const userRoutes = require('./routes/userRoutes.js')
 
 import userRoutes from './routes/userRoutes.js'
 //const userRoutes = require('./routes/userRoutes.js')
@@ -82,6 +84,7 @@ app.use(cors({
 }))
 app.use('/api/products',productRoutes)
 app.use('/api/users',userRoutes) 
+app.use('/api/admins',adminRoutes) 
 app.use('/api/orders',orderRoutes)
 app.use('/api/farmers',farmerRoutes)
 app.use('/api/forms',formRoutes)

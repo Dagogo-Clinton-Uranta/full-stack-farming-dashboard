@@ -8,6 +8,7 @@ import { MdDashboard } from "react-icons/md";
 import { IoPerson } from "react-icons/io5";
 import { MdLogout } from "react-icons/md";
 import { AiOutlineForm } from "react-icons/ai";
+import { RiAdminFill } from 'react-icons/ri';
 
 
 
@@ -32,6 +33,12 @@ const navConfig = [
     title: 'Agents',
     path: '/dashboard/deposits',
     icon: <FaPerson/> /*icon('student')*/,
+  },
+
+  {
+    title: 'Admins',
+    path: '/dashboard/admins',
+    icon: <RiAdminFill /> /*icon('student')*/,
   },
  
   {

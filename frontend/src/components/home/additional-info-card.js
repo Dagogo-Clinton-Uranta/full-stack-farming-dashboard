@@ -430,7 +430,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
 
            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"60%",textAlign:"left",color:"red"}}>Challenges </div>   <div  style={{width:"40%",textAlign:"left"}}>{data && data.challenges && data.challenges} </div> 
+            <div  style={{width:"60%",textAlign:"left",color:"red"}}>Challenges </div>   <div  style={{width:"40%",textAlign:"left"}}>{data && data.challenges? data.challenges:data && data.problem? data.problem:"none for now" } </div> 
            </div>
 
 

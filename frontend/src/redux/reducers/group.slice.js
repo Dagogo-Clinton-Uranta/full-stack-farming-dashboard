@@ -4,6 +4,8 @@ const initialState = {
        myGroups: [], 
        allGroups: [], 
        allFarmers: [], 
+       allAdmins: [], 
+       allSuperAdmins: [], 
        allFarmersForThisAgent: [], 
        filteredFarmers:[],
        filteredFarmersForThisAgent:[],
@@ -168,6 +170,12 @@ saveAgentInFocus: (state, action) => {
     saveAllFarmers: (state, action) => {
       state.allFarmers = action.payload;
   },
+  saveAllAdmins: (state, action) => {
+    state.allAdmins = action.payload;
+},
+saveAllSuperAdmins: (state, action) => {
+  state.allSuperAdmins = action.payload;
+},
   saveAllFarmersForThisAgent: (state, action) => {
     state.allFarmersForThisAgent = action.payload;
 },
@@ -297,6 +305,8 @@ export const {
  saveAllGroup,
  saveTablesSet,
  saveAllFarmers,
+ saveAllAdmins,
+ saveAllSuperAdmins,
  saveAllFarmersForThisAgent,
  saveFilteredFarmers,
  clearFilteredFarmers,

@@ -5,7 +5,7 @@ import { notifyErrorFxn, notifySuccessFxn } from 'src/utils/toast-fxn';
 import { clearGroup, saveIsAgent, saveIsFarmer, saveIsAdmin,saveIsSuperAdmin } from '../reducers/group.slice';
 import { clearPitch } from '../reducers/pitch.slice';
 import baseUrl from './baseUrl';
-import { fetchAllFarmers, fetchAllResponses,fetchAgentByPhone,fetchFarmerByPhone, fetchAllForms } from './group.action';
+import { fetchAllFarmers, fetchAllResponses,fetchAgentByPhone,fetchFarmerByPhone, fetchAllForms, fetchAllAdmins } from './group.action';
 import axios from 'axios';
 import { FaLaptopHouse } from 'react-icons/fa';
 
@@ -17,7 +17,7 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
    axios.post(`${baseUrl}/api/users/login`,farmerInfo)
    .then((res)=>{
 
-    console.log('res.dat is-->',res.data)
+    console.log('res.data is-->',res.data)
       
     if(res.data.user && res.data.user.role === "SuperAdmin"){
     
@@ -31,7 +31,7 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
      dispatch(saveIsSuperAdmin(true))
      dispatch(fetchAllResponses());
      dispatch(fetchAllForms());
-     dispatch(fetchAllFarmers())
+     dispatch(fetchAllAdmins())
      dispatch(saveIsSuperAdmin(true))
     setTimeout(()=>{navigate('/dashboard/home')},3000)
     

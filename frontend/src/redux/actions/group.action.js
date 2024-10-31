@@ -51,6 +51,8 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveLoggedInAgent,
   saveLoggedInFarmer,
   saveCurrentFormsToDisplay,
+  saveAllAdmins,
+  saveAllSuperAdmins,
 
 
 } from '../reducers/group.slice';
@@ -444,6 +446,98 @@ let farmersFromDBArray = []
        dispatch(saveCurrentFarmersToDisplay(farmersFromDBArray/*.slice(farmersFromDBArray.length-10,farmersFromDBArray.length)*/  ));
        dispatch(saveTotalPagesFarmers(pageFarmers.pages))
        console.log("No farmers returned!");
+   }
+ }).catch((error) => {
+   console.log("Error getting document:", error);
+   dispatch(isItLoading(false));
+ });
+
+
+}
+
+
+
+export const fetchAllAdmins = () => async (dispatch) => {
+
+let users =[]
+
+  axios.get(`${baseUrl}/api/users/`)
+  .then((results) => {
+  
+     users = results.data
+    
+  })
+
+
+
+ axios.get(`${baseUrl}/api/admins/`)
+   .then((results) => {
+     const pageAdmins = results.data
+  
+      
+
+     let farmersFromDBArray = []
+     let superAdminsFinal;
+     let adminsFinal ;
+
+
+
+   let admins =  pageAdmins && pageAdmins.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+      
+        //console.log("ITEM'S PHOTO IS -->",item.photo && item.photo)
+        
+        // Sample data
+
+// Empty array to store admins with roles
+const adminsWithRoles = [];
+
+// Step 1: Match admins with users and add the role
+admins && admins.forEach(admin => {
+  const matchingUser = users.find(user => user._id === admin.user_id);
+  if (matchingUser) {
+      adminsWithRoles.push({
+          ...admin,
+          role: matchingUser.role
+      });
+  }
+});
+
+console.log("admins LOOK HERE-->",adminsWithRoles)
+
+// Step 2: Separate adminsWithRoles into superAdminsFinal and adminsFinal based on role
+ superAdminsFinal = adminsWithRoles.filter(admin => admin.role === "SuperAdmin");
+ adminsFinal = adminsWithRoles.filter(admin => admin.role === "Admin");
+
+
+
+
+console.log("adminsWithRoles:", adminsWithRoles);
+console.log("superAdminsFinal:", superAdminsFinal);
+console.log("adminsFinal:", adminsFinal);
+
+console.log("results from ALLLLLLLLLL of admins-->",pageAdmins)
+console.log("USERS FROM FETCH ALL ADMINS-->",users)
+
+
+
+
+
+
+   if (superAdminsFinal > 0 && adminsFinal > 0) {
+     dispatch(isItLoading(false));
+   
+  
+     dispatch(saveAllAdmins(adminsFinal));
+     dispatch(saveAllSuperAdmins(superAdminsFinal));
+   
+     
+   } else {
+       dispatch(isItLoading(false));
+
+       dispatch(saveAllAdmins(adminsFinal));
+       dispatch(saveAllSuperAdmins(superAdminsFinal));
+
+       console.log("No admins returned!");
    }
  }).catch((error) => {
    console.log("Error getting document:", error);

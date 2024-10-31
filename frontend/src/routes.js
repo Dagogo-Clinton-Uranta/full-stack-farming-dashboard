@@ -50,6 +50,7 @@ import StudentPageRegMgr from './pages/StudentPageRegMgr';
 import FormsPageRegMgr from './pages/FormsPageRegMgr';
 import FillFormsPage from './pages/FillFormsPage';
 import FarmerIntakeFillFormsPage from './pages/FarmerIntakeFillFormsPage';
+import AdminsPage from './pages/AdminsPage';
 
 
 
@@ -95,7 +96,11 @@ export default function Router() {
 
         { path: 'container-profile', element: <ContainerProfilePage /> },
 
+        { path: 'admins',element: <AdminsPage /> },
+
         { path: 'products',element: <PitchesPage /> ,
+
+        
 
 
             children: [
