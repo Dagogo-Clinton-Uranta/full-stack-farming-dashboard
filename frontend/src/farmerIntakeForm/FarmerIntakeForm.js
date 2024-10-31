@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // @mui
-import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox, Grid, Button, Avatar, FormControl, MenuItem, Select, Typography, Divider, CardMedia, FormControlLabel, RadioGroup, Radio } from '@mui/material';
+import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox, Grid, Button, Avatar, FormControl, MenuItem, Select, Typography, Divider, CardMedia, FormControlLabel, RadioGroup, Radio, Chip } from '@mui/material';
 import { LoadingButton } from '@mui/lab';
 // components
 // /import Iconify from '../iconify';
@@ -166,7 +166,8 @@ const [step3, setStep3] = useState(false);
  const [idTpye, setIdTpye] = useState('');
  const [hasSmartphone, setHasSmartphone] = useState(false);
  const [farmingType, setFarmingType] = useState('');
- const [cropsLivestock, setCropsLivestock] = useState('');
+ const [cropsLivestock, setCropsLivestock] = useState([]);
+ const [currentCrops, setCurrentCrops] = useState('');
  const [farmSize, setFarmSize] = useState('');
 
  const [farmSizeUnit, setFarmSizeUnit] = useState('');
@@ -184,8 +185,9 @@ const [step3, setStep3] = useState(false);
  const [previousChemicals, setPreviousChemicals] = useState('');
  const [input, setInput] = useState('');
  const [previousCost, setPreviousCost] = useState('');
- const [challenges, setChallenges] = useState('');
+ const [challenges, setChallenges] = useState([]);
 
+ console.log("challenges is ---->",challenges)
 
 const getGeolocation = () =>{
 
@@ -239,7 +241,9 @@ const getGeolocation = () =>{
    // State to manage form values for both halves
    const [formValues1, setFormValues1] = useState(initialFormObject1);
    const [formValues2, setFormValues2] = useState(initialFormObject2);
-
+   const [bloodInv,setBloodInv] =  useState([])
+   const [currentChallenge,setCurrentChallenge] =  useState([])
+   const [bloodInvId,setBloodInvId] =  useState([])
 
   const initialFormObject = formInFocus &&formInFocus.fields.reduce((acc, curr) => {
     acc[curr.prompt] = ''; // Initialize each value to an empty string
@@ -332,6 +336,30 @@ const getGeolocation = () =>{
   setTimeout( ()=>{setLoading(false) },2500)
  
   }
+
+  const handleDelete = (tbr,tbrId) => {
+    
+
+    let placeholder =   challenges.filter((item)=>(item !== tbr))
+   //let placeholder2 =   challengesId.filter((item)=>(item !== tbrId))
+
+
+     setChallenges([...placeholder])
+    //setBloodInvId([...placeholder2])
+ };
+
+
+ const handleDeleteCrops = (tbr,tbrId) => {
+    
+
+  let placeholder =   cropsLivestock.filter((item)=>(item !== tbr))
+ //let placeholder2 =   challengesId.filter((item)=>(item !== tbrId))
+
+
+   setCropsLivestock([...placeholder])
+  //setBloodInvId([...placeholder2])
+};
+
  
 
  
@@ -874,7 +902,7 @@ const getGeolocation = () =>{
           key={"promptKey"}
           label={'Farm Location(GPS)'}
           value={gpsLocation.latitude===null && gpsLocation.longitude===null?'': gpsLocation.latitude + ", " + gpsLocation.longitude}
-         //onClick={(e)=>{setCropsLivestock(e.target.value)}}
+         
           style={{ color: 'black' }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
@@ -1029,8 +1057,26 @@ const getGeolocation = () =>{
        <TextField
           key={"promptKey"}
           label={'Crops/Livestock'}
-          value={cropsLivestock}
-         onClick={(e)=>{setCropsLivestock(e.target.value)}}
+          value={currentCrops}
+          placeholder={"Press Enter to add a new challenge"}
+        
+
+
+         onChange={(e)=>{
+              
+          setCurrentCrops(e.target.value)
+
+        }}
+
+
+        onKeyPress={(e) => {
+          if (e.key === "Enter") {
+              if (!cropsLivestock.includes(e.target.value)) {
+                  setCropsLivestock([...cropsLivestock, e.target.value]);
+                  setCurrentCrops('');
+              }
+          }
+      }}
           style={{ color: 'black' }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
@@ -1042,7 +1088,20 @@ const getGeolocation = () =>{
         />
 
 
-       
+    <Grid item xs={12} style={{width:"100%"}}>
+      {
+     <div style={{padding: '10px', border: '1px solid #00000033' }}>
+              <> 
+                 &nbsp; 
+               {  cropsLivestock.map((chipItem,index)=>(
+              <Chip label={chipItem} onClick={()=>{}} onDelete={()=>{handleDeleteCrops(chipItem,bloodInvId[index])}} />
+              ))
+                }
+
+              </>
+     </div>
+              }
+       </Grid>
 
 
 
@@ -1203,6 +1262,81 @@ const getGeolocation = () =>{
 
        </Grid> 
       </Grid> 
+
+     
+
+
+<Grid container item xs={12} spacing={2}>
+<Grid item xs={3}>
+  <Typography  style={{display:"flex",alignItems:"center",justifyContent:"center"}}variant="p" component="p">
+   <div >
+ 
+   </div>
+
+  </Typography>
+
+</Grid>
+
+
+
+<Grid item xs={10.5} style={{display:"flex",justifyContent:"center",alignItems:"center",margin:"0 auto"}}>
+   <TextField
+          key={"Challenges"}
+          label={'Challenges'}
+          placeholder={"Press Enter to add a new challenge"}
+          value={currentChallenge}
+          onChange={(e)=>{
+            
+            
+            setCurrentChallenge(e.target.value)
+
+     // if(true /*find the code for keypress === enter */){
+     //       if(!bloodInvId.includes(e.target.value)) {
+     //         setBloodInv([...bloodInv,e.target.value])
+     //         setCurrentChallenge('')
+     //          }
+     //        
+     //         }
+
+          }}
+
+
+          onKeyPress={(e) => {
+            if (e.key === "Enter") {
+                if (!challenges.includes(e.target.value)) {
+                    setChallenges([...challenges, e.target.value]);
+                    setCurrentChallenge('');
+                }
+            }
+        }}
+          style={{ color: 'black' }}
+          InputLabelProps={{ shrink: true }}
+          InputProps={{
+            style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
+          }}
+          variant="outlined"
+          fullWidth
+          margin="normal"
+        />
+ </Grid>
+
+
+<Grid item xs={10.5} style={{margin:"0 auto"}}>
+{
+     <div style={{padding: '10px', border: '1px solid #00000033' }}>
+              <> 
+                 &nbsp; 
+               {  challenges.map((chipItem,index)=>(
+              <Chip label={chipItem} onClick={()=>{}} onDelete={()=>{handleDelete(chipItem,bloodInvId[index])}} />
+              ))
+                }
+
+              </>
+     </div>
+              }
+</Grid>
+</Grid>
+
 
       <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ my: 5 }}>
      
@@ -1428,7 +1562,7 @@ const getGeolocation = () =>{
 
 
 
-      <div style={{display:"inline-flex"}}>Crops/Livestock:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{cropsLivestock}</span></div>
+      <div style={{display:"inline-flex"}}>Crops/Livestock:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{cropsLivestock.map((item)=>(`${item},`))}</span></div>
 
 
 
@@ -1453,7 +1587,7 @@ const getGeolocation = () =>{
   <div style={{display:"inline-flex"}}>Farming Experience:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{farmingExperience}</span></div>
 
 
-  <div style={{display:"inline-flex"}}>Challenges:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{challenges}</span></div>
+  <div style={{display:"inline-flex"}}>Challenges:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{challenges.map((item)=>(`${item},`))}</span></div>
 
 
   
