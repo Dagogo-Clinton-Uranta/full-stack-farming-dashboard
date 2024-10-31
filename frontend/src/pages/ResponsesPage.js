@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import { Grid, Container, Typography, FormControl, Box, Select, MenuItem, Button, CircularProgress } from '@mui/material';
+import { Grid, Container, Typography, FormControl, Box, Select, MenuItem, Button, CircularProgress, Paper } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { useNavigate,useParams } from 'react-router-dom';
 
@@ -17,6 +17,7 @@ import SearchIcon from '@mui/icons-material/Search';
 import ViewStudents from 'src/components/students/ViewStudents';
 import AddStudent from 'src/components/students/AddStudent';
 import { getStudents } from 'src/redux/actions/student.action';
+import TeacherImg from '../assets/images/dashboard/teacher.png';
 
 import CampaignCard from 'src/components/listcards/campaign-card';
 
@@ -54,6 +55,7 @@ import ResponsesStatsLong from 'src/components/home/responses-stats-long';
 import PaginateResponses from 'src/components/buttons/PaginateResponses';
 import { CiFilter } from 'react-icons/ci';
 import { FaPlus } from 'react-icons/fa6';
+import DashboardCard from 'src/components/home/dashboard-card';
 
 
 export default function ResponsesPage() {
@@ -87,6 +89,8 @@ export default function ResponsesPage() {
   const [selectedForm, setSelectedForm] = useState(/.*/ );
   const [selectedAgent, setSelectedAgent] = useState(/.*/ );
   const [loadingPage,setLoadingPage] = useState(false)
+
+  const[farmersAddedPerMonth,setFarmersAddedPerMonth] = useState([])
 
   useEffect(()=>{
 setTimeout(()=>{
@@ -140,6 +144,47 @@ setTimeout(()=>{
   console.log("WHAT WE ARE PRESENTING FOR RESPONSES",responsesFromDB);
 
   }, [currentResponsesToDisplay,selectedAgent,selectedFilter,selectedForm,filteredResponses])
+
+
+
+
+  useEffect(()=>{
+
+
+    const data = currentResponsesToDisplay && currentResponsesToDisplay
+    
+    // Function to count createdAt dates per month
+    function countObjectsByMonth(data) {
+      const currentDate = new Date();
+      const results = new Array(8).fill(0); // Initialize an array with 8 zeros for 8 months
+    
+      data.forEach((item) => {
+        const createdAtDate = new Date(item.createdAt);
+        
+        // Loop over the last 8 months (including the current month)
+        for (let i = 0; i < 8; i++) {
+          let comparisonDate = new Date(currentDate.getFullYear(), currentDate.getMonth() - i, 1);
+          
+          if (
+            createdAtDate.getFullYear() === comparisonDate.getFullYear() &&
+            createdAtDate.getMonth() === comparisonDate.getMonth()
+          ) {
+            results[i]++;
+          }
+        }
+      });
+    
+      return results;
+    }
+    
+    const counts = countObjectsByMonth(data);
+    const countsReverse = counts.reverse()
+    
+    console.log("FARMERS ADDED PER MONTH IS --->",countsReverse)
+    setFarmersAddedPerMonth(countsReverse)
+ 
+
+  },[currentResponsesToDisplay])
 
 
 useEffect(()=>{
@@ -231,6 +276,31 @@ useEffect(()=>{
      
          </Grid>
         
+
+         <Grid container spacing={2}>
+          {/* First Grid Item */}
+          <Grid item xs={12} md={4} lg={4}>
+            <Paper
+              sx={{
+                p: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                marginTop:"-1rem",
+                height: 'max-content',
+                //border: '1px solid #F8F8F8',
+                backgroundColor:'inherit' /*'#F8F8F8'*/,
+                borderRadius: '10px',
+                
+              }}
+            >
+              <DashboardCard header={'Total Responses'} value={currentResponsesToDisplay ?currentResponsesToDisplay.length :'0'} img={TeacherImg} additions={farmersAddedPerMonth ?farmersAddedPerMonth[farmersAddedPerMonth.length-1]:'0'} />
+            </Paper>
+          </Grid>
+
+        </Grid>
+        <br />
+
+        <br />
          
 
          <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{display:"flex",alignItems:"flex-end",justifyContent:"flex-end",paddingRight:"0rem"}}> 
