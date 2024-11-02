@@ -93,7 +93,7 @@ const ApexChart = ({pointsData}) => {
       },
       yaxis: {
         min: 0,  // Set minimum value for y-axis
-        max: 100, // Set maximum value for y-axis
+        max: 200, // Set maximum value for y-axis
         title: {
             text: 'Overview',
             rotate: 0, // Makes the title vertical

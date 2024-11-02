@@ -278,7 +278,7 @@ const getGeolocation = () =>{
      farmSize,
      farmSizeUnit,
      farmLocation,
-     location:`${gpsLocation.latitude} + "," + ${gpsLocation.longitude}`,
+     location:`${gpsLocation.latitude},${gpsLocation.longitude}`,
      whereDoYouSell,
      market:whereDoYouSell,
      irrigation,
