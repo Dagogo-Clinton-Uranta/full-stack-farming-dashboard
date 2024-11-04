@@ -9,6 +9,7 @@ import { IoPerson } from "react-icons/io5";
 import { MdLogout } from "react-icons/md";
 import { AiOutlineForm } from "react-icons/ai";
 import { RiAdminFill } from 'react-icons/ri';
+import { GiCorn } from 'react-icons/gi';
 
 
 
@@ -26,7 +27,7 @@ const navConfig = [
   {
     title: 'Farmers',
     
-    path: `/dashboard/products`,
+    path: `/dashboard/farmers`,
     icon:<IoPerson />/*icon('teacher')*/,
   },
   {
@@ -40,6 +41,11 @@ const navConfig = [
     path: '/dashboard/admins',
     icon: <RiAdminFill /> ,
   },*/
+    {
+    title: 'Products',
+    path: '/dashboard/products',
+    icon: <GiCorn />,
+  },
  
   {
     title: 'Responses',

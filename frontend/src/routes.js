@@ -51,6 +51,7 @@ import FormsPageRegMgr from './pages/FormsPageRegMgr';
 import FillFormsPage from './pages/FillFormsPage';
 import FarmerIntakeFillFormsPage from './pages/FarmerIntakeFillFormsPage';
 import AdminsPage from './pages/AdminsPage';
+import ProductsPage from './pages/ProductsPage';
 
 
 
@@ -98,7 +99,10 @@ export default function Router() {
 
         { path: 'admins',element: <AdminsPage /> },
 
-        { path: 'products',element: <PitchesPage /> ,
+        { path: 'products',element: <ProductsPage />} ,
+
+
+        { path: 'farmers',element: <PitchesPage /> ,
 
         
 
