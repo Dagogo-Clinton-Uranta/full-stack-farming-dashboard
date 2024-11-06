@@ -36,11 +36,11 @@ const navConfig = [
     icon: <FaPerson/> /*icon('student')*/,
   },
 
- /* {
+  {
     title: 'Admins',
     path: '/dashboard/admins',
     icon: <RiAdminFill /> ,
-  },*/
+  },
     {
     title: 'Products',
     path: '/dashboard/products',

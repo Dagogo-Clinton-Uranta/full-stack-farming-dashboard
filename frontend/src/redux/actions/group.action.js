@@ -104,6 +104,20 @@ export const addNewAgent = (farmerInfo) => async (dispatch) => {
 }
 
 
+export const addNewAdmin = (adminInfo) => async (dispatch) => {
+  
+  console.log("ADDING NEW Admin")
+  axios.post(`${baseUrl}/api/admins`,adminInfo)
+  .then(()=>{
+    console.log("we have refetched all admins")
+   dispatch(fetchAllAdmins())
+  }).then(()=>{
+    notifySuccessFxn('Admin Successfully Added!')
+  })
+
+}
+
+
 export const fetchAllDeposits = () => async (dispatch) => {
   
 

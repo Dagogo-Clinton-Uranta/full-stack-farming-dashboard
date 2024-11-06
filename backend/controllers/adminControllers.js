@@ -1,6 +1,9 @@
 import Admin from '../models/adminModel.js'
 //const admin = require('../models/adminModel.js')
 
+import User from '../models/userModel.js'
+//const User = require('../models/userModel.js')
+
 import Account from '../models/accountModel.js'
 
 import Product from '../models/productModel.js'
@@ -377,6 +380,56 @@ if(outOfStockProductsArray.length > 0 || nonExistentProductArray.some((item)=>(i
 
 
 
+//@desc  Create an admin
+//@route POST /api/admins
+//@access Private/Admin
+const createAdmin = asyncHandler(async (req,res)=>{
+ try{
+  res.header("Access-Control-Allow-Origin","*")
+   const user = new User({
+    firstName:req.body.firstName,
+    lastName:req.body.lastName,
+    role:req.body.role,
+    email:req.body.email,
+    phoneNumber:req.body.phone,
+    is_active:req.body.is_active,
+    passWord:req.body.password,
+    location:req.body.country,
+    
+   
+   })
+
+  
+
+   const createdUser = await user.save()
+
+  
+   const admin = new Admin({
+    firstName:req.body.firstName,
+    lastName:req.body.lastName,
+    role:req.body.role,
+    email:req.body.email,
+    phoneNumber:req.body.phone,
+    is_active:req.body.is_active,
+    password:req.body.password,
+    location:req.body.country,
+    user_id: new mongoose.Types.ObjectId(createdUser._id)
+   
+   })
+
+   /*const createdAdmin =*/ await admin.save()
+
+    res.status(201).json({message:"successful"})
+
+  }catch(e){
+
+    console.log("ERROR IS --->",e)
+  }
+
+})
+
+
+
 //@desc Register a new admin
 // route GET api/admins/register
 //@access Public
@@ -640,7 +693,7 @@ const updateAdmin = asyncHandler(async (req, res) => {
 
 
 export {
-  authAdmin, presentClientMessage, presentAdminMessage, getAdminProfile, registerAdmin,
+  authAdmin, presentClientMessage, presentAdminMessage, getAdminProfile, createAdmin,registerAdmin,
   updateAdminProfile, updateAdminNotes ,getAdmins, deleteAdmin, getAdminById, updateAdmin,verifyAdmin
 }
 

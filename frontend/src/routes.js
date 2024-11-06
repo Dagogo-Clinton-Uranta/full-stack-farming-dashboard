@@ -53,6 +53,8 @@ import FarmerIntakeFillFormsPage from './pages/FarmerIntakeFillFormsPage';
 import AdminsPage from './pages/AdminsPage';
 import ProductsPage from './pages/ProductsPage';
 import FarmersProductsPage from './pages/FarmersProductsPage';
+import AddAdminPage from './pages/AddAdminPage';
+import AddSuperAdminPage from './pages/AddSuperAdminPage';
 
 
 
@@ -75,6 +77,8 @@ export default function Router() {
         { path: 'add-deposit', element: <AddDepositPage /> },
         { path: 'add-farmer', element: <AddFarmerPage /> },
         { path: 'add-agent', element: <AddAgentPage /> },
+        { path: 'add-admin', element: <AddAdminPage /> },
+        { path: 'add-superadmin', element: <AddSuperAdminPage /> },
         
         { path: 'crop-profile', element: <CropProfilePage /> },
         { path: 'farmer-profile', element: <FarmerProfilePage /> },

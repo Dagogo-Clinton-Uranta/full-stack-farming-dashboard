@@ -233,7 +233,7 @@ useEffect(()=>{
 
 
    <Button
-  // onClick={()=>{navigate('/dashboard/add-farmer')}}
+    onClick={()=>{navigate('/dashboard/add-superadmin')}}
          variant={'contained'}
          style={{
            minHeight: '50px',
@@ -361,7 +361,7 @@ useEffect(()=>{
  
  
     <Button
-    //onClick={()=>{navigate('/dashboard/add-farmer')}}
+    onClick={()=>{navigate('/dashboard/add-admin')}}
           variant={'contained'}
           style={{
             minHeight: '50px',
