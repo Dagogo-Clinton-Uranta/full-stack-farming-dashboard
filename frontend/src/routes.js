@@ -52,6 +52,7 @@ import FillFormsPage from './pages/FillFormsPage';
 import FarmerIntakeFillFormsPage from './pages/FarmerIntakeFillFormsPage';
 import AdminsPage from './pages/AdminsPage';
 import ProductsPage from './pages/ProductsPage';
+import FarmersProductsPage from './pages/FarmersProductsPage';
 
 
 
@@ -77,7 +78,7 @@ export default function Router() {
         
         { path: 'crop-profile', element: <CropProfilePage /> },
         { path: 'farmer-profile', element: <FarmerProfilePage /> },
-        { path: 'farmer-products', element: <FarmerProductsPage /> },
+        { path: 'farmer-products', element: <FarmersProductsPage /> },
         {/* path: 'agent-profile', element: <AgentProfilePage /> */},
 
         { path: 'agent-profile',element: <AgentProfilePage /> ,
@@ -89,6 +90,7 @@ export default function Router() {
   },
 
   { path: 'farmer-settings', element: <SettingsPage /> },
+  { path: 'farmers-products', element: <FarmersProductsPage /> },
 
         { path: 'profile', element: <ProfilePage /> },
         

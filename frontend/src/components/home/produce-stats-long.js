@@ -22,7 +22,7 @@ import farmer10 from 'src/assets/images/farmer10.jpeg';
 
 
 
-import { saveFarmerInFocus } from 'src/redux/reducers/group.slice';
+import { saveCurrentCropFilter, saveFarmerInFocus,saveProductInFocus } from 'src/redux/reducers/group.slice';
 import { useDispatch } from 'react-redux';
 import { makeStyles } from '@mui/styles';
 
@@ -155,48 +155,21 @@ export default function ProduceStatsLong({ farmers }) {
               ...col,
               renderCell: (params) => (
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                 {/* <Button
-                    onClick={() =>{ 
-                     
-                      setLoading(true)
-                      dispatch(saveFarmerInFocus(params.row))
-          
-                      setTimeout(()=>{
-                   
-                      navigate('/dashboard/farmer-profile')
-                     
-                    },
-                      600)
-          
-          
-                      setTimeout(()=>{
-                   
-                        setLoading(false)
-                       
-                      },
-                        1000)
-
-                    }
-                    }
-                    variant="contained"
-                    style={{ minWidth: '130px', backgroundColor: "#2DA840", marginRight: '20px' }}
-                  >
-                   {'View'}
-                  </Button> */}
+                
 
                   <span 
 
                    onClick={() =>{ 
                                         
                      setLoading(true)
-                     dispatch(saveFarmerInFocus(params.row))
-                   
+                     dispatch(saveProductInFocus(params.row.produce))
+                     //dispatch(saveCurrentCropFilter(params.row.produce))
                      setTimeout(()=>{
                    
-                    // navigate('/dashboard/farmer-profile')
+                     navigate('/dashboard/farmer-products')
                     
                    },
-                     600)
+                     800)
                    
                    
                      setTimeout(()=>{
@@ -204,7 +177,7 @@ export default function ProduceStatsLong({ farmers }) {
                        setLoading(false)
                       
                      },
-                       1000)
+                       1200)
                    
                    }
                    }
