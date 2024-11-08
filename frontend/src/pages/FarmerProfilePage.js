@@ -67,6 +67,8 @@ export default function FarmerProfilePage() {
   const { user } = useSelector((state) => state.auth);
   const [cropDisplay, setCropDisplay] = useState(true); 
   const [loadingPage,setLoadingPage] = useState(false);
+
+  const [aiForm,setAiForm] = useState(false)
  
 
 
@@ -291,7 +293,7 @@ export default function FarmerProfilePage() {
 </center>
 :
 
-      <Container style={{scale:"0.93",position:"relative",left:"-1rem",top:"-2.2rem"}} maxWidth="xl">
+      <Container style={{scale:"0.93",position:"relative",left:"-1rem",top:"-2.2rem"}} maxWidth="xl" onClick={()=>{setAiForm(false)}}>
         
         {/* <SearchBox style={{ width: '100%' }} /> */}
 
@@ -316,7 +318,7 @@ export default function FarmerProfilePage() {
      
           <Grid container spacing={2} style={{marginTop:"2rem"}}>
            <div style={{ background: '#FFFFFF', paddingLeft: '2rem',width:"97%",margin:"0 auto",position:"relative",left:"0.2rem" }}>
-              <AdditionalInfoCard data={farmerInFocus && farmerInFocus} headerOne={'Statistics'} headerTwo={'Profile'} value={''} type={'one'} image={farmerInFocus?farmerInFocus.photo:farmerInFocus && farmerInFocus.image} index={farmerInFocus && farmerInFocus.index} farmName={''/*'Jenkins Farm'*/} farmerName={farmerInFocus && farmerInFocus.farmerName?farmerInFocus.farmerName:farmerInFocus && farmerInFocus.firstName && farmerInFocus.lastName?farmerInFocus.firstName + " " + farmerInFocus.lastName:"Joe Thomas"} city={farmerInFocus.location?farmerInFocus.location:"Dakar, Senegal"} email={"default@gmail.com"} agentId={farmerInFocus && farmerInFocus.agentAddedId} farmerId={farmerInFocus && farmerInFocus.farmerId} phoneNumber={farmerInFocus && farmerInFocus.phone_number?farmerInFocus.phone_number:"+221 555-380-1000"}/>
+              <AdditionalInfoCard data={farmerInFocus && farmerInFocus} headerOne={'Statistics'} headerTwo={'Profile'} value={''} type={'one'} image={farmerInFocus?farmerInFocus.photo:farmerInFocus && farmerInFocus.image} index={farmerInFocus && farmerInFocus.index} farmName={''/*'Jenkins Farm'*/} farmerName={farmerInFocus && farmerInFocus.farmerName?farmerInFocus.farmerName:farmerInFocus && farmerInFocus.firstName && farmerInFocus.lastName?farmerInFocus.firstName + " " + farmerInFocus.lastName:"Joe Thomas"} city={farmerInFocus.location?farmerInFocus.location:"Dakar, Senegal"} email={"default@gmail.com"} agentId={farmerInFocus && farmerInFocus.agentAddedId} farmerId={farmerInFocus && farmerInFocus.farmerId} phoneNumber={farmerInFocus && farmerInFocus.phone_number?farmerInFocus.phone_number:"+221 555-380-1000"} setAiForm={setAiForm} aiForm={aiForm}/>
             </div>
           </Grid>
 

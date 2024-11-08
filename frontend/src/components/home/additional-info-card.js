@@ -24,15 +24,19 @@ import farmer10 from 'src/assets/images/farmer10.jpeg';
 import { FaEnvelope, FaIdCard, FaMapMarker, FaMapMarkerAlt } from 'react-icons/fa';
 import { MdSmartphone } from 'react-icons/md';
 import axios from 'axios';
+import AiSolutionsForm from '../aisolutions/aiSolutionsForm';
 
 function preventDefault(event) {
   event.preventDefault();
 }
 
-export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId,farmerId,farmerName,farmName,phoneNumber,email,city,index}) {
+export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId,farmerId,farmerName,farmName,phoneNumber,email,city,index,setAiForm,aiForm}) {
   const { user } = useSelector((state) => state.auth);
   console.log("data in farmer-->",data)
   const navigate = useNavigate()
+
+ 
+
 
 
   const [mapsLocation,setMapsLocation] = useState(' ')
@@ -74,7 +78,12 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
   return (
     <>
-      <Grid container alignItems="center" style={{ padding: '10px' }}>
+      <Grid container alignItems="center" style={{ padding: '10px' }} onClick={()=>{setAiForm(false)}}>
+
+     {aiForm &&
+        <AiSolutionsForm setAiForm={setAiForm} />
+         }
+
 
 
       <Grid container alignItems="center">
@@ -135,7 +144,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
         }
            <div>
            {/*<MdSmartphone style={{fontSize:"1.1rem"}} />*/}
-           <FaIdCard style={{fontSize:"1.1rem"}}/>
+           <FaIdCard style={{fontSize:"1.1rem",cursor:"pointer"}}/>
            &nbsp;&nbsp;
            {/*phoneNumber*/}
            {agentId}&nbsp;&nbsp;{farmerId}
@@ -147,7 +156,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
          {type==="one" &&
           
            <div  style={{display:"flex",gap:"0rem",marginTop:"0rem",marginBottom:"0rem",justifyContent:"flex-start"}}>
-            <FaMapMarker style={{fontSize:"1.1rem",position:"relative",top:"0.3rem"}}/>
+            <FaMapMarker style={{fontSize:"1.1rem",position:"relative",top:"0.3rem",cursor:"pointer"}}/>
             &nbsp;&nbsp;
            
 
@@ -160,7 +169,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
 
            <div>
-           <FaEnvelope  style={{fontSize:"1.1rem"}} />
+           <FaEnvelope className="iconHover" onClick={(e)=>{e.stopPropagation();setAiForm(true)}}  style={{fontSize:"1.1rem",cursor:"pointer"}} />
            &nbsp;&nbsp;
            {/*email*/}
             -

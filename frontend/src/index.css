@@ -105,6 +105,16 @@ html {
    
 }
 
+.iconHover {
+  color:#D0D0D0;
+ 
+}
+
+
+.iconHover:hover{
+  color:gray;
+}
+
 .welcomePage h1,
 .welcomePage h2,
 .welcomePage h3,
