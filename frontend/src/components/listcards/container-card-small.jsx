@@ -39,8 +39,9 @@ const useStyles = makeStyles((theme) => ({
     marginBottom: theme.spacing(2),
     marginTop: theme.spacing(2),
     flexDirection:'row',
+   
     [theme.breakpoints.down('sm')]: {
-      flexDirection: 'column', // Change to column for small screens and below
+      flexDirection: 'row', // Change to column for small screens and below
     },
   },
   text: {
@@ -141,7 +142,7 @@ const ContainerCardSmall = ({data,index,user,pic,collection,about,signed,contain
       <div className={classes.text}>
         <div style={{ color: 'black',display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"flex-start" }}>
           {/*<b>{ `${index + 1}.) `} {data && data.title} </b>*/}
-          <img src={pic} style={{marginLeft:"0rem",marginBottom:"1rem",height:"5rem",width:"10rem",borderRadius:"0.5rem"}} alt="athlete image"/>
+          <img src={pic} style={{marginLeft:"0rem",marginBottom:"1rem",height:"5rem",width:"10rem",borderRadius:"0.5rem"}} alt="container image"/>
         </div>
 
       
@@ -149,7 +150,7 @@ const ContainerCardSmall = ({data,index,user,pic,collection,about,signed,contain
       </div>
 
 
-      <div style={{ display:"flex",flexDirection:"column",justifyContent:{xs:'center',md:'flex-start'},gap:"1px" ,width:"75%",paddingLeft:{xs:"0rem",lg:"0rem"}}}>
+      <div style={{ display:"flex",flexDirection:"column",justifyContent:{xs:'center',md:'flex-start'},gap:"1px" ,width:"40%",paddingLeft:{xs:"0rem",lg:"0rem"}}}>
           
           <div style={{fontWeight:"500",fontSize:"0.5rem",marginBottom:"-0.2rem"}}> {about} </div>
           <div className={classes.collection} > {collection} </div>

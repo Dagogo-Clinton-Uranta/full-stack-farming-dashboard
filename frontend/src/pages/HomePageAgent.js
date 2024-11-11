@@ -437,7 +437,7 @@ export default function HomePageAgent() {
 
 
 <Grid  xs={12} container spacing={0} style={{display:"flex",justifyContent:"space-between",gap:"0rem"}}>
-          <Grid item xs={8} style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"transparent",borderRadius:"2rem",padding:"0.5rem",position:"relative" }}>
+          <Grid item md={8} xs={12} style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"transparent",borderRadius:"2rem",padding:"0.5rem",position:"relative" }}>
             <Box sx={{ width: '100%' /*,position:"relative",top:"-1rem",left:"-1rem"*/}}>
              {loadedFarmersPerMonth &&   <ApexChart pointsData={farmersAddedPerMonth && farmersAddedPerMonth}/>}
 
@@ -447,7 +447,7 @@ export default function HomePageAgent() {
           </Grid>
 
 
-          <Grid item xs={4} style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"transparent",borderRadius:"2rem",padding:"0.5rem",position:"relative"}}>
+          <Grid item md={4} xs={12} style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"transparent",borderRadius:"2rem",padding:"0.5rem",position:"relative"}}>
             
             <Box sx={{ width: '100%' /*,position:"relative",top:"-1rem",left:"-1rem"*/}}>
             <div style={{background: 'white', height:"23.5rem", padding: '10px',display:"flex",flexDirection:"column",gap:"1rem"}}>
@@ -545,7 +545,7 @@ export default function HomePageAgent() {
        </Button>
      </Box>
 
-     <Grid item sx={{mb: 0}}>
+     <Grid item sx={{mb: 0,display:{xs:"none",md:"flex"}}}>
     <FormControl sx={{ minWidth: 140, background: 'white' }}>
          <Select
            value={selectedFilter}

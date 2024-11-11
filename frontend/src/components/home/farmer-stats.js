@@ -7,6 +7,7 @@ import redboy from 'src/assets/images/jeansfarmer.jpeg';
 import greenboy from 'src/assets/images/farmer2.jpeg';
 import athlete from 'src/assets/images/farmer3.jpeg';
 import amfootball from 'src/assets/images/farmer4.jpeg';
+import { BrowserView, MobileView, isBrowser, isMobile } from 'react-device-detect';
 
 import noimage from 'src/assets/images/no-image.jpg';
 
@@ -83,10 +84,10 @@ const columns = [
     return <div style={{fontSize:"1rem"}}>{params.row.cropType}</div>;
   },  },*/
   { field: 'location', headerName: 'Location',  width: 420,height:450, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}> {params.row.locationName ? params.row.locationName.slice(0,35)+"...":"n/a"}</div>;
+    return <div sx={{fontSize:"1rem",display:"none"}}> {params.row.locationName ? params.row.locationName.slice(0,35)+"...":"n/a"}</div>;
   }, },
   { field: 'onboardDate', headerName: 'Onboard Date', width: 180,height:450, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}>{params.row.onboardDate && params.row.onboardDate }</div>;
+    return <div sx={{fontSize:"1rem",display:"none"}}>{params.row.onboardDate && params.row.onboardDate }</div>;
   }, },
   {
     field: 'actions',

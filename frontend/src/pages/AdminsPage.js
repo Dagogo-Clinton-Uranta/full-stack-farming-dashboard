@@ -150,7 +150,7 @@ export default function AdminsPage() {
 
 
 
-
+console.log("admins from db is --->",allAdmins)
 
 
 //useEffect(()=>{
@@ -217,7 +217,7 @@ useEffect(()=>{
      </center>
   :  
     <>
-      <Container maxWidth="xl" style={{scale:"0.9",position:"relative",top:"-5rem",left:"-2rem"}} >
+      <Container maxWidth="xl" style={{scale:"0.9",position:"relative",top:"-1rem",left:"-2rem"}} >
       
    
      <Grid container spacing={2} alignItems="center" justifyContent="flex-start" style={{display:"flex",alignItems:"flex-start",justifyContent:"flex-start",marginTop:"0.3rem",paddingRight:"0rem"}}> 

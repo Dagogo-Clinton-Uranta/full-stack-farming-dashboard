@@ -477,7 +477,7 @@ let users =[]
 
   axios.get(`${baseUrl}/api/users/`)
   .then((results) => {
-  
+    console.log("results from all USERS AND ADMINS",results)
      users = results.data
     
   })
@@ -488,6 +488,7 @@ let users =[]
    .then((results) => {
      const pageAdmins = results.data
   
+     console.log("results from all  SUPERADMINS AND ADMINS",results)
       
 
      let farmersFromDBArray = []
