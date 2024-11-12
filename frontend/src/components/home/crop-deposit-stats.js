@@ -77,7 +77,7 @@ const columns = !isMobile?
   {
     field: 'companyName', 
     headerName: 'Crop',
-    width: 350,
+    width: 250,
     renderCell: (params) => {
      
       return <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"2.5rem",width:700,fontSize:"1rem"}}>

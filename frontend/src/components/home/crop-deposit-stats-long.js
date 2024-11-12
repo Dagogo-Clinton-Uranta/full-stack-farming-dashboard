@@ -8,6 +8,7 @@ import redboy from 'src/assets/images/cropcompany.png';
 import greenboy from 'src/assets/images/cropcompany.png';
 import athlete from 'src/assets/images/cropcompany.png';
 import amfootball from 'src/assets/images/cropcompany.png';
+import { isMobile } from 'react-device-detect';
 
 const farmer1 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724863974/farmer8_l3ewpm.png"
 const farmer2 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724863990/farmer2_icjojq.png"
@@ -29,7 +30,7 @@ const useStyles = makeStyles({
   },
 });
 
-const columns = [
+const columns = !isMobile? [
   /*{
     field: 'id',
     headerName: '#', 
@@ -82,7 +83,21 @@ const columns = [
     headerName: '',
     width: 150,
   },
-];
+]
+: 
+[
+
+  { field: 'Crop', headerName: 'Crop', width: 190, renderCell: (params) => {
+    return <div style={{fontSize:"1rem"}}>{params.row.cropName}</div>;
+  },  },
+
+  {
+    field: 'actions',
+    headerName: '',
+    width: 150,
+  },
+]
+
 
 export default function CropDepositStatsLong({ cropDeposits }) {
   const classes = useStyles();

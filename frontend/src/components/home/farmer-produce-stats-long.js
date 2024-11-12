@@ -25,6 +25,7 @@ import farmer10 from 'src/assets/images/farmer10.jpeg';
 import { saveFarmerInFocus } from 'src/redux/reducers/group.slice';
 import { useDispatch } from 'react-redux';
 import { makeStyles } from '@mui/styles';
+import { isMobile } from 'react-device-detect';
 
 const random = Math.random()*11
 console.log("Math random is-->", random)
@@ -40,7 +41,7 @@ const useStyles = makeStyles({
   });
 
 
-const columns = [
+const columns = !isMobile ?[
   /*{
     field: 'id',
     headerName: '#', 
@@ -103,7 +104,60 @@ const columns = [
     width: 180,
     height:250,
   },
-];
+]
+:
+
+[
+ 
+  {
+    field: 'farmerName', 
+    headerName: 'Farmer',
+    width: 270,
+    height:250,
+    renderCell: (params) => {
+
+      var returnStyle = (params)=>{
+       return params.row.index
+      }
+      
+      //const fullName = `${params.row.fName} ${params.row.lName}`;
+      return <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"0.5rem",width:100}}>
+        
+        <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start"}}><div>{/*THE NUMBERS SHOULD GO HERE */}</div> 
+        
+        
+        <img src={noimage} 
+        alt='farmer photo'
+       loading='lazy'
+      onLoad={({ currentTarget }) => {
+          currentTarget.onerror = null; 
+          currentTarget.src=`${params.row.photo}`;
+       }} 
+       
+
+        onError={({ currentTarget }) => {
+          currentTarget.onerror = null; 
+          currentTarget.src=params.row.index === 0 ? farmer1 : params.row.index === 1 ? farmer2: params.row.index === 2 ? farmer3: params.row.index === 3 ?farmer4 : params.row.index === 4 ?farmer5 : params.row.index === 5 ?farmer6 : params.row.index === 6 ?farmer7 : params.row.index === 7 ? farmer8: params.row.index === 8 ? farmer9: params.row.index === 9 ?farmer10 :farmer10 ;
+       }} 
+
+  style ={{height:"50px",width:"60px",borderRadius:"16px"}}/>
+  
+  </div>
+      
+       <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",width:"40px",fontSize:"1rem"}}>{params.row.farmerName}</span>
+
+      </div>;
+    },
+  },
+ 
+  {
+    field: 'actions',
+    headerName: '',
+    width: 180,
+    height:250,
+  },
+]
+;
 
 export default function FarmerStatsLong({ farmers }) {
   const navigate = useNavigate();

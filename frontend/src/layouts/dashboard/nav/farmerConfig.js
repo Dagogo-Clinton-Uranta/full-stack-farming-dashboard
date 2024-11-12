@@ -1,5 +1,11 @@
 // component
 import { useSelector } from 'react-redux';
+import { AiOutlineForm } from 'react-icons/ai';
+import { FaPerson } from 'react-icons/fa6';
+import { MdDashboard } from 'react-icons/md';
+import { PiShippingContainer, PiShippingContainerDuotone } from 'react-icons/pi';
+import { GiCorn } from 'react-icons/gi';
+import { CiSettings } from 'react-icons/ci';
 
 
 
@@ -8,17 +14,17 @@ const icon = (name) => <img src={`/assets/icons2/${name}.png`} sx={{ width: 1, h
 
 
 
-const agentConfig = [
+const farmerConfig = [
   {
     title: 'Dashboard',
     path: '/dashboard/home-farmer',
-    icon: icon('dashboard'),
+    icon: <MdDashboard/>,
   },
   {
     title: 'Products',
     
     path: `/dashboard/farmer-products`,
-    icon: icon('teacher'),
+    icon: <GiCorn/>,
   },
 
 
@@ -26,7 +32,7 @@ const agentConfig = [
     title: 'Deposits',
     
     path: `/dashboard/deposits-farmer`,
-    icon: icon('student'),
+    icon: <PiShippingContainerDuotone />,
   },
  
  
@@ -36,10 +42,10 @@ const agentConfig = [
     title: 'Settings',
      path: '/dashboard/farmer-settings',
     //path: '#',
-    icon: icon('settings'),
+    icon: <CiSettings />,
   },
 
  
 ];
 
-export default agentConfig;
+export default farmerConfig;

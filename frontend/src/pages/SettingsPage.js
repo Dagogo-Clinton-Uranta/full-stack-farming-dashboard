@@ -130,7 +130,7 @@ export default function SettingsPage() {
             <br />
             
             <Grid container spacing={4} style={{display:"flex",justifyContent:"center",gap:"2rem",paddingBottom:"3rem"}}>
-        <Grid item xs={5}>
+        <Grid item xs={12}  sm={5}>
           <Typography variant="subtitle1" style={{marginBottom:"1rem"}}>Old Password</Typography>
           <TextField
             name="oldPassword"
@@ -153,7 +153,7 @@ export default function SettingsPage() {
             }}
           />
         </Grid>
-        <Grid item xs={5}>
+        <Grid item xs={12}  sm={5}>
           <Typography variant="subtitle1" style={{marginBottom:"1rem"}}>New Password</Typography>
           <TextField
             name="password"

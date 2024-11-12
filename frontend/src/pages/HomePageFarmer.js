@@ -548,11 +548,11 @@ console.log("crop types array--->",loggedInFarmer.crop_types && loggedInFarmer.c
      </Grid>
      &nbsp; &nbsp;
 
-     <Box sx={{ width: '20%', marginTop: '1.2%',}}>
+     <Box sx={{ width: '20%', marginTop: '1.2%', display:{xs:"none",sm:"none",md:"inline"}}}>
        <SmallCustomSearchBar   title={"Search Crop"} />
      </Box>
      
-     <Box sx={{ flexGrow: 1}}>
+     <Box sx={{ flexGrow: 1, display:{xs:"none",sm:"none",md:"inline"}}}>
        <Button
          variant="contained"
          style={{ height: '45px', minWidth: '45px', backgroundColor: '#000000',  marginTop: '9.5%' }}
@@ -561,7 +561,7 @@ console.log("crop types array--->",loggedInFarmer.crop_types && loggedInFarmer.c
        </Button>
      </Box>
 
-     <Grid item sx={{mb: 0}}>
+     <Grid item sx={{mb: 0, display:{xs:"none",sm:"none",md:"inline"}}}>
     <FormControl sx={{ minWidth: 140, background: 'white' }}>
          <Select
            value={selectedFilter}
@@ -668,11 +668,11 @@ console.log("crop types array--->",loggedInFarmer.crop_types && loggedInFarmer.c
 
      &nbsp; &nbsp;
 
-     <Box sx={{ width: '20%', marginTop: '1.2%',}}>
+     <Box sx={{ width: '20%', marginTop: '1.2%', display:{xs:"none",sm:"none",md:"inline"}}}>
        <SmallCustomSearchBar   title={"Search Crop"} />
      </Box>
      
-     <Box sx={{ flexGrow: 1}}>
+     <Box sx={{ flexGrow: 1, display:{xs:"none",sm:"none",md:"inline"}}}>
        <Button
          variant="contained"
          style={{ height: '45px', minWidth: '45px', backgroundColor: '#000000',  marginTop: '9.5%' }}
@@ -681,7 +681,7 @@ console.log("crop types array--->",loggedInFarmer.crop_types && loggedInFarmer.c
        </Button>
      </Box>
 
-     <Grid item sx={{mb: 0}}>
+     <Grid item sx={{mb: 0, display:{xs:"none",sm:"none",md:"inline"}}}>
     <FormControl sx={{ minWidth: 140, background: 'white' }}>
          <Select
            value={selectedFilter}

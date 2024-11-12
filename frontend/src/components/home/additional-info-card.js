@@ -2,7 +2,7 @@
 import {useState,useEffect} from 'react';
 import Typography from '@mui/material/Typography';
 // import Title from './title';
-import { Button, Divider, Grid } from '@mui/material';
+import { Box, Button, Divider, Grid } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { fCurrency } from 'src/utils/formatNumber';
@@ -156,7 +156,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
          {type==="one" &&
           
            <div  style={{display:"flex",gap:"0rem",marginTop:"0rem",marginBottom:"0rem",justifyContent:"flex-start"}}>
-            <FaMapMarker style={{fontSize:"1.1rem",position:"relative",top:"0.3rem",cursor:"pointer"}}/>
+            <FaMapMarker sx={{fontSize:"1.1rem",position:"relative",top:"0.3rem",cursor:"pointer"}}/>
             &nbsp;&nbsp;
            
 
@@ -208,22 +208,22 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
 
 
-       <Grid item xs={6} sm={6} style={{ textAlign: 'center',height:"10.5rem",display:"flex" ,justifyContent:"center"}}>
+       <Grid item xs={12} sm={6} style={{ textAlign: 'center',height:"10.5rem",display:"flex" ,justifyContent:"center"}}>
           
 
-         <div style={{display:"flex",justifyContent:"center", alignItems:"center",width:"100%",flexDirection:"column"}}> 
-            <div  style={{width:"80%",textAlign:"center"}}>Farm Size/ha </div>   <div  style={{width:"50%",textAlign:"center",fontSize:"1.6rem",fontWeight:"1rem",color:"#000000"}}>{data && data.farmSize?data.farmSize.slice(0,3):0}{/*data.farmSize && !data.farmSize.includes("hect") && " Hectares"*/} </div> 
-           </div>
+         <Box sx={{display:"flex",justifyContent:"center", alignItems:"center",width:"100%",flexDirection:"column"}}> 
+            <Box  sx={{width:"80%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.3rem"}}}>Farm Size/ha </Box>   <Box  sx={{width:"50%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.6rem"},fontWeight:"1rem",color:"#000000"}}>{data && data.farmSize?data.farmSize.slice(0,3):0}{/*data.farmSize && !data.farmSize.includes("hect") && " Hectares"*/} </Box> 
+           </Box>
 
-           <div style={{display:"flex",justifyContent:"center",alignItems:"center",width:"100%",flexDirection:"column"}}> 
-            <div  style={{width:"30%",textAlign:"center"}}>Crops/Livestock </div>   <div  style={{width:"50%",textAlign:"center",fontSize:"1.6rem",fontWeight:"1rem",color:"#000000"}}> 1 </div> 
-           </div>
+           <Box sx={{display:"flex",justifyContent:"center",alignItems:"flex-start",width:"100%",flexDirection:"column"}}> 
+            <Box  sx={{width:"30%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.3rem"}}}>Crops/Livestock </Box>   <Box  sx={{width:"50%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.6rem"},fontWeight:"1rem",color:"#000000"}}> 1 </Box> 
+           </Box>
 
 
          
-         <div style={{display:"flex",justifyContent:"center",alignItems:"center",width:"100%",flexDirection:"column"}}> 
-            <div  style={{width:"50%",textAlign:"center"}}>Harvests </div>   <div  style={{width:"50%",textAlign:"center",fontSize:"1.6rem",fontWeight:"1rem",color:"#000000"}}>{data && data.lastHarvest? data.lastHarvest:0}</div> 
-           </div>
+         <Box sx={{display:"flex",justifyContent:"center",alignItems:"center",width:"100%",flexDirection:"column"}}> 
+            <Box  sx={{width:"50%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.3rem"}}}>Harvests </Box>   <Box  sx={{width:"50%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.6rem"},fontWeight:"1rem",color:"#000000"}}>{data && data.lastHarvest? data.lastHarvest:0}</Box> 
+           </Box>
 
           
        
@@ -294,169 +294,169 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
       <Grid container  sx={{display:"flex",alignItems:"flex-start",justifyContent:"flex-start",flexDirection:{sm:"row",xs:"column"}}}>
         
-        <Grid  item xs={12} sm={7.5} sx={{ textAlign: 'center',height:"36rem",display:"flex",justifyContent:"center",alignItems:"center",gap:"1.5rem",width:"100%",fontSize:"1rem" ,paddingLeft:"1rem"}}>
+        <Grid  item xs={12} sm={7.5} sx={{ textAlign: 'center',height:"36rem",display:"flex",justifyContent:"center",alignItems:"center",gap:"1.5rem",width:"100%",fontSize:{sm:"1rem",xs:"0.6rem"} ,paddingLeft:"1rem"}}>
          
           
-            <div style={{scale:"1",display:"flex",width:"47%",flexDirection:"column",alignItems:"center",justifyContent:"flex-start",gap:"1.5rem"}}>
+            <Box sx={{scale:"1",display:"flex",width:"47%",flexDirection:"column",alignItems:"center",justifyContent:"flex-start",gap:"1.5rem"}}>
             
-            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Age</div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.age && data.age}</div> 
-           </div>
+            <Box sx={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <Box  sx={{width:"50%",textAlign:"left"}}>Age</Box>   <Box  sx={{width:"50%",textAlign:"left"}}>{data && data.age && data.age}</Box> 
+           </Box>
 
-           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Gender</div>   <div  style={{width:"50%",textAlign:"left"}}>{data && data.gender && data.gender}</div> 
-           </div>
+           <Box sx={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <Box  sx={{width:"50%",textAlign:"left"}}>Gender</Box>   <Box  sx={{width:"50%",textAlign:"left"}}>{data && data.gender && data.gender}</Box> 
+           </Box>
 
-           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Phone</div>  
+           <Box sx={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <Box  sx={{width:"50%",textAlign:"left"}}>Phone</Box>  
             
-             <div  style={{width:"50%",maxWidth:"50%",textAlign:"left"}}>
+             <Box  sx={{width:"50%",maxWidth:"50%",textAlign:"left"}}>
               {data && data.phone && !data.phone.includes('/')?
             
               data && data.phone
               :
               data.phone && data.phone.split('/').map((item,index)=>(
-             <span style={{marginRight:"0rem"}}> {item}{index !== data.phone.split('/').length ? ',':'.'} </span>
+             <span sx={{marginRight:"0rem"}}> {item}{index !== data.phone.split('/').length ? ',':'.'} </span>
 
              ))
 
              }
               
               
-              </div> 
+              </Box> 
           
-           </div>
+           </Box>
 
 
 
-           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Wife </div>   <div  style={{width:"50%",textAlign:"left"}}>2</div> 
-           </div>
+           <Box sx={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <Box  sx={{width:"50%",textAlign:"left"}}>Wife </Box>   <Box  sx={{width:"50%",textAlign:"left"}}>2</Box> 
+           </Box>
 
 
-           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Children </div>   <div  style={{width:"50%",textAlign:"left"}}>{5} </div> 
-           </div>
+           <Box sx={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <Box  sx={{width:"50%",textAlign:"left"}}>Children </Box>   <Box  sx={{width:"50%",textAlign:"left"}}>{5} </Box> 
+           </Box>
 
 
               
-           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+           <Box sx={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
            
-           <div  style={{width:"50%",textAlign:"left"}}> GPS Stamp:&nbsp;&nbsp;&nbsp;  </div> 
+           <Box  sx={{width:"50%",textAlign:"left"}}> GPS Stamp:&nbsp;&nbsp;&nbsp;  </Box> 
             
-           <div  style={{width:"50%",textAlign:"left"}}> 
+           <Box  sx={{width:"50%",textAlign:"left"}}> 
              {data && data.gps
              && data.gps.split(',').map((item,index)=>(
-             <span style={{marginRight:"0rem"}}> {item}{index !== data.gps.split(',').length ? ',':'.'} </span>
+             <span sx={{marginRight:"0rem"}}> {item}{index !== data.gps.split(',').length ? ',':'.'} </span>
 
              ))
 
              }
 
-             </div> 
+             </Box> 
         
-             </div>  
+             </Box>  
 
 
-             <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>FarmingType </div>   <div  style={{width:"50%",textAlign:"left"}}>  {data.organicFarmingInterest?"Organic" :"Non-Organic"} </div> 
-           </div>
+             <Box sx={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <Box  sx={{width:"50%",textAlign:"left"}}>FarmingType </Box>   <Box  sx={{width:"50%",textAlign:"left"}}>  {data.organicFarmingInterest?"Organic" :"Non-Organic"} </Box> 
+           </Box>
 
 
-           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>Distribution Method </div>   <div  style={{width:"50%",textAlign:"left"}}>{data.productSoldTo?data.productSoldTo:"Reseller"}</div> 
-           </div>
+           <Box sx={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <Box  sx={{width:"50%",textAlign:"left"}}>Distribution Method </Box>   <Box  sx={{width:"50%",textAlign:"left"}}>{data.productSoldTo?data.productSoldTo:"Reseller"}</Box> 
+           </Box>
 
 
-           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"30%",textAlign:"left"}}>Pre. Retailer </div>   <div  style={{width:"50%",textAlign:"left"}}>{data.pre_retailer?data.pre_retailer:"Fertilizer Seller"}</div> 
-           </div>
+           <Box sx={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <Box  sx={{width:"30%",textAlign:"left"}}>Pre. Retailer </Box>   <Box  sx={{width:"50%",textAlign:"left"}}>{data.pre_retailer?data.pre_retailer:"Fertilizer Seller"}</Box> 
+           </Box>
 
 
-           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"50%",textAlign:"left"}}>ID Type </div>   <div  style={{width:"50%",textAlign:"left"}}>-</div> 
-           </div>
+           <Box sx={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <Box  sx={{width:"50%",textAlign:"left"}}>ID Type </Box>   <Box  sx={{width:"50%",textAlign:"left"}}>-</Box> 
+           </Box>
 
 
          
 
-        </div>
+        </Box>
       
-         {/*THIS IS THE DIVIDER LINE, DONT DELETE */}
-        <div style={{display:"flex",width:"1%",height:"32rem",borderLeft:"1px solid lightgrey",position:"relative"}}>
-        </div> 
+         {/*THIS IS THE BoxIDER LINE, DONT DELETE */}
+        <Box sx={{display:"flex",width:"1%",height:"32rem",borderLeft:"1px solid lightgrey",position:"relative"}}>
+        </Box> 
 
          
-        <div style={{scale:"1",display:"flex",width:"49%",flexDirection:"column",alignItems:"center",justifyContent:"flex-start",gap:"1.5rem"}}>
+        <Box sx={{scale:"1",display:"flex",width:"49%",flexDirection:"column",alignItems:"center",justifyContent:"flex-start",gap:"1.5rem"}}>
             
-            <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"60%",textAlign:"left"}}>Insurance</div>   <div  style={{width:"40%",textAlign:"left"}}>{data && data.insurance ?data.insurance:"none"}</div> 
-           </div>
+            <Box sx={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <Box  sx={{width:"60%",textAlign:"left"}}>Insurance</Box>   <Box  sx={{width:"40%",textAlign:"left"}}>{data && data.insurance ?data.insurance:"none"}</Box> 
+           </Box>
 
 
               
-           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+           <Box sx={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
            
-           <div  style={{width:"60%",textAlign:"left"}}> Irrigation:&nbsp;&nbsp;&nbsp;  </div> 
+           <Box  sx={{width:"60%",textAlign:"left"}}> Irrigation:&nbsp;&nbsp;&nbsp;  </Box> 
             
-           <div  style={{width:"40%",textAlign:"left"}}> 
+           <Box  sx={{width:"40%",textAlign:"left"}}> 
              {'No'}
 
-             </div> 
+             </Box> 
         
-             </div>  
+             </Box>  
           
 
-           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"60%",textAlign:"left"}}><span>Crops {'/'}Livestock</span> </div>   <div  style={{width:"40%",textAlign:"left"}}>{data && data.produce? data.produce:data && data.crop_types? data.crop_types:data && data.what_crop_are_you_farming? data.what_crop_are_you_farming:''  } </div> 
-           </div>
+           <Box sx={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <Box  sx={{width:"60%",textAlign:"left"}}><span>Crops {'/'}Livestock</span> </Box>   <Box  sx={{width:"40%",textAlign:"left"}}>{data && data.produce? data.produce:data && data.crop_types? data.crop_types:data && data.what_crop_are_you_farming? data.what_crop_are_you_farming:''  } </Box> 
+           </Box>
 
-           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"60%",textAlign:"left"}}>Farm Size </div>   <div  style={{width:"40%",textAlign:"left"}}>{data.farmSize && data.farmSize}{data.farmSize && !data.farmSize.includes("hect") && " Hectares"} </div> 
-           </div>
-
-
-           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"60%",textAlign:"left"}}>Inputs </div>   <div  style={{width:"40%",textAlign:"left"}}>{data && data.chemicals &&  data.chemicals !== 'no'?'Fertilizer':'None'} </div> 
-           </div>
-
-           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"60%",textAlign:"left"}}>Pre Production </div>   <div  style={{width:"40%",textAlign:"left"}}>{data.production_level?data.production_level:data.productionSize?data.productionSize:"2 Tons"} </div> 
-           </div>
-
-           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"60%",textAlign:"left"}}>Prev. Chemicals Used</div>   <div  style={{width:"40%",textAlign:"left"}}>{data && data.chemicals && data.chemicals !== 'yes' && data.chemicals !== 'no'? data.chemicals:'NPX-15-15-15'} </div> 
-           </div>
+           <Box sx={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <Box  sx={{width:"60%",textAlign:"left"}}>Farm Size </Box>   <Box  sx={{width:"40%",textAlign:"left"}}>{data.farmSize && data.farmSize}{data.farmSize && !data.farmSize.includes("hect") && " Hectares"} </Box> 
+           </Box>
 
 
-           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"60%",textAlign:"left"}}>Prev. Costs </div>   <div  style={{width:"40%",textAlign:"left"}}>{data.cost?data.cost.toLocaleString():"450,000"} </div> 
-           </div>
+           <Box sx={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <Box  sx={{width:"60%",textAlign:"left"}}>Inputs </Box>   <Box  sx={{width:"40%",textAlign:"left"}}>{data && data.chemicals &&  data.chemicals !== 'no'?'Fertilizer':'None'} </Box> 
+           </Box>
 
-           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"60%",textAlign:"left"}}>Farming Experience </div>   <div  style={{width:"40%",textAlign:"left"}}>{data && data.experience?data.experience:"5 years"} </div> 
-           </div>
+           <Box sx={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <Box  sx={{width:"60%",textAlign:"left"}}>Pre Production </Box>   <Box  sx={{width:"40%",textAlign:"left"}}>{data.production_level?data.production_level:data.productionSize?data.productionSize:"2 Tons"} </Box> 
+           </Box>
+
+           <Box sx={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <Box  sx={{width:"60%",textAlign:"left"}}>Prev. Chemicals Used</Box>   <Box  sx={{width:"40%",textAlign:"left"}}>{data && data.chemicals && data.chemicals !== 'yes' && data.chemicals !== 'no'? data.chemicals:'NPX-15-15-15'} </Box> 
+           </Box>
 
 
-           <div style={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <div  style={{width:"60%",textAlign:"left",color:"red"}}>Challenges </div>   <div  style={{width:"40%",textAlign:"left"}}>{data && data.challenges? data.challenges:data && data.problem? data.problem:"none for now" } </div> 
-           </div>
+           <Box sx={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <Box  sx={{width:"60%",textAlign:"left"}}>Prev. Costs </Box>   <Box  sx={{width:"40%",textAlign:"left"}}>{data.cost?data.cost.toLocaleString():"450,000"} </Box> 
+           </Box>
+
+           <Box sx={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <Box  sx={{width:"60%",textAlign:"left"}}>Farming Experience </Box>   <Box  sx={{width:"40%",textAlign:"left"}}>{data && data.experience?data.experience:"5 years"} </Box> 
+           </Box>
 
 
-        </div>
+           <Box sx={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
+            <Box  sx={{width:"60%",textAlign:"left",color:"red"}}>Challenges </Box>   <Box  sx={{width:"40%",textAlign:"left"}}>{data && data.challenges? data.challenges:data && data.problem? data.problem:"none for now" } </Box> 
+           </Box>
+
+
+        </Box>
       
 
         </Grid>
         
 
 
-        <Grid  item xs={12} sm={4}  style={{ textAlign: 'center',height:"10rem",display:"flex",justifyContent:"center",alignItems:"flex-start",gap:"1rem",flexDirection:"row",fontSize:"1rem" ,paddingLeft:"3rem"}}>
-         {/*<img src={fakeMaps} style={{borderRadius:"0.5rem",height:"16rem",position:"relative"}} alt="gps stamp google maps" />*/}
+        <Grid  item xs={12} sm={4}  sx={{ textAlign: 'center',height:"10rem",display:"flex",justifyContent:"center",alignItems:"flex-start",gap:"1rem",flexDirection:"row",fontSize:{sm:"1rem",xs:"0.6rem"} ,paddingLeft:"3rem"}}>
+         {/*<img src={fakeMaps} sx={{borderRadius:"0.5rem",height:"16rem",position:"relative"}} alt="gps stamp google maps" />*/}
         {
         !data.gps ?
        
         <div
-        style={{
+        sx={{
           textDecoration: 'none',
           overflow: 'hidden',
           maxWidth: '100%',
@@ -468,7 +468,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
       >
         <div
           id="canvas-for-googlemap"
-          style={{
+          sx={{
             height: '70%',
             width: '100%',
             maxWidth: '100%',

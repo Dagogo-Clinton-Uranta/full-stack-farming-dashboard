@@ -212,7 +212,7 @@ useEffect(()=>{
    
      <Grid container spacing={2} alignItems="center" justifyContent="flex-start" style={{display:"flex",alignItems:"flex-start",justifyContent:"flex-start",marginTop:"0.3rem",paddingRight:"0rem"}}> 
        
-     <Grid item xs={12} style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+  <Grid item xs={12} style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
 
 <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
 
@@ -242,7 +242,7 @@ useEffect(()=>{
        >
         <FaPlus   style={{marginRight:"0.1rem"}}/>
         New Farmer
-       </Button>
+    </Button>
 
 </Grid>
 
