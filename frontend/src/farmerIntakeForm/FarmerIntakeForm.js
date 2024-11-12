@@ -1090,7 +1090,7 @@ const getGeolocation = () =>{
 
     <Grid item xs={12} style={{width:"100%"}}>
       {
-     <Box style={{maxWidth:{xs:"25rem",sm:"70%",md:"80%",lg:"100%"},padding: '10px', border: '1px solid #00000033' }}>
+     <Box sx={{maxWidth:{xs:"25rem",sm:"70%",md:"80%",lg:"100%"},padding: '10px', border: '1px solid #00000033' }}>
               <> 
                  &nbsp; 
                {  cropsLivestock.map((chipItem,index)=>(
