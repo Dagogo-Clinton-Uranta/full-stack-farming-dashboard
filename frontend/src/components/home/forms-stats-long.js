@@ -49,9 +49,23 @@ const columns =  !isMobile ? [
     renderCell: (params) => {
     },
   },*/
+  { field: 'Added On', headerName: 'Date', width: 200,height:450, renderCell: (params) => {
+    return <div style={{fontSize:"1rem",display:"flex",flexDirection:"column"}}>
+      {params.row.createdAt && new Date(params.row.createdAt).toDateString() }
+      
+       <div style={{fontSize:"0.6rem",display:"flex",flexDirection:"column"}}>
+      {params.row.createdAt && new Date(params.row.createdAt).toLocaleTimeString('en-US', {
+     hour: 'numeric',
+     minute: '2-digit',
+     hour12: true
+      }) }
+      </div>
+
+      </div>;
+  }, },
   {
     field: 'formName', 
-    headerName: '#Form Name',
+    headerName: 'Name',
     width: 420,
     height:250,
     renderCell: (params) => {
@@ -87,18 +101,16 @@ const columns =  !isMobile ? [
       </div>;
     },
   },
-  { field: 'agentName', headerName: 'Access Level', width: 150,height:450, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}>{params.row.isPublic?"Public" :"Private"}</div>;
-  },  },
+  { field: 'agentName', headerName: ' ', width: 170,height:450, renderCell: (params) => {
+    return <div style={{fontSize:"1rem"}}>{params.row.isPublic?" " :" "}</div>;
+  }},
  /* { field: 'location', headerName: 'Location',  width: 250,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}> {params.row.location}</div>;
   }, },*/
-  { field: 'Added On', headerName: 'Created At', width: 200,height:450, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}>{params.row.createdAt && new Date(params.row.createdAt).toLocaleDateString() }</div>;
-  }, },
+ 
   {
     field: 'actions',
-    headerName: '',
+    headerName: 'Action',
     width: 150,
     height:250,
   },
@@ -252,7 +264,7 @@ export default function FormsStatsLong({ forms }) {
                   >
                    {'View'}
                     </Button> */}
-
+                <div sx={{display:"flex",gap:"0.5rem"}}>
                   <span 
 
 
@@ -288,11 +300,52 @@ export default function FormsStatsLong({ forms }) {
                       }
                   
                   
-                  style={{cursor:"pointer",color:"#90C434",textDecoration:"underline"}}>
-                    View
+                  style={{cursor:"pointer",color:"#90C434",marginRight:"0.5rem"}}>
+                    Edit
   
                    </span>
 
+
+                   <span 
+
+
+               onClick={() =>{ 
+                                    
+                 setLoading(true)
+               if(params.row.fields){
+                 dispatch(saveFormInFocus(params.row))
+                }
+               else {
+               
+               dispatch(clearFormInFocus(params.row))
+               }
+               
+               
+               
+                 setTimeout(()=>{
+               
+                 navigate('/dashboard/view-form')
+                
+               },
+                 1200)
+               
+               
+                 setTimeout(()=>{
+               
+                   setLoading(false)
+                  
+                 },
+                   1000)
+               
+               }
+                }
+               
+               
+               style={{cursor:"pointer",color:"#0A6054"}}>
+               View
+               
+               </span>
+                </div>
 
 
             {isAgent &&
