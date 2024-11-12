@@ -58,6 +58,8 @@ import FarmerStatsGpsLong from 'src/components/home/farmer-stats-gps-long';
 import { FaPlus } from 'react-icons/fa6';
 
 
+
+
 export default function PitchesPage() {
   const theme = useTheme();
   const { page } = useParams();
@@ -352,7 +354,7 @@ useEffect(()=>{
            
               
                 {/**here 2 */}
-                  <Grid container spacing={2} sx={{ padding: '10px'}}>
+                  <Grid container spacing={2} sx={{ padding: '10px',display:"flex",justifyContent:{xs:"space-around",sm:"flex-start"}}}>
                   {/*<Grid item xs={3} sx={{mb: 0}}>
                 <p style={{fontSize:"24px",fontWeight:"600",position:"relative",top:"-1.2rem",left:"2rem"}}>Farmers</p>
                  </Grid>*/}
@@ -360,7 +362,7 @@ useEffect(()=>{
                {
                
                  <Grid xs={2} item sx={{mb: 0}}>
-             <FormControl sx={{ minWidth: 140, background: 'white' }}>
+             <FormControl sx={{width:{xs:60,sm:140}, minWidth: 60, background: 'white' }}>
                   <Select
                     value={selectedLocation}
                     onChange={(e) => {setSelectedLocation(e.target.value); dispatch(filterFarmersByLocation(e.target.value,allFarmersForThisAgent,filteredFarmers,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter ))  }}
@@ -368,7 +370,7 @@ useEffect(()=>{
                     label=""
                     sx={{
                       height: 45,
-                      minWidth: 140,
+                      width:{xs:60,sm:140},
                       p: 1,
                     }}
                   >
@@ -389,7 +391,7 @@ useEffect(()=>{
 
       {  
                 <Grid xs={2} item sx={{mb: 0}}>
-             <FormControl sx={{ minWidth: 140, background: 'white' }}>
+             <FormControl sx={{ width:{xs:60,sm:140},minWidth: 60, background: 'white' }}>
                   <Select
                     value={selectedClass}
                     onChange={(e) => {setSelectedClass(e.target.value);dispatch(filterFarmersByCropType(e.target.value,allFarmersForThisAgent,filteredFarmers,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter)) }  }
@@ -397,7 +399,7 @@ useEffect(()=>{
                     label=""
                     sx={{
                       height: 45,
-                      minWidth: 140,
+                      width:{xs:60,sm:140},
                       p: 1,
                     }}
                   >
@@ -420,7 +422,7 @@ useEffect(()=>{
 
         {   
             <Grid xs={2} item sx={{mb: 0}}>
-            <FormControl sx={{ minWidth: 140, background: 'white' }}>
+            <FormControl sx={{  width:{xs:60,sm:140},minWidth: 60, background: 'white' }}>
                  <Select
                    value={selectedSection}
                    onChange={(e) => {setSelectedSection(e.target.value) ; dispatch(filterFarmersByCrop(e.target.value,allFarmersForThisAgent,filteredFarmers,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter))  } }
@@ -428,7 +430,7 @@ useEffect(()=>{
                    label=""
                    sx={{
                      height: 45,
-                     minWidth: 140,
+                     width:{xs:60,sm:140},
                      p: 1,
                    }}
                  >

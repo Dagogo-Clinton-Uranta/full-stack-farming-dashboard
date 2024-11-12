@@ -8,6 +8,7 @@ import redboy from 'src/assets/images/cropcompany.png';
 import greenboy from 'src/assets/images/cropcompany.png';
 import athlete from 'src/assets/images/cropcompany.png';
 import amfootball from 'src/assets/images/cropcompany.png';
+import { isMobile } from 'react-device-detect';
 
 const farmer1 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724863974/farmer8_l3ewpm.png"
 const farmer2 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724863990/farmer2_icjojq.png"
@@ -28,7 +29,8 @@ const useStyles = makeStyles({
   },
   });
 
-const columns = [
+const columns = !isMobile?
+[
   /*{
     field: 'id',
     headerName: '#', 
@@ -68,7 +70,32 @@ const columns = [
     headerName: '',
     width: 350,
   },
-];
+]
+:
+[
+ 
+  {
+    field: 'companyName', 
+    headerName: 'Crop',
+    width: 350,
+    renderCell: (params) => {
+     
+      return <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"2.5rem",width:700,fontSize:"1rem"}}>
+        
+        <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",fontSize:"1rem"}}><div>{/*THE NUMBERS SHPULD GO HERE */}</div> <img src={params.row.photo?params.row.photo:params.row.index === 0?farmer1:params.row.index === 1?farmer2:params.row.index ===2 ?farmer3:params.row.index ===3 ?farmer4:params.row.index ===4 ?farmer5:farmer6  } style ={{height:"50px",width:"50px",borderRadius:"50%"}}/></div>
+      
+       <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",fontSize:"1rem"}}>{params.row.cropName}</span>
+
+      </div>;
+    },
+  },
+
+  {
+    field: 'actions',
+    headerName: '',
+    width: 350,
+  },
+]
 
 export default function CropDepositStats({ cropDeposits }) {
   const navigate = useNavigate();

@@ -336,7 +336,7 @@ useEffect(()=>{
             </div>
           </Grid>
 
-          <Grid item xs={8} md={12} lg={6}>
+          <Grid item xs={12} md={12} lg={6}>
             <div style={{ background: 'white', padding: '10px' }}>
             <ContainerDashboardCard image={cropcompany} headerOne={`Last Deposit: ${updatedCropDeposits &&updatedCropDeposits[0] && updatedCropDeposits[0].createdAt? formatDate(updatedCropDeposits[0].createdAt):` 01-01-2024`}`} headerTwo={'Profile'} value={''} type={'one'}  farmName={`'41°24'12.2"N 2°10'26.5"E'`} farmerName={"Joe Thomas"} city={"Dakar, Senegal"} email={"default@gmail.com"} phoneNumber={"+221 555-380-1000"} />
             </div>

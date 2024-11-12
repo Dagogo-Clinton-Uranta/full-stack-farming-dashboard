@@ -34,7 +34,7 @@ const useStyles = makeStyles({
   },
   });
 
-const columns = [
+const columns = !isMobile?[
   /*{
     field: 'id',
     headerName: '#', 
@@ -80,12 +80,12 @@ const columns = [
       </div>;
     },
   },
-  /*{ field: 'cropType', headerName: 'Crop Type', width: 242,height:450, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}>{params.row.cropType}</div>;
-  },  },*/
+ 
   { field: 'location', headerName: 'Location',  width: 420,height:450, renderCell: (params) => {
     return <div sx={{fontSize:"1rem",display:"none"}}> {params.row.locationName ? params.row.locationName.slice(0,35)+"...":"n/a"}</div>;
   }, },
+
+  
   { field: 'onboardDate', headerName: 'Onboard Date', width: 180,height:450, renderCell: (params) => {
     return <div sx={{fontSize:"1rem",display:"none"}}>{params.row.onboardDate && params.row.onboardDate }</div>;
   }, },
@@ -95,7 +95,50 @@ const columns = [
     width: 242,
     height:250,
   },
-];
+]
+
+: 
+
+[
+  /*{
+    field: 'id',
+    headerName: '#', 
+    width: 250,
+    renderCell: (params) => {
+    },
+  },*/
+  {
+    field: 'farmerName', 
+    headerName: '#Farmer Name',
+    width: 230,
+    height:250,
+    renderCell: (params) => {
+   
+      return <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"2.5rem",width:220}}>
+        
+        <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start"}}><div>{/*THE NUMBERS SHOULD GO HERE */}</div>
+ 
+         </div>
+      
+       <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",width:"40px",fontSize:"1rem"}}>{params.row.farmerName}</span>
+
+      </div>;
+    },
+  },
+ 
+  {
+    field: 'actions',
+    headerName: '',
+    width: 242,
+    height:250,
+  },
+]
+
+
+
+
+
+;
 
 export default function FarmerStats({ farmers }) {
   const navigate = useNavigate();

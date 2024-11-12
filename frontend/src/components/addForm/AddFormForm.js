@@ -228,14 +228,14 @@ const handleChange = (e) => {
    
    <>
 
-     <Grid item xs={fields && fields.length < 2 ?12:5 }    > 
-       <Stack spacing={3}  style={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start"}}  >
+     <Grid item sm={fields && fields.length < 2 ?12:5 }  xs={12}  sx={{margin:"0 auto"}} > 
+       <Stack spacing={3}  sx={{minHeight:"100%",paddingTop:"0rem",marginLeft:{xs:"22.5rem",sm:"0rem"} }}  >
        
       
 
 
        {fields.slice(0,Math.floor(fields.length/2)).map((item) => (
-        <TextField style={{minWidth:"100%",color:"black"}}
+        <TextField sx={{maxWidth:{xs:"50%",sm:"100%"},color:"black"}}
         InputLabelProps={{ shrink: true }} 
         InputProps={{ style:{height:"3rem",paddingLeft:"1rem",color:"black"}}}
         onChange={(e) => handlePromptChange(item.id, e.target.value)}
@@ -257,15 +257,15 @@ const handleChange = (e) => {
       </Grid> 
       
     
-      <Grid item xs={5} > 
-       <Stack spacing={3} >
+      <Grid item xs={12} sm={5}  sx={{margin:"0 auto"}}> 
+       <Stack spacing={3} sx={{minHeight:"100%",paddingTop:"0rem",marginLeft:{xs:"22.5rem",sm:"0rem"} }} >
        
       
 
 
        {fields.slice(Math.floor(fields.length/2), fields.length   ).map((item) => (
         <TextField 
-        style={{color:"black"}}
+        sx={{maxWidth:{xs:"50%",sm:"100%"},color:"black"}}
         InputLabelProps={{ shrink: true }} 
         InputProps={{ style:{height:"3rem",paddingLeft:"1rem",color:"black"}}}
         onChange={(e) => handlePromptChange(item.id, e.target.value)}

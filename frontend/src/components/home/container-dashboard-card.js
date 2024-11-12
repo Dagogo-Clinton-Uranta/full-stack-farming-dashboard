@@ -24,6 +24,7 @@ import farmer10 from 'src/assets/images/farmer10.jpeg';
 import { PiDeviceMobileCameraLight } from "react-icons/pi";
 import { CiLocationOn } from "react-icons/ci";
 import { VscPerson } from "react-icons/vsc";
+import { isMobile } from 'react-device-detect';
 
 function preventDefault(event) {
   event.preventDefault();
@@ -42,7 +43,7 @@ export default function ContainerDashboardCard({ headerOne, headerTwo, value, ty
        <img src={image} style={{position:"absolute",left:"0rem",top:"0rem",borderRadius:"1rem",height:"6rem",width:"8rem"}}/>      
        
         <Grid item xs={12}style={{display:"flex",alignItems:"flex-end", justifyContent:"flex-end"}}>
-          <Typography color="textPrimary" variant="p" component="p" style={{ color: '#0A6054', fontSize: '15px',position:"relative" }}>
+          <Typography color="textPrimary" variant="p" component="p" sx={{ color: '#0A6054', fontSize:{xs:'11px',sm:'15px'},position:"relative",marginTop:{xs:"0.2rem",sm:"0rem"} }}>
             {headerOne}
           </Typography>
       
@@ -90,20 +91,15 @@ export default function ContainerDashboardCard({ headerOne, headerTwo, value, ty
       </Grid>
      {/*<Divider />*/}
       <br />
-
+     {isMobile &&
+     <>
+      <br />
+      <br />
+      </>
+      }
       <Grid container alignItems="center">
         <Grid item xs={12} sm={12} style={{ textAlign: 'center',display:"flex" ,justifyContent:"center",fontSize:"1.1rem",fontWeight:"400",position:"relative"}}>
 
-         { /*
-          <img src={image}
-
-           onError={({ currentTarget }) => {
-             currentTarget.onerror = null; 
-             currentTarget.src=index === 0 ? farmer1 : index === 1 ? farmer2: index === 2 ? farmer3: index === 3 ?farmer4 : index === 4 ?farmer5 : index === 5 ?farmer6 : index === 6 ?farmer7 : index === 7 ? farmer8: index === 8 ? farmer9: index === 9 ?farmer10 :farmer10 ;
-           }} 
-          
-          style={{marginLeft:"2rem",marginBottom:"1rem",height:"9rem",width:"11rem",borderRadius:"1.5rem"}} alt="athlete image"/>
-          */}
           <div >{country?country:"Dakar, Senegal"}</div>
           
         </Grid>
@@ -199,7 +195,7 @@ export default function ContainerDashboardCard({ headerOne, headerTwo, value, ty
 
        </Grid>
 
-       <Grid xs={12} sm={12} style={{marginTop:"1rem",marginBottom:"1rem"}}>
+       <Grid xs={12} sm={12} sx={{marginTop:"1rem",marginBottom:"1rem"}}>
         <div style={{ display: 'flex',justifyContent:"flex-start",alignItems:"center",gap:"1.2rem" }}>
        
        
@@ -217,9 +213,9 @@ export default function ContainerDashboardCard({ headerOne, headerTwo, value, ty
        <div style={{ width: '20%' }}>
            <Button
                variant={'contained'}
-               style={{
+               sx={{
                  minHeight: '30px',
-                 minWidth: '90px',
+                 minWidth: {xs:"70px",sm:'90px'},
                  backgroundColor: '#0A6054',
                  color: '#fff',
                  border: 'none',

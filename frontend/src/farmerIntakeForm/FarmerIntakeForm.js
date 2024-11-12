@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // @mui
-import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox, Grid, Button, Avatar, FormControl, MenuItem, Select, Typography, Divider, CardMedia, FormControlLabel, RadioGroup, Radio, Chip } from '@mui/material';
+import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox, Grid, Button, Avatar, FormControl, MenuItem, Select, Typography, Divider, CardMedia, FormControlLabel, RadioGroup, Radio, Chip, Paper, Box } from '@mui/material';
 import { LoadingButton } from '@mui/lab';
 // components
 // /import Iconify from '../iconify';
@@ -436,8 +436,9 @@ const getGeolocation = () =>{
 
    <>
 
-     <Grid item xs={fields && fields.length < 2 ?12:5 }    > 
-       <Stack spacing={3}  style={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start"}}  >
+   <Grid container sx={{display:"flex",justifyContent:"center",flexDirection:{xs:"column",sm:"row"},gap:{md:"3rem"}}}>
+     <Grid item sm={fields && fields.length < 2 ?12:5 }  xs={12}   > 
+       <Stack spacing={3}  sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:{xs:"center",sm:"flex-start"},justifyContent:"center"}}  >
    
 
 
@@ -446,7 +447,7 @@ const getGeolocation = () =>{
           label={'First Name'}
           value={firstName}
           onChange={(e)=>{setFirstName(e.target.value)}}
-          style={{ color: 'black' }}
+          sx={{ color: 'black',maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
             style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
@@ -461,7 +462,7 @@ const getGeolocation = () =>{
           label={'Other Names'}
           value={otherNames}
           onChange={(e)=>{setOtherNames(e.target.value)}}
-          style={{ color: 'black' }}
+          sx={{ color: 'black',maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
             style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
@@ -478,7 +479,7 @@ const getGeolocation = () =>{
           value={age}
           type={'date'}
           onChange={(e)=>{setAge(e.target.value)}}
-          style={{ color: 'black' }}
+          sx={{ color: 'black',maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"} }}
           InputLabelProps={{ shrink: true , 
          
          }}
@@ -500,7 +501,7 @@ const getGeolocation = () =>{
           value={noOfSpouse}
           type={'text'}
           onChange={(e)=>{setNoOfSpouse(e.target.value)}}
-          style={{ color: 'black' }}
+          sx={{ color: 'black',maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"} }}
           InputLabelProps={{ shrink: true , 
          
          }}
@@ -570,17 +571,15 @@ const getGeolocation = () =>{
       </Grid> 
       
     
-      <Grid item xs={5} > 
-       <Stack spacing={3} >
-       
-
-       
+      <Grid item xs={12} sm={5} > 
+       <Stack spacing={3}  sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:{xs:"center",sm:"flex-start"},justifyContent:"center"}} >
+      
         <TextField
           key={"promptKey"}
           label={'Last Name'}
           value={lastName}
           onChange={(e)=>{setLastName(e.target.value)}}
-          style={{ color: 'black' }}
+          sx={{ color: 'black',maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
             style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
@@ -590,8 +589,8 @@ const getGeolocation = () =>{
           margin="normal"
         />
 
-{<Select
-          style={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB"}}
+{<Select  
+          sx={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem',maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"} , color: 'black',backgroundColor:"#F9FAFB"}}
          inputProps={{
           style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
          
@@ -614,7 +613,7 @@ const getGeolocation = () =>{
           }}
         >
        
-  <MenuItem disabled value={""}>Classe et Option</MenuItem>   
+  <MenuItem disabled value={""}>Gender</MenuItem>   
   <MenuItem  value={"Male"}>Male</MenuItem>
   <MenuItem   value={"Female"}>Female</MenuItem>
   
@@ -625,7 +624,7 @@ const getGeolocation = () =>{
 
  
 {<Select
-          style={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB"}}
+          sx={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB",maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"} }}
          inputProps={{
           style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
         
@@ -660,7 +659,7 @@ const getGeolocation = () =>{
 
         
  {<Select
-          style={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB"}}
+          sx={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB",maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"} }}
          inputProps={{
           style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
          
@@ -696,7 +695,7 @@ const getGeolocation = () =>{
 
  
 {<Select
-          style={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB"}}
+          sx={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB",maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"} }}
          inputProps={{
           style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
          
@@ -730,7 +729,7 @@ const getGeolocation = () =>{
 
         {
 
-<div style={{ width: '100%' }}>
+<Paper sx={{ width: '100%', maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"}  }}>
 <PhoneInput
   country={'us'} // Default country (you can change to any valid country code)
   value={phone}
@@ -752,9 +751,10 @@ const getGeolocation = () =>{
   }}
   containerStyle={{
     width: '100%',
+   
   }}
 />
-</div>
+</Paper>
         }
 
 
@@ -767,7 +767,7 @@ const getGeolocation = () =>{
 
   
       </Grid> 
-
+   </Grid>
    </>   
  
   
@@ -800,12 +800,12 @@ const getGeolocation = () =>{
           <Divider sx={{width:"100%", backgroundColor:"#90C434"}}/>
   </Grid>
 
-  <Grid container xs={12} style={{display:"flex",alignItems:"center",justifyContent:"center",gap:"3rem"}} > 
+  <Grid container spacing={2} xs={12} sx={{display:"flex",alignItems:"center",flexDirection:{xs:"column",sm:"row"},justifyContent:"center",gap:"2rem"}} > 
     <Grid item xs={5} > 
-       <Stack spacing={3} >
+       <Stack spacing={3}   sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:{xs:"center",sm:"flex-start"},justifyContent:"center"}} >
 
   <Select
-          style={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB"}}
+          sx={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB", maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"} }}
          inputProps={{
           style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
          
@@ -863,9 +863,9 @@ const getGeolocation = () =>{
  
 
  
- <Grid container xs={12} style={{display:"flex",justifyContent:"flex-start",alignItems:"center",gap:"2rem"}} >
+ <Grid container xs={10} style={{display:"flex",justifyContent:"flex-start",alignItems:"center",gap:"2rem"}} >
 
-  <Grid item xs={8}>
+  <Grid item xs={6}>
   {/*<Select
           style={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB"}}
          inputProps={{
@@ -928,7 +928,7 @@ const getGeolocation = () =>{
     
 
 
-        <div style={{marginTop:"3.2rem"}}>
+            <div style={{marginTop:"3.2rem"}}>
                    Do you have insurance ?
                   <div style={inputContainer2}>
                   <FormControl style={{position:"relative",left:"-0rem",top:"-0rem",scale:"0.9"}}>
@@ -956,7 +956,7 @@ const getGeolocation = () =>{
           label={'Previous Production'}
           value={previousProduction}
           onClick={(event) => {  setPreviousProduction(event.target.value);}} 
-          style={{ color: 'black' }}
+          sx={{ color: 'black',maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
             style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
@@ -968,7 +968,7 @@ const getGeolocation = () =>{
 
         
    <Select
-          style={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB"}}
+          sx={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB",maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"}}}
          inputProps={{
           style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
          
@@ -1002,7 +1002,7 @@ const getGeolocation = () =>{
 
  
   <Select
-          style={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB"}}
+          sx={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%",marginLeft:{xs:"50%",sm:"0%"}, maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"},height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB"}}
          inputProps={{
           style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
          
@@ -1051,14 +1051,14 @@ const getGeolocation = () =>{
 
       </Grid> 
 
-      <Grid item xs={5} style={{display:"flex",justifyContent:"flex-start",alignItems:"center"}}> 
-       <Stack spacing={3} style={{minWidth:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start"}}  >
+      <Grid item sm={5} xs={12} sx={{display:"flex",justifyContent:"flex-start",alignItems:{xs:"flex-start",sm:"center"}}}> 
+       <Stack spacing={3} sx={{minWidth:{xs:"144%",sm:"105%"},paddingTop:"0rem", display:"flex", alignItems:{xs:"center" ,sm:"flex-start"},justifyContent:{xs:"flex-start",sm:"flex-start"},marginLeft:{xs:"-3rem",sm:"0rem"}}}  >
   
        <TextField
           key={"promptKey"}
           label={'Crops/Livestock'}
           value={currentCrops}
-          placeholder={"Press Enter to add a new challenge"}
+          placeholder={"Press Enter to add a new produce"}
         
 
 
@@ -1077,7 +1077,7 @@ const getGeolocation = () =>{
               }
           }
       }}
-          style={{ color: 'black' }}
+          sx={{ color: 'black',maxWidth:{xs:"30rem",sm:"70%",md:"80%",lg:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
             style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
@@ -1090,7 +1090,7 @@ const getGeolocation = () =>{
 
     <Grid item xs={12} style={{width:"100%"}}>
       {
-     <div style={{padding: '10px', border: '1px solid #00000033' }}>
+     <Box style={{maxWidth:{xs:"25rem",sm:"70%",md:"80%",lg:"100%"},padding: '10px', border: '1px solid #00000033' }}>
               <> 
                  &nbsp; 
                {  cropsLivestock.map((chipItem,index)=>(
@@ -1099,7 +1099,7 @@ const getGeolocation = () =>{
                 }
 
               </>
-     </div>
+     </Box>
               }
        </Grid>
 
@@ -1110,7 +1110,7 @@ const getGeolocation = () =>{
           label={'Farm Size'}
           value={farmSize}
           onClick={(e)=>{setFarmSize(e.target.value)}}
-          style={{ color: 'black' }}
+          sx={{ color: 'black',maxWidth:{xs:"25rem",sm:"70%",md:"80%",lg:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
             style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
@@ -1170,7 +1170,7 @@ const getGeolocation = () =>{
 
  
   <Select
-          style={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB"}}
+          sx={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem',maxWidth:{xs:"25rem",sm:"70%",md:"80%",lg:"100%"}, paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB"}}
          inputProps={{
           style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
         
@@ -1208,7 +1208,7 @@ const getGeolocation = () =>{
 
         
  <Select
-          style={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB"}}
+          sx={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%",maxWidth:{xs:"28em",sm:"70%",md:"80%",lg:"100%"}, height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB"}}
          inputProps={{
           style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
          
@@ -1245,7 +1245,7 @@ const getGeolocation = () =>{
           label={'Previous Cost'}
           value={previousCost}
           onChange={(e)=>{setPreviousCost(e.target.value)}}
-          style={{ color: 'black' }}
+            sx={{ color:'black' ,maxWidth:{xs:"28rem",sm:"70%",md:"80%",lg:"100%"}}}
           InputLabelProps={{ shrink: true }}
           InputProps={{
             style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
@@ -1266,7 +1266,7 @@ const getGeolocation = () =>{
      
 
 
-<Grid container item xs={12} spacing={2}>
+<Grid container item xs={12} spacing={2} sx={{minWidth:{xs:"105%",sm:"105%"}, display:"flex", alignItems:{xs:"center" ,sm:"flex-start"},justifyContent:{xs:"flex-start",sm:"flex-start"},marginLeft:{xs:"2rem",sm:"3rem"} }}>
 <Grid item xs={3}>
   <Typography  style={{display:"flex",alignItems:"center",justifyContent:"center"}}variant="p" component="p">
    <div >
@@ -1279,7 +1279,7 @@ const getGeolocation = () =>{
 
 
 
-<Grid item xs={10.5} style={{display:"flex",justifyContent:"center",alignItems:"center",margin:"0 auto"}}>
+<Grid item  sm ={10.2} xs={10.5} style={{display:"flex",justifyContent:"center",alignItems:"center"}}>
    <TextField
           key={"Challenges"}
           label={'Challenges'}
@@ -1290,13 +1290,6 @@ const getGeolocation = () =>{
             
             setCurrentChallenge(e.target.value)
 
-     // if(true /*find the code for keypress === enter */){
-     //       if(!bloodInvId.includes(e.target.value)) {
-     //         setBloodInv([...bloodInv,e.target.value])
-     //         setCurrentChallenge('')
-     //          }
-     //        
-     //         }
 
           }}
 
@@ -1309,7 +1302,7 @@ const getGeolocation = () =>{
                 }
             }
         }}
-          style={{ color: 'black' }}
+          sx={{ color:'black',maxWidth:{xs:"20rem",sm:"70%",md:"90%",lg:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
             style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
@@ -1321,9 +1314,9 @@ const getGeolocation = () =>{
  </Grid>
 
 
-<Grid item xs={10.5} style={{margin:"0 auto"}}>
-{
-     <div style={{padding: '10px', border: '1px solid #00000033' }}>
+<Grid item sm={10.2} xs={10.5} style={{width:"100%"}}>
+      {
+     <Box sx={{width:{xs:"20rem",sm:"70%",md:"90%",lg:"100%"},padding: '10px', border: '1px solid #00000033',marginLeft:{xs:"20.5rem",sm:"9rem",md:"3rem",lg:"0rem"} }}>
               <> 
                  &nbsp; 
                {  challenges.map((chipItem,index)=>(
@@ -1332,9 +1325,12 @@ const getGeolocation = () =>{
                 }
 
               </>
-     </div>
+     </Box>
               }
-</Grid>
+  </Grid>
+
+
+
 </Grid>
 
 
@@ -1343,12 +1339,12 @@ const getGeolocation = () =>{
       </Stack>
 
 
-       <center>
+       <Stack sx={{display:"flex",justifyContent:"center",alignItems:"center", flexDirection:{xs:"column",sm:"column",md:"row"},gap:"1rem"}}>
 
        {<LoadingButton 
         
         onClick={()=>{navigate(-1)}}
-        size="large" type="button" variant="contained" disabled={loading} style={{marginRight:"2rem", width:"29rem",color: '#21712E',backgroundColor: 'white', border:"1px solid #21712E",borderRadius:"1rem"}}>
+        size="large" type="button" variant="contained" disabled={loading} sx={{marginRight:{xs:"0rem",sm:"0rem",md:"0rem"},color: '#21712E',backgroundColor: 'white',width:"100%",maxWidth:{xs:"20rem",sm:"29rem"}, border:"1px solid #21712E",borderRadius:"1rem"}}>
        
         { "Back"}
       </LoadingButton>}
@@ -1357,14 +1353,14 @@ const getGeolocation = () =>{
        <LoadingButton 
         
         onClick={()=>{ setStep1(false); setStep2(true); setStep3(false) }}
-        size="large" type="button" variant="contained" disabled={loading} style={{ width:"29rem",color: 'white',backgroundColor: '#0A6054',borderRadius:"1rem"}}>
+        size="large" type="button" variant="contained" disabled={loading} sx={{ width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},color: 'white',backgroundColor: '#0A6054',borderRadius:"1rem"}}>
        
         {loading ? "Loading..." : "Continue"}
       </LoadingButton>
 
 
      
-      </center>
+      </Stack>
       
  </>
 
@@ -1430,8 +1426,8 @@ const getGeolocation = () =>{
 
 <>
 
-<Grid item xs={fields && fields.length < 2 ?12:5 }  style={{display:"flex",alignItems:"center",justifyContent:"center"}}  > 
- <Stack spacing={3}  style={{minHeight:"100%",paddingTop:"0rem",paddingLeft:"1.5rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start"}}  >
+<Grid item xs={12} sm={fields && fields.length < 2 ?12:5 }  style={{display:"flex",alignItems:"center",justifyContent:"center"}}  > 
+ <Stack spacing={3}  sx={{minHeight:"100%",paddingTop:"0rem",paddingLeft:{xs:"0rem",sm:"1.5rem"},marginLeft:{xs:"-1.5rem",sm:"0rem"}, display:"flex", alignItems:"flex-start",justifyContent:"flex-start"}}  >
 
 
 
@@ -1452,8 +1448,8 @@ const getGeolocation = () =>{
 </Grid> 
 
 
-<Grid item xs={5} style={{display:"flex",justifyContent:"center",alignItems:"center"}}> 
- <Stack spacing={3} style={{marginLeft:"-6rem"}}>
+<Grid item xs={12} sm={5} style={{display:"flex",justifyContent:"center",alignItems:"center"}}> 
+ <Stack  spacing={3} sx={{marginLeft:{xs:"0rem",sm:"-6rem"}}}>
  
 
  <div style={{display:"inline-flex"}}>Gender :&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{gender}</span></div>
@@ -1522,7 +1518,7 @@ const getGeolocation = () =>{
 </Grid>
 
 <Grid container xs={12} style={{display:"flex",alignItems:"center",justifyContent:"center",gap:"3rem",marginTop:"3rem"}} > 
-<Grid item xs={5} style={{display:"flex",justifyContent:"center",alignItems:"center"}} > 
+<Grid item  sm={5} xs={12} style={{display:"flex",justifyContent:"center",alignItems:"center"}} > 
  <Stack spacing={3} >
 
          <div style={{display:"inline-flex"}}>Farming Type:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{"Crop"}</span></div>
@@ -1554,8 +1550,8 @@ const getGeolocation = () =>{
 
 </Grid> 
 
-<Grid item xs={5} style={{display:"flex",justifyContent:"center",alignItems:"center"}} > 
- <Stack spacing={3} style={{}} >
+<Grid item  sm={5} xs={12} style={{display:"flex",justifyContent:"center",alignItems:"center"}} > 
+ <Stack spacing={3} sx={{paddingLeft:{xs:"3rem",sm:"0rem"}}} >
  
 
 
@@ -1602,28 +1598,32 @@ const getGeolocation = () =>{
 </Stack>
 
 
- <center style={{display:"flex",gap:"1.2rem",marginLeft:"2rem"}}>
 
-  <LoadingButton 
-  
-  onClick={()=>{ setStep1(true); setStep2(false); setStep3(false) }}
-  size="large" type="button" variant="contained" disabled={loading} style={{ width:"29rem",color: '#21712E',backgroundColor: 'white', border:"1px solid #21712E",borderRadius:"1rem"}}>
+
+
+
+<Stack sx={{display:"flex",justifyContent:"center",alignItems:"center", flexDirection:{xs:"column",sm:"row"},gap:"1rem"}}>
+
+{<LoadingButton 
  
-  { "Edit"}
+ onClick={()=>{ setStep1(true); setStep2(false); setStep3(false) }}
+ size="large" type="button" variant="contained" disabled={loading} sx={{marginRight:{xs:"0rem",sm:"2rem"},color: '#21712E',backgroundColor: 'white',width:"100%",maxWidth:{xs:"20rem",sm:"29rem"}, border:"1px solid #21712E",borderRadius:"1rem"}}>
+
+ { "Edit"}
+</LoadingButton>}
+
+
+<LoadingButton 
+ 
+ onClick={()=>{ submitResponse(finalObject)  }}
+ size="large" type="button" variant="contained" disabled={loading} sx={{ width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},color: 'white',backgroundColor: '#0A6054',borderRadius:"1rem"}}>
+
+ {loading ? "Loading..." : "Submit"}
 </LoadingButton>
 
 
- <Button 
-  
-  onClick={()=>{ submitResponse(finalObject)  }}
-  size="large" type="button" variant="contained" disabled={loading} style={{marginRight:"2rem", width:"29rem",color: 'white',backgroundColor: '#0A6054',borderRadius:"1rem"}}>
- 
-  {loading ? "Loading..." : "Submit"}
-</Button>
 
-
-
-</center>
+</Stack>
 
 </>
 

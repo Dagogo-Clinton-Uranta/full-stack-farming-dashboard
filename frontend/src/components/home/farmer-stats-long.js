@@ -8,6 +8,7 @@ import greenboy from 'src/assets/images/farmer2.jpeg';
 import athlete from 'src/assets/images/farmer3.jpeg';
 import amfootball from 'src/assets/images/farmer4.jpeg';
 /*import  noimage from 'src/assets/images/no-image.jpg';*/
+import { BrowserView, MobileView, isBrowser, isMobile } from 'react-device-detect';
 
 import farmer1 from 'src/assets/images/jeansfarmer.jpeg';
 import farmer2 from 'src/assets/images/farmer2.jpeg';
@@ -40,7 +41,7 @@ const useStyles = makeStyles({
   });
 
 
-const columns = [
+const columns =  !isMobile? [
   /*{
     field: 'id',
     headerName: '#', 
@@ -97,6 +98,64 @@ const columns = [
   { field: 'onboardDate', headerName: 'Onboard Date', width: 180,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.onboardDate && params.row.onboardDate}</div>;
   }, },
+  {
+    field: 'actions',
+    headerName: '',
+    width: 180,
+    height:250,
+  },
+]
+:
+
+[
+  /*{
+    field: 'id',
+    headerName: '#', 
+    width: 250,
+    renderCell: (params) => {
+    },
+  },*/
+  {
+    field: 'farmerName', 
+    headerName: 'Farmer',
+    width: 270,
+    height:250,
+    renderCell: (params) => {
+
+      var returnStyle = (params)=>{
+       return params.row.index
+      }
+      
+      //const fullName = `${params.row.fName} ${params.row.lName}`;
+      return <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"0.5rem",width:100}}>
+        
+        <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start"}}><div>{/*THE NUMBERS SHOULD GO HERE */}</div> 
+        
+        
+        <img src={noimage} 
+        alt='farmer photo'
+       loading='lazy'
+      onLoad={({ currentTarget }) => {
+          currentTarget.onerror = null; 
+          currentTarget.src=`${params.row.photo}`;
+       }} 
+       
+
+        onError={({ currentTarget }) => {
+          currentTarget.onerror = null; 
+          currentTarget.src=params.row.index === 0 ? farmer1 : params.row.index === 1 ? farmer2: params.row.index === 2 ? farmer3: params.row.index === 3 ?farmer4 : params.row.index === 4 ?farmer5 : params.row.index === 5 ?farmer6 : params.row.index === 6 ?farmer7 : params.row.index === 7 ? farmer8: params.row.index === 8 ? farmer9: params.row.index === 9 ?farmer10 :farmer10 ;
+       }} 
+
+  style ={{height:"50px",width:"60px",borderRadius:"16px"}}/>
+  
+  </div>
+      
+       <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",width:"40px",fontSize:"1rem"}}>{params.row.farmerName}</span>
+
+      </div>;
+    },
+  },
+ 
   {
     field: 'actions',
     headerName: '',

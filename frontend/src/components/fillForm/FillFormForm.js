@@ -265,8 +265,8 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
    
    <>
 
-     <Grid item xs={fields && fields.length < 2 ?12:5 }    > 
-       <Stack spacing={3}  style={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start"}}  >
+     <Grid item sm={fields && fields.length < 2 ?12:5 }  xs={12}  > 
+       <Stack spacing={3}  sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start",marginLeft:{xs:"27.5rem",sm:"0rem"}}}  >
    
 
 
@@ -276,7 +276,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
           label={promptKey}
           value={formValues1[promptKey]}
           onChange={handleChange1(promptKey)}
-          style={{ color: 'black' }}
+          sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
             style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
@@ -293,8 +293,8 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
       </Grid> 
       
     
-      <Grid item xs={5} > 
-       <Stack spacing={3} >
+      <Grid item xs={12} sm={5}> 
+       <Stack spacing={3}  sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start",marginLeft:{xs:"27.5rem",sm:"0rem"}}}  >
        
       
 
@@ -321,7 +321,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
           label={promptKey}
           value={formValues2[promptKey]}
           onChange={handleChange2(promptKey)}
-          style={{ color: 'black' }}
+          sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
             style: { height: '3rem', paddingLeft: '1rem', color: 'black' },

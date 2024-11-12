@@ -8,6 +8,7 @@ import greenboy from 'src/assets/images/farmer2.jpeg';
 import athlete from 'src/assets/images/farmer3.jpeg';
 import amfootball from 'src/assets/images/farmer4.jpeg';
 /*import  noimage from 'src/assets/images/no-image.jpg';*/
+import { isMobile } from 'react-device-detect';
 
 import farmer1 from 'src/assets/images/jeansfarmer.jpeg';
 import farmer2 from 'src/assets/images/farmer2.jpeg';
@@ -40,7 +41,7 @@ const useStyles = makeStyles({
   });
 
 
-const columns = [
+const columns =  !isMobile ? [
   /*{
     field: 'id',
     headerName: '#', 
@@ -101,7 +102,47 @@ const columns = [
     width: 150,
     height:250,
   },
-];
+]
+:
+
+[
+  /*{
+    field: 'id',
+    headerName: '#', 
+    width: 250,
+    renderCell: (params) => {
+    },
+  },*/
+  {
+    field: 'formName', 
+    headerName: '#Form Name',
+    width: 120,
+    height:250,
+    renderCell: (params) => {
+      
+      //const fullName = `${params.row.fName} ${params.row.lName}`;
+      return <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"2.5rem",width:450}}>
+        
+        <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start"}}><div>{/*THE NUMBERS SHOULD GO HERE */}</div> 
+   
+  
+  </div>
+      
+       <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",width:"40px",fontSize:"0.5rem"}}>{params.row.title}</span>
+
+      </div>;
+    },
+  },
+
+  {
+    field: 'actions',
+    headerName: '',
+    width: 150,
+    height:250,
+  },
+]
+
+
 
 export default function FormsStatsLong({ forms }) {
   const navigate = useNavigate();
