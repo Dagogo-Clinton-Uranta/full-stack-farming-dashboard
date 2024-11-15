@@ -28,11 +28,11 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
 
      console.log("we have refetched all farmers")
      dispatch(fetchAllFarmers())
-     dispatch(saveIsSuperAdmin(true))
+     
      dispatch(fetchAllResponses());
      dispatch(fetchAllForms());
      dispatch(fetchAllAdmins())
-     dispatch(saveIsSuperAdmin(true))
+    
     setTimeout(()=>{navigate('/dashboard/home')},3000)
     
   }

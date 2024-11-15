@@ -1400,7 +1400,7 @@ export const fetchAgentsFromPage = (pageNumber,keyword,vendorName) => async (dis
 
 
 
- axios.get(`${baseUrl}/api/agents?keyword=${keyword}&pageNumber=${pageNumber}&vendorName=${vendorName}`)
+ axios.get(`${baseUrl}/api/agents/all?keyword=${keyword}&pageNumber=${pageNumber}&vendorName=${vendorName}`)
    .then((results) => {
      const pageAgents = results.data
   

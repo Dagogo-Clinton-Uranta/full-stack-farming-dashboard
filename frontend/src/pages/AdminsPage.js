@@ -211,7 +211,8 @@ useEffect(()=>{
         <title> UfarmX </title>
       </Helmet>
 
-{totalPagesFarmers < 0  || !loadingPage?
+{ superAdminsFromDB.length < 0 || adminsFromDB.length < 0 || !loadingPage?
+
      <center style={{display:"flex",justifyContent:"center",alignItems:"center",height:"90vh"}}>
       <CircularProgress/>
      </center>
