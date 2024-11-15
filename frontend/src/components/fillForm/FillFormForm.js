@@ -414,7 +414,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
        <LoadingButton 
         
         onClick={()=>{ submitResponse(formInFocus._id && finalObject)}}
-        size="large" type="button" variant="contained" disabled={loading} style={{marginRight:"0.5rem", width:"10rem",color: 'white',backgroundColor: '#21712E',borderRadius:"5rem"}}>
+        size="large" type="button" variant="contained" disabled={loading} style={{marginRight:"0.5rem", width:"10rem",color: 'white',backgroundColor: '#21712E',borderRadius:"0.5rem"}}>
        
         {loading ? "Loading..." : "Submit"}
       </LoadingButton>
@@ -423,7 +423,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
       <LoadingButton 
         
         onClick={()=>{navigate(-1)}}
-        size="large" type="button" variant="contained" disabled={loading} style={{ width:"10rem",color: '#21712E',backgroundColor: 'white', border:"1px solid #21712E",borderRadius:"5rem"}}>
+        size="large" type="button" variant="contained" disabled={loading} style={{ width:"10rem",color: '#21712E',backgroundColor: '#F2F4F7', border:"1px solid #21712E",borderRadius:"0.5rem"}}>
        
         { "Back"}
       </LoadingButton>

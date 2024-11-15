@@ -1344,7 +1344,7 @@ const getGeolocation = () =>{
        {<LoadingButton 
         
         onClick={()=>{navigate(-1)}}
-        size="large" type="button" variant="contained" disabled={loading} sx={{marginRight:{xs:"0rem",sm:"0rem",md:"0rem"},color: '#21712E',backgroundColor: 'white',width:"100%",maxWidth:{xs:"20rem",sm:"29rem"}, border:"1px solid #21712E",borderRadius:"1rem"}}>
+        size="large" type="button" variant="contained" disabled={loading} sx={{marginRight:{xs:"0rem",sm:"0rem",md:"0rem"},fontWeight:"500",color: '#21712E',backgroundColor: '#F2F4F7',width:"100%",maxWidth:{xs:"20rem",sm:"29rem"}, border:"1px solid #21712E",borderRadius:"0.5rem"}}>
        
         { "Back"}
       </LoadingButton>}
@@ -1353,7 +1353,7 @@ const getGeolocation = () =>{
        <LoadingButton 
         
         onClick={()=>{ setStep1(false); setStep2(true); setStep3(false) }}
-        size="large" type="button" variant="contained" disabled={loading} sx={{ width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},color: 'white',backgroundColor: '#0A6054',borderRadius:"1rem"}}>
+        size="large" type="button" variant="contained" disabled={loading} sx={{ width:"100%",fontWeight:"500",maxWidth:{xs:"20rem",sm:"29rem"},color: 'white',backgroundColor: '#0A6054',borderRadius:"0.5rem"}}>
        
         {loading ? "Loading..." : "Continue"}
       </LoadingButton>
@@ -1607,7 +1607,7 @@ const getGeolocation = () =>{
 {<LoadingButton 
  
  onClick={()=>{ setStep1(true); setStep2(false); setStep3(false) }}
- size="large" type="button" variant="contained" disabled={loading} sx={{marginRight:{xs:"0rem",sm:"2rem"},color: '#21712E',backgroundColor: 'white',width:"100%",maxWidth:{xs:"20rem",sm:"29rem"}, border:"1px solid #21712E",borderRadius:"1rem"}}>
+ size="large" type="button" variant="contained" disabled={loading} sx={{marginRight:{xs:"0rem",sm:"2rem"},color: '#21712E',fontWeight:"500",backgroundColor: '#F2F4F7',width:"100%",maxWidth:{xs:"20rem",sm:"29rem"}, border:"1px solid #21712E",borderRadius:"0.5rem"}}>
 
  { "Edit"}
 </LoadingButton>}
@@ -1616,7 +1616,7 @@ const getGeolocation = () =>{
 <LoadingButton 
  
  onClick={()=>{ submitResponse(finalObject)  }}
- size="large" type="button" variant="contained" disabled={loading} sx={{ width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},color: 'white',backgroundColor: '#0A6054',borderRadius:"1rem"}}>
+ size="large" type="button" variant="contained" disabled={loading} sx={{ width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},fontWeight:"500",color: 'white',backgroundColor: '#0A6054',borderRadius:"0.5rem"}}>
 
  {loading ? "Loading..." : "Submit"}
 </LoadingButton>
@@ -1659,7 +1659,7 @@ const getGeolocation = () =>{
         <b style={{marginTop:"1.1rem",marginBottom:"1.3rem"}}>Form sent successfully</b>
         {
           <div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:"1.5rem"}}>
-          <Button   onClick={()=>{window.location.reload()}} component="label" variant="contained" style={{ minHeight: '45px', minWidth: '145px', color: '#21712E',border:"1px solid #21712E",backgroundColor: 'white',  marginTop: '15px' }}>
+          <Button   onClick={()=>{window.location.reload()}} component="label" variant="contained" style={{ minHeight: '45px', minWidth: '145px', color: '#21712E',border:"1px solid #21712E",backgroundColor: '#F2F4F7', fontWeight:"500", marginTop: '15px' }}>
         <b>Send Another</b>
          
         </Button>
@@ -1667,7 +1667,7 @@ const getGeolocation = () =>{
         
           
 
-        <Button component="label" variant="contained"  onClick={()=>{navigate('/dashboard/forms')}}  style={{ minHeight: '45px', minWidth: '145px', backgroundColor: '#0A6054', marginTop: '15px' }}>
+        <Button component="label" variant="contained"  onClick={()=>{navigate('/dashboard/forms')}}  style={{ minHeight: '45px', minWidth: '145px', backgroundColor: '#0A6054',fontWeight:"500", marginTop: '15px' }}>
         <b>Done</b>
          
         </Button>

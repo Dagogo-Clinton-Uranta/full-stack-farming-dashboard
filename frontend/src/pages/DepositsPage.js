@@ -51,6 +51,9 @@ import CropStats from 'src/components/home/crop-stats';
 import CropDepositStatsLong from 'src/components/home/crop-deposit-stats-long';
 import SmallCustomSearchBar from 'src/components/global/SmalllCustomSearchBar';
 
+import { FaFilter } from "react-icons/fa";
+import { CiFilter } from "react-icons/ci";
+
 
 export default function DepositsPage() {
   const theme = useTheme();
@@ -266,73 +269,51 @@ export default function DepositsPage() {
       </Helmet>
 
       <Container maxWidth="xl" >
-        <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{marginTop:"0.3rem",paddingRight:"7rem"}}> 
-     {/*<CustomToggleSwitch activeButton={activeButton} setActiveButton={setActiveButton} handleViewStudentsClick={handleViewStudentsClick} handleAddStudentsClick={handleAddStudentsClick}/>*/}
-
-     {/*
-            <Button
-      
-        style={{
-          minHeight: '50px',
-          minWidth: '180px',
-          backgroundColor: '#000000',
-          color:'#fff',
-          border: 'none',
-          borderRadius: '20px',
-          marginRight: '4px',
-          marginTop:"5px",
-          marginBottom:"3px",
-        }}
-       
-      >
-        Filter
-      </Button> 
-      */}
-
-      <Grid item /*xs={6}*/ style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
-            <Box sx={{ width: '100%' /*,position:"relative",top:"-1rem",left:"-1rem"*/}}>
-             {/*
-              <Button
-                variant={'contained'}
-                style={{
-                  minHeight: '50px',
-                  minWidth: '180px',
-                  backgroundColor: '#2DA840',
-                  color: '#fff',
-                  border: 'none',
-                  borderRadius: '20px',
-                  marginRight: '4px',
-                }}
-                // onClick={handleOne}
-              >
-               Add Crop
-              </Button>
-              */}
-              &nbsp; &nbsp;
-
-              <Button
-                variant={'contained'}
-                style={{
-                  minHeight: '50px',
-                  minWidth: '180px',
-                  backgroundColor: '#21712E',
-                  color: '#fff',
-                  border: 'none',
-                  borderRadius: '20px',
-                  marginRight: '4px',
-                }}
-                // onClick={handleOne}
-              >
-               Filter
-              </Button>
-
-            </Box>
-
+      <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{display:"flex",alignItems:"flex-end",justifyContent:"flex-end",paddingRight:"0rem"}}> 
+          
+          <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",borderRadius:"2rem",padding:"0.5rem" }}>
          
-          </Grid>
-     
+              <Box sx={{ width: '100%', marginTop: '0%'}}>
+                <SmallCustomSearchBar   title={"Search Farmers"} />
+              </Box>
+           </Grid>
+
+          
+             <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
+             
+
+               <Box sx={{ width: '100%'}}>
+            
+                 <Button
+                   variant={'contained'}
+                   style={{
+                     minHeight: '50px',
+                     minWidth: '140px',
+                    // backgroundColor: '#21712E',
+                      backgroundColor: '#FFFFFF',
+
+                     color: 'black',
+                     border: '1px solid black',
+                     fontWeight:"400",
+                     fontSize:"1.3rem",
+                     borderRadius: '5px',
+                     marginRight: '4px',
+                   }}
+                   
+                 >
+                  <CiFilter  style={{marginRight:"0.5rem"}}/>
+                  Filters
+                 </Button>
+   
+               </Box>
+   
+            
+             </Grid>
+
+
 
           </Grid>
+          <br/>
           <br/>
           
         <Grid container spacing={2}>

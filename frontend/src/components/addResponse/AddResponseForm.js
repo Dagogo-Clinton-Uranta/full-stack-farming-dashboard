@@ -305,13 +305,16 @@ const handleChange = (e) => {
   
      
        <center>
-      <LoadingButton 
+     
+       <LoadingButton 
         
         onClick={()=>{navigate(-1)}}
-        size="large" type="button" variant="contained" disabled={loading} style={{ width:"10rem",color: 'white',backgroundColor: '#21712E',borderRadius:"5rem"}}>
+        size="large" type="button" variant="contained" disabled={loading} sx={{ width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},color: 'white',backgroundColor: '#0A6054',borderRadius:"0.5rem",marginRight:"1rem",fontWeight:"400"}}>
        
-        {loading ? "Loading..." : "Back"}
+        
+       { "Back"}
       </LoadingButton>
+
       </center>
       
  </>

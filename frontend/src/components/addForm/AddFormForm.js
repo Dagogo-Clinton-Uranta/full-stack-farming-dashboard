@@ -354,23 +354,31 @@ const handleChange = (e) => {
   
      
        <center>
-     
+    
+
+
        <LoadingButton 
         
-        onClick={()=>{ updateForm(formInFocus._id && formInFocus._id,fields)}}
-        size="large" type="button" variant="contained" disabled={loading} style={{marginRight:"0.5rem", width:"10rem",color: 'white',backgroundColor: '#21712E',borderRadius:"5rem"}}>
-       
-        {loading ? "Loading..." : "Update"}
-      </LoadingButton>
-
-
-      <LoadingButton 
-        
         onClick={()=>{navigate(-1)}}
-        size="large" type="button" variant="contained" disabled={loading} style={{ width:"10rem",color: '#21712E',backgroundColor: 'white', border:"1px solid #21712E",borderRadius:"5rem"}}>
+        size="large" type="button" variant="contained" disabled={loading} sx={{ width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},color: 'white',backgroundColor: '#0A6054',borderRadius:"0.5rem",marginRight:"1rem",fontWeight:"400"}}>
        
-        { "Back"}
+        
+       { "Back"}
       </LoadingButton>
+
+
+
+      {<LoadingButton 
+        
+        onClick={()=>{ updateForm(formInFocus._id && formInFocus._id,fields)}}
+        size="large" type="button" variant="contained" disabled={loading} sx={{marginRight:{xs:"0rem",sm:"0rem",md:"0rem"},color: '#21712E',backgroundColor: '#F2F4F7',width:"100%",maxWidth:{xs:"20rem",sm:"29rem"}, border:"1px solid #21712E",borderRadius:"0.5rem",fontWeight:"400"}}>
+       
+       {loading ? "Loading..." : "Update"}
+      </LoadingButton>}
+     
+
+      
+
       </center>
       
  </>

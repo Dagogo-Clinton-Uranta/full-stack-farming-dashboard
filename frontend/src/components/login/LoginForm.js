@@ -73,8 +73,9 @@ export default function LoginForm() {
 
       </Stack>
 
-      <LoadingButton /*onClick={(e)=>{setLoading(true);userSignin(e) }}*/ fullWidth size="large" type="submit" disabled={loading} style={{backgroundColor: '#21712E',borderRadius:"5rem", color: 'white'}}>
-        {loading ? "Loading..." : "Submit"}
+      <LoadingButton /*onClick={(e)=>{setLoading(true);userSignin(e) }}*/ fullWidth size="large" type="submit" variant={'contained'} disabled={loading} style={{ backgroundColor: '#0A6054',color: 'white',
+           border: '1px solid black',borderRadius:"0.5rem", color: 'white',fontWeight:"400"}}>
+        {loading ? "Loading..." : "Login"}
       </LoadingButton>
       </form>
     </>

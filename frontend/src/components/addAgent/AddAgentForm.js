@@ -406,7 +406,7 @@ const generatedString =uuidv4()
       <LoadingButton 
         
         
-        size="large" type="submit" variant="contained" disabled={false} style={{ width:"33rem",color: 'white',backgroundColor: '#21712E',borderRadius:"5rem",}}>
+        size="large" type="submit" variant="contained" disabled={false} style={{ width:"33rem",color: 'white',backgroundColor: '#0A6054',borderRadius:"0.5rem",fontWeight:"500"}}>
        
         {loading ? "Loading..." : "Submit"}
       </LoadingButton>

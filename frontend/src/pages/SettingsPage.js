@@ -184,12 +184,28 @@ export default function SettingsPage() {
 
 
           <center style={{marginTop:"1rem"}}>
-            <Button disabled={false} variant="contained" onClick={()=>{
-              //dispatch(updateProfile(state, user.id))
-            }}
-              style={{ minWidth: '125px', backgroundColor: "#21712E", marginLeft:  '1rem', paddingTop: '15px', paddingBottom: '15px', paddingLeft: '20px' }}>
-              Submit
-            </Button>
+          <Button
+            //onClick={()=>{navigate('/dashboard/add-agent')}}
+                  variant={'contained'}
+                  style={{
+                    minHeight: '50px',
+                    maxWidth: '10rem',
+                    width: '10rem',
+                    backgroundColor: '#0A6054',
+                    // backgroundColor: '#FFFFFF',
+
+                    color: 'white',
+                    border: '1px solid black',
+                    fontWeight:"400",
+                    fontSize:"1rem",
+                    borderRadius: '5px',
+                    marginRight: '12px',
+                  }}
+                  
+                >
+                
+                 Submit
+                </Button>
           </center>
 
             </Grid>
