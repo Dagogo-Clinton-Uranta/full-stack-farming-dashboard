@@ -503,7 +503,7 @@ setTimeout(()=>{
        responsesFromDB.length > 0 ?  <FormsStatsLong  forms={responsesFromDB}/> 
        :
        <center style={{marginTop:"2rem",marginBottom:"2rem"}}>
-          No Responses.
+          No Forms.
        </center>
 
           }

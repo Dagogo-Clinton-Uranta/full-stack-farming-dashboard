@@ -40,7 +40,7 @@ const columns = [
   },*/
   {
     field: 'farmerName', 
-    headerName: '#Farmer Name',
+    headerName: 'Farmer Name',
     width: 450,
     height:550,
     

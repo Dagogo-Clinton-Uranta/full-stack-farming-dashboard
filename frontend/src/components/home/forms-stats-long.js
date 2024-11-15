@@ -127,7 +127,7 @@ const columns =  !isMobile ? [
   },*/
   {
     field: 'formName', 
-    headerName: '#Form Name',
+    headerName: 'Form Name',
     width: 120,
     height:250,
     renderCell: (params) => {
@@ -282,8 +282,12 @@ export default function FormsStatsLong({ forms }) {
                      
                      
                        setTimeout(()=>{
-                     
-                       navigate('/dashboard/view-form')
+                     if(params.row.title.includes("Farmer Intake Form") ||params.row.title.includes('Velingara') ){
+                      navigate('/dashboard/farmers-intake-fill-form')
+                     }
+                     else{
+                      navigate('/dashboard/view-form')
+                     }
                       
                      },
                        1200)
@@ -322,12 +326,16 @@ export default function FormsStatsLong({ forms }) {
                
                
                
-                 setTimeout(()=>{
-               
+               setTimeout(()=>{
+                if(params.row.title.includes("Farmer Intake Form") ||params.row.title.includes('Velingara') ){
+                 navigate('/dashboard/farmers-intake-fill-form')
+                }
+                else{
                  navigate('/dashboard/view-form')
-                
-               },
-                 1200)
+                }
+                 
+                },
+                  1200)
                
                
                  setTimeout(()=>{

@@ -44,7 +44,7 @@ const columns = !isMobile?[
   },*/
   {
     field: 'farmerName', 
-    headerName: '#Farmer Name',
+    headerName: 'Farmer Name',
     width: 350,
     height:250,
     renderCell: (params) => {
@@ -109,7 +109,7 @@ const columns = !isMobile?[
   },*/
   {
     field: 'farmerName', 
-    headerName: '#Farmer Name',
+    headerName: 'Farmer Name',
     width: 230,
     height:250,
     renderCell: (params) => {

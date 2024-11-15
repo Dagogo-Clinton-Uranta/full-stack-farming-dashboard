@@ -15,7 +15,7 @@ import AddResponseForm from 'src/components/addResponse/AddResponseForm';
 import FillFormForm from 'src/components/fillForm/FillFormForm';
 
 import { useSelector } from 'react-redux';
-import FarmerIntakeForm from 'src/farmerIntakeForm/FarmerIntakeForm';
+import FarmerIntakeForm from 'src/components/farmerIntakeForm/FarmerIntakeForm';
 
 // ----------------------------------------------------------------------
 

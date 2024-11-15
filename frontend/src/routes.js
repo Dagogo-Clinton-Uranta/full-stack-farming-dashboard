@@ -75,7 +75,7 @@ export default function Router() {
         { path: 'deposits-regmgr', element: <StudentPageRegMgr /> },
         { path: 'deposits-farmer', element: <DepositsPage /> },
         { path: 'add-deposit', element: <AddDepositPage /> },
-        { path: 'add-farmer', element: <AddFarmerPage /> },
+        { path: 'add-farmer', element:  <FarmerIntakeFillFormsPage /> },
         { path: 'add-agent', element: <AddAgentPage /> },
         { path: 'add-admin', element: <AddAdminPage /> },
         { path: 'add-superadmin', element: <AddSuperAdminPage /> },

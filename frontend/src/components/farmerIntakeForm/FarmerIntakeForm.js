@@ -20,7 +20,7 @@ import 'react-phone-input-2/lib/style.css';  // Import the library's styles
 import PhoneInput from 'react-phone-input-2';
 
 
-import DEFAULTIMG from '../assets/images/rec.png';
+import DEFAULTIMG from 'src/assets/images/rec.png';
 import agentConfig from 'src/layouts/dashboard/nav/farmerConfig';
 
 const schema = Yup.object().shape({
@@ -223,17 +223,17 @@ const getGeolocation = () =>{
 
 
    // Split the array into two halves
-   const middleIndex = Math.ceil(formInFocus && formInFocus.fields.length / 2);
-   const firstHalf = formInFocus && formInFocus.fields.slice(0, middleIndex);
-   const secondHalf = formInFocus && formInFocus.fields.slice(middleIndex);
+   const middleIndex = Math.ceil(formInFocus && formInFocus.fields &&  formInFocus.fields.length / 2);
+   const firstHalf = formInFocus && formInFocus.fields && formInFocus.fields.slice(0, middleIndex);
+   const secondHalf = formInFocus && formInFocus.fields &&  formInFocus.fields.slice(middleIndex);
  
    // Create form objects for each half
-   const initialFormObject1 = firstHalf.reduce((acc, curr) => {
+   const initialFormObject1 =firstHalf && firstHalf.reduce((acc, curr) => {
      acc[curr.prompt] = ''; // Initialize each value to an empty string
      return acc;
    }, {});
  
-   const initialFormObject2 = secondHalf.reduce((acc, curr) => {
+   const initialFormObject2 = secondHalf && secondHalf.reduce((acc, curr) => {
      acc[curr.prompt] = ''; // Initialize each value to an empty string
      return acc;
    }, {});
@@ -245,7 +245,7 @@ const getGeolocation = () =>{
    const [currentChallenge,setCurrentChallenge] =  useState([])
    const [bloodInvId,setBloodInvId] =  useState([])
 
-  const initialFormObject = formInFocus &&formInFocus.fields.reduce((acc, curr) => {
+  const initialFormObject = formInFocus && formInFocus.fields && formInFocus.fields.reduce((acc, curr) => {
     acc[curr.prompt] = ''; // Initialize each value to an empty string
     return acc;
   }, {});
