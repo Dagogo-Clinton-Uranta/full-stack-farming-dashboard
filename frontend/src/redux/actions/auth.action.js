@@ -31,10 +31,10 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
      
      dispatch(fetchAllResponses());
      dispatch(fetchAllForms());
-     dispatch(fetchAllAdmins())
+     dispatch(fetchAllAdmins()).then(()=>{ 
     
     setTimeout(()=>{navigate('/dashboard/home')},3000)
-    
+  })
   }
   else if(res.data.user && res.data.user.role ===  "Admin"){
   
