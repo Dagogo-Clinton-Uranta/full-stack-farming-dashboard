@@ -727,6 +727,7 @@ let farmersFromDBArray = []
      dispatch(saveFilteredFarmersForThisAgent(farmersFromDBArray));
 
    dispatch(saveCurrentFarmersForThisAgent(farmersFromDBArray/*.slice(0,10)*/ ));
+   dispatch(saveCurrentFarmersToDisplay(farmersFromDBArray ));
      dispatch(saveTotalPagesFarmersForThisAgent(pageFarmers.pages))
    } else {
        dispatch(isItLoading(false));
@@ -878,6 +879,101 @@ export const fetchAllResponses = () => async (dispatch) => {
 
 
 }
+
+
+
+
+
+
+
+export const fetchAllResponsesForOneAgent = (agentId) => async (dispatch) => {
+ 
+console.log("FETCHING RESPONSES FOR ONE AGENT IS--->",agentId)
+
+  dispatch(saveCurrentResponsesToDisplay([]));
+  dispatch(saveTotalPagesResponses(0))
+
+  let allForms ;
+  let allAgents;
+
+
+   await  axios.get(`${baseUrl}/api/forms/all`).then((results)=>{
+
+   allForms  = results.data.forms
+   console.log("ALL FORMS GOTTEN BACK-->",allForms)
+  })
+
+
+   await axios.get(`${baseUrl}/api/agents/all`).then((results)=>{
+
+    allAgents  = results.data.agents
+    console.log("ALL AGENTS GOTTEN BACK-->",allAgents)
+  })
+
+ await axios.get(`${baseUrl}/api/responses/all`)
+   .then((results) => {
+     const pageResponses =agentId === '66d8b0ad661d989dc6815e5a'? //djibirl cisse is the fallback here and so collects all users who have agent id as null
+                           results.data.responses ? results.data.responses.filter((item)=>(null === item.agent_user_id)):[]
+                           :
+                       
+                         results.data.responses ? results.data.responses.filter((item)=>(agentId === item.agent_user_id)):[]
+                      
+  
+     console.log("results from ALLLLLLLLLL of Responses-->",pageResponses)
+
+  let responsesFromDBArray = []
+
+
+     pageResponses && pageResponses.forEach((item,index)=>{
+
+     const matchingForm = allForms.filter((form)=>( form._id === item.form_id))
+
+
+     const matchingAgent = allAgents.filter((agent)=>(agent.user_id === item.agent_user_id))
+      
+  
+     console.log('MATCHING AGENT IS--->',matchingAgent)
+     console.log('MATCHING FORM IS--->',matchingForm)
+
+      return  responsesFromDBArray.push({
+        ...item,
+        id:item._id?item._id:item.OriginalResponseId? item.OriginalResponseId: "8Gnbs3WPwJ7ZzzvHgORs",
+        agentName:matchingAgent && matchingAgent[0] &&matchingAgent[0].firstName && matchingAgent[0].lastName  ?matchingAgent[0].firstName + " " + matchingAgent[0].lastName :matchingAgent && matchingAgent[0] &&matchingAgent[0].firstName ?matchingAgent[0].firstName  :"Djibril Cisse",
+        formName:matchingForm && matchingForm[0]?matchingForm[0].title:null,
+        index:index
+ 
+      })
+
+  })
+
+
+   if (responsesFromDBArray.length > 0) {
+     dispatch(isItLoading(false));
+     console.log("All RESPONSES, AFTER BEING CUSTOMIZED WITH AGENT NAME AND FORM NAME ARE--> :", responsesFromDBArray);
+  
+     dispatch(saveAllResponses(responsesFromDBArray));
+     dispatch(saveFilteredResponses(responsesFromDBArray));
+
+     dispatch(saveCurrentResponsesToDisplay(responsesFromDBArray/*.slice(0,10)*/));
+     dispatch(saveTotalPagesResponses(pageResponses.pages))
+   } else {
+       dispatch(isItLoading(false));
+   dispatch(saveCurrentResponsesToDisplay(responsesFromDBArray/*.slice(0,10)*/));
+       dispatch(saveTotalPagesResponses(pageResponses.pages))
+       console.log("No responses returned!");
+   }
+ }).catch((error) => {
+   console.log("Error getting document:", error);
+   dispatch(isItLoading(false));
+ });
+
+
+}
+
+
+
+
+
 
 
 export const updateFormFields = (id,fields) => async (dispatch) => {

@@ -5,7 +5,7 @@ import { notifyErrorFxn, notifySuccessFxn } from 'src/utils/toast-fxn';
 import { clearGroup, saveIsAgent, saveIsFarmer, saveIsAdmin,saveIsSuperAdmin } from '../reducers/group.slice';
 import { clearPitch } from '../reducers/pitch.slice';
 import baseUrl from './baseUrl';
-import { fetchAllFarmers, fetchAllResponses,fetchAgentByPhone,fetchFarmerByPhone, fetchAllForms, fetchAllAdmins } from './group.action';
+import { fetchAllFarmers, fetchAllResponses,fetchAgentByPhone,fetchFarmerByPhone, fetchAllForms, fetchAllAdmins, fetchFarmersForOneAgent, fetchAllResponsesForOneAgent } from './group.action';
 import axios from 'axios';
 import { FaLaptopHouse } from 'react-icons/fa';
 
@@ -49,19 +49,30 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
   
    dispatch(fetchAllResponses());
    dispatch(fetchAllForms());
-   dispatch(fetchAllFarmers())
+   
    dispatch(saveIsSuperAdmin(true))
+   dispatch(fetchAllFarmers()).then(()=>{  
   setTimeout(()=>{navigate('/dashboard/home-regmgr')},3000)
-
+    })
   }
   else if(res.data.user && res.data.user.role === "Agent"){
-    
+    dispatch(fetchAllForms());
+    //dispatch(fetchAllResponsesForOneAgent(res.data.user && res.data.user._id))
     dispatch(saveIsAgent(true))
     dispatch(saveIsSuperAdmin(false))
     dispatch(saveIsFarmer(false))
-    console.log("we have acknowledged agent",res.data.user)
-     dispatch(fetchAgentByPhone(user.email,navigate,setLoading))
-     dispatch(fetchAllForms());
+    console.log("we have acknowledged agent---->",res.data.user)
+
+    dispatch(fetchAllResponsesForOneAgent(res.data.user && res.data.user._id)).then(()=>{
+   
+    dispatch(fetchFarmersForOneAgent(res.data.user && res.data.user._id)).then(()=> 
+    {
+    setTimeout( ()=>{dispatch(fetchAgentByPhone(user.email,navigate,setLoading))}, 3000 )
+  }
+   )
+
+   })
+   
   }
 
   else if(res.data.user && res.data.user.role === "Farmer"){

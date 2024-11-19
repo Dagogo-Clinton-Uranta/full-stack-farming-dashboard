@@ -1,5 +1,6 @@
 // component
 import { AiOutlineForm } from 'react-icons/ai';
+import { FaWpforms } from 'react-icons/fa';
 import { FaPerson } from 'react-icons/fa6';
 import { MdDashboard } from 'react-icons/md';
 import { PiShippingContainer } from 'react-icons/pi';
@@ -31,6 +32,12 @@ const agentConfig = [
     icon: <AiOutlineForm style={{color:"black"}}/> /*icon('report')*/,
   },
 
+
+  {
+    title: 'Responses',
+    path: '/dashboard/responses',
+    icon: <FaWpforms /> /*icon('report')*/,
+  },
   {
     title: 'Containers',
      path: '/dashboard/containers',
