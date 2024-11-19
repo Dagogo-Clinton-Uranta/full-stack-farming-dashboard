@@ -326,13 +326,17 @@ const getGeolocation = () =>{
     setFields(updatedFields);
   };
 
+
   const submitResponse = (updatedFields) =>{
     console.log("PROCESS BEGUN--->")
     setLoading(true)
    
-
+if(gpsLocation.longitude === null ||gpsLocation.latitude === null ){
+ notifyErrorFxn("Please Fetch Co-ordinates, before Submitting!")
+}
+else{
    dispatch(submitNewResponseIntake(updatedFields,setStep1,setStep2,setStep3))
-
+}
   setTimeout( ()=>{setLoading(false) },2500)
  
   }

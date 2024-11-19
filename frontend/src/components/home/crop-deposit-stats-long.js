@@ -71,10 +71,10 @@ const columns = !isMobile? [
   { field: 'earnings', headerName: 'Quantity', width: 190, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}} >{params.row.earnings}  </div>;
   },  },
-  { field: 'harvestDate', headerName: 'Date',  width: 190, renderCell: (params) => {
+  /*{ field: 'harvestDate', headerName: 'Date',  width: 190, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.depositDate}</div>;
-  }, },
-  { field: 'harvestDate', headerName: 'Harvest Date',  width: 190, renderCell: (params) => {
+  }, },*/
+  { field: 'harvestDate', headerName: 'Deposit Date',  width: 190, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.depositDate}</div>;
   }, },
   

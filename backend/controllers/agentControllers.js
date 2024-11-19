@@ -3,6 +3,7 @@ import asyncHandler from 'express-async-handler'
 //const Agent = require('../models/agentModel.js')
 //const asyncHandler = require('express-async-handler')
 import mongoose from 'mongoose'
+import User from '../models/userModel.js'
 //const mongoose = require('mongoose')
 
 //@desc  Fetch all agents
@@ -143,7 +144,29 @@ const deleteAgent = asyncHandler(async (req,res)=>{
 //@access Private/Admin
 const createAgent = asyncHandler(async (req,res)=>{
   res.header("Access-Control-Allow-Origin","*")
-   const agent = new Agent({
+  
+    
+  const user = new User({
+    firstName:req.body.firstName,
+    lastName:req.body.lastName,
+    agentId:req.body.agentId,
+    gender:req.body.gender,
+   
+   // photo:,
+    phone:req.body.phone,
+    role:"Agent",
+    password:"123456",
+    location:req.body.country,
+    
+   })
+
+  
+
+   const createdUser = await user.save()
+  
+  
+  
+  const agent = new Agent({
     firstName:req.body.firstName,
     lastName:req.body.lastName,
     agentId:req.body.agentId,

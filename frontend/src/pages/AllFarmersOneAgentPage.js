@@ -60,7 +60,7 @@ import { FaPlus } from 'react-icons/fa6';
 
 
 
-export default function PitchesPage() {
+export default function AllFarmersForOneAgentPage() {
   const theme = useTheme();
   const { page } = useParams();
     

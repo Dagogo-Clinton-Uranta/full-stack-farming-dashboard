@@ -158,7 +158,7 @@ export default function CropStats({ crops }) {
                    View
               </Button>*/}
 
-                 <span  onClick={() => {navigate('/dashboard/crop-profile')} } style={{cursor:"pointer",color:"green",textDecoration:"underline"}}>View</span>
+                 <span  onClick={() => {/*navigate('/dashboard/crop-profile')*/} } style={{cursor:"pointer",color:"green",textDecoration:"underline"}}>View</span>
                 </div>
               ),
             };
