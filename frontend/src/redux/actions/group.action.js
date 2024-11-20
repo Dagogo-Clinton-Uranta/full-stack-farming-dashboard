@@ -475,7 +475,7 @@ export const fetchAllAdmins = () => async (dispatch) => {
 
 let users =[]
 
-  axios.get(`${baseUrl}/api/users/`)
+ await axios.get(`${baseUrl}/api/users/`)
   .then((results) => {
     console.log("results from all USERS AND ADMINS",results)
      users = results.data
@@ -484,7 +484,7 @@ let users =[]
 
 
 
- axios.get(`${baseUrl}/api/admins/`)
+ await axios.get(`${baseUrl}/api/admins/`)
    .then((results) => {
      const pageAdmins = results.data
   
