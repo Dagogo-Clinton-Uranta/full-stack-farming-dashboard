@@ -520,8 +520,8 @@ admins && admins.forEach(admin => {
 console.log("admins LOOK HERE-->",adminsWithRoles)
 
 // Step 2: Separate adminsWithRoles into superAdminsFinal and adminsFinal based on role
- superAdminsFinal = adminsWithRoles.filter(admin => admin.role === "SuperAdmin");
- adminsFinal = adminsWithRoles.filter(admin => admin.role === "Admin");
+ superAdminsFinal = adminsWithRoles.filter((admin) => (admin.role === "SuperAdmin"));
+ adminsFinal = adminsWithRoles.filter((admin) =>( admin.role === "Admin"));
 
 
 

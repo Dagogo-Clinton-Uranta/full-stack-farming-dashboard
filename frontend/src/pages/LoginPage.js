@@ -10,6 +10,9 @@ import BONLOGO from '../assets/images/logo.png';
 import LoginForm from 'src/components/login/LoginForm';
 import { useNavigate } from 'react-router-dom';
 import { FaArrowCircleLeft } from "react-icons/fa";
+import { fetchAllAdmins } from 'src/redux/actions/group.action';
+import { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
 
 // ----------------------------------------------------------------------
 
@@ -51,7 +54,12 @@ const StyledContent = styled('div')(({ theme }) => ({
 export default function LoginPage() {
   const mdUp = useResponsive('up', 'md');
   const navigate = useNavigate()
+  const dispatch = useDispatch()
 
+  useEffect(()=>{
+
+    dispatch(fetchAllAdmins())
+  },[])
 
   const cardSorter = (arrayOfCards) => {
 

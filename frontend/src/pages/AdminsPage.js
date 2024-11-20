@@ -120,6 +120,9 @@ export default function AdminsPage() {
   const forcedId1 =  []
   const forcedId2 =  []
 
+  console.log("ALL SUPERADMINS-->",allSuperAdmins)
+  console.log("ALL  ADMINS-->",allAdmins)
+
     allAdmins.forEach((item,index)=>{
   
     forcedId1.push({
