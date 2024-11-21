@@ -597,8 +597,8 @@ export const fetchAgentById = (id) => async (dispatch) => {
       
    }
  }).catch((error) => {
-   console.log("Error getting document of farmer by phone:", error);
-   notifyErrorFxn("Please Check your number and try again!");
+   console.log("Error getting document of agent by id:", error);
+   //notifyErrorFxn("Please Check your number and try again!");
    dispatch(isItLoading(false));
  });
 
@@ -768,7 +768,7 @@ let farmersFromDBArray = []
      dispatch(saveFilteredFarmersForThisAgent(farmersFromDBArray));
 
    dispatch(saveCurrentFarmersForThisAgent(farmersFromDBArray/*.slice(0,10)*/ ));
-   dispatch(saveCurrentFarmersToDisplay(farmersFromDBArray ));
+  // dispatch(saveCurrentFarmersToDisplay(farmersFromDBArray ));
      dispatch(saveTotalPagesFarmersForThisAgent(pageFarmers.pages))
    } else {
        dispatch(isItLoading(false));
@@ -821,7 +821,7 @@ export const fetchAllResponses = () => async (dispatch) => {
   let responsesFromDBArray = []
 
 
-     pageResponses.responses && pageResponses.responses.forEach((item,index)=>{
+     pageResponses.responses && pageResponses.responses.sort((a,b)=>(new Date(b.createdAt) - new Date(a.createdAt) )).forEach((item,index)=>{
 
      const matchingForm = allForms.filter((form)=>( form._id === item.form_id))
 
@@ -965,7 +965,7 @@ console.log("FETCHING RESPONSES FOR ONE AGENT IS--->",agentId)
   let responsesFromDBArray = []
 
 
-     pageResponses && pageResponses.forEach((item,index)=>{
+     pageResponses && pageResponses.sort((a,b)=>(new Date(b.createdAt) - new Date(a.createdAt) )).forEach((item,index)=>{
 
      const matchingForm = allForms.filter((form)=>( form._id === item.form_id))
 
@@ -1050,7 +1050,7 @@ export const fetchAllResponsesForOneAgentAdminModule = (agentId) => async (dispa
     let responsesFromDBArray = []
   
   
-       pageResponses && pageResponses.forEach((item,index)=>{
+       pageResponses && pageResponses.sort((a,b)=>(new Date(b.createdAt) - new Date(a.createdAt) )).forEach((item,index)=>{
   
        const matchingForm = allForms.filter((form)=>( form._id === item.form_id))
   
