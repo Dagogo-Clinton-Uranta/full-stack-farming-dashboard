@@ -1,7 +1,7 @@
 import express from 'express'
 //const express= require('express')
 
-import {getAgents, getAgentById,deleteAgent,createAgent, updateAgent,getTopAgents,createAgentReview, updateAgentStockCount, getAgentByPhone,getAgentById ,getAllAgents} from '../controllers/agentControllers.js'
+import {getAgents, getAgentById,deleteAgent,createAgent, updateAgent,getTopAgents,createAgentReview, updateAgentStockCount, getAgentByPhone,getAllAgents} from '../controllers/agentControllers.js'
 //const {getAgents, getAgentById,deleteAgent,createAgent, updateAgent,getTopAgents,createAgentReview, updateAgentStockCount}= require('../controllers/productControllers.js')
 
 import {protect,admin} from '../Middleware/authMiddleware.js'
