@@ -573,7 +573,7 @@ export const fetchAgentById = (id) => async (dispatch) => {
   //dispatch(saveTotalPagesFarmers(0))
 
 
- axios.get(`${baseUrl}/api/agents/${id}`)
+ axios.get(`${baseUrl}/api/agents/byid?id=${`${id}`}`)
    .then((results) => {
 
     console.log("results from ffetching agent by phone--->",results)

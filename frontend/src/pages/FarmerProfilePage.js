@@ -146,6 +146,7 @@ export default function FarmerProfilePage() {
   useEffect(()=>{
    
   dispatch(fetchAgentById(farmerInFocus && farmerInFocus.agent_user_id))
+  console.log("AGENT IN FOCUS IS-->",agentInFocus)
 
   },[farmerInFocus])
 
