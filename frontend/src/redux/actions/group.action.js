@@ -573,15 +573,15 @@ export const fetchAgentById = (id) => async (dispatch) => {
   //dispatch(saveTotalPagesFarmers(0))
 
 
- axios.get(`${baseUrl}/api/agents/byid?id=${`${id}`}`)
+ await axios.get(`${baseUrl}/api/agents/byid?id=${`${id}`}`)
    .then((results) => {
 
-    console.log("results from ffetching agent by phone--->",results)
+    console.log("results from ffetching agent by id--->",results)
     let pageAgents  = {}
 
      pageAgents = results.data
   
-      console.log("results from ffetching agent by phone DATA--->",pageAgents)
+      console.log("results from ffetching agent by id DATA--->",pageAgents)
 
    if (pageAgents) {
      dispatch(isItLoading(false));

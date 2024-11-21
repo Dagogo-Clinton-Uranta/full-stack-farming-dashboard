@@ -322,7 +322,7 @@ export default function FarmerProfilePage() {
 
           <Grid item xs={12} md={12} lg={12}>
             <div style={{ background: '#FFFFFF', padding: '10px',width:"100%",margin:"0 auto",position:"relative",left:"-1rem" }}>
-              <AgentCard headerOne={'Statistics'} headerTwo={'Agent'} value={''} type={'two'}  farmName={'Jenkins Farm'} farmerName={agentInFocus && agentInFocus.firstName && agentInFocus.lastName?agentInFocus.firstName + " " + agentInFocus.lastName :"Djibril Cisse"} city={agentInFocus.location?agentInFocus.location:"Dakar, Senegal"} email={agentInFocus.email? agentInFocus.email:"-"} phoneNumber={agentInFocus.phoneNumber? agentInFocus.phoneNumber:agentInFocus.phone_number? agentInFocus.phone_number:"+221 555-123-1000"}  image={noimage}/>
+              <AgentCard headerOne={'Statistics'} headerTwo={'Agent'} value={''} type={'two'}  farmName={'Jenkins Farm'} farmerName={agentInFocus && agentInFocus.firstName && agentInFocus.lastName?agentInFocus.firstName + " " + agentInFocus.lastName :"No name"} city={agentInFocus.location?agentInFocus.location:"Dakar, Senegal"} email={agentInFocus.email? agentInFocus.email:"-"} phoneNumber={agentInFocus.phoneNumber? agentInFocus.phoneNumber:agentInFocus.phone_number? agentInFocus.phone_number:"+222 555-123-1000"}  image={noimage}/>
             </div>
           </Grid>
 
