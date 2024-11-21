@@ -8,7 +8,7 @@ import greenboy from 'src/assets/images/farmer2.jpeg';
 import athlete from 'src/assets/images/farmer3.jpeg';
 import amfootball from 'src/assets/images/farmer4.jpeg';
 import { saveFarmerInFocus,saveAgentInFocus } from 'src/redux/reducers/group.slice';
-import { fetchFarmersForOneAgent } from 'src/redux/actions/group.action';
+import { fetchAllResponsesForOneAgent, fetchAllResponsesForOneAgentAdminModule, fetchFarmersForOneAgent } from 'src/redux/actions/group.action';
 import { useDispatch } from 'react-redux';
 import { makeStyles } from '@mui/styles';
 
@@ -144,13 +144,15 @@ export default function AgentStatsLong({ farmers }) {
 
                   <span 
 
-                 onClick={() =>{ 
+                 onClick={async() =>{ 
                                       
                    setLoading(params.row.index)
                    dispatch(saveAgentInFocus(params.row))
                    console.log("AGENT BEING PASSED IN -->,",params.row)
-                   dispatch(fetchFarmersForOneAgent(params.row.user_id))
-                 
+                   dispatch(fetchFarmersForOneAgent(params.row.user_id)).then(()=>{ 
+                    //double nesting, refactor later
+                   dispatch(fetchAllResponsesForOneAgentAdminModule(params.row.user_id)).then(()=>{ 
+
                    setTimeout(()=>{
                  
                    navigate('/dashboard/agent-profile')
@@ -158,7 +160,8 @@ export default function AgentStatsLong({ farmers }) {
                  },
                    2000)
                  
-                 
+                  })
+                    })
                    setTimeout(()=>{
                  
                      setLoading(false)

@@ -123,6 +123,7 @@ export default function CropDepositStatsLong({ cropDeposits }) {
      
       <DataGrid style={{paddingBottom:"0rem"}}
       onCellClick={handleCellClick}
+      
         rows={cropDeposits}
         sx={{
           '& .MuiDataGrid-row': {
@@ -154,6 +155,9 @@ export default function CropDepositStatsLong({ cropDeposits }) {
           '& .MuiDataGrid-root::-webkit-scrollbar': {
             display: 'none', // For Chrome, Safari, and Edge
           },
+          '& .MuiDataGrid-cell:focus': {
+            outline:'none'
+          }
         }}
         //getRowClassName={(params) => (classes.row)}
 

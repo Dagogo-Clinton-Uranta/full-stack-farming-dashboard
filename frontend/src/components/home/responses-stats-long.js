@@ -48,6 +48,20 @@ const columns = [
     renderCell: (params) => {
     },
   },*/
+  { field: 'Added On', headerName: 'Date', width: 200,height:450, renderCell: (params) => {
+    return <div style={{fontSize:"1rem",display:"flex",flexDirection:"column"}}>
+      {params.row.createdAt && new Date(params.row.createdAt).toDateString() }
+      
+       <div style={{fontSize:"0.6rem",display:"flex",flexDirection:"column"}}>
+      {params.row.createdAt && new Date(params.row.createdAt).toLocaleTimeString('en-US', {
+     hour: 'numeric',
+     minute: '2-digit',
+     hour12: true
+      }) }
+      </div>
+
+      </div>;
+  }, },
   {
     field: 'formName', 
     headerName: 'Form Name',
@@ -92,9 +106,7 @@ const columns = [
  /* { field: 'location', headerName: 'Location',  width: 250,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}> {params.row.location}</div>;
   }, },*/
-  { field: 'Added On', headerName: 'Onboard Date', width: 250,height:450, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}>{params.row.createdAt && new Date(params.row.createdAt).toLocaleDateString() }</div>;
-  }, },
+ 
   {
     field: 'actions',
     headerName: '',
@@ -241,7 +253,7 @@ export default function ResponsesStatsLong({ farmers }) {
                       }
                   
                   
-                  style={{cursor:"pointer",color:"#90C434",textDecoration:"underline"}}>
+                  style={{cursor:"pointer",color:"#0A6054",textDecoration:"none"}}>
                     View
   
                    </span>

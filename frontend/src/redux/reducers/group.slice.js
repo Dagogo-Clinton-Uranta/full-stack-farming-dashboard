@@ -11,9 +11,11 @@ const initialState = {
        filteredFarmersForThisAgent:[],
        allForms: [], 
        filteredForms:[],
-       allResponses: [], 
+       allResponses: [],
+       allResponsesAdmin: [],  
        
        filteredResponses:[],
+       filteredResponsesAdmin:[],
        allAgents: [], 
        publicGroups: [], 
        privateGroups: [],
@@ -22,17 +24,20 @@ const initialState = {
        currentFarmersToDisplay:[],
        currentFarmersForThisAgent:[],
        currentResponsesToDisplay:[],
+       currentResponsesToDisplayAdmin:[],
        currentDepositsToDisplay:[],
        currentFormsToDisplay:[],
       
        totalPagesFarmers:1,
        totalPagesResponses:1,
+       totalPagesResponsesAdmin:1,
        totalPagesForms:1,
        totalPagesDeposits:1,
        totalPagesFarmersForThisAgent:1,
        totalPagesFilteredFarmers:1,
        totalPagesFilteredFarmersForThisAgent:1,
        totalPagesFilteredResponses:1,
+       totalPagesFilteredResponsesAdmin:1,
        totalPagesFilteredAgents:1,
        farmerInFocus:{},
        productInFocus:'',
@@ -103,9 +108,15 @@ clearCurrentFarmersForThisAgent: (state, action) => {
   saveCurrentResponsesToDisplay: (state, action) => {
     state.currentResponsesToDisplay = action.payload;
 },
+saveCurrentResponsesToDisplayAdmin: (state, action) => {
+  state.currentResponsesToDisplayAdmin = action.payload;
+},
 
 clearCurrentResponsesToDisplay: (state, action) => {
   state.currentResponsesToDisplay = [];
+},
+clearCurrentResponsesToDisplayAdmin: (state, action) => {
+  state.currentResponsesToDisplayAdmin = [];
 },
 
 saveCurrentFormsToDisplay: (state, action) => {
@@ -201,10 +212,16 @@ saveFilteredFarmersForThisAgent: (state, action) => {
 saveAllResponses: (state, action) => {
   state.allResponses = action.payload;
 },
+saveAllResponsesAdmin: (state, action) => {
+  state.allResponsesAdmin = action.payload;
+},
 
 saveFilteredResponses: (state, action) => {
 state.filteredResponses = action.payload;
 },
+saveFilteredResponsesAdmin: (state, action) => {
+  state.filteredResponsesAdmin = action.payload;
+  },
 
 clearFilteredResponses: (state, action) => {
   state.filteredResponses =initialState.filteredResponses;
@@ -239,6 +256,9 @@ clearFilteredResponses: (state, action) => {
   saveTotalPagesResponses: (state, action) => {
     state.totalPagesResponses = action.payload;
 },
+saveTotalPagesResponsesAdmin: (state, action) => {
+  state.totalPagesResponseAdmin = action.payload;
+},
 
 saveTotalPagesForms: (state, action) => {
   state.totalPagesForms = action.payload;
@@ -262,6 +282,11 @@ clearCurrentDepositsToDisplay: (state, action) => {
 saveTotalPagesFilteredResponses: (state, action) => {
   state.totalPagesFilteredResponses = action.payload;
 },
+
+saveTotalPagesFilteredResponsesAdmin: (state, action) => {
+  state.totalPagesFilteredResponsesAdmin = action.payload;
+},
+
 
 saveTotalPagesFilteredAgents: (state, action) => {
   state.totalPagesFilteredAgents = action.payload;
@@ -317,8 +342,10 @@ export const {
  clearFilteredFarmers,
  saveFilteredFarmersForThisAgent,
  saveAllResponses,
+ saveAllResponsesAdmin,
  saveAllForms,
  saveFilteredResponses,
+ saveFilteredResponsesAdmin,
  clearFilteredResponses,
  saveFilteredForms,
  clearFilteredForms,
@@ -328,6 +355,7 @@ export const {
  saveCurrentFarmersForThisAgent,
  clearCurrentFarmersForThisAgent,
  saveCurrentResponsesToDisplay,
+ saveCurrentResponsesToDisplayAdmin,
  clearCurrentResponsesToDisplay,
  saveCurrentFormsToDisplay,
  clearCurrentFormsToDisplay,
@@ -337,6 +365,7 @@ export const {
  saveTotalPagesFarmers,
  saveTotalPagesFarmersForThisAgent,
  saveTotalPagesResponses,
+ saveTotalPagesResponsesAdmin,
  saveTotalPagesForms,
 
  saveCurrentDepositsToDisplay,
@@ -359,6 +388,7 @@ export const {
  saveTotalPagesFilteredAgents,
  saveTotalPagesFilteredFarmers,
  saveTotalPagesFilteredResponses,
+ saveTotalPagesFilteredResponsesAdmin,
 
  saveLoggedInAgent,
  saveLoggedInFarmer,

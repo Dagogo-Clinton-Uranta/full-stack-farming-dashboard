@@ -11,7 +11,9 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveTotalPagesFarmers,
 
   saveCurrentResponsesToDisplay,
+  saveCurrentResponsesToDisplayAdmin,
   saveTotalPagesResponses,
+  saveTotalPagesResponsesAdmin,
   saveTotalPagesForms,
   saveCurrentAgentsToDisplay,
   saveTotalPagesDeposits,
@@ -24,6 +26,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveAllFarmers,
   saveAllFarmersForThisAgent,
   saveAllResponses,
+  saveAllResponsesAdmin,
   saveAllForms,
   saveAllAgents,
 
@@ -33,7 +36,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
 
   saveFilteredFarmersForThisAgent,
   saveFilteredResponses,
-  
+  saveFilteredResponsesAdmin,
 
   saveCurrentCropFilter,
   saveCurrentLocationFilter,
@@ -53,6 +56,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveCurrentFormsToDisplay,
   saveAllAdmins,
   saveAllSuperAdmins,
+  saveAgentInFocus,
 
 
 } from '../reducers/group.slice';
@@ -563,6 +567,43 @@ console.log("USERS FROM FETCH ALL ADMINS-->",users)
 }
 
 
+export const fetchAgentById = (id) => async (dispatch) => {
+  
+  //dispatch(saveCurrentFarmersToDisplay([]));
+  //dispatch(saveTotalPagesFarmers(0))
+
+
+ axios.get(`${baseUrl}/api/agents/byid?phone=${`${id}`}`)
+   .then((results) => {
+
+    console.log("results from ffetching agent by phone--->",results)
+    let pageAgents  = {}
+
+     pageAgents = results.data
+  
+      console.log("results from ffetching agent by phone DATA--->",pageAgents)
+
+   if (pageAgents) {
+     dispatch(isItLoading(false));
+     console.log("Agent with this id-->:", pageAgents);
+     dispatch(saveAgentInFocus(pageAgents));
+
+    
+   } else {
+       dispatch(isItLoading(false));
+       dispatch(saveAgentInFocus(pageAgents));
+      
+       console.log("ERROR HERE, No agents returned, by id!");
+      
+   }
+ }).catch((error) => {
+   console.log("Error getting document of farmer by phone:", error);
+   notifyErrorFxn("Please Check your number and try again!");
+   dispatch(isItLoading(false));
+ });
+
+}
+
 
 
 export const fetchAgentByPhone = (phone,navigate,setLoading) => async (dispatch) => {
@@ -672,7 +713,7 @@ export const fetchFarmersForOneAgent = (agentId) => async (dispatch) => {
 
 
 
- axios.get(`${baseUrl}/api/farmers/oneagent?agentId=${agentId}`)
+ await axios.get(`${baseUrl}/api/farmers/oneagent?agentId=${agentId}`)
    .then((results) => {
      const pageFarmers = results.data
   
@@ -971,7 +1012,89 @@ console.log("FETCHING RESPONSES FOR ONE AGENT IS--->",agentId)
 }
 
 
-
+export const fetchAllResponsesForOneAgentAdminModule = (agentId) => async (dispatch) => {
+ 
+  console.log("FETCHING RESPONSES FOR ONE AGENT IS--->",agentId)
+  
+    dispatch(saveCurrentResponsesToDisplayAdmin([]));
+    dispatch(saveTotalPagesResponsesAdmin(0))
+  
+    let allForms ;
+    let allAgents;
+  
+  
+     await  axios.get(`${baseUrl}/api/forms/all`).then((results)=>{
+  
+     allForms  = results.data.forms
+     console.log("ALL FORMS GOTTEN BACK-->",allForms)
+    })
+  
+  
+     await axios.get(`${baseUrl}/api/agents/all`).then((results)=>{
+  
+      allAgents  = results.data.agents
+      console.log("ALL AGENTS GOTTEN BACK-->",allAgents)
+    })
+  
+   await axios.get(`${baseUrl}/api/responses/all`)
+     .then((results) => {
+       const pageResponses =agentId === '66d8b0ad661d989dc6815e5a'? //djibirl cisse is the fallback here and so collects all users who have agent id as null
+                             results.data.responses ? results.data.responses.filter((item)=>(null === item.agent_user_id)):[]
+                             :
+                         
+                           results.data.responses ? results.data.responses.filter((item)=>(agentId === item.agent_user_id)):[]
+                        
+    
+       console.log("results from ALL RESPNONSES FOR THIS AGENT IN ADMIN MODULE-->",pageResponses)
+  
+    let responsesFromDBArray = []
+  
+  
+       pageResponses && pageResponses.forEach((item,index)=>{
+  
+       const matchingForm = allForms.filter((form)=>( form._id === item.form_id))
+  
+  
+       const matchingAgent = allAgents.filter((agent)=>(agent.user_id === item.agent_user_id))
+        
+    
+       console.log('MATCHING AGENT IS--->',matchingAgent)
+       console.log('MATCHING FORM IS--->',matchingForm)
+  
+        return  responsesFromDBArray.push({
+          ...item,
+          id:item._id?item._id:item.OriginalResponseId? item.OriginalResponseId: "8Gnbs3WPwJ7ZzzvHgORs",
+          agentName:matchingAgent && matchingAgent[0] &&matchingAgent[0].firstName && matchingAgent[0].lastName  ?matchingAgent[0].firstName + " " + matchingAgent[0].lastName :matchingAgent && matchingAgent[0] &&matchingAgent[0].firstName ?matchingAgent[0].firstName  :"Djibril Cisse",
+          formName:matchingForm && matchingForm[0]?matchingForm[0].title:null,
+          index:index
+   
+        })
+  
+    })
+  
+  
+     if (responsesFromDBArray.length > 0) {
+       dispatch(isItLoading(false));
+       console.log("All RESPONSES, AFTER BEING CUSTOMIZED WITH AGENT NAME AND FORM NAME ARE--> :", responsesFromDBArray);
+    
+       dispatch(saveAllResponsesAdmin(responsesFromDBArray));
+       dispatch(saveFilteredResponsesAdmin(responsesFromDBArray));
+  
+       dispatch(saveCurrentResponsesToDisplayAdmin(responsesFromDBArray/*.slice(0,10)*/));
+       dispatch(saveTotalPagesResponsesAdmin(pageResponses.pages))
+     } else {
+         dispatch(isItLoading(false));
+     dispatch(saveCurrentResponsesToDisplayAdmin(responsesFromDBArray/*.slice(0,10)*/));
+         dispatch(saveTotalPagesResponsesAdmin(pageResponses.pages))
+         console.log("No responses returned!");
+     }
+   }).catch((error) => {
+     console.log("Error getting document:", error);
+     dispatch(isItLoading(false));
+   });
+  
+  
+  }
 
 
 
@@ -1529,8 +1652,8 @@ export const fetchAgentsFromPage = (pageNumber,keyword,vendorName) => async (dis
 
 export const fetchFarmersFromPageForThisAgent = (agentId) => async (dispatch) => {
   
-  dispatch(saveCurrentAgentsToDisplay([]));
-  dispatch(saveTotalPagesAgents(0))
+  dispatch(clearCurrentFarmersForThisAgent([]));
+  dispatch(saveTotalPagesFarmersForThisAgent(0))
 
 
 

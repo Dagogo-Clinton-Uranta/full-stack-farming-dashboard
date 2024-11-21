@@ -53,6 +53,7 @@ import horse from 'src/assets/images/horse.jpeg'
 import noimage from 'src/assets/images/no-image.jpg'
 import CropDepositStatsLong from 'src/components/home/crop-deposit-stats-long';
 import AgentCard from 'src/components/home/agent-card';
+import { fetchAgentById } from 'src/redux/actions/group.action';
 
 const CHART_HEIGHT = 392;
 const LEGEND_HEIGHT = 72;
@@ -85,27 +86,12 @@ export default function FarmerProfilePage() {
   };
 
 
-  const { myGroups, isLoading,farmerInFocus,currentDepositsToDisplay } = useSelector((state) => state.group);
+  const { myGroups, isLoading,farmerInFocus,agentInFocus,currentDepositsToDisplay } = useSelector((state) => state.group);
   //const { students } = useSelector((state) => state.student);
   
   console.log("farmer in focus is PROFILR PAGE-->",farmerInFocus)
 
-  const students = [
-    {id:"0S91dTHhu7t0Zc6645Gb" ,class:"Sophomore",paymentStatus:"Clark University",fName:"Norman ",lName:"Steven",amount:"$9,700"},
-    {id:"75LPiOJKwtndeC67o5d3",class:"Senior",paymentStatus:"Morehouse College",fName:"Grace ",lName:"Kenneth",amount:"$8,000"},
-    {id:"8Gnbs3WPwJ7ZzzvHgORs",class:"Freshman",paymentStatus:"Mercer University",fName:"Chris ",lName:"Stones",amount:"$7,700"},
-    {id:"amfootball",class:"Junior",paymentStatus:"Bradley University",fName:"Kennedy ",lName:"Fisher",amount:"$6,500"}
-  ]
-
-
-
-  const crops = [
-    {id:"0S91dTHhu7t0Zc6645Gb", cropName:"Corn",cropType:"Cash Crops",lastHarvest:"20",harvestDate:"01-01-2024"},
-    {id:"75LPiOJKwtndeC67o5d3",cropName:"Potato",cropType:"Cash Crops",lastHarvest:"50",harvestDate:"01-01-2024"},
-    {id:"8Gnbs3WPwJ7ZzzvHgORs",cropName:"Plantain",cropType:"Cash Crops",lastHarvest:"30",harvestDate:"01-01-2024"},
-   
-  ]
-
+  
   const cropsStatic = [
 
     {id:"0S91dTHhu7t0Zc6645Gb",cropName:"Corn",cropType:"Cash Crops",lastHarvest:"50",harvestDate:"01-01-2024"},
@@ -133,8 +119,10 @@ export default function FarmerProfilePage() {
 
   let updatedCropDeposits = []
   console.log("crop deposits --->",currentDepositsToDisplay)
+  console.log("FARMER IN FOCUS FIRST NAME --->",farmerInFocus.firstName)
+  console.log("CURRENT DEPOSITS TO DISPLAY--->",currentDepositsToDisplay.map((item)=>(item.nom_de_lagriculteur)))
 
-  currentDepositsToDisplay.forEach((item,index)=>{
+  currentDepositsToDisplay.filter((item)=>( item.nom_de_lagriculteur.includes(farmerInFocus.firstName?farmerInFocus.firstName:farmerInFocus.name &&farmerInFocus.name ))).forEach((item,index)=>{
 
     updatedCropDeposits.push({
       ...item,
@@ -153,6 +141,13 @@ export default function FarmerProfilePage() {
 
 
   const [farmersFromDB,setFarmersFromDB] =  useState([]);
+
+
+  useEffect(()=>{
+   
+  dispatch(fetchAgentById(farmerInFocus && farmerInFocus.agent_user_id))
+
+  },[farmerInFocus])
 
   useEffect(()=>{
    
@@ -326,7 +321,7 @@ export default function FarmerProfilePage() {
 
           <Grid item xs={12} md={12} lg={12}>
             <div style={{ background: '#FFFFFF', padding: '10px',width:"100%",margin:"0 auto",position:"relative",left:"-1rem" }}>
-              <AgentCard headerOne={'Statistics'} headerTwo={'Agent'} value={''} type={'two'}  farmName={'Jenkins Farm'} farmerName={"Djibril Cisse"} city={"Dakar, Senegal"} email={"djibril@ufarmx.com"} phoneNumber={"+221 555-123-1000"}  image={noimage}/>
+              <AgentCard headerOne={'Statistics'} headerTwo={'Agent'} value={''} type={'two'}  farmName={'Jenkins Farm'} farmerName={agentInFocus && agentInFocus.firstName && agentInFocus.lastName?agentInFocus.firstName + " " + agentInFocus.lastName :"Djibril Cisse"} city={agentInFocus.location?agentInFocus.location:"Dakar, Senegal"} email={agentInFocus.email? agentInFocus.email:"-"} phoneNumber={agentInFocus.phoneNumber? agentInFocus.phoneNumber:agentInFocus.phone_number? agentInFocus.phone_number:"+221 555-123-1000"}  image={noimage}/>
             </div>
           </Grid>
 
