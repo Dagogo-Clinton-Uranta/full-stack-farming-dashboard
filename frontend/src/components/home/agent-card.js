@@ -206,7 +206,7 @@ export default function AgentCard({ headerOne, headerTwo, value, type,image,agen
             
               setTimeout(()=>{
             
-              navigate('/dashboard/agent-profile')
+              navigate('/dashboard/agent-profile') 
              
             },
               0)
