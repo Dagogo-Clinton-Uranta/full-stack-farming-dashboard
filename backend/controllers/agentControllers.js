@@ -93,7 +93,7 @@ const getAgentById = asyncHandler(async (req,res)=>{
 const getAgentByIdQuery = asyncHandler(async (req,res)=>{
   res.header("Access-Control-Allow-Origin","*")
   const objectId = new mongoose.Types.ObjectId(req.query.id)
-  const agent = await Agent.findById(objectId)
+  const agent = await Agent.findOne({user_id:req.query.id})
   if(agent){res.json(agent)}
    else{ res.status(404) /*with the custom error handler, if you dont put a res.status, it'll be 500 by default, and you don't have to res.json anymore, it'll just be handled, if yo throw a new error ? please study error handlers */
    throw new Error('Agent not found')}

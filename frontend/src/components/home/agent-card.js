@@ -1,4 +1,4 @@
-import * as React from 'react';
+import {useState} from 'react';
 import Typography from '@mui/material/Typography';
 // import Title from './title';
 import { Button, Divider, Grid } from '@mui/material';
@@ -21,17 +21,19 @@ import farmer8 from 'src/assets/images/farmer8.jpeg';
 import farmer9 from 'src/assets/images/farmer9.jpeg';
 import farmer10 from 'src/assets/images/farmer10.jpeg';
 import { saveAgentInFocus } from 'src/redux/reducers/group.slice';
-import { fetchFarmersForOneAgent } from 'src/redux/actions/group.action';
+import { fetchFarmersForOneAgent,fetchAllResponsesForOneAgentAdminModule } from 'src/redux/actions/group.action';
 
 
 function preventDefault(event) {
   event.preventDefault();
 }
 
-export default function AgentCard({ headerOne, headerTwo, value, type,image,agentId,agentAddedId,farmerId,farmerName,farmName,phoneNumber,email,city,index }) {
+export default function AgentCard({params,headerOne, headerTwo, value, type,image,agentId,agentAddedId,farmerId,farmerName,farmName,phoneNumber,email,city,index }) {
   const { user } = useSelector((state) => state.auth);
   const navigate = useNavigate()
   const dispatch = useDispatch()
+
+  const [loading,setLoading] = useState(false)
   console.log("farmer id is -->",farmerId)
   return (
     <>
@@ -183,39 +185,36 @@ export default function AgentCard({ headerOne, headerTwo, value, type,image,agen
              <span 
              
               
-             onClick={() =>{ 
+             onClick={async() =>{ 
                                       
-             
-              dispatch(saveAgentInFocus({
+              setLoading(true)
+              dispatch(saveAgentInFocus(params))
+              console.log("AGENT BEING PASSED IN -->,",params)
+              dispatch(fetchFarmersForOneAgent(params.user_id)).then(()=>{ 
+               //double nesting, refactor later
+              dispatch(fetchAllResponsesForOneAgentAdminModule(params.user_id)).then(()=>{ 
 
-                agentId: "276",
-                email: "default@ufarmx.com",
-                fullName: "Djibril(Test) Cisse",
-                id: "66d8b208661d989dc6815e5b",
-                image: "/static/media/no-image.03721c6a6ddc50778d15.jpg",
-                index: 9,
-                lastHarvest: "30",
-                location: "Dakar Sengal",
-                onboardDate: "16-01-2024",
-                phone: "221773497769",
-                user_id: "66d8b0ad661d989dc6815e5a",
-
-              }))
-             
-              dispatch(fetchFarmersForOneAgent("66d8b0ad661d989dc6815e5a"))
-            
               setTimeout(()=>{
             
-              navigate('/dashboard/agent-profile') 
+              navigate('/dashboard/agent-profile')
              
             },
-              0)
-           
+              2000)
+            
+             })
+               })
+              setTimeout(()=>{
+            
+                setLoading(false)
+               
+              },
+                6000
+              )
             }
            }
              
              
-             style={{cursor:"pointer",color:"green",textDecoration:"underline"}}>View</span>
+             style={{cursor:"pointer",color:"green",textDecoration:"underline"}}>{loading?"Loading...":"View"}</span>
 
           }
 

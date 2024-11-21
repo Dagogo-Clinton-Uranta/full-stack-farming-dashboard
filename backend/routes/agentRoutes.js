@@ -15,11 +15,11 @@ const router = express.Router()
 //@this is good commenting syntax,leting others know the routes
 router.route('/ordermade').put(/*protect,admin,*/updateAgentStockCount)
 router.route('/').get(getAgents).post(/*protect,*/createAgent)
-
+router.route('/byid').get(getAgentByIdQuery)
 router.route('/all').get(getAllAgents) 
 
 router.route('/byphone').get(getAgentByPhone)
-router.route('/byid').get(getAgentByIdQuery)
+
 
 router.route('/:id/reviews').post(/*protect,*/createAgentReview)
 router.get('/top',getTopAgents)
