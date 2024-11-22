@@ -101,9 +101,9 @@ saveLoggedInFarmer: (state, action) => {
     state.currentFarmersForThisAgent = action.payload;
 },
 clearCurrentFarmersForThisAgent: (state, action) => {
-  state.currentFarmersForThisAgent = initialState.currentFarmersForThisAgent;
+  state.currentFarmersForThisAgent = [];
  
-  state.filteredFarmersForThisAgent = initialState.filteredFarmersForThisAgent;
+  state.filteredFarmersForThisAgent = [];
 },
   saveCurrentResponsesToDisplay: (state, action) => {
     state.currentResponsesToDisplay = action.payload;
@@ -115,8 +115,9 @@ saveCurrentResponsesToDisplayAdmin: (state, action) => {
 clearCurrentResponsesToDisplay: (state, action) => {
   state.currentResponsesToDisplay = [];
 },
-clearCurrentResponsesToDisplayAdmin: (state, action) => {
+clearAllResponsesToDisplayAdmin: (state, action) => {
   state.currentResponsesToDisplayAdmin = [];
+  state.allResponsesAdmin = [];
 },
 
 saveCurrentFormsToDisplay: (state, action) => {
@@ -356,6 +357,7 @@ export const {
  clearCurrentFarmersForThisAgent,
  saveCurrentResponsesToDisplay,
  saveCurrentResponsesToDisplayAdmin,
+ clearAllResponsesToDisplayAdmin,
  clearCurrentResponsesToDisplay,
  saveCurrentFormsToDisplay,
  clearCurrentFormsToDisplay,

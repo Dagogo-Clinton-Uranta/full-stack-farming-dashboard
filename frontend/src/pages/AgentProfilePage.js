@@ -104,15 +104,15 @@ export default function AgentProfilePage() {
 //  }, [])
 
 
-useEffect(()=>{
-  /**THIS USE EFFECT IS FOR INITIAL LOAD, USUALLY AFTER LOGIN, WITHOUT HAVING SELECTED A PAGE */
-if(!page){
-  dispatch(sectionFarmersFromPageForThisAgent(1,allFarmersForThisAgent,filteredFarmersForThisAgent))
-}else{
-  dispatch(sectionFarmersFromPageForThisAgent(page,allFarmersForThisAgent,filteredFarmersForThisAgent))
-}
-
-},[page])
+//useEffect(()=>{
+//  /**THIS USE EFFECT IS FOR INITIAL LOAD, USUALLY AFTER LOGIN, WITHOUT HAVING SELECTED A PAGE */
+//if(!page){
+//  dispatch(sectionFarmersFromPageForThisAgent(1,allFarmersForThisAgent,filteredFarmersForThisAgent))
+//}else{
+//  dispatch(sectionFarmersFromPageForThisAgent(page,allFarmersForThisAgent,filteredFarmersForThisAgent))
+//}
+//
+//},[page])
 
 
   useEffect(()=>{

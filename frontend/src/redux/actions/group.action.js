@@ -12,6 +12,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
 
   saveCurrentResponsesToDisplay,
   saveCurrentResponsesToDisplayAdmin,
+  clearAllResponsesToDisplayAdmin,
   saveTotalPagesResponses,
   saveTotalPagesResponsesAdmin,
   saveTotalPagesForms,
@@ -706,8 +707,8 @@ export const fetchFarmersForOneAgent = (agentId) => async (dispatch) => {
 
 
   
-  dispatch(clearCurrentFarmersForThisAgent([]));
-  dispatch(saveTotalPagesFarmersForThisAgent(0))
+ await dispatch(clearCurrentFarmersForThisAgent([]));
+ await dispatch(saveTotalPagesFarmersForThisAgent(0))
 
 
 
@@ -1016,7 +1017,7 @@ export const fetchAllResponsesForOneAgentAdminModule = (agentId) => async (dispa
  
   console.log("FETCHING RESPONSES FOR ONE AGENT IS--->",agentId)
   
-    dispatch(saveCurrentResponsesToDisplayAdmin([]));
+    dispatch(clearAllResponsesToDisplayAdmin([]));
     dispatch(saveTotalPagesResponsesAdmin(0))
   
     let allForms ;
