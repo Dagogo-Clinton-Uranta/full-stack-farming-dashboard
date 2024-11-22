@@ -617,7 +617,7 @@ const updateAdminNotes = asyncHandler(async (req, res) => {
 //@access Private/Admin
 const getAdmins = asyncHandler(async (req, res) => {
   res.header("Access-Control-Allow-Origin","*")
-  const admins = await Admin.find({})
+  const admins = await Admin.find({isActive:true})
   
   res.json(admins)
 })

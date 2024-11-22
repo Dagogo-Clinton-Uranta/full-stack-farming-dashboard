@@ -62,8 +62,8 @@ let agents;
  
  // I am instructing my getForms controller to tune it's search, based on if there's a vendor name or not 
 
-count = await Agent.countDocuments(),
-agents = await Agent.find()/*.limit(pageSize).skip(pageSize *(page-1))*/ /**watch for if the forms fetching will slow the dbs */
+count = await Agent.countDocuments({isActive:true}),
+agents = await Agent.find({isActive:true})/*.limit(pageSize).skip(pageSize *(page-1))*/ /**watch for if the forms fetching will slow the dbs */
 
 /*console.log("forms is --->",forms)*/
 
