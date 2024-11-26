@@ -1551,6 +1551,125 @@ dispatch(saveCurrentFarmersToDisplay(farmersFilteredByCropType/*.slice(10 * (pag
 };
 
 
+export const filterFarmersByName = (nameCharacters,allFarmers) => async (dispatch) => {
+
+//  const selectedFormFilterRegex = selectedForm ? new RegExp(/.*/ , 'i') : null;
+  // const selectedSectionRegex = selectedSection ? new RegExp(selectedSection, 'i') : null;
+   const currentLocationFilterRegex = new RegExp(/.*/ , 'i');
+   const currentCropFilterRegex = new RegExp(/.*/ , 'i');
+
+  let farmersFilteredByName = [...allFarmers]
+
+farmersFilteredByName = farmersFilteredByName
+ .filter((item)=>(
+  item.name &&  item.name.includes(nameCharacters) || 
+  item.firstName &&   item.firstName.includes(nameCharacters) ||
+  item.lastName && item.lastName.includes(nameCharacters) 
+
+  ))
+
+
+  if(farmersFilteredByName.length){
+    dispatch(saveFilteredFarmers(farmersFilteredByName));
+   // dispatch(sectionFarmersFromPage(page,allFarmers,farmersFilteredByName))
+  dispatch(saveCurrentFarmersToDisplay(farmersFilteredByName/*.slice(10 * (page - 1), (10 * (page - 1)) + 10)*/  ));
+    dispatch(saveTotalPagesFarmers(Math.ceil(farmersFilteredByName.length / 10)));
+  }
+  
+    else {
+  
+      dispatch(clearFilteredFarmers(farmersFilteredByName));
+    //  dispatch(sectionFarmersFromPage(page,[],[]))
+    dispatch(clearCurrentFarmersToDisplay(farmersFilteredByName/*.slice(10 * (page - 1), (10 * (page - 1)) + 10)*/ ));
+      dispatch(saveTotalPagesFarmers(0));
+    }
+
+}
+
+
+
+export const filterFarmersByAgent = (agent_user_id,allFarmers,filteredFarmers,currentLocationFilter, currentCropFilter,selectedForm) => async (dispatch) => {
+             
+  const selectedFormFilterRegex = selectedForm ? new RegExp(selectedForm, 'i') : null;
+ // const selectedSectionRegex = selectedSection ? new RegExp(selectedSection, 'i') : null;
+  const currentLocationFilterRegex = new RegExp(currentLocationFilter, 'i');
+  const currentCropFilterRegex = new RegExp(currentCropFilter, 'i');
+ 
+
+   let sortedFilteredFarmers  =  [...filteredFarmers] 
+   let sortedAllFarmers  = [...allFarmers]
+
+  //console.log("all Farmers BY AGENT I AM GETTING  IS---->",allFarmers)
+ 
+  console.log("BY AGENT ID I GOT IS--->",agent_user_id)
+
+
+
+if (!selectedForm) {
+  // Filter by other saved filters
+ sortedFilteredFarmers = allFarmers
+    .filter(item => (
+      item.location && currentLocationFilterRegex.test(item.location)
+    ))
+    .filter(item => (
+      (item.farming_crop && currentCropFilterRegex.test(item.farming_crop)) ||
+      (item.crop_types && currentCropFilterRegex.test(item.crop_types)) ||
+      (item.what_crop_are_you_farming && currentCropFilterRegex.test(item.what_crop_are_you_farming)) ||
+      (item.produce && currentCropFilterRegex.test(item.produce))
+    ));
+} else {
+
+  if(agent_user_id === `/.*/`){
+    sortedFilteredFarmers =  allFarmers.filter((item) => (
+      item.agent_user_id && selectedFormFilterRegex.test(item.agent_user_id)
+    ));
+
+    sortedAllFarmers = allFarmers
+   }
+
+else{ 
+  // Filter by selectedSection and other saved filters
+ sortedFilteredFarmers = allFarmers
+ .filter((item) => (
+  item.agent_user_id !==  null
+ ))
+ .filter((item) => (
+  agent_user_id  ===  item.agent_user_id
+ ))
+ .filter(item => (
+  (item.farming_crop && currentCropFilterRegex.test(item.farming_crop)) ||
+  (item.crop_types && currentCropFilterRegex.test(item.crop_types)) ||
+  (item.what_crop_are_you_farming && currentCropFilterRegex.test(item.what_crop_are_you_farming)) ||
+  (item.produce && currentCropFilterRegex.test(item.produce))
+))
+    .filter(item => (
+      item.location && currentLocationFilterRegex.test(item.location)
+    ));
+
+  }
+}
+
+  console.log("SORTED FILTERED Farmers BY AGENT COMPLETED IS ---->",sortedFilteredFarmers)
+
+if(sortedFilteredFarmers.length > 0){
+ dispatch(saveFilteredFarmers(sortedFilteredFarmers));
+ //dispatch(sectionFarmersFromPage(page,allFarmers,sortedFilteredFarmers))
+dispatch(saveCurrentFarmersToDisplay(sortedFilteredFarmers/*.slice(10 * (page - 1), (10 * (page - 1)) + 10)*/  ));
+ dispatch(saveTotalPagesFarmers(Math.ceil(sortedFilteredFarmers.length / 10)));
+}
+else{
+
+  dispatch(clearFilteredFarmers([]));
+  //dispatch(sectionFarmersFromPage(page,[],[]))
+  dispatch(clearCurrentFarmersToDisplay([]) );
+  dispatch(saveTotalPagesFarmers(0));
+}
+
+
+
+}
+
+
 
 
 export const filterFarmersByCrop = (selectedSection, allFarmers, filteredFarmers = [], page, currentLocationFilter, currentCropFilter, currentCropTypeFilter) => async (dispatch) => {

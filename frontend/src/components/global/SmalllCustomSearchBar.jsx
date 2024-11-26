@@ -3,6 +3,8 @@ import { makeStyles } from '@material-ui/core/styles';
 import TextField from '@material-ui/core/TextField';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@mui/material';
+import { filterFarmersByName } from 'src/redux/actions/group.action';
+import { useDispatch, useSelector } from 'react-redux';
 
 const useStyles = makeStyles((theme) => ({
   root: {
@@ -45,9 +47,23 @@ const useStyles = makeStyles((theme) => ({
   },
 }));
 
-export default function SmallCustomSearchBar({title}) {
+export default function SmallCustomSearchBar({title,functionality}) {
   const classes = useStyles();
-  const history = useNavigate();
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const { 
+    myGroups,
+     isLoading,
+     currentFarmersToDisplay,
+     currentAgentsToDisplay,
+    totalPagesFarmers,
+    allFarmers,
+    filteredFarmers,
+    currentLocationFilter,
+    currentCropFilter,
+    currentCropTypeFilter 
+  } = useSelector((state) => state.group);
 
   return (
     <div className={classes.root}>
@@ -57,6 +73,11 @@ export default function SmallCustomSearchBar({title}) {
         InputProps={{
           disableUnderline: true,
         
+        }}
+        onChange={(e)=>{
+          if(functionality === "farmers"){
+          dispatch(filterFarmersByName(e.target.value,allFarmers))
+          }
         }}
       />
       {/* <Button variant="contained" className={classes.searchButton}

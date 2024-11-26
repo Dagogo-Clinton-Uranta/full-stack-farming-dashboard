@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate,useParams } from 'react-router-dom';
 
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchMyGroups,fetchFarmersFromPage, filterFarmersByCrop, filterFarmersByLocation, filterFarmersByCropType, sectionFarmersFromPage } from 'src/redux/actions/group.action';
+import { fetchMyGroups,fetchFarmersFromPage, filterFarmersByCrop, filterFarmersByLocation, filterFarmersByCropType, sectionFarmersFromPage, filterFarmersByAgent } from 'src/redux/actions/group.action';
 import { fetchUserData } from 'src/redux/actions/auth.action';
 import { saveCurrentFarmersToDisplay,saveFilteredFarmers,saveCurrentLocationFilter,saveCurrentCropTypeFilter,saveCurrentCropFilter,saveTotalPagesFarmers } from 'src/redux/reducers/group.slice';
 
@@ -69,6 +69,7 @@ export default function PitchesPage() {
     myGroups,
      isLoading,
      currentFarmersToDisplay,
+     currentAgentsToDisplay,
     totalPagesFarmers,
     allFarmers,
     filteredFarmers,
@@ -81,6 +82,7 @@ export default function PitchesPage() {
 
 
   const [selectedClass, setSelectedClass] = useState(/.*/ );
+const [selectedAgent, setSelectedAgent] = useState(/.*/ );
   const [selectedSection, setSelectedSection] = useState(/.*/ );
   const [selectedFilter, setSelectedFilter] = useState(''); /**not using regular expressions here */
   const [selectedLocation, setSelectedLocation] = useState(/.*/ );
@@ -303,7 +305,7 @@ useEffect(()=>{
           <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",borderRadius:"2rem",padding:"0.5rem" }}>
          
               <Box sx={{ width: '100%', marginTop: '0%'}}>
-                <SmallCustomSearchBar   title={"Search Farmers"} />
+                <SmallCustomSearchBar   title={"Search Farmers"} functionality={"farmers"} />
               </Box>
            </Grid>
 
@@ -387,7 +389,7 @@ useEffect(()=>{
                 }
                
 
-      {  
+      { /*
                 <Grid xs={2} item sx={{mb: 0}}>
              <FormControl sx={{ minWidth: 140, background: 'white' }}>
                   <Select
@@ -408,15 +410,48 @@ useEffect(()=>{
                 <MenuItem value={'Forage Crops'}>Forage Crops</MenuItem>
                 <MenuItem value={'Fibre Crops'}>Fibre Crops</MenuItem>
                 <MenuItem value={'Oil Crops'}>Oil Crops</MenuItem>
-                <MenuItem value={/.*/ }>
+               
                       Clear Filter
                     </MenuItem>
                
                   </Select>
                 </FormControl>
               </Grid>
-             } 
-           
+                  */} 
+
+        {
+          <Grid xs={2} item style={{marginBottom: "0rem",marginRight:"1rem"}}>
+             <FormControl sx={{ minWidth: 140,width:"80%" ,background: 'white' }}>
+                  <Select
+                    value={selectedAgent}
+                onChange={(e) => {setSelectedAgent(e.target.value); dispatch(filterFarmersByAgent(e.target.value,allFarmers,filteredFarmers,currentLocationFilter,currentCropFilter,currentCropTypeFilter));}}
+                    displayEmpty
+                    label=""
+                    sx={{
+                      height: 45,
+                      minWidth: 140,
+                      p: 1,
+                    }}
+                  >
+                    <MenuItem value="" disabled={true}>
+                      Select From
+                    </MenuItem>
+                    <MenuItem value={`/.*/`}>
+                     Clear Filter
+                    </MenuItem>
+                {
+                  currentAgentsToDisplay &&  currentAgentsToDisplay.map( (item,index)=>(  
+
+                    <MenuItem value={item.user_id}>{item.firstName + " " + item.lastName }</MenuItem>
+                   
+                  ))
+                  }
+                   
+                   
+                  </Select>
+                </FormControl>
+              </Grid>
+          }
 
         {   
             <Grid xs={2} item sx={{mb: 0}}>
