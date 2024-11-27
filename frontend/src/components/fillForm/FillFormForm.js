@@ -1,8 +1,10 @@
 import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // @mui
-import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox, Grid, Button, Avatar, FormControl, MenuItem, Select, Typography } from '@mui/material';
-import { LoadingButton } from '@mui/lab';
+import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox, Grid, Button, Avatar, FormControl, MenuItem, Select, Typography} from '@mui/material';
+import {  LoadingButton } from '@mui/lab';
+import { DatePicker } from '@mui/x-date-pickers/DatePicker';
+
 // components
 import Iconify from '../iconify';
 import { useFormik } from 'formik';
@@ -76,9 +78,11 @@ export default function FillFormForm() {
   
   const [loading, setLoading] = useState(false);
 
-  const {formInFocus} =useSelector((state) => state.group);
-  console.log("Form IN FOCUS------->",formInFocus)
+  const {formInFocus,loggedInAgent} =useSelector((state) => state.group);
+  const {user} =useSelector((state) => state.auth);
+  console.log("Form IN FOCUS WHILE FILLING------->",formInFocus)
  
+  console.log("logged in agent------->",loggedInAgent)
 
   const [age, setAge] = useState('');
 
@@ -170,7 +174,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
     
    {
     form_id:formInFocus &&formInFocus._id,
-    agent_user_id:null,
+    agent_user_id:loggedInAgent?loggedInAgent.user_id:user?user.user_id && user.user_id:null,
     admin_user_id:formInFocus &&formInFocus.user_id,
     last_updated_by:formInFocus &&formInFocus.user_id,
     is_deleted:false,
@@ -269,9 +273,30 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
        <Stack spacing={3}  sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start",marginLeft:{xs:"27.5rem",sm:"0rem"}}}  >
    
 
+ {/* USE THIS WHEN U HAVE TO PUT DATE FIELD FOR DATE OF ARRIVAL
+ promptKey === "Date d'Arrivée" ||promptKey === "Date of Arrival"  ?
+      
+        <TextField
+        type="date"
+          key={promptKey}
+          label={promptKey}
+          value={formValues1[promptKey]}
+          onChange={handleChange1(promptKey)}
+          sx={{ color: 'black',width:{xs:"16rem",sm:"100%"},"& .MuiInputBase-root": { height: '3rem', paddingLeft: '1rem' } }}
+          InputLabelProps={{ shrink: true }}
+          InputProps={{
+            style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
+          }}
+        />
+        :*/}
+
+
 
 {Object.keys(formValues1).map((promptKey) => (
-        <TextField
+      
+    
+
+      <TextField
           key={promptKey}
           label={promptKey}
           value={formValues1[promptKey]}
@@ -285,6 +310,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
           fullWidth
           margin="normal"
         />
+
       ))}
 
         
@@ -411,23 +437,29 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
      
        <center>
      
+      
        <LoadingButton 
         
-        onClick={()=>{ submitResponse(formInFocus._id && finalObject)}}
-        size="large" type="button" variant="contained" disabled={loading} style={{marginRight:"0.5rem", width:"10rem",color: 'white',backgroundColor: '#21712E',borderRadius:"0.5rem"}}>
-       
-        {loading ? "Loading..." : "Submit"}
-      </LoadingButton>
-
-
-      <LoadingButton 
-        
         onClick={()=>{navigate(-1)}}
-        size="large" type="button" variant="contained" disabled={loading} style={{ width:"10rem",color: '#21712E',backgroundColor: '#F2F4F7', border:"1px solid #21712E",borderRadius:"0.5rem"}}>
+        size="large" type="button" variant="contained" disabled={loading} sx={{ width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},color: '#21712E', border:"1px solid #21712E",backgroundColor: '#F2F4F7',borderRadius:"0.5rem",marginRight:"1rem",fontWeight:"400"}}>
        
-        { "Back"}
+        
+       { "Back"}
       </LoadingButton>
+
+
+
+      {<LoadingButton 
+        
+        onClick={()=>{ submitResponse(formInFocus._id && finalObject) }}
+        size="large" type="button" variant="contained" disabled={loading} sx={{marginRight:{xs:"0rem",sm:"0rem",md:"0rem"},color: 'white',backgroundColor: '#0A6054',width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},borderRadius:"0.5rem",fontWeight:"400"}}>
+       
+       {loading ? "Loading..." : "Submit"}
+      </LoadingButton>}
+     
+
       </center>
+
       
  </>
 

@@ -331,7 +331,7 @@ export default function FormsStatsLong({ forms }) {
                  navigate('/dashboard/farmers-intake-fill-form')
                 }
                 else{
-                 navigate('/dashboard/view-form')
+                 navigate('/dashboard/fill-form')
                 }
                  
                 },

@@ -147,6 +147,8 @@ const createResponse = asyncHandler(async (req,res)=>{
    req.body.form_id === "64943746c9bab60032545942"||
     req.body.form_id ==="65a7cf31682d210027cca007"){
     
+      console.log("Deposits Farmers from backend-->")
+
       const farmer = new Farmer({
         form_id:new mongoose.Types.ObjectId(req.body.form_id),
          agent_user_id:req.body.agent_user_id,
@@ -155,7 +157,7 @@ const createResponse = asyncHandler(async (req,res)=>{
          is_deleted:req.body.is_deleted,
          ...req.body.responseObject,
          OriginalResponseId: new mongoose.Types.ObjectId(createdResponse._id),
-        
+  
        }) 
 
        const createdFarmer = await farmer.save()
@@ -166,17 +168,26 @@ const createResponse = asyncHandler(async (req,res)=>{
    if(req.body.form_id === "65d4db41b5cf4a0032dfd3fb" ||
    req.body.form_id === "65d4d727b5cf4a0032dfd3ec"
     ){
-   
+     console.log("Deposits Responses from backend-->",req.body)
       const deposit = new Deposit({
-        //form_id:new mongoose.Types.ObjectId(req.body.form_id),
-         //last_updated_by:new mongoose.Types.ObjectId(req.body.last_updated_by),
+        form_id:new mongoose.Types.ObjectId(req.body.form_id),
+         last_updated_by:new mongoose.Types.ObjectId(req.body.last_updated_by),
         
          agent_user_id:req.body.agent_user_id,
          admin_user_id:new mongoose.Types.ObjectId(req.body.admin_user_id),
          is_deleted:req.body.is_deleted,
-         ...req.body.responseObject,
          OriginalResponseId: new mongoose.Types.ObjectId(createdResponse._id),
         
+         type_de_culture:req.body['Type de Culture']||req.body['Crop Type'] ,
+         addiitonalComments:req.body['Notes ou Commentaires Supplémentaires']||req.body['Additional Notes or Comments'],
+         quantit:req.body['Quantité']|| req.body['Quantity'],
+         tat:req.body['Condition'] ||'bon',
+         date_darrive : (req.body['Date d\'Arrivée'])||(req.body['Date of Arrival']) ,
+         joindre_photo_1:req.body['Joindre Photo 1']||req.body['Joindre Photo 2']||req.body['Joindre Photo 3']||req.body['Attach Picture 1']||req.body['Attach Picture 2'] ||req.body['Attach Picture 3'] ,
+         containerName:'Velingara',
+         nom_de_lagriculteur:req.body['Nom de l\'Agriculteur']||req.body['Farmer Name']  ,
+
+
        }) 
 
        const createdFarmer = await deposit.save()

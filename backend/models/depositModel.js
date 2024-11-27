@@ -15,14 +15,15 @@ const depositsSchema =  mongoose.Schema({
        
        
        
-        product:{type:String ,required:false },
+        type_de_culture:{type:String ,required:false },
         addiitonalComments:{type:String ,required:false },
 
-        quantity:{type:Number ,required:false ,default:0},
-        quality:{type:String ,required:false},
+        quantit:{type:Number ,required:false ,default:0},
+        tat:{type:String ,required:false},
         //dateOfArrival : { type : Date, default: Date.now },
-       dateOfArrival : { type : String,  required:true/*default: Date.now*/ },
-        photo:{type:String ,required:false ,default:0},
+       
+        date_darrive : { type : String,  required:true,default:new Date().toLocaleDateString() },
+        joindre_photo_1:{type:String ,required:false ,default:0},
         containerNumber:{type:String ,required:false },
         containerName:{type:String ,required:false },
         cost:{type:String ,required:false },
@@ -30,7 +31,8 @@ const depositsSchema =  mongoose.Schema({
 
         containerId:{type:mongoose.Schema.Types.ObjectId,required:false, ref:'containers'},
         farmerId:{type:mongoose.Schema.Types.ObjectId,required:false, ref:'farmers'},
-        farmerName:{type:String ,required:false },
+        OriginalResponseId:{type:mongoose.Schema.Types.ObjectId,required:false},
+        nom_de_lagriculteur:{type:String ,required:false },
 
         
 
