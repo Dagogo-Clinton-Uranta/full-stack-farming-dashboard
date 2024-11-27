@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import { Grid, Container, Typography, FormControl, Box, Select, MenuItem, Button, CircularProgress } from '@mui/material';
+import { Grid, Container, Typography, FormControl, Box, Select, MenuItem, Button, CircularProgress, Paper } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { useNavigate,useParams } from 'react-router-dom';
 
@@ -193,7 +193,7 @@ useEffect(()=>{
   
      <Grid container spacing={2} alignItems="center" justifyContent="flex-start" style={{display:"flex",alignItems:"flex-start",justifyContent:"flex-start",marginTop:"0.3rem",paddingRight:"0rem"}}> 
        
-       <Grid item xs={12} style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+       <Grid item xs={12} style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginLeft:"1.2rem"}}>
 
          <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
        
@@ -231,9 +231,14 @@ useEffect(()=>{
      
          </Grid>
         
+
+       
+        
+
+        <br />
          
 
-         <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{display:"flex",alignItems:"flex-end",justifyContent:"flex-end",paddingRight:"0rem"}}> 
+         <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{display:"flex",alignItems:"flex-end",justifyContent:"flex-end",position:"relative",left:"0.6rem"}}> 
          
          <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",borderRadius:"2rem",padding:"0.5rem" }}>
         

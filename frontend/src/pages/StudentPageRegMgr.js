@@ -200,90 +200,90 @@ export default function StudentPageRegMgr() {
   
      <Grid container spacing={2} alignItems="center" justifyContent="flex-start" style={{display:"flex",alignItems:"flex-start",justifyContent:"flex-start",marginTop:"0.3rem",paddingRight:"0rem"}}> 
        
-       <Grid item xs={12} style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+     <Grid item xs={12} style={{display:"flex",justifyContent:"space-between",alignItems:"center",position:"relative",left:"0.6rem"}}>
 
-         <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
-       
-         <h1 style={{fontWeight:"500",marginBottom:"0rem"}}>Agents</h1>
-         <div>View and manage all agents</div>
+<div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
+
+<h1 style={{fontWeight:"500",marginBottom:"0rem",position:"relative",left:"0.5rem"}}>Agents</h1>
+<div style={{position:"relative",left:"0.5rem"}}>View and manage all agents</div>
+
+</div>
+
+
+   <Button
+   onClick={()=>{navigate('/dashboard/add-agent')}}
+         variant={'contained'}
+         style={{
+           minHeight: '50px',
+           maxWidth: '150px',
+           backgroundColor: '#0A6054',
+           // backgroundColor: '#FFFFFF',
+
+           color: 'white',
+           border: '1px solid black',
+           fontWeight:"400",
+           fontSize:"1.2rem",
+           borderRadius: '5px',
+           marginRight: '12px',
+         }}
          
-         </div>
+       >
+        <FaPlus   style={{marginRight:"0.3rem"}}/>
+        New Agent
+       </Button>
+
+</Grid>
 
 
-            <Button
-            onClick={()=>{navigate('/dashboard/add-agent')}}
-                  variant={'contained'}
-                  style={{
-                    minHeight: '50px',
-                    maxWidth: '150px',
-                    backgroundColor: '#0A6054',
-                    // backgroundColor: '#FFFFFF',
 
-                    color: 'white',
-                    border: '1px solid black',
-                    fontWeight:"400",
-                    fontSize:"1.2rem",
-                    borderRadius: '5px',
-                    marginRight: '12px',
-                  }}
-                  
-                >
-                 <FaPlus   style={{marginRight:"0.3rem"}}/>
-                 New Agent
-                </Button>
+</Grid>
+
+
+
+<Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{display:"flex",alignItems:"flex-end",justifyContent:"flex-end",paddingRight:"0rem",position:"relative",left:"0.6rem"}}> 
+
+<Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",borderRadius:"2rem",padding:"0.5rem" }}>
+
+    <Box sx={{ width: '100%', marginTop: '0%'}}>
+      <SmallCustomSearchBar   title={"Search Agents"} />
+    </Box>
+ </Grid>
+
+
+   <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
+   
+
+     <Box sx={{ width: '100%'}}>
   
-       </Grid>
+       <Button
+         variant={'contained'}
+         style={{
+           minHeight: '50px',
+           minWidth: '140px',
+          // backgroundColor: '#21712E',
+            backgroundColor: '#FFFFFF',
 
-
-     
-         </Grid>
-        
+           color: 'black',
+           border: '1px solid black',
+           fontWeight:"400",
+           fontSize:"1.3rem",
+           borderRadius: '5px',
+           marginRight: '4px',
+         }}
          
+       >
+        <CiFilter  style={{marginRight:"0.5rem"}}/>
+        Filters
+       </Button>
 
-         <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{display:"flex",alignItems:"flex-end",justifyContent:"flex-end",paddingRight:"0rem"}}> 
-         
-         <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",borderRadius:"2rem",padding:"0.5rem" }}>
-        
-             <Box sx={{ width: '100%', marginTop: '0%'}}>
-               <SmallCustomSearchBar   title={"Search Agents"} />
-             </Box>
-          </Grid>
+     </Box>
 
-         
-            <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
-            
-
-              <Box sx={{ width: '100%'}}>
-           
-                <Button
-                  variant={'contained'}
-                  style={{
-                    minHeight: '50px',
-                    minWidth: '140px',
-                   // backgroundColor: '#21712E',
-                     backgroundColor: '#FFFFFF',
-
-                    color: 'black',
-                    border: '1px solid black',
-                    fontWeight:"400",
-                    fontSize:"1.3rem",
-                    borderRadius: '5px',
-                    marginRight: '4px',
-                  }}
-                  
-                >
-                 <CiFilter  style={{marginRight:"0.5rem"}}/>
-                 Filters
-                </Button>
   
-              </Box>
-  
-           
-            </Grid>
+   </Grid>
 
 
 
-         </Grid>
+</Grid>
          <br/>
     
 

@@ -212,138 +212,138 @@ useEffect(()=>{
       <Container maxWidth="xl" style={{scale:"0.9",position:"relative",top:"-2rem",left:"-2rem"}} >
       
    
-     <Grid container spacing={2} alignItems="center" justifyContent="flex-start" style={{display:"flex",alignItems:"flex-start",justifyContent:"flex-start",marginTop:"0.3rem",paddingRight:"0rem"}}> 
+      <Grid container spacing={2} alignItems="center" justifyContent="flex-start" style={{display:"flex",alignItems:"flex-start",justifyContent:"flex-start",marginTop:"0.3rem",paddingRight:"0rem"}}> 
        
-     <Grid item xs={12} style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
-
-<div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
-
-<h1 style={{fontWeight:"500",marginBottom:"0rem"}}>Farmers</h1>
-<div>View and manage all farmers</div>
-
-</div>
-
-
-   <Button
-   onClick={()=>{navigate('/dashboard/add-farmer')}}
-         variant={'contained'}
-         style={{
-           minHeight: '50px',
-           maxWidth: '150px',
-           backgroundColor: '#0A6054',
-           // backgroundColor: '#FFFFFF',
-
-           color: 'white',
-           border: '1px solid black',
-           fontWeight:"400",
-           fontSize:"1.1rem",
-           borderRadius: '5px',
-           marginRight: '12px',
-         }}
-         
-       >
-        <FaPlus   style={{marginRight:"0.1rem"}}/>
-        New Farmer
-       </Button>
-
-</Grid>
-
-
-       {/*
-          <Button
-              onClick={()=>{navigate('/dashboard/add-farmer')}}
-                variant={'contained'}
-                style={{
-                  minHeight: '50px',
-                  minWidth: '180px',
-                  backgroundColor: '#2DA840',
-                  color: '#fff',
-                  border: 'none',
-                  borderRadius: '20px',
-                  marginRight: '4px',
-                  position:"relative",
-                  bottom:"4px"
-                }}
-               
-              >
-               Add Farmer
-              </Button>
-      
-
-       <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
-            <Box sx={{ width: '100%'}}>
-             
-
-              <Button
-                variant={'contained'}
-                style={{
-                  minHeight: '50px',
-                  minWidth: '180px',
-                  backgroundColor: '#21712E',
-                  color: '#fff',
-                  border: 'none',
-                  borderRadius: '20px',
-                  marginRight: '4px',
-                }}
-                
-              >
-               Filter
-              </Button>
-
-            </Box>
-
-         
-          </Grid>
+       <Grid item xs={12} style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
      
-      */}
-          </Grid>
-        
+     <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
+     
+     <h1 style={{fontWeight:"500",marginBottom:"0rem"}}>Farmers</h1>
+     <div>View and manage all farmers</div>
+     
+     </div>
+     
+     
+        <Button
+        onClick={()=>{navigate('/dashboard/add-farmer')}}
+              variant={'contained'}
+              style={{
+                minHeight: '50px',
+                maxWidth: '150px',
+                backgroundColor: '#0A6054',
+                // backgroundColor: '#FFFFFF',
+     
+                color: 'white',
+                border: '1px solid black',
+                fontWeight:"400",
+                fontSize:"1.1rem",
+                borderRadius: '5px',
+                marginRight: '0px',
+              }}
+              
+            >
+             <FaPlus   style={{marginRight:"0.1rem"}}/>
+             New Farmer
+         </Button>
+     
+     </Grid>
+     
+     
+            {/*
+               <Button
+                   onClick={()=>{navigate('/dashboard/add-farmer')}}
+                     variant={'contained'}
+                     style={{
+                       minHeight: '50px',
+                       minWidth: '180px',
+                       backgroundColor: '#2DA840',
+                       color: '#fff',
+                       border: 'none',
+                       borderRadius: '20px',
+                       marginRight: '4px',
+                       position:"relative",
+                       bottom:"4px"
+                     }}
+                    
+                   >
+                    Add Farmer
+                   </Button>
+           
+     
+            <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
+                 <Box sx={{ width: '100%'}}>
+                  
+     
+                   <Button
+                     variant={'contained'}
+                     style={{
+                       minHeight: '50px',
+                       minWidth: '180px',
+                       backgroundColor: '#21712E',
+                       color: '#fff',
+                       border: 'none',
+                       borderRadius: '20px',
+                       marginRight: '4px',
+                     }}
+                     
+                   >
+                    Filter
+                   </Button>
+     
+                 </Box>
+     
+              
+               </Grid>
           
-
-          <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{display:"flex",alignItems:"flex-end",justifyContent:"flex-end",paddingRight:"0rem"}}> 
-          
-          <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",borderRadius:"2rem",padding:"0.5rem" }}>
-         
-              <Box sx={{ width: '100%', marginTop: '0%'}}>
-                <SmallCustomSearchBar   title={"Search Farmers"} />
-              </Box>
-           </Grid>
-
-          
-             <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
+           */}
+               </Grid>
              
-
-               <Box sx={{ width: '100%'}}>
-            
-                 <Button
-                   variant={'contained'}
-                   style={{
-                     minHeight: '50px',
-                     minWidth: '140px',
-                    // backgroundColor: '#21712E',
-                      backgroundColor: '#FFFFFF',
-
-                     color: 'black',
-                     border: '1px solid black',
-                     fontWeight:"400",
-                     fontSize:"1.3rem",
-                     borderRadius: '5px',
-                     marginRight: '4px',
-                   }}
-                   
-                 >
-                  <CiFilter  style={{marginRight:"0.5rem"}}/>
-                  Filters
-                 </Button>
-   
-               </Box>
-   
-            
-             </Grid>
-
-
-
-          </Grid>
+               
+     
+               <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{display:"flex",alignItems:"flex-end",justifyContent:"flex-end",paddingRight:"0rem"}}> 
+               
+               <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",borderRadius:"2rem",padding:"0.5rem" }}>
+              
+                   <Box sx={{ width: '100%', marginTop: '0%'}}>
+                     <SmallCustomSearchBar   title={"Search Farmers"} functionality={"farmers"} />
+                   </Box>
+                </Grid>
+     
+               
+                  <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
+                  
+     
+                    <Box sx={{ width: '100%'}}>
+                 
+                      <Button
+                        variant={'contained'}
+                        style={{
+                          minHeight: '50px',
+                          minWidth: '140px',
+                         // backgroundColor: '#21712E',
+                           backgroundColor: '#FFFFFF',
+     
+                          color: 'black',
+                          border: '1px solid black',
+                          fontWeight:"400",
+                          fontSize:"1.3rem",
+                          borderRadius: '5px',
+                          marginRight: '-10px',
+                        }}
+                        
+                      >
+                       <CiFilter  style={{marginRight:"0.5rem"}}/>
+                       Filters
+                      </Button>
+        
+                    </Box>
+        
+                 
+                  </Grid>
+     
+     
+     
+               </Grid>
           <br/>
           
 

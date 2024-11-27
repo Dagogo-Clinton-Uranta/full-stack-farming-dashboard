@@ -238,7 +238,7 @@ useEffect(()=>{
            fontWeight:"400",
            fontSize:"1.1rem",
            borderRadius: '5px',
-           marginRight: '12px',
+           marginRight: '0px',
          }}
          
        >
@@ -328,7 +328,7 @@ useEffect(()=>{
                      fontWeight:"400",
                      fontSize:"1.3rem",
                      borderRadius: '5px',
-                     marginRight: '4px',
+                     marginRight: '-10px',
                    }}
                    
                  >

@@ -238,7 +238,7 @@ useEffect(()=>{
   
      <Grid container spacing={2} alignItems="center" justifyContent="flex-start" style={{display:"flex",alignItems:"flex-start",justifyContent:"flex-start",marginTop:"0.3rem",paddingRight:"0rem"}}> 
        
-       <Grid item xs={12} style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+       <Grid item xs={12} style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginLeft:"1.2rem"}}>
 
          <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
        
@@ -286,6 +286,7 @@ useEffect(()=>{
                 display: 'flex',
                 flexDirection: 'column',
                 marginTop:"-1rem",
+                marginLeft:"1rem",
                 height: 'max-content',
                 //border: '1px solid #F8F8F8',
                 backgroundColor:'inherit' /*'#F8F8F8'*/,
@@ -303,7 +304,7 @@ useEffect(()=>{
         <br />
          
 
-         <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{display:"flex",alignItems:"flex-end",justifyContent:"flex-end",paddingRight:"0rem"}}> 
+         <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{display:"flex",alignItems:"flex-end",justifyContent:"flex-end",position:"relative",left:"0.6rem"}}> 
          
          <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",borderRadius:"2rem",padding:"0.5rem" }}>
         

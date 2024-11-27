@@ -40,6 +40,12 @@ const StyledToolbar = styled(Toolbar)(({ theme }) => ({
   [theme.breakpoints.up('lg')]: {
     minHeight: HEADER_DESKTOP,
     padding: theme.spacing(0, 5),
+    width:"100%",
+    paddingLeft:"4rem",
+    paddingRight:"8rem",
+   
+    display:"flex",
+    justifyContent:"space-between"
   },
 }));
 
@@ -86,7 +92,7 @@ export default function Header({ onOpenNav }) {
       
       </Box>
       &nbsp; &nbsp;
-      <Box sx={{ flexGrow: 1, display: 'flex', justifyContent: 'flex-end' }}>
+      <Box sx={{ flexGrow: 1, display: 'flex', justifyContent: 'flex-end',backgroundColor:"pink",width:"10%" }}>
         {/*<Button
           variant="contained"
           style={{ minHeight: '50px', width:{xs:'10px',sm:'145px'}, backgroundColor: '#2DA840' }}
@@ -97,7 +103,7 @@ export default function Header({ onOpenNav }) {
     </Grid>
         {/* <Searchbar /> */}
         {/* <Searchbar2 /> */}
-        <Box sx={{ flexGrow: 1 }} />
+        <Box sx={{ display:"flex" }} >
         <Typography variant="h6" sx={{color: '#000000', fontSize: '16px',padding:"0.3rem",borderRadius:"50%",backgroundColor:"#F0F0F0" }}>
         {/*user && user.userType === "business"?"Joe Thomas": user && user.lastName && user.firstName? user.lastName && user.firstName?user.firstName  + " " + user.lastName:"Norman Stevens":"Joe Thomas"*/} &nbsp;
         <FaRegBell />
@@ -119,7 +125,8 @@ export default function Header({ onOpenNav }) {
         >
           {/* <NotificationsPopover /> */}
           <AccountPopover />
-        </Stack>    
+        </Stack>   
+        </Box> 
       </StyledToolbar>
     </StyledRoot>
   );
