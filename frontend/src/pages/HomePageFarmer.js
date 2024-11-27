@@ -137,46 +137,6 @@ export default function HomePageFarmer() {
 
   //const { students } = useSelector((state) => state.student);
 
-  const students = [
-    {id:"0S91dTHhu7t0Zc6645Gb" ,class:"Sophomore",paymentStatus:"Clark University",fName:"Norman ",lName:"Steven",amount:"$9,700"},
-    {id:"75LPiOJKwtndeC67o5d3",class:"Senior",paymentStatus:"Morehouse College",fName:"Grace ",lName:"Kenneth",amount:"$8,000"},
-    {id:"8Gnbs3WPwJ7ZzzvHgORs",class:"Freshman",paymentStatus:"Mercer University",fName:"Chris ",lName:"Stones",amount:"$7,700"},
-    {id:"amfootball",class:"Junior",paymentStatus:"Bradley University",fName:"Kennedy ",lName:"Fisher",amount:"$6,500"}
-  ]
-
-console.log("crop types array--->",loggedInFarmer.crop_types && loggedInFarmer.crop_types.split(" ") )
-
-
-
-  const crops = [
-  loggedInFarmer && loggedInFarmer.crop_types ? loggedInFarmer.crop_types.split(/\s+/).slice(0,3).map((item,index)=>( 
-    {id: index===0?"0S91dTHhu7t0Zc6645Gb":index===1?"75LPiOJKwtndeC67o5d3":index===2?"8Gnbs3WPwJ7ZzzvHgORs":Math.random(),
-     cropName:item,
-     cropType:"Cash Crops",
-    lastHarvest:index===0?"20":index===1?"30":"50"
-    ,harvestDate:"01-01-2024"}
-   
-  ))
-  
-  :
-
-  loggedInFarmer && loggedInFarmer.produce ? loggedInFarmer.produce.split(/\s+/).filter((plug)=>(plug !=="and")).slice(0,3).map((item,index)=>( 
-    {id: index===0?"0S91dTHhu7t0Zc6645Gb":index===1?"75LPiOJKwtndeC67o5d3":index===2?"8Gnbs3WPwJ7ZzzvHgORs":Math.random(),
-     cropName:item,
-     cropType:"Cash Crops",
-    lastHarvest:index===0?"20":index===1?"30":"50"
-    ,harvestDate:"01-01-2024"}
-   
-  ))
-
-  :
-    {id:"0S91dTHhu7t0Zc6645Gb",cropName:"Corn",cropType:"Cash Crops",lastHarvest:"50",harvestDate:"01-01-2024"},
-    {id:"75LPiOJKwtndeC67o5d3",cropName:"Potato",cropType:"Cash Crops",lastHarvest:"50",harvestDate:"01-01-2024"},
-    {id:"8Gnbs3WPwJ7ZzzvHgORs",cropName:"Plantain",cropType:"Cash Crops",lastHarvest:"30",harvestDate:"01-01-2024"},
-   
-  ]
-  
-
   const cropsStatic = [
 
     {id:"0S91dTHhu7t0Zc6645Gb",cropName:"Corn",cropType:"Cash Crops",lastHarvest:"50",harvestDate:"01-01-2024"},
@@ -186,12 +146,6 @@ console.log("crop types array--->",loggedInFarmer.crop_types && loggedInFarmer.c
   ]
 
 
-  const cropDeposits = [
-    {id:"0S91dTHhu7t0Zc6645Gb" ,cropName:"Corn",companyName:"Container #1",depositDate:"01-01-2024",lName:"Steven",earnings:"$90"},
-    {id:"75LPiOJKwtndeC67o5d3",cropName:"Potato",companyName:"Container #2",depositDate:"01-01-2024",lName:"Kenneth",earnings:"$80"},
-    {id:"8Gnbs3WPwJ7ZzzvHgORs",cropName:"Plantain",companyName:"Container #3",depositDate:"01-01-2024",lName:"Stones",earnings:"$70"},
-    
-  ]
 
 
 
@@ -203,7 +157,6 @@ console.log("crop types array--->",loggedInFarmer.crop_types && loggedInFarmer.c
   useEffect(()=>{
    
  
-
     let farmersFromDBArray = [ ]
   
    
@@ -331,13 +284,13 @@ console.log("crop types array--->",loggedInFarmer.crop_types && loggedInFarmer.c
         <title> UfarmX </title>
       </Helmet>
 
-      <Container maxWidth="xl" style={{position:"relative",left:"2rem"}}>
+      <Container maxWidth="xl" style={{position:"relative",left:"2rem",width:"87%",position:"relative",left:"-1%"}}>
         
         {/* <SearchBox style={{ width: '100%' }} /> */}
 
 
       
-        <Grid container spacing={3}>
+        <Grid container spacing={3} >
          { /*
          <Grid item xs={12} md={12} lg={6}>
             <div style={{ background: '#F8F8F8', padding: '10px' }}>

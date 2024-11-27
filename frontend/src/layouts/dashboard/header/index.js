@@ -37,7 +37,7 @@ const StyledRoot = styled(AppBar)(({ theme }) => ({
 
 const StyledToolbar = styled(Toolbar)(({ theme }) => ({
   minHeight: HEADER_MOBILE,
-  [theme.breakpoints.up('lg')]: {
+  [theme.breakpoints.up('xs')]: {
     minHeight: HEADER_DESKTOP,
     padding: theme.spacing(0, 5),
     width:"100%",

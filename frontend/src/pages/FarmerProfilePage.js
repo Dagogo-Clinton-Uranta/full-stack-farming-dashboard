@@ -289,7 +289,7 @@ export default function FarmerProfilePage() {
 </center>
 :
 
-      <Container style={{scale:"0.93",position:"relative",left:"-1rem",top:"-2.2rem"}} maxWidth="xl" onClick={()=>{setAiForm(false)}}>
+      <Container style={{scale:"0.93",position:"relative",left:"-1rem",top:"-2.2rem",width:"97%"}} maxWidth="xl" onClick={()=>{setAiForm(false)}}>
         
         {/* <SearchBox style={{ width: '100%' }} /> */}
 

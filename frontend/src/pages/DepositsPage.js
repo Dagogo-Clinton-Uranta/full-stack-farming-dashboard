@@ -268,7 +268,7 @@ export default function DepositsPage() {
         <title> UfarmX </title>
       </Helmet>
 
-      <Container maxWidth="xl" >
+      <Container maxWidth="xl" style={{width:"91%",position:"relative",left:"-1.5rem"}} >
       <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{display:"flex",alignItems:"flex-end",justifyContent:"flex-end",paddingRight:"0rem"}}> 
           
           <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",borderRadius:"2rem",padding:"0.5rem" }}>

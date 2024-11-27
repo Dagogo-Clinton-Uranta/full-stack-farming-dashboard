@@ -305,7 +305,7 @@ export default function HomePageAgent() {
 
    {console.log("farmers from DB is now-->",farmersFromDB)}
       
-        <Grid container spacing={3} style={{marginTop:"1rem"}}>
+        <Grid container spacing={3} style={{marginTop:"1rem",scale:"0.9",position:"relative",left:"-0.5rem",width:"99.5%"}}>
         {/*
           <Grid item xs={12} md={12} lg={6}>
             <div style={{ background: '#F8F8F8', padding: '10px' }}>
@@ -593,119 +593,6 @@ export default function HomePageAgent() {
          </Grid>
 
 
-
-{/*
-         <Grid container spacing={2} sx={{background: '#F8F8F8', padding: '10px'}}>
-       
-       ============= start of row filters ====================
-         <Grid container spacing={2} sx={{ padding: '10px'}}>
-         <Grid item xs={3} sx={{mb: 0}}>
-       <p style={{fontSize:"24px",fontWeight:"600",position:"relative",top:"-1.2rem",left:"2rem"}}>Crop Deposits</p>
-        </Grid>
-      
-      
-      
-       <Grid xs={2} item sx={{mb: 0}}>
-    <FormControl sx={{ minWidth: 140, background: 'white' }}>
-         <Select
-           value={selectedClass}
-           onChange={(e) => setSelectedClass(e.target.value)}
-           displayEmpty
-           label=""
-           sx={{
-             height: 45,
-             minWidth: 140,
-             p: 1,
-           }}
-         >
-           <MenuItem value="">
-             Select Type
-           </MenuItem>
-       <MenuItem value={'JSS 1'}>1</MenuItem>
-       <MenuItem value={'JSS 2'}>2</MenuItem>
-       <MenuItem value={'JSS 3'}>3</MenuItem>
-       <MenuItem value={'SS 1'}>4</MenuItem>
-      
-         </Select>
-       </FormControl>
-     </Grid>
-  
-    <Grid xs={2} item sx={{mb: 0}}>
-    <FormControl sx={{ minWidth: 140, background: 'white' }}>
-         <Select
-           value={selectedSection}
-           onChange={(e) => setSelectedSection(e.target.value)}
-           displayEmpty
-           label=""
-           sx={{
-             height: 45,
-             minWidth: 140,
-             p: 1,
-           }}
-         >
-           <MenuItem value="">
-             Select Class
-           </MenuItem>
-           <MenuItem value={1}>1</MenuItem>
-           <MenuItem value={2}>2</MenuItem>
-           <MenuItem value={3}>3</MenuItem>
-          
-         </Select>
-       </FormControl>
-     </Grid>
-     &nbsp; &nbsp;
-
-     <Box sx={{ width: '20%', marginTop: '1.2%',}}>
-       <SmallCustomSearchBar   title={"Search Crop"} />
-     </Box>
-     
-     <Box sx={{ flexGrow: 1}}>
-       <Button
-         variant="contained"
-         style={{ height: '45px', minWidth: '45px', backgroundColor: '#000000',  marginTop: '9.5%' }}
-       >
-         <SearchIcon />
-       </Button>
-     </Box>
-
-     <Grid item sx={{mb: 0}}>
-    <FormControl sx={{ minWidth: 140, background: 'white' }}>
-         <Select
-           value={selectedFilter}
-           onChange={(e) => setSelectedFilter(e.target.value)}
-           displayEmpty
-           label=""
-           sx={{
-             height: 45,
-             minWidth: 120,
-             p: 1,
-           }}
-         >
-           <MenuItem value="">
-             Filter By
-           </MenuItem>
-           <MenuItem value={1}>Option 1</MenuItem>
-           <MenuItem value={2}>Option 2</MenuItem>
-           <MenuItem value={3}>Option 3</MenuItem>
-         </Select>
-       </FormControl>
-     </Grid>
-   </Grid>
-   ================= end of row filters ================
-
-           <Grid item xs={12} md={12} lg={12} >
-           <div style={{background: '#F8F8F8',  padding: '10px',marginTop:"-2.5rem",fontSize:"1rem !important",}}>
-          <CropDepositStats cropDeposits={cropDeposits}/> 
-           </div>
-           </Grid>
-           
-         </Grid>
-     */}
-
-
-
-          
-        
         </Grid>
       </Container>
     </>
