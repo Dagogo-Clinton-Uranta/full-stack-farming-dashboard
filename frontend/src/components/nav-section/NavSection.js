@@ -9,6 +9,7 @@ import LockOpenIcon from '@mui/icons-material/LockOpen';
 import SavingsIcon from '@mui/icons-material/Savings';
 import MessageIcon from '@mui/icons-material/Message';
 import SettingsIcon from '@mui/icons-material/Settings';
+import { BorderTop } from '@mui/icons-material';
 // ----------------------------------------------------------------------
 
 NavSection.propTypes = {
@@ -54,14 +55,31 @@ function NavItem({ item }) {
         color: '#000000',
         fontSize: '18px',
         fontWeight: '300',
-        backgroundColor:  title=== "Deals" && (location.pathname === '/dashboard/individual-campaign') && "#0A6054",
+       // backgroundColor:  title=== "Deals" && (location.pathname === '/dashboard/individual-campaign') && "#0A6054",
         '&.active': {
-          color: '#FFFFFF',
+          //color: '#FFFFFF',
+          color: '#000000',
           // bgcolor: '#66000000',
-          backgroundColor: path != '#' && '#0A6054'|| title=== "Deals" && (location.pathname === '/dashboard/individual-campaign') && "#0A6054",
+          //backgroundColor: path != '#' && '#0A6054'|| title=== "Deals" && (location.pathname === '/dashboard/individual-campaign') && "#0A6054",
           fontWeight: '300',
-          // borderBottomLeftRadius: '26px',
+          position:"relative",
+          
+            transition: 'transform 0.3s ease-in-out', // Smooth sliding effect
          
+          // borderBottomLeftRadius: '26px',
+          '&::after': {
+            content: '""', // Required to display the pseudo-element
+            position: 'absolute',
+            top: '20%',
+            right: '-3%',
+            width: '5px',
+            height: '70%',
+            borderTopLeft:"1rem",
+            borderBottomLeftt:"1rem",
+            backgroundColor: '#0A6054',
+            //clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0.1rem, 0.2rem  0 0)',
+            clipPath: 'inset(0 0 0 0 round 60% 0% 0 60%)'
+          },
         },
       }}
     >
