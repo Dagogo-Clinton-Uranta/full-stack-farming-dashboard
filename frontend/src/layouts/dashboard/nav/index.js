@@ -16,7 +16,7 @@ import agentConfig from './agentConfig';
 import farmerConfig from './farmerConfig';
 import athleteConfig from './athleteConfig';
 import regmgrConfig from './regmgrConfig';
-import BONLOGO from '../../../assets/images/logo-transparent.png';
+import BONLOGO from '../../../assets/images/logo.png';
 import { useSelector } from 'react-redux';
 import { MdLogout } from 'react-icons/md';
 

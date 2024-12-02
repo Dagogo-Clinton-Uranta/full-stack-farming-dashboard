@@ -166,6 +166,7 @@ export default function FarmerStats({ farmers }) {
      :
       <DataGrid
         rows={farmers}
+        rowHeight={80}
         onCellClick={handleCellClick}
         sx={{
           '& .MuiDataGrid-row': {

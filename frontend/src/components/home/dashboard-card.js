@@ -23,7 +23,7 @@ export default function DashboardCard({header, value, img, type,additions}) {
   const { user } = useSelector((state) => state.auth);
   return (
     <div style={{backgroundColor: header=== 'Farm'? '#90C434' :'Total Responses'? 'inherit'   :"white",borderRadius:"0.7rem"}} >
-  <Grid container alignItems="flex-start"  style={{position:"relative",paddingTop:"2rem",paddingBottom:"0rem",paddingLeft:"0.5rem",paddingRight:"0.5rem"}} >
+  <Grid container alignItems="flex-start"  style={{position:"relative",paddingTop:"1rem",paddingBottom:"1rem",paddingLeft:"1rem",paddingRight:"1rem"}} >
      <Grid container   xs={6} alignItems="flex-start"  style={{position:"relative"}} >
       
      <Grid  style={{marginBottom:"1rem",borderRadius:"50%"}} item xs={12}>

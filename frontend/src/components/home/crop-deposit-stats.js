@@ -146,6 +146,7 @@ export default function CropDepositStats({ cropDeposits }) {
       }}
         //getRowClassName={(params) => (classes.row)}
         rows={cropDeposits}
+        rowHeight={80}
         columns={columns.map((col) => {
           if (col.field === 'actions') {
             return {

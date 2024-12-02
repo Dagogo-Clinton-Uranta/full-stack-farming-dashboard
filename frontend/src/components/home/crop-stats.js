@@ -112,6 +112,7 @@ export default function CropStats({ crops }) {
       <DataGrid
       onCellClick={handleCellClick}
         rows={crops}
+        rowHeight={80}
         sx={{
           '& .MuiDataGrid-row': {
            

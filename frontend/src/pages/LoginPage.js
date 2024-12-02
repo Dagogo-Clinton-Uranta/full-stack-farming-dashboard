@@ -61,31 +61,6 @@ export default function LoginPage() {
     dispatch(fetchAllAdmins())
   },[])
 
-  const cardSorter = (arrayOfCards) => {
-
-     //we make a copy of the array so as not to mutate the original array
-      const  copyOfArray = [...arrayOfCards]
-  
-     //we try to sort the array to show 2,3,5,6,8, Jack , Queen , King  
-        
-     
-  //since it is an combination of numbers and letters, but we know order 
-  //as it is order in card game, we can have a correct order array
-  //then we sort any input by comparing it to correct order
-     const correctOrder = [1,2,3,4,5,6,7,8,9,10,"Jack","Queen","King"]
-     
-       const sortedArray = copyOfArray.sort((a,b)=>(
-        correctOrder.indexOf(a) - correctOrder.indexOf(b)
-       ))
-
-
-
-      console.log(sortedArray)
-
-       return sortedArray
-  }
-
-  cardSorter([  "Queen",2,3,"King",5,6,8,"Queen", "Jack" ,"Jack" , "King"])
 
   return (
     <>

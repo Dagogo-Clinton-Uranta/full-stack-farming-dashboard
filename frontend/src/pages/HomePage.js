@@ -111,7 +111,7 @@ export default function HomePage() {
       const currentDate = new Date();
       const results = new Array(8).fill(0); // Initialize an array with 8 zeros for 8 months
     
-      data.forEach((item) => {
+      data && data.forEach((item) => {
         const createdAtDate = new Date(item.createdAt);
         
         // Loop over the last 8 months (including the current month)
@@ -145,7 +145,7 @@ export default function HomePage() {
   function calculateTotalLand(allFarmers) {
     let totalLand = 0;
   
-    allFarmers.forEach(item => {
+    allFarmers && allFarmers.forEach(item => {
       // Check if 'farm_size' or 'farmsize' exists in the object
       let farmSizeValue = item.farm_size || item.farmsize;
   
@@ -174,7 +174,7 @@ function calculateTotalLandForCurrentMonth(allFarmers) {
   let totalLand = 0;
   const currentMonth = new Date().getMonth(); // Get the current month (0 = January, 11 = December)
 
-  allFarmers.forEach(item => {
+  allFarmers && allFarmers.forEach(item => {
     // Check if 'farm_size' or 'farmsize' exists in the object
     let farmSizeValue = item.farm_size || item.farmsize;
 
@@ -214,7 +214,7 @@ const totalLand = calculateTotalLandForCurrentMonth(allFarmers);
       const currentDate = new Date();
       const results = new Array(8).fill(0); // Initialize an array with 8 zeros for 8 months
     
-      data.forEach((item) => {
+     data && data.forEach((item) => {
         const createdAtDate = new Date(item.createdAt);
         
         // Loop over the last 8 months (including the current month)
