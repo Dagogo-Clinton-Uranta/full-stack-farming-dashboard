@@ -475,7 +475,16 @@ useEffect(()=>{
         
         {/* <SearchBox style={{ width: '100%' }} /> */}
 
-   {console.log("farmers from DB is now-->",farmersFromDB)}
+         <Grid item xs={12} style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"2rem"}}>
+         
+         <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
+         
+         <h1 style={{fontWeight:"500",marginBottom:"0rem"}}>Welcome User 👋</h1>
+         <div>{new Date().toDateString()}</div>
+         
+         </div>
+         
+         </Grid> 
       
         <Grid container spacing={3}>
          {/* <Grid item xs={12} md={12} lg={6}>
