@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 // @mui
 import { styled } from '@mui/material/styles';
-import { Link, Container, Typography, Divider, Stack, Button } from '@mui/material';
+import { Link, Container, Typography, Divider, Stack, Button, Grid } from '@mui/material';
 // hooks
 import useResponsive from '../hooks/useResponsive';
 
@@ -95,6 +95,17 @@ export default function LoginPage() {
             {/*<Typography variant="h4" gutterBottom>
               Super Admin
             </Typography>*/}
+
+             <Grid item xs={12} style={{display:"flex",justifyContent:"center",alignItems:"center",marginBottom:"2rem"}}>
+             
+             <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
+             
+             <h1 style={{fontWeight:"500",marginBottom:"0rem"}}>Welcome Back 👋</h1>
+             <div style={{fontSize:"1.1rem",fontWeight:"300"}}>{"Enter your Details to Continue"}</div>
+             
+             </div>
+             
+             </Grid> 
            
            
             <LoginForm />
