@@ -117,7 +117,7 @@ export const fetchAdminById = (id) => async (dispatch) => {
     console.log("results from ffetching admin by id--->",results)
     let userData  = {}
 
-     userData = results.data
+     userData = results.data[0]
   
       console.log("results from ffetching agent by id DATA--->",userData)
 
