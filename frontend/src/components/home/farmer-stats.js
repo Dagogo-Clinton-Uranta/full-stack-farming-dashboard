@@ -81,12 +81,12 @@ const columns = !isMobile?[
     },
   },
  
-  { field: 'location', headerName: 'Location',  width: 420,height:450, renderCell: (params) => {
+  { field: 'location', headerName: 'Location',  width: 380,height:450, renderCell: (params) => {
     return <div sx={{fontSize:"1rem",display:"none"}}> {params.row.locationName ? params.row.locationName.slice(0,35)+"...":"n/a"}</div>;
   }, },
 
   
-  { field: 'onboardDate', headerName: 'Onboard Date', width: 180,height:450, renderCell: (params) => {
+  { field: 'onboardDate', headerName: 'Onboard Date', width: 140,height:450, renderCell: (params) => {
     return <div sx={{fontSize:"1rem",display:"none"}}>{params.row.onboardDate && params.row.onboardDate }</div>;
   }, },
   {
@@ -160,7 +160,7 @@ export default function FarmerStats({ farmers }) {
 
 
   return (
-    <div style={{ height: 450, width: '100%' }}>
+    <div style={{ height: 550, width: '100%' }}>
        { !classes.row?
        <CircularProgress/>
      :

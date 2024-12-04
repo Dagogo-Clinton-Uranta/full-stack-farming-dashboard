@@ -22,7 +22,7 @@ function preventDefault(event) {
 export default function DashboardCard({header, value, img, type,additions}) {
   const { user } = useSelector((state) => state.auth);
   return (
-    <div style={{backgroundColor: header=== 'Farm'? '#90C434' :'Total Responses'? 'inherit'   :"white",borderRadius:"0.7rem"}} >
+    <div style={{backgroundColor: header=== 'Farm'? '#90C434' :'Total Responses'? '#FFF'   :"white",borderRadius:"0.7rem"}} >
   <Grid container alignItems="flex-start"  style={{position:"relative",paddingTop:"1rem",paddingBottom:"1rem",paddingLeft:"1rem",paddingRight:"1rem"}} >
      <Grid container   xs={6} alignItems="flex-start"  style={{position:"relative"}} >
       
