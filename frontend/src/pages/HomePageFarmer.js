@@ -292,7 +292,7 @@ export default function HomePageFarmer() {
        
        <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
        
-       <h1 style={{fontWeight:"500",marginBottom:"0rem"}}>Welcome User 👋</h1>
+       <h1 style={{fontWeight:"500",marginBottom:"0rem"}}>Welcome {loggedInFarmer && loggedInFarmer.firstName?loggedInFarmer.firstName:"User"} 👋</h1>
        <div>{new Date().toDateString()}</div>
        
        </div>

@@ -22,7 +22,7 @@ router.route('/adminMessage').patch(protect,admin,presentAdminMessage)
 router.route('/verify').post(verifyAdmin)
 router.route('/profile').get(protect, getAdminProfile).put(protect,updateAdminProfile)
 //in the get route, protect is the middleware, thats how you implement middleware in this syntax, so smooth,no app.use)
-router.route('/:id').delete(protect,admin,deleteAdmin).get(protect,admin,getAdminById).put(protect,admin,updateAdmin)
+router.route('/:id').delete(protect,admin,deleteAdmin).get(/*protect,admin,*/getAdminById).put(protect,admin,updateAdmin)
 
 //exports.router =router ;
 export default router

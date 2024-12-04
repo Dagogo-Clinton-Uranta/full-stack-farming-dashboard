@@ -20,7 +20,7 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
     console.log('res.data is-->',res.data)
       
     if(res.data.user && res.data.user.role === "SuperAdmin"){
-    
+       dispatch(fetchAdminById(res.data.user && res.data.user._id))
       dispatch(saveIsSuperAdmin(true))
       dispatch(saveIsAdmin(false))
       dispatch(saveIsAgent(false))
@@ -38,8 +38,8 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
   }
   else if(res.data.user && res.data.user.role ===  "Admin"){
   
-
-    dispatch(saveIsSuperAdmin(FaLaptopHouse))
+    dispatch(fetchAdminById(res.data.user && res.data.user._id))
+    dispatch(saveIsSuperAdmin(false))
     dispatch(saveIsAdmin(true))
     dispatch(saveIsAgent(false))
     dispatch(saveIsFarmer(false))
@@ -103,6 +103,47 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
   });
 
 };
+
+
+export const fetchAdminById = (id) => async (dispatch) => {
+  
+  //dispatch(saveCurrentFarmersToDisplay([]));
+  //dispatch(saveTotalPagesFarmers(0))
+
+
+ await axios.get(`${baseUrl}/api/admins/${id}`)
+   .then((results) => {
+
+    console.log("results from ffetching admin by id--->",results)
+    let userData  = {}
+
+     userData = results.data
+  
+      console.log("results from ffetching agent by id DATA--->",userData)
+
+   if (userData) {
+   
+     console.log("Agent with this id-->:", userData);
+     dispatch(storeUserData(userData));
+
+    
+   } else {
+    
+       dispatch(storeUserData(userData));
+      
+       console.log("ERROR HERE, No agents returned, by id!");
+      
+   }
+ }).catch((error) => {
+   console.log("Error getting document of agent by id:", error);
+   //notifyErrorFxn("Please Check your number and try again!");
+  
+ });
+
+}
+
+
+
 
 export const signinAthlete = (user, navigate, setLoading) => async (dispatch) => {
    

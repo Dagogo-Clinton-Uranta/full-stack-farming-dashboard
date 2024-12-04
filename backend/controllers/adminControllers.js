@@ -647,7 +647,7 @@ const getAdminById = asyncHandler(async (req, res) => {
   res.header("Access-Control-Allow-Origin","*")
   /*console.log(req.params)*/
   const objectId = new mongoose.Types.ObjectId(req.params.id)
-  const admin = await Admin.findById(objectId).select('-password') //gotta research select
+  const admin = await Admin.find({user_id:objectId})/*.select('-password')*/ //gotta research select
   if (admin) {
     res.json(admin)
   } else {
@@ -656,6 +656,9 @@ const getAdminById = asyncHandler(async (req, res) => {
   }
 
 })
+
+
+
 
 
 //@desc  update admin
