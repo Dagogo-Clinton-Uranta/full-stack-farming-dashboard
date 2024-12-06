@@ -413,7 +413,7 @@ export const fetchAllFarmers = () => async (dispatch) => {
 let farmersFromDBArray = []
 
 
-     pageFarmers.farmers && pageFarmers.farmers.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).forEach((item,index)=>{
+     pageFarmers.farmers && pageFarmers.farmers.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).filter((item)=>(item.farmsize||item.farm_size||item.farmSize )).forEach((item,index)=>{
       
         //console.log("ITEM'S PHOTO IS -->",item.photo && item.photo)
     
@@ -422,7 +422,7 @@ let farmersFromDBArray = []
         return  farmersFromDBArray.push({
        ...item,
        id:item._id?item._id:item.OriginalResponseId? item.OriginalResponseId: "8Gnbs3WPwJ7ZzzvHgORs",
-       farmerName:item.name?item.name:item.name_first__last?item.name_first__last:item.what_is_your_name?item.what_is_your_name :item.firstName && item.lastName?item.firstName + " " + item.lastName: "No Name",
+       farmerName:item.name?item.name:item.nom_de_lagriculteur?item.nom_de_lagriculteur:item.name_first__last?item.name_first__last:item.what_is_your_name?item.what_is_your_name :item.firstName && item.lastName?item.firstName + " " + item.lastName: "No Name",
        cropType:"Cash Crops",
        location:/*item.location ? item.location:*/index%2==0?"Oyo Nigeria":"Dakar Sengal", /**LOCATIONS IN DB ARE IN GEOGRAPHICAL CODE */
        gps:item.location?item.location:" ",
@@ -832,8 +832,8 @@ export const fetchAllResponses = () => async (dispatch) => {
      const matchingAgent = allAgents.filter((agent)=>(agent.user_id === item.agent_user_id))
       
   
-     console.log('MATCHING AGENT IS--->',matchingAgent)
-     console.log('MATCHING FORM IS--->',matchingForm)
+    // console.log('MATCHING AGENT IS--->',matchingAgent)
+    // console.log('MATCHING FORM IS--->',matchingForm)
 
       return  responsesFromDBArray.push({
         ...item,
