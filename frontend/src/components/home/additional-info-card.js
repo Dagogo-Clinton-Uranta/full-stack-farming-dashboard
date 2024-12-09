@@ -2,7 +2,7 @@
 import {useState,useEffect} from 'react';
 import Typography from '@mui/material/Typography';
 // import Title from './title';
-import { Box, Button, Divider, Grid } from '@mui/material';
+import { Box, Button, Divider, Grid, Modal } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { fCurrency } from 'src/utils/formatNumber';
@@ -25,10 +25,26 @@ import { FaEnvelope, FaIdCard, FaMapMarker, FaMapMarkerAlt } from 'react-icons/f
 import { MdSmartphone } from 'react-icons/md';
 import axios from 'axios';
 import AiSolutionsForm from '../aisolutions/aiSolutionsForm';
+import { saveTotalPagesAgents } from 'src/redux/reducers/group.slice';
 
 function preventDefault(event) {
   event.preventDefault();
 }
+
+const style = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: "85%",
+  height:"85%",
+
+  bgcolor: 'background.paper',
+  border: '2px solid #000',
+  boxShadow: 24,
+  p: 4,
+};
+
 
 export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId,farmerId,farmerName,farmName,phoneNumber,email,city,index,setAiForm,aiForm}) {
   const { user } = useSelector((state) => state.auth);
@@ -40,7 +56,10 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
 
   const [mapsLocation,setMapsLocation] = useState(' ')
+ const [open,setOpen] =useState(false)
 
+ const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
 
 
   useEffect(() => {
@@ -485,7 +504,11 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
             src={`https://www.google.com/maps/embed/v1/place?q=+13.1383064,-14.1242743&zoom=11&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
             allowFullScreen
           ></iframe>
+
         </div>
+
+   
+              
        
          </div>
           :
@@ -520,6 +543,34 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
           allowFullScreen
         ></iframe>
       </div>
+
+         
+      <div>
+         <Button onClick={()=>{setOpen(true)} } sx={{marginTop:"2rem",padding:"0.5rem",backgroundColor: '#0A6054',color:"#FFF"}}>
+             View Live Location
+           </Button>
+        </div>   
+
+            <Modal
+        open={open}
+        onClose={handleClose}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description" 
+        >      
+        <Box sx={style}>
+        <iframe
+            style={{
+              height: '100%',
+              width: '100%',
+              border: 0,
+            }}
+            frameBorder="0"
+            src={`https://www.google.com/maps/embed/v1/streetview?location=${data.gps.split(',')[0]},${data.gps.split(',')[1]}&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
+            allowFullScreen
+            ></iframe>
+        </Box>
+     </Modal>
+     
      
        </div>
        }

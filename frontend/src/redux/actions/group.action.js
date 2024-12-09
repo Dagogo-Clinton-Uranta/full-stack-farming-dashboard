@@ -725,7 +725,7 @@ export const fetchFarmersForOneAgent = (agentId) => async (dispatch) => {
 let farmersFromDBArray = []
 
 
-     pageFarmers.farmers && pageFarmers.farmers.sort((a,b)=>(new Date(b.createdAt) - new Date(a.createdAt))).forEach((item,index)=>{
+     pageFarmers.farmers && pageFarmers.farmers.sort((a,b)=>(new Date(b.createdAt) - new Date(a.createdAt))).filter((item)=>(item.farmsize||item.farm_size||item.farmSize )).forEach((item,index)=>{
       
         //console.log("ITEM'S PHOTO IS -->",item.photo && item.photo)
     
@@ -1564,9 +1564,9 @@ export const filterFarmersByName = (nameCharacters,allFarmers) => async (dispatc
 
 farmersFilteredByName = farmersFilteredByName
  .filter((item)=>(
-  item.name &&  item.name.includes(nameCharacters) || 
-  item.firstName &&   item.firstName.includes(nameCharacters) ||
-  item.lastName && item.lastName.includes(nameCharacters) 
+  item.name &&  item.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(nameCharacters) || 
+  item.firstName &&   item.firstName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(nameCharacters) ||
+  item.lastName && item.lastName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(nameCharacters) 
 
   ))
 

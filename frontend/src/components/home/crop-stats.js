@@ -105,7 +105,7 @@ export default function CropStats({ crops }) {
     };
 
   return (
-    <div style={{ height: crops.length > 3 ?400:400, width: '100%'}}>
+    <div style={{ height: crops.length > 3 ?600:400, width: '100%'}}>
      { !classes.row?
        <CircularProgress/>
      :
