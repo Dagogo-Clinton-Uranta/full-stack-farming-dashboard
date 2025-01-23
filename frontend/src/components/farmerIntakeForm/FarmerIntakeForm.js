@@ -1349,7 +1349,7 @@ else{
        {<LoadingButton 
         
         onClick={()=>{navigate(-1)}}
-        size="large" type="button" variant="contained" disabled={loading} sx={{marginRight:{xs:"0rem",sm:"0rem",md:"0rem"},fontWeight:"500",color: '#21712E',backgroundColor: '#F2F4F7',width:"100%",maxWidth:{xs:"20rem",sm:"29rem"}, border:"1px solid #21712E",borderRadius:"0.5rem"}}>
+        size="large" type="button" variant="contained" disabled={loading} sx={{marginRight:{xs:"0rem",sm:"0rem",md:"0rem"},fontWeight:"500",color: '#21712E',backgroundColor: '#F2F4F7', border:"1px solid #21712E",width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},borderRadius:"0.5rem"}}>
        
         { "Back"}
       </LoadingButton>}

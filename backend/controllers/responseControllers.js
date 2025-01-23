@@ -205,6 +205,41 @@ const createResponse = asyncHandler(async (req,res)=>{
 
 
 
+//@desc  update a response
+//@route POST /api/responses/update
+//@access Public
+const updateResponse = asyncHandler(async (req,res)=>{
+ 
+
+
+  res.header("Access-Control-Allow-Origin","*")
+  const {fields} = req.body
+ 
+  const objectId = new mongoose.Types.ObjectId(fields._id)
+  let response= await Response.findById(objectId)
+  console.log('BACKEND FOR UPDATING RESPONSES HAS BEEN REACHED--->',fields)
+ // console.log('THE RESPONSE TO UPDATE HAS BEEN FOUND',response)
+   if(response){
+      response.responseObject = fields.responseObject
+      response.agent_user_id = new mongoose.Types.ObjectId(fields.agent_user_id)
+      response.agentName = fields.agentName
+      response.form_id = new mongoose.Types.ObjectId(fields.form_id)
+      response.formName = fields.formName
+    //response.updatedAt --> give Joshua this one to do , to prove his understanding
+
+
+      
+   //console.log('THE RESPONSE TO UPDATE HAS BEEN FOUND',Response)
+     /*const updatedResponse =*/ await response.save()
+     res.status(200).json({message:"success"})
+   }else{
+    console.log('THE RESPONSE  FAILED TO UPDATE')
+     //res.status(304)
+    // throw new Error('Response not found')
+     res.status(200).json({message:"failure"})
+   }
+
+})
 
 
 
@@ -269,7 +304,7 @@ const deleteResponse = asyncHandler(async (req,res)=>{
 //@desc  update a response
 //@route PUT /api/responses/:id
 //@access Private/Admin
-const updateResponse = asyncHandler(async (req,res)=>{
+const updateResponseOld = asyncHandler(async (req,res)=>{
   res.header("Access-Control-Allow-Origin","*")
   const {name,stageName,outsidePrice,agreedPrice,price,description,brand,image,size,countInStock,vendor,vendorId,vendorAddress, vendorAccountNumber} = req.body
 

@@ -9,9 +9,10 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { useDispatch, useSelector } from 'react-redux';
 import { signup, uploadImage } from 'src/redux/actions/auth.action';
-import { addNewDeposit } from 'src/redux/actions/group.action';
+import { updateResponse } from 'src/redux/actions/group.action';
 import { notifySuccessFxn } from 'src/utils/toast-fxn';
 import { makeStyles } from '@mui/styles/node';
+import { saveResponseInFocus } from 'src/redux/reducers/group.slice';
 
 
 const schema = Yup.object().shape({
@@ -76,8 +77,9 @@ export default function AddResponseForm() {
   
   const [loading, setLoading] = useState(false);
 
-  const {responseInFocus} =useSelector((state) => state.group);
-  console.log("RESPONSE IN FOCUS--->",responseInFocus)
+  const {responseInFocus,currentAgentsToDisplay} =useSelector((state) => state.group);
+const [selectedAgent, setSelectedAgent] = useState(responseInFocus.agent_user_id && responseInFocus.agent_user_id);
+  console.log("RESPONSE IN FOCUS---->",responseInFocus)
 
   const [age, setAge] = useState('');
 
@@ -193,7 +195,7 @@ const handleChange = (e) => {
         <TextField style={{minWidth:"100%",color:"black"}}
         InputLabelProps={{ shrink: true }} 
         InputProps={{ style:{height:"3rem",paddingLeft:"1rem",color:"black"}}}
-        
+        onChange={(e)=>{dispatch(saveResponseInFocus({...responseInFocus,responseObject:{...responseInFocus.responseObject,[key]:e.target.value  }} ))  }}
           key={key}
           label={key}
           value={responseInFocus.responseObject[key]}
@@ -201,7 +203,49 @@ const handleChange = (e) => {
         />
       ))}
 
+       
+       {/*<TextField 
+        style={{color:"black"}}
+        InputLabelProps={{ shrink: true }} 
+        InputProps={{ style:{height:"3rem",paddingLeft:"1rem",color:"black"}}}
+          
+        label={"Agent Name"}
+          value={responseInFocus.agentName}
+          variant="outlined"
+    />*/}
 
+
+{
+          <Grid xs={2} item style={{marginBottom: "0rem",marginRight:"1rem"}}>
+             <FormControl sx={{ minWidth: 440,width:"100%" ,background: 'white' }}>
+                  <Select
+                    value={responseInFocus.agent_user_id}
+                    onChange={(e)=>{ dispatch(saveResponseInFocus({...responseInFocus,agent_user_id:e.target.value,agentName:`${currentAgentsToDisplay.filter((item)=>(item.user_id === e.target.value))[0].firstName} ${currentAgentsToDisplay.filter((item)=>(item.user_id === e.target.value))[0].lastName}`  } ))  }}
+                    displayEmpty
+                    label=""
+                    sx={{
+                      height: 45,
+                      minWidth: 440,
+                      p: 1,
+                    }}
+                  >
+                    <MenuItem value="" disabled={true}>
+                      Select From
+                    </MenuItem>
+                  
+                {
+                  currentAgentsToDisplay &&  currentAgentsToDisplay.map( (item,index)=>(  
+
+                    <MenuItem value={item.user_id}>{item.firstName + " " + item.lastName }</MenuItem>
+                   
+                  ))
+                  }
+                   
+                   
+                  </Select>
+                </FormControl>
+              </Grid>
+          }
         
   
       </Stack>
@@ -214,12 +258,12 @@ const handleChange = (e) => {
       
 
 
-       {Object.keys(responseInFocus.responseObject).slice(Math.floor(Object.keys(responseInFocus.responseObject).length/2), Object.keys(responseInFocus.responseObject).length   ).map((key) => (
+       {Object.keys(responseInFocus.responseObject).slice(Math.floor(Object.keys(responseInFocus.responseObject).length/2), Object.keys(responseInFocus.responseObject).length ).map((key) => (
         <TextField 
         style={{color:"black"}}
         InputLabelProps={{ shrink: true }} 
         InputProps={{ style:{height:"3rem",paddingLeft:"1rem",color:"black"}}}
-       
+           onChange={(e)=>{console.log("CHANGING NOW!--->",`${responseInFocus.responseObject[key]}`);dispatch(saveResponseInFocus({...responseInFocus,responseObject:{...responseInFocus.responseObject,[key]:e.target.value  }} ))  }}
           key={key}
           label={key}
           value={responseInFocus.responseObject[key]}
@@ -227,9 +271,7 @@ const handleChange = (e) => {
         />
       ))}
 
-
-        
-  
+   
       </Stack>
       </Grid> 
 
@@ -309,10 +351,20 @@ const handleChange = (e) => {
        <LoadingButton 
         
         onClick={()=>{navigate(-1)}}
-        size="large" type="button" variant="contained" disabled={loading} sx={{ width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},color: 'white',backgroundColor: '#0A6054',borderRadius:"0.5rem",marginRight:"1rem",fontWeight:"400"}}>
+        size="large" type="button" variant="contained" disabled={loading} sx={{ width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},color: '#0A6054',backgroundColor: '#F2F4F7', border:"1px solid #21712E",borderRadius:"0.5rem",marginRight:"1rem",fontWeight:"400"}}>
        
         
        { "Back"}
+      </LoadingButton>
+
+
+      <LoadingButton 
+        
+        onClick={()=>{dispatch(updateResponse(responseInFocus))}}
+        size="large" type="button" variant="contained" disabled={loading} sx={{ width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},color: 'white',backgroundColor:'#0A6054',borderRadius:"0.5rem",marginRight:"1rem",fontWeight:"400",}} >
+       
+        
+       { "Update"}
       </LoadingButton>
 
       </center>
