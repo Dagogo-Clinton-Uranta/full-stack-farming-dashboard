@@ -57,6 +57,7 @@ import SmallCustomSearchBar from 'src/components/global/SmalllCustomSearchBar';
 import FarmerStatsGpsLong from 'src/components/home/farmer-stats-gps-long';
 import { FaPlus } from 'react-icons/fa6';
 import ProduceStatsLong from 'src/components/home/produce-stats-long';
+import ProduceStatsDetailedLong from 'src/components/home/produce-detailed-stats-long';
 
 
 export default function ProductsPage() {
@@ -119,7 +120,16 @@ export default function ProductsPage() {
   const farmer9 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724866573/farmer4_mp8ffo.png"
   const farmer10 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724866573/farmer6_fnwxhj.png"
 
+const ProduceStatsArray = 
 
+[
+  {id:0, produce:"mai",quantity:0,name:"Maize",harvestDate:"14/06/2025",harvestQuantity:"2.7",price:"70"},
+{id:1, produce:"tomat",quantity:0,name:"Tomato",harvestDate:"15/06/2025",harvestQuantity:"2.8",price:"120"},
+{id:2, produce:"potato",quantity:0,name:"Potato",harvestDate:"16/06/2025",harvestQuantity:"2.3",price:"160"},
+{id:3, produce:"Onion",quantity:0,name:"Onion",harvestDate:"18/06/2025",harvestQuantity:"2.4",price:"130"},
+{id:4, produce:"yam",quantity:0,name:"Yam",harvestDate:"19/06/2025",harvestQuantity:"2.6",price:"90"},
+{id:5, produce:"beans",quantity:0,name:"Beans",harvestDate:"20/06/2025",harvestQuantity:"2.6",price:"110"},
+]
 
   useEffect(() => {
     /*THIS USE EFFECT IS IMPORTANT TO ASSGIN AN ID SO MUI DATA GRID WILL ACCEPT THE DATA */
@@ -628,8 +638,8 @@ useEffect(()=>{
 
         { 
         
-       farmersFromDB.length > 0 ?
-          <ProduceStatsLong  farmers={farmersFromDB}/> 
+       ProduceStatsArray.length > 0 ?
+          <ProduceStatsDetailedLong  farmers={ProduceStatsArray}/> 
           :
           <center style={{marginTop:"6rem"}}>
            No Products To Display
