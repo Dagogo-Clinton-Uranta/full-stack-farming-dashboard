@@ -37,6 +37,31 @@ import Pagination from '@mui/material/Pagination';
 import Stack from '@mui/material/Stack';
 
 
+import corn from 'src/assets/images/corn.jpeg';
+import maize from 'src/assets/images/corn.jpeg';
+import potato from 'src/assets/images/potato.jpeg';
+import plantain from 'src/assets/images/plantain.jpeg';
+import onion from 'src/assets/images/onion.jpeg'
+import okra from 'src/assets/images/okra.jpeg'
+import gombo from 'src/assets/images/gombo.jpeg'
+import bergine from 'src/assets/images/bergine.jpeg'
+import eggplant from 'src/assets/images/bergine.jpeg'
+import millet from 'src/assets/images/millet.jpeg'
+import pepper from 'src/assets/images/pepper.jpeg'
+import yam from 'src/assets/images/yam.jpeg'
+import cocoyam from 'src/assets/images/cocoyam.jpeg'
+import cabbage from 'src/assets/images/cabbage.jpeg'
+import tomato from 'src/assets/images/tomato.jpeg'
+
+//animals/produce
+import chicken from 'src/assets/images/chicken.jpeg'
+import sheep from 'src/assets/images/sheep.jpeg'
+import cow from 'src/assets/images/cow.jpeg'
+import donkey from 'src/assets/images/donkey.jpeg'
+import goat from 'src/assets/images/goat.jpeg'
+import horse from 'src/assets/images/horse.jpeg'
+
+
 /*import farmer1 from 'src/assets/images/jeansfarmer.jpeg';
 import farmer2 from 'src/assets/images/farmer2.jpeg';
 import farmer3 from 'src/assets/images/farmer3.jpeg';
@@ -136,40 +161,39 @@ const ProduceStatsArray =
   const forcedId =  []
   let farmers = currentFarmersToDisplay
   const produceAndQuantity = [
-   {id:0, produce:"mai",quantity:0,name:"Maize"},
- {id:1, produce:"tomat",quantity:0,name:"Tomato"},
- {id:2, produce:"potato",quantity:0,name:"Potato"},
- {id:3, produce:"Onion",quantity:0,name:"Onion"},
- {id:4, produce:"mouton",quantity:0,name:"Sheep"},
- {id:5, produce:"oignon",quantity:0,name:"Oignon"},
+   {id:0, produce:"mai",quantity:0,name:"Maize",image:maize},
+ {id:1, produce:"tomat",quantity:0,name:"Tomato",image:tomato},
+ {id:2, produce:"potato",quantity:0,name:"Potato",image:potato},
+ {id:3, produce:"Onion",quantity:0,name:"Onion",image:onion},
+ {id:4, produce:"mouton",quantity:0,name:"Sheep",image:sheep},
+ {id:5, produce:"oignon",quantity:0,name:"Oignon",image:onion},
  
- {id:6, produce:"gumbo",quantity:0,name:"Gumbo"},
- {id:7, produce:"millet",quantity:0,name:"Mllet"},
- {id:8, produce:"Okra",quantity:0,name:"Okra"},
- {id:9, produce:"cocoyam",quantity:0,name:"Cocoyam"},
- {id:10, produce:"pepper",quantity:0,name:"Pepper"},
- {id:11, produce:"bergine",quantity:0,name:"Aubergine"},
+ {id:6, produce:"gumbo",quantity:0,name:"Gumbo",image:gombo},
+ {id:7, produce:"millet",quantity:0,name:"Mllet",image:millet},
+ {id:8, produce:"Okra",quantity:0,name:"Okra",image:okra},
+ {id:9, produce:"cocoyam",quantity:0,name:"Cocoyam",image:cocoyam},
+ {id:10, produce:"pepper",quantity:0,name:"Pepper",image:pepper},
+ {id:11, produce:"bergine",quantity:0,name:"Aubergine",image:bergine},
   
- {id:12, produce:"ulet",quantity:0,name:"Poulet"},
- {id:13, produce:"cabbage",quantity:0,name:"Cabbage"},
- {id:14, produce:"vache",quantity:0,name:"Vache"},
+ {id:12, produce:"ulet",quantity:0,name:"Poulet",image:chicken},
+ {id:13, produce:"cabbage",quantity:0,name:"Cabbage",image:cabbage},
+ {id:14, produce:"vache",quantity:0,name:"Vache",image:cow},
  
- {id:15, produce:"âne",quantity:0,name:"Donkey"},
- {id:16, produce:"chiévres",quantity:0,name:"Chievres"},
- {id:17, produce:"cheval",quantity:0,name:"Horse"},
- {id:18, produce:"milk",quantity:0,name:"Milk"},
- {id:19, produce:"meat",quantity:0,name:"Meat"},
- {id:21, produce:"mang",quantity:0,name:"Mango"},
- {id:22, produce:"eggs",quantity:0,name:"Eggs"},
- {id:23, produce:"crabs",quantity:0,name:"Crabs"},
- {id:24, produce:"rico",quantity:0,name:"Apricots"},
- {id:25, produce:"riz",quantity:0,name:"Rice"},
- {id:26, produce:"egg plant",quantity:0,name:"Egg plant"},
+ {id:15, produce:"âne",quantity:0,name:"Donkey",image:donkey},
+ {id:16, produce:"chiévres",quantity:0,name:"Chievres",image:goat},
+ {id:17, produce:"cheval",quantity:0,name:"Horse",image:horse},
+ {id:18, produce:"milk",quantity:0,name:"Milk",image:cow},
+ {id:19, produce:"meat",quantity:0,name:"Meat",image:cow},
+ {id:21, produce:"mang",quantity:0,name:"Mango",image:corn},
+ {id:22, produce:"eggs",quantity:0,name:"Eggs",image:corn},
+ {id:23, produce:"crabs",quantity:0,name:"Crabs",image:corn},
+ {id:24, produce:"rico",quantity:0,name:"Apricots",image:corn},
+ {id:25, produce:"riz",quantity:0,name:"Rice",image:corn},
+ {id:26, produce:"egg plant",quantity:0,name:"Egg plant",image:bergine},
  
-
-
 
   ];
+
 
 
    // Iterate through each farmer document, look at const above
@@ -638,8 +662,8 @@ useEffect(()=>{
 
         { 
         
-       ProduceStatsArray.length > 0 ?
-          <ProduceStatsDetailedLong  farmers={ProduceStatsArray}/> 
+       farmersFromDB.length > 0 ?
+          <ProduceStatsLong  farmers={farmersFromDB}/> 
           :
           <center style={{marginTop:"6rem"}}>
            No Products To Display

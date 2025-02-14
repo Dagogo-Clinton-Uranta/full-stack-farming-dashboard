@@ -47,11 +47,38 @@ const columns = [
     width: 250,
     renderCell: (params) => {
     },
-  },*/
+  },*/ 
+  {
+    field: 'image', 
+    headerName: '',
+    width: 180,
+    height:250,
+    renderCell: (params) => {
+
+      var returnStyle = (params)=>{
+       return params.row.index
+      }
+      
+      //const fullName = `${params.row.fName} ${params.row.lName}`;
+      return <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"0.5rem",width:100}}>
+        
+        <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start"}}><div>{/*THE NUMBERS SHOULD GO HERE */}</div> 
+      
+  </div>
+      
+       <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",width:"40px",fontSize:"1rem"}}>
+        <img src={params.row.image} style ={{height:"40px",width:"50px",borderRadius:"50%"}}/>
+       </span>
+
+      </div>;
+    },
+  },
+
+  
   {
     field: 'name', 
     headerName: 'Produce',
-    width: 470,
+    width: 180,
     height:250,
     renderCell: (params) => {
 
@@ -71,19 +98,25 @@ const columns = [
       </div>;
     },
   },
-  /*{ field: 'cropType', headerName: 'Crop Type', width: 180,height:450, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}>{params.row.cropType}</div>;
-  },  },*/
- /* { field: 'location', headerName: 'Location',  width: 420,height:450, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}> {params.row.locationName && params.row.locationName.slice(0,35)+"..."}</div>;
-  }, },*/
-  { field: 'quantity', headerName: 'Quantity (Tons)', width: 380,height:450, renderCell: (params) => {
+ 
+  { field: 'quantity', headerName: 'Quantity (Tons)', width: 220,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.quantity && params.row.quantity}</div>;
   }, },
+
+  { field: 'price', headerName: 'Price (CFA)', width: 220,height:450, renderCell: (params) => {
+    return <div style={{fontSize:"1rem"}}>{"130"}</div>;
+  },  },
+  { field: 'harvestDate', headerName: 'Next Harvest (Date)', width: 220,height:450, renderCell: (params) => {
+    return <div style={{fontSize:"1rem"}}>{"17/06/2025"}</div>;
+  }, },
+  { field: 'harvestQuantity', headerName: 'Next Harvest (Quantity)', width: 220,height:450, renderCell: (params) => {
+    return <div style={{fontSize:"1rem"}}>{"2.3"}</div>;
+  }, },
+ 
   {
     field: 'actions',
     headerName: '',
-    width: 180,
+    width: 220,
     height:250,
   },
 ];

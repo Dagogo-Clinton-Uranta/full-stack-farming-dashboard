@@ -37,6 +37,7 @@ import Pagination from '@mui/material/Pagination';
 import Stack from '@mui/material/Stack';
 
 
+
 /*import farmer1 from 'src/assets/images/jeansfarmer.jpeg';
 import farmer2 from 'src/assets/images/farmer2.jpeg';
 import farmer3 from 'src/assets/images/farmer3.jpeg';
@@ -130,14 +131,13 @@ const [selectedAgent, setSelectedAgent] = useState(/.*/ );
     forcedId.push({
       ...item,
       index:index,
-      id:item.id ? item.id: item._id ? item._id: item.OriginalResponseId ? item.OriginalResponseId:item.name ? item.name: Math.random()
+      id:item.id ? item.id: item._id ? item._id: item.OriginalResponseId ? item.OriginalResponseId:item.name ? item.name: Math.random(),
+     
     })
       
   })
 
   setFarmersFromDB(forcedId)
-
- 
 
   }, [currentFarmersToDisplay])
 
