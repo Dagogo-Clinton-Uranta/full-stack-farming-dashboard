@@ -56,6 +56,7 @@ import horse from 'src/assets/images/horse.jpeg'
 
 import  noimage from 'src/assets/images/no-image.jpg';
 import { fetchDepositsForFarmer } from 'src/redux/actions/group.action';
+import InputStats from 'src/components/home/input-stats';
 
 const jeansfarmer = "https://res.cloudinary.com/deoprtt98/image/upload/v1724863998/farmer7_zsvpiv.png"
 
@@ -75,7 +76,11 @@ export default function HomePageFarmer() {
   
   const [updatedCropDeposits,setUpdatedCropDeposits] = useState([])
 
-
+const [updatedInputs,setUpdatedInputs] = useState([
+{id:"1",amount:"$200",crop:"Corn",estHarvestDate:"01-01-2025",estSalesAmount:"$350",actHarvestDate:"14-03-2025",actSalesAmount:"$320",estReturns:"25%",actual:"23%"},
+{id:"2",amount:"$250",crop:"Potatoes",estHarvestDate:"11-12-2024",estSalesAmount:"$350",actHarvestDate:"01-02-2025",actSalesAmount:"$330",estReturns:"22%",actual:"21%"},
+{id:"3",amount:"$300",crop:"Tomato",estHarvestDate:"03-02-2025",estSalesAmount:"$350",actHarvestDate:"11-03-2025",actSalesAmount:"$360",estReturns:"27%",actual:"26%"},
+])
   
 
   //useEffect(() => {
@@ -677,6 +682,132 @@ export default function HomePageFarmer() {
           
           <center>
             No Deposits for this farmer
+          </center>
+      }
+           </div>
+           </Grid>
+           
+         </Grid>
+
+
+
+
+
+
+         <Grid container spacing={2} sx={{background: '#F8F8F8', padding: '10px',marginTop:"2.5rem"}}>
+       
+       {/**here 2 */}
+         <Grid container spacing={2} sx={{ padding: '10px',backgroundColor:"white",position:"relative",left:"0.5rem"}}>
+         <Grid item xs={3} sx={{mb: 0}}>
+       <p style={{fontSize:"24px",fontWeight:"600",position:"relative",top:"-1.2rem",left:"2rem"}}>Inputs</p>
+        </Grid>
+      
+      
+      
+      <Grid xs={2} item sx={{mb: 0}}>
+    <FormControl sx={{ minWidth: 140, background: 'white',opacity:"0" }}>
+         <Select
+           value={selectedClass}
+           disabled={true}
+           onChange={(e) => setSelectedClass(e.target.value)}
+           displayEmpty
+           label=""
+           sx={{
+             height: 45,
+             minWidth: 140,
+             p: 1,
+           }}
+         >
+           <MenuItem value="">
+             Select Type
+           </MenuItem>
+       <MenuItem value={'JSS 1'}>1</MenuItem>
+       <MenuItem value={'JSS 2'}>2</MenuItem>
+       <MenuItem value={'JSS 3'}>3</MenuItem>
+       <MenuItem value={'SS 1'}>4</MenuItem>
+      
+         </Select>
+       </FormControl>
+     </Grid>
+     
+  
+
+   
+    <Grid xs={2} item sx={{mb: 0}}>
+    
+    <FormControl sx={{ minWidth: 140, background: 'white',opacity:"0" }}>
+         <Select
+           value={selectedSection}
+           disabled={true}
+           onChange={(e) => setSelectedSection(e.target.value)}
+           displayEmpty
+           label=""
+           sx={{
+             height: 45,
+             minWidth: 140,
+             p: 1,
+           }}
+         >
+           <MenuItem value="">
+             Select Class
+           </MenuItem>
+           <MenuItem value={1}>1</MenuItem>
+           <MenuItem value={2}>2</MenuItem>
+           <MenuItem value={3}>3</MenuItem>
+          
+         </Select>
+       </FormControl>
+       
+     </Grid>
+     
+
+     &nbsp; &nbsp;
+
+     <Box sx={{ width: '20%', marginTop: '1.2%', display:{xs:"none",sm:"none",md:"inline"}}}>
+       <SmallCustomSearchBar   title={"Search Crop"} />
+     </Box>
+     
+     <Box sx={{ flexGrow: 1, display:{xs:"none",sm:"none",md:"inline"}}}>
+       <Button
+         variant="contained"
+         style={{ height: '45px', minWidth: '45px', backgroundColor: '#000000',  marginTop: '9.5%' }}
+       >
+         <SearchIcon />
+       </Button>
+     </Box>
+
+     <Grid item sx={{mb: 0, display:{xs:"none",sm:"none",md:"inline"}}}>
+    <FormControl sx={{ minWidth: 140, background: 'white' }}>
+         <Select
+           value={selectedFilter}
+           onChange={(e) => setSelectedFilter(e.target.value)}
+           displayEmpty
+           label=""
+           sx={{
+             height: 45,
+             minWidth: 120,
+             p: 1,
+           }}
+         >
+           <MenuItem value="">
+             Filter By
+           </MenuItem>
+           <MenuItem value={1}>Option 1</MenuItem>
+           <MenuItem value={2}>Option 2</MenuItem>
+           <MenuItem value={3}>Option 3</MenuItem>
+         </Select>
+       </FormControl>
+     </Grid>
+   </Grid>
+   {/*here */}
+
+           <Grid item xs={12} md={12} lg={12} >
+           <div style={{background: '#F8F8F8',  padding: '10px',marginTop:"0.5rem"}}>
+        { updatedInputs && updatedInputs.length ?  <InputStats inputs={updatedInputs}/>
+          :
+          
+          <center>
+            No Inputs for this farmer
           </center>
       }
            </div>
