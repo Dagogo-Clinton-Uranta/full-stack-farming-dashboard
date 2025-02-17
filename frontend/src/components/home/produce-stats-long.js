@@ -50,8 +50,8 @@ const columns = [
   },*/ 
   {
     field: 'image', 
-    headerName: '',
-    width: 180,
+    headerName: 'Produce',
+    width: 160,
     height:250,
     renderCell: (params) => {
 
@@ -66,8 +66,10 @@ const columns = [
       
   </div>
       
-       <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",width:"40px",fontSize:"1rem"}}>
+       <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",width:"40px",fontSize:"1rem",gap:"25px"}}>
         <img src={params.row.image} style ={{height:"40px",width:"50px",borderRadius:"50%"}}/>
+       
+        <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",width:"40px",fontSize:"1rem"}}>{params.row.name}</span>
        </span>
 
       </div>;
@@ -75,10 +77,10 @@ const columns = [
   },
 
   
-  {
+  {/*
     field: 'name', 
-    headerName: 'Produce',
-    width: 180,
+    headerName: '',
+    width: 150,
     height:250,
     renderCell: (params) => {
 
@@ -86,10 +88,10 @@ const columns = [
        return params.row.index
       }
       
-      //const fullName = `${params.row.fName} ${params.row.lName}`;
+      
       return <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"0.5rem",width:100}}>
         
-        <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start"}}><div>{/*THE NUMBERS SHOULD GO HERE */}</div> 
+        <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start"}}><div></div> 
       
   </div>
       
@@ -97,7 +99,7 @@ const columns = [
 
       </div>;
     },
-  },
+  */},
  
   { field: 'quantity', headerName: 'Quantity (Tons)', width: 220,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.quantity && params.row.quantity}</div>;
