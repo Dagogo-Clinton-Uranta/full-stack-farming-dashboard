@@ -63,26 +63,26 @@ const columns = !isMobile?
   },  },
  
 
-  { field: 'estHarvestDate', headerName: 'Est Harvest Date',  width: 160, renderCell: (params) => {
+  { field: 'estHarvestDate', headerName: 'Est Harvest',  width: 160, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.estHarvestDate}</div>;
   }, },
 
-  { field: 'estSalesAmount', headerName: 'Est Sales Amount',  width: 160, renderCell: (params) => {
+  { field: 'estSalesAmount', headerName: 'Est Sales',  width: 160, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.estSalesAmount}</div>;
   }, },
 
-  { field: 'actHarvestDate', headerName: 'Act Harvest Date',  width: 160, renderCell: (params) => {
+  { field: 'actHarvestDate', headerName: 'Act Harvest',  width: 160, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.actHarvestDate}</div>;
   }, },
 
-  { field: 'actSalesAmount', headerName: 'Act Sales Amount',  width: 160, renderCell: (params) => {
+  { field: 'actSalesAmount', headerName: 'Sales Amount',  width: 160, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.actSalesAmount}</div>;
   }, },
   { field: 'estReturns', headerName: 'Est Returns',  width: 130, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.estReturns}</div>;
   }, },
   { field: 'actual', headerName: 'Actual',  width: 100, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}>{params.row.actual}</div>;
+    return <div style={{fontSize:"1rem",color:params.row.gain===true?"green":"red",fontWeight:"700"}}>{params.row.actual}</div>;
   }, },
 
 

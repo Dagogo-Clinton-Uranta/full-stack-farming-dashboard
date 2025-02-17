@@ -77,9 +77,9 @@ export default function HomePageFarmer() {
   const [updatedCropDeposits,setUpdatedCropDeposits] = useState([])
 
 const [updatedInputs,setUpdatedInputs] = useState([
-{id:"1",amount:"$200",crop:"Corn",estHarvestDate:"01-01-2025",estSalesAmount:"$350",actHarvestDate:"14-03-2025",actSalesAmount:"$320",estReturns:"25%",actual:"23%"},
-{id:"2",amount:"$250",crop:"Potatoes",estHarvestDate:"11-12-2024",estSalesAmount:"$350",actHarvestDate:"01-02-2025",actSalesAmount:"$330",estReturns:"22%",actual:"21%"},
-{id:"3",amount:"$300",crop:"Tomato",estHarvestDate:"03-02-2025",estSalesAmount:"$350",actHarvestDate:"11-03-2025",actSalesAmount:"$360",estReturns:"27%",actual:"26%"},
+{id:"1",amount:"$200",crop:"Corn",estHarvestDate:"01-01-2025",estSalesAmount:"$350",actHarvestDate:"14-03-2025",actSalesAmount:"$320",estReturns:"25%",actual:"23%",gain:true},
+{id:"2",amount:"$250",crop:"Potatoes",estHarvestDate:"11-12-2024",estSalesAmount:"$350",actHarvestDate:"01-02-2025",actSalesAmount:"$330",estReturns:"22%",actual:"21%",gain:false},
+{id:"3",amount:"$300",crop:"Tomato",estHarvestDate:"03-02-2025",estSalesAmount:"$350",actHarvestDate:"11-03-2025",actSalesAmount:"$360",estReturns:"27%",actual:"26%",gain:true},
 ])
   
 
