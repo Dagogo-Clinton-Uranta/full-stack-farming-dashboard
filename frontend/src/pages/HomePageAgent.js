@@ -153,7 +153,7 @@ export default function HomePageAgent() {
         id:item._id?item._id: "8Gnbs3WPwJ7ZzzvHgORs",
         farmerName:item.name?item.name: "Kayode Moses",
         cropType:"Cash Crops",
-        location:index%2==0?"Oyo Nigeria":"Dakar Sengal",
+        location:index%2==0?"Oyo Nigeria":"Dakar Sénégal",
         lastHarvest:"30",
         image:/*item.photo?item.photo:*/index === 0?farmer1:index=== 1?farmer2:index === 2?farmer3:farmer4,
         onboardDate:item.createdAt && new Date(item.createdAt) ?

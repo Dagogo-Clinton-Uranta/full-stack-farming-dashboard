@@ -424,7 +424,7 @@ let farmersFromDBArray = []
        id:item._id?item._id:item.OriginalResponseId? item.OriginalResponseId: "8Gnbs3WPwJ7ZzzvHgORs",
        farmerName:item.name?item.name:item.nom_de_lagriculteur?item.nom_de_lagriculteur:item.name_first__last?item.name_first__last:item.what_is_your_name?item.what_is_your_name :item.firstName && item.lastName?item.firstName + " " + item.lastName: "No Name",
        cropType:"Cash Crops",
-       location:/*item.location ? item.location:*/index%2==0?"Oyo Nigeria":"Dakar Sengal", /**LOCATIONS IN DB ARE IN GEOGRAPHICAL CODE */
+       location:item.location ? item.location:index%2==0?"Oyo Nigeria":"Dakar Sénégal", /**LOCATIONS IN DB ARE IN GEOGRAPHICAL CODE */
        gps:item.location?item.location:" ",
        lastHarvest:"30",
        index:index,
@@ -736,7 +736,8 @@ let farmersFromDBArray = []
        id:item._id?item._id:item.OriginalResponseId? item.OriginalResponseId: "8Gnbs3WPwJ7ZzzvHgORs",
        farmerName:item.name?item.name:item.name_first__last?item.name_first__last:item.what_is_your_name?item.what_is_your_name:item.firstName && item.lastName?item.firstName + " " + item.lastName: "No Name",
        cropType:"Cash Crops",
-       location:/*item.location ? item.location:*/index%2==0?"Oyo Nigeria":"Dakar Sengal", /**LOCATIONS IN DB ARE IN GEOGRAPHICAL CODE */
+       location:item.location ? item.location:index%2==0?"Oyo Nigeria":"Dakar Sénégal", /**LOCATIONS IN DB ARE IN GEOGRAPHICAL CODE */
+       gps:item.location?item.location:" ",
        lastHarvest:"30",
        index:index,
        age: item.age?item.age:"45",
@@ -1486,20 +1487,23 @@ export const filterFarmersByLocation = (selectedLocation, allFarmers, filteredFa
       ));
   } else {
     // Filter by selectedLocation and other saved filters
-    farmersFilteredByLocation = allFarmers
-      .filter(item => (
-        item.cropType && currentCropTypeFilterRegex.test(item.cropType)
-      ))
-      .filter(item => (
-        (item.farming_crop && currentCropFilterRegex.test(item.farming_crop)) ||
-        (item.crop_types && currentCropFilterRegex.test(item.crop_types)) ||
-        (item.what_crop_are_you_farming && currentCropFilterRegex.test(item.what_crop_are_you_farming)) ||
-        (item.produce && currentCropFilterRegex.test(item.produce))
-      ))
-      .filter(item => (
-        item.location && selectedLocationRegex.test(item.location)
-      ));
-  }
+
+       farmersFilteredByLocation = allFarmers
+         .filter(item => (
+           item.cropType && currentCropTypeFilterRegex.test(item.cropType)
+         ))
+         .filter(item => (
+           (item.farming_crop && currentCropFilterRegex.test(item.farming_crop)) ||
+           (item.crop_types && currentCropFilterRegex.test(item.crop_types)) ||
+           (item.what_crop_are_you_farming && currentCropFilterRegex.test(item.what_crop_are_you_farming)) ||
+           (item.produce && currentCropFilterRegex.test(item.produce))
+         ))
+         .filter(item => (
+           item.locationName && selectedLocationRegex.test(item.locationName)
+         ));
+      
+  
+    }
 
   console.log("LOCATION O OO-->", farmersFilteredByLocation);
 
@@ -1541,7 +1545,7 @@ export const filterFarmersByCropType = (selectedClass, allFarmers, filteredFarme
     // Filter without selectedClass
     farmersFilteredByCropType = allFarmers
       .filter(item => (
-        item.location && currentLocationFilterRegex.test(item.location)
+        item.locationName && currentLocationFilterRegex.test(item.locationName)
       ))
       .filter(item => (
         (item.farming_crop && currentCropFilterRegex.test(item.farming_crop)) ||
@@ -1562,7 +1566,7 @@ export const filterFarmersByCropType = (selectedClass, allFarmers, filteredFarme
         (item.produce && currentCropFilterRegex.test(item.produce))
       ))
       .filter(item => (
-        item.location && currentLocationFilterRegex.test(item.location)
+        item.locationName && currentLocationFilterRegex.test(item.locationName)
       ));
   }
 
@@ -1633,7 +1637,7 @@ if (!selectedForm) {
   // Filter by other saved filters
  sortedFilteredFarmers = allFarmers
     .filter(item => (
-      item.location && currentLocationFilterRegex.test(item.location)
+      item.locationName && currentLocationFilterRegex.test(item.locationName)
     ))
     .filter(item => (
       (item.farming_crop && currentCropFilterRegex.test(item.farming_crop)) ||
@@ -1667,7 +1671,7 @@ else{
   (item.produce && currentCropFilterRegex.test(item.produce))
 ))
     .filter(item => (
-      item.location && currentLocationFilterRegex.test(item.location)
+      item.locationName && currentLocationFilterRegex.test(item.locationName)
     ));
 
   }
@@ -1714,7 +1718,7 @@ export const filterFarmersByCrop = (selectedSection, allFarmers, filteredFarmers
     // Filter by other saved filters
     farmersFilteredByCrop = allFarmers
       .filter(item => (
-        item.location && currentLocationFilterRegex.test(item.location)
+        item.locationName && currentLocationFilterRegex.test(item.locationName)
       ))
       .filter(item => (
         item.cropType && currentCropTypeFilterRegex.test(item.cropType)
@@ -1732,7 +1736,7 @@ export const filterFarmersByCrop = (selectedSection, allFarmers, filteredFarmers
         (item.produce && selectedSectionRegex.test(item.produce))
       ))
       .filter(item => (
-        item.location && currentLocationFilterRegex.test(item.location)
+        item.locationName && currentLocationFilterRegex.test(item.locationName)
       ));
   }
 

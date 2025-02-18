@@ -380,7 +380,7 @@ useEffect(()=>{
        //               Select Location
        //             </MenuItem>
        //     
-       //             <MenuItem value={"Sengal"}>Sengal</MenuItem>
+       //             <MenuItem value={"Sénégal"}>Sénégal</MenuItem>
        //             <MenuItem value={"Nigeria"}>Nigeria</MenuItem>
        //             <MenuItem value={"Cameroon"}>Cameroon</MenuItem>
        //             <MenuItem value={/.*/ }>Clear Filter</MenuItem>

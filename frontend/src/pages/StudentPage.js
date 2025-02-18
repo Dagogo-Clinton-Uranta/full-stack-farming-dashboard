@@ -117,7 +117,7 @@ export default function StudentPage() {
         fullName:item.firstName && item.lastName  ?item.firstName + " " + item.lastName :item.firstName?item.firstName:item.lastName?item.lastName:item.name_first__last?item.name_first__last :"No Name",
         email:"default@ufarmx.com",
         phone:item.phoneNumber?item.phoneNumber:"+2348160005203",
-        location:index%2==0?"Oyo Nigeria":"Dakar Sengal",
+        location:index%2==0?"Oyo Nigeria":"Dakar Sénégal",
         user_id:item.user_id,
         agentId:item.agentId,
         index:index,
@@ -365,7 +365,7 @@ export default function StudentPage() {
                     <MenuItem value={false}>
                       Select Location
                     </MenuItem>
-                    <MenuItem value={"Sengal"}>Sengal</MenuItem>
+                    <MenuItem value={"Sénégal"}>Sénégal</MenuItem>
                     <MenuItem value={"Nigeria"}>Nigeria</MenuItem>
                     <MenuItem value={"Cameroon"}>Cameroon</MenuItem>
                     <MenuItem value={false}>
