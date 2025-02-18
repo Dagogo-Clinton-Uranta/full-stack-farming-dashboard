@@ -58,27 +58,27 @@ const columns = !isMobile?
     return <div style={{fontSize:"1rem"}}>{params.row.cropName}</div>;
   },  },*/
 
-  { field: 'crop', headerName: 'Crop', width: 130, renderCell: (params) => {
+ /* { field: 'crop', headerName: 'Crop', width: 130, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}} >{params.row.crop}</div>;
-  },  },
+  },  },*/
  
 
-  { field: 'estHarvestDate', headerName: 'Est Harvest',  width: 160, renderCell: (params) => {
+  { field: 'estHarvestDate', headerName: 'Est Harvest',  width: 130, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.estHarvestDate}</div>;
   }, },
 
-  { field: 'estSalesAmount', headerName: 'Est Sales',  width: 160, renderCell: (params) => {
+  { field: 'estSalesAmount', headerName: 'Est Sales',  width: 130, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.estSalesAmount}</div>;
   }, },
 
-  { field: 'actHarvestDate', headerName: 'Act Harvest',  width: 160, renderCell: (params) => {
+  { field: 'actHarvestDate', headerName: 'Act Harvest',  width: 130, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.actHarvestDate}</div>;
   }, },
 
-  { field: 'actSalesAmount', headerName: 'Sales Amount',  width: 160, renderCell: (params) => {
+  { field: 'actSalesAmount', headerName: 'Amount',  width: 130, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.actSalesAmount}</div>;
   }, },
-  { field: 'estReturns', headerName: 'Est Returns',  width: 130, renderCell: (params) => {
+  { field: 'estReturns', headerName: 'Est',  width: 130, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.estReturns}</div>;
   }, },
   { field: 'actual', headerName: 'Actual',  width: 100, renderCell: (params) => {
@@ -112,12 +112,12 @@ const columns = !isMobile?
   //    </div>;
   //  },
   //},
-  { field: 'crop', headerName: 'Crop', width: 250, renderCell: (params) => {
+  { field: 'crop', headerName: 'Crop', width: 130, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}} >{params.row.crop}</div>;
   },  },
  
 
-   { field: 'actual', headerName: 'Actual',  width: 250, renderCell: (params) => {
+   { field: 'actual', headerName: 'Actual',  width: 130, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.actual}</div>;
   }, },
   

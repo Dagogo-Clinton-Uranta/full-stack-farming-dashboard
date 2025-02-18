@@ -101,24 +101,24 @@ const columns = [
     },
   */},
  
-  { field: 'quantity', headerName: 'Quantity (Tons)', width: 220,height:450, renderCell: (params) => {
+  { field: 'quantity', headerName: 'Quantity (Tons)', width: 180,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.quantity && params.row.quantity}</div>;
   }, },
 
-  { field: 'price', headerName: 'Price (CFA)', width: 220,height:450, renderCell: (params) => {
+  { field: 'price', headerName: 'Price (CFA)', width: 180,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{"130"}</div>;
   },  },
-  { field: 'harvestDate', headerName: 'Next Harvest (Date)', width: 220,height:450, renderCell: (params) => {
+  { field: 'harvestDate', headerName: 'Next Harvest', width: 180,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{"17/06/2025"}</div>;
   }, },
-  { field: 'harvestQuantity', headerName: 'Next Harvest (Quantity)', width: 220,height:450, renderCell: (params) => {
+  { field: 'harvestQuantity', headerName: 'Next Harvest', width: 180,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{"2.3"}</div>;
   }, },
  
   {
     field: 'actions',
     headerName: '',
-    width: 220,
+    width: 180,
     height:250,
   },
 ];
@@ -236,7 +236,7 @@ export default function ProduceStatsLong({ farmers }) {
 
 
               
-                <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"2.5rem",width:350}}>
+                <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"2.5rem",width:180}}>
         
                  <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start"}}><div>{/*THE NUMBERS SHOULD GO HERE */}</div>
                  
