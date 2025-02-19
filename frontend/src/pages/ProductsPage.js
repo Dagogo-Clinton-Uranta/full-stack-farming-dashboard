@@ -161,35 +161,35 @@ const ProduceStatsArray =
   const forcedId =  []
   let farmers = currentFarmersToDisplay
   const produceAndQuantity = [
-   {id:0, produce:"mai",quantity:0,name:"Maize",image:maize},
- {id:1, produce:"tomat",quantity:0,name:"Tomato",image:tomato},
- {id:2, produce:"potato",quantity:0,name:"Potato",image:potato},
- {id:3, produce:"Onion",quantity:0,name:"Onion",image:onion},
- {id:4, produce:"mouton",quantity:0,name:"Sheep",image:sheep},
- {id:5, produce:"oignon",quantity:0,name:"Oignon",image:onion},
+   {id:0, produce:"mai",quantity:0,name:"Maize",image:maize,price:950},
+ {id:1, produce:"tomat",quantity:0,name:"Tomato",image:tomato,price:15000},
+ {id:2, produce:"potato",quantity:0,name:"Potato",image:potato,price:950},
+ {id:3, produce:"Onion",quantity:0,name:"Onion",image:onion,price:10000},
+ {id:4, produce:"mouton",quantity:0,name:"Sheep",image:sheep,price:950},
+ {id:5, produce:"oignon",quantity:0,name:"Oignon",image:onion,price:1000},
  
- {id:6, produce:"gumbo",quantity:0,name:"Gumbo",image:gombo},
- {id:7, produce:"millet",quantity:0,name:"Mllet",image:millet},
- {id:8, produce:"Okra",quantity:0,name:"Okra",image:okra},
- {id:9, produce:"cocoyam",quantity:0,name:"Cocoyam",image:cocoyam},
- {id:10, produce:"pepper",quantity:0,name:"Pepper",image:pepper},
- {id:11, produce:"bergine",quantity:0,name:"Aubergine",image:bergine},
+ {id:6, produce:"gumbo",quantity:0,name:"Gumbo",image:gombo,price:950},
+ {id:7, produce:"millet",quantity:0,name:"Mllet",image:millet,price:950},
+ {id:8, produce:"Okra",quantity:0,name:"Okra",image:okra,price:1000},
+ {id:9, produce:"cocoyam",quantity:0,name:"Cocoyam",image:cocoyam,price:950},
+ {id:10, produce:"pepper",quantity:0,name:"Pepper",image:pepper,price:1500},
+ {id:11, produce:"bergine",quantity:0,name:"Aubergine",image:bergine,price:1200},
   
- {id:12, produce:"ulet",quantity:0,name:"Poulet",image:chicken},
- {id:13, produce:"cabbage",quantity:0,name:"Cabbage",image:cabbage},
- {id:14, produce:"vache",quantity:0,name:"Vache",image:cow},
+ {id:12, produce:"ulet",quantity:0,name:"Poulet",image:chicken,price:950},
+ {id:13, produce:"cabbage",quantity:0,name:"Cabbage",image:cabbage,price:950},
+ {id:14, produce:"vache",quantity:0,name:"Vache",image:cow,price:950},
  
- {id:15, produce:"âne",quantity:0,name:"Donkey",image:donkey},
- {id:16, produce:"chiévres",quantity:0,name:"Chievres",image:goat},
- {id:17, produce:"cheval",quantity:0,name:"Horse",image:horse},
- {id:18, produce:"milk",quantity:0,name:"Milk",image:cow},
- {id:19, produce:"meat",quantity:0,name:"Meat",image:cow},
- {id:21, produce:"mang",quantity:0,name:"Mango",image:corn},
- {id:22, produce:"eggs",quantity:0,name:"Eggs",image:corn},
- {id:23, produce:"crabs",quantity:0,name:"Crabs",image:corn},
- {id:24, produce:"rico",quantity:0,name:"Apricots",image:corn},
- {id:25, produce:"riz",quantity:0,name:"Rice",image:corn},
- {id:26, produce:"egg plant",quantity:0,name:"Egg plant",image:bergine},
+ {id:15, produce:"âne",quantity:0,name:"Donkey",image:donkey,price:950},
+ {id:16, produce:"chiévres",quantity:0,name:"Chievres",image:goat,price:950},
+ {id:17, produce:"cheval",quantity:0,name:"Horse",image:horse,price:950},
+ {id:18, produce:"milk",quantity:0,name:"Milk",image:cow,price:950},
+ {id:19, produce:"meat",quantity:0,name:"Meat",image:cow,price:950},
+ {id:21, produce:"mang",quantity:0,name:"Mango",image:corn,price:950},
+ {id:22, produce:"eggs",quantity:0,name:"Eggs",image:corn,price:950},
+ {id:23, produce:"crabs",quantity:0,name:"Crabs",image:corn,price:950},
+ {id:24, produce:"rico",quantity:0,name:"Apricots",image:corn,price:950},
+ {id:25, produce:"riz",quantity:0,name:"Rice",image:corn,price:950},
+ {id:26, produce:"egg plant",quantity:0,name:"Egg plant",image:bergine,price:1200},
  
 
   ];
@@ -204,10 +204,34 @@ const ProduceStatsArray =
       const produceItems = produce  ? (produce.includes(',') ? produce.split(',').filter((item)=>(item !== " "||item !=="and"||item !=="et"||item !==0||item !=="etc" )) : produce.split(' ').filter((item)=>(item !== " "||item !=="and"||item !=="et"||item !==0||item !=="etc" )))
       : [''];
 
+
+      const priceArray = [
+        { Onion: 10000 },
+        { Oignon: 10000 },
+        { tomat: 15000 },
+        { bergine: 1200 },
+        { Carrot: 500 },
+        { pepper: 1500 },
+        { poivron: 1500 },
+        { Gombo: 1000 },
+        { Okra: 1000 },
+        { Piment: 5000 },
+      ];
+
+      
       // For each produce item, create a new row with farmer details
       produceItems.forEach((item,index) => {
+
+        const matchingPriceObj = priceArray.find((priceObj) => {
+          const key = Object.keys(priceObj)[0];
+          const regex = new RegExp(key, "i"); // Case-insensitive match
+          return regex.test(item);
+        });
+
+
           forcedId.push({
               index:index,
+              price:item ===  matchingPriceObj ? Object.values(matchingPriceObj)[0] || 950 : 950,
               id:farmer.id ? farmer.id: farmer._id ? farmer._id: farmer.OriginalResponseId ? farmer.OriginalResponseId:farmer.name ? farmer.name: Math.random(),
               farmerId: farmer.farmerId || '',
               firstName: farmer.firstName || '',
@@ -219,7 +243,7 @@ const ProduceStatsArray =
               noOfChildren: farmer.noOfChildren || '',
               governmentId: farmer.identification || farmer.government || farmer.governmentId || '',
               produce: item.trim(), // Add the produce item from the split
-              farmSize: farmer.farm_size || farmer.farmSize || '',
+              farmSize: farmer.farm_size || farmer.farmSize ||item.size_of_farm || '',
               sale: farmer.productSoldTo || farmer.market || farmer.where_do_you_sell || '',
               problem: farmer.problem || farmer.challenges || '',
               quantity: farmer.quantity || farmer.harvest_size || farmer.harvestSize || farmer.production_level||'',

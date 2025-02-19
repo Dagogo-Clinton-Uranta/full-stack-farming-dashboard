@@ -106,7 +106,7 @@ const columns = [
   }, },
 
   { field: 'price', headerName: 'Price (CFA)', width: 180,height:450, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}>{"130"}</div>;
+    return <div style={{fontSize:"1rem"}}>{params.row.price}</div>;
   },  },
   { field: 'harvestDate', headerName: 'Next Harvest', width: 180,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{"17/06/2025"}</div>;

@@ -147,7 +147,7 @@ export default function HomePage() {
   
     allFarmers && allFarmers.forEach(item => {
       // Check if 'farm_size' or 'farmsize' exists in the object
-      let farmSizeValue = item.farm_size || item.farmsize;
+      let farmSizeValue = item.farm_size || item.farmsize||item.size_of_farm ;
   
       if (farmSizeValue) {
         // Extract the number from the string, ignoring the non-numeric parts
@@ -176,7 +176,7 @@ function calculateTotalLandForCurrentMonth(allFarmers) {
 
   allFarmers && allFarmers.forEach(item => {
     // Check if 'farm_size' or 'farmsize' exists in the object
-    let farmSizeValue = item.farm_size || item.farmsize;
+    let farmSizeValue = item.farm_size || item.farmsize||item.size_of_farm ;
 
     // Parse the 'createdAt' property and get the month
     if (item.createdAt) {

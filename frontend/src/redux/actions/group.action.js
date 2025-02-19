@@ -413,7 +413,7 @@ export const fetchAllFarmers = () => async (dispatch) => {
 let farmersFromDBArray = []
 
 
-     pageFarmers.farmers && pageFarmers.farmers.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).filter((item)=>(item.farmsize||item.farm_size||item.farmSize )).forEach((item,index)=>{
+     pageFarmers.farmers && pageFarmers.farmers.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).filter((item)=>(item.farmsize||item.farm_size||item.farmSize||item.size_of_farm )).forEach((item,index)=>{
       
         //console.log("ITEM'S PHOTO IS -->",item.photo && item.photo)
     
@@ -429,14 +429,14 @@ let farmersFromDBArray = []
        lastHarvest:"30",
        index:index,
        age: item.age?item.age:"45",
-       farmSize: item.farm_size?item.farm_size:"7",
+       farmSize: item.farm_size?item.farm_size:item.size_of_farm?item.size_of_farm  :"7",
        market:item.market?item.market:"Local Market",
        typeOfChemical:item.typeOfChemical?item.typeOfChemical:"Yes, Ire",
        organicFarmingInterest:item.organicFarmingInterest?item.organicFarmingInterest:"Yes",
 
        id:item._id?item._id:item.OriginalResponseId? item.OriginalResponseId: "8Gnbs3WPwJ7ZzzvHgORs",
 
-       photo:item.photo?item.photo :index === 0?farmer1:index=== 1?farmer2:index === 2?farmer3:index === 3?farmer4:index === 4?farmer5:index === 5?farmer6:index === 6?farmer7:index === 7?farmer8:index === 8?farmer9:index === 9?farmer10:farmer10 ,
+       photo:item.photo?item.photo:item.take_a_picture?item.take_a_picture :index === 0?farmer1:index=== 1?farmer2:index === 2?farmer3:index === 3?farmer4:index === 4?farmer5:index === 5?farmer6:index === 6?farmer7:index === 7?farmer8:index === 8?farmer9:index === 9?farmer10:farmer10 ,
        onboardDate:item.createdAt && new Date(item.createdAt) ?
        
        `${String(new Date(item.createdAt).getDate()).padStart(2, '0')}-${String(new Date(item.createdAt).getMonth() + 1).padStart(2, '0')}-${new Date(item.createdAt).getFullYear()}`
@@ -725,7 +725,7 @@ export const fetchFarmersForOneAgent = (agentId) => async (dispatch) => {
 let farmersFromDBArray = []
 
 
-     pageFarmers.farmers && pageFarmers.farmers.sort((a,b)=>(new Date(b.createdAt) - new Date(a.createdAt))).filter((item)=>(item.farmsize||item.farm_size||item.farmSize )).forEach((item,index)=>{
+     pageFarmers.farmers && pageFarmers.farmers.sort((a,b)=>(new Date(b.createdAt) - new Date(a.createdAt))).filter((item)=>(item.farmsize||item.farm_size||item.farmSize||item.size_of_farm  )).forEach((item,index)=>{
       
         //console.log("ITEM'S PHOTO IS -->",item.photo && item.photo)
     
