@@ -329,6 +329,8 @@ export default function FormsStatsLong({ forms }) {
                setTimeout(()=>{
                 if(params.row.title.includes("Farmer Intake Form") ||params.row.title.includes('Velingara') ){
                  navigate('/dashboard/farmers-intake-fill-form')
+                }else if(params.row.title.includes("Farmer Follow-up Form")){
+                  navigate('/dashboard/farmer-follow-up-fill-form')
                 }
                 else{
                  navigate('/dashboard/fill-form')

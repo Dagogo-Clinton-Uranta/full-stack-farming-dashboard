@@ -16,6 +16,7 @@ import FillFormForm from 'src/components/fillForm/FillFormForm';
 
 import { useSelector } from 'react-redux';
 import FarmerIntakeForm from 'src/components/farmerIntakeForm/FarmerIntakeForm';
+import FarmersFollowUpForm from 'src/components/farmerFollowupfillForm/FarmersFollowUpForm';
 
 // ----------------------------------------------------------------------
 
@@ -89,6 +90,7 @@ export default function FarmerIntakeFillFormsPage() {
             
             
             <FarmerIntakeForm />
+           
             </div>
           
           

@@ -248,7 +248,7 @@ const totalLand = calculateTotalLandForCurrentMonth(allFarmers);
 /*CHANGING DEPOSITS TO SOMETHING THAT  CROP DEPOSIT COMPONENT CAN DEAL WITH */
   let newCropDeposits = []
 
-  currentDepositsToDisplay &&  currentDepositsToDisplay.forEach((item,index)=>{
+  currentDepositsToDisplay && currentDepositsToDisplay.length &&  currentDepositsToDisplay.forEach((item,index)=>{
 
     newCropDeposits.push({
       ...item,
