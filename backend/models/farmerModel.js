@@ -4,6 +4,20 @@ import mongoose from 'mongoose'
 const Schema = mongoose.Schema
 
 
+const individualInputsSchema = mongoose.Schema({
+        id:{type: String ,required:false},
+         amountSpent:{type: String ,required:false},
+         estHarvest:{type: String ,required:false},
+         estSales:{type: String ,required:false},
+         amountMade:{type: String ,required:false},
+         actHarvest:{type: String ,required:false},
+        estReturns:{type: String ,required:false},
+         actReturns:{type: String ,required:false},
+        
+
+
+}, {timestamps:false})
+
 const farmersSchema =  mongoose.Schema({
    
        uuid:{type:String ,required:false },
@@ -42,6 +56,7 @@ const farmersSchema =  mongoose.Schema({
         organicFarmingInterest: {type:String ,required:false },
         harvestSize:{type:String ,required:false },
         harvestPurpose:{type:String ,required:false },
+        inputs:[individualInputsSchema],
         
         firstName:{type:String ,required:false },
         lastName:{type:String ,required:false },

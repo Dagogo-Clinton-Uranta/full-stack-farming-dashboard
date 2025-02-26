@@ -267,7 +267,7 @@ const updateFarmer = asyncHandler(async (req,res)=>{
 
 
 //@desc  update a farmer
-//@route PUT /api/farmers/:id
+//@route PUT /api/farmers/updateFarmerInput
 //@access Private/Admin
 const updateFarmerInput = asyncHandler(async (req,res)=>{
   res.header("Access-Control-Allow-Origin","*")
@@ -277,10 +277,44 @@ const updateFarmerInput = asyncHandler(async (req,res)=>{
   const farmer= await Farmer.findById(objectId)
 
    if(farmer){
-     farmer.inputs = red.body.inputs
-     console.log('WE FOUND TOYYIB-->')
+    console.log('FOR THE FARMER WE FOUND, INPUTS ARE-->',farmer)
+    console.log('OUR INPUTS ARE-->',req.body.inputs)
+     farmer.inputs = req.body.inputs
+     
      const updatedFarmer = await farmer.save()
-     res.status(201).json(updatedFarmer)
+     res.status(201).json(
+      {
+      message:"success",
+      farmerInfo:updatedFarmer
+    })
+   }else{
+     res.status(404)
+     throw new Error('Farmer to update inputs not found')
+   }
+
+})
+
+
+//@desc  delete a farmer
+//@route POST /api/farmers/deleteFarmerSingleInput
+
+const deleteFarmerSingleInput = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+  const {newFarmer} = req.body
+ console.log('WE ARE IN BACKEND FOR FARMER DELETE INPUT-->',req.body._id)
+  const objectId = new mongoose.Types.ObjectId(req.body._id)
+  const farmer= await Farmer.findById(objectId)
+
+   if(farmer){
+     farmer.inputs = red.body.inputs
+     console.log('FOR THE FARMER WE FOUND TO DELETE INPUTS, INPUTS ARE-->',req.body.inputs)
+     const updatedFarmer = await farmer.save()
+     res.status(201).json(
+      {
+        message:"success",
+      farmerInfo:updatedFarmer
+      }
+     )
    }else{
      res.status(404)
      throw new Error('Farmer to update inputs not found')
@@ -383,7 +417,13 @@ const getTopFarmers = asyncHandler(async (req,res)=>{
 })
 
 
-export {getFarmers,getFarmersForOneAgent,getAllFarmers,getFarmerByPhone, getFarmerById,deleteFarmer, createFarmer, updateFarmer,updateFarmerInput, updateFarmerStockCount, createFarmerReview ,getTopFarmers}
+export {getFarmers,getFarmersForOneAgent,
+  getAllFarmers,getFarmerByPhone,
+   getFarmerById,deleteFarmer, createFarmer, 
+   updateFarmer,updateFarmerInput, updateFarmerStockCount,
+    createFarmerReview ,getTopFarmers,
+  deleteFarmerSingleInput
+  }
 //exports.getFarmers = getFarmers
 //exports.getFarmerById = getFarmerById
 //exports.deleteFarmer = deleteFarmer

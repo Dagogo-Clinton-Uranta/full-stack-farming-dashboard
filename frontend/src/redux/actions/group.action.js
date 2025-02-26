@@ -58,6 +58,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveAllAdmins,
   saveAllSuperAdmins,
   saveAgentInFocus,
+  saveFarmerInFocus,
 
 
 } from '../reducers/group.slice';
@@ -1181,6 +1182,31 @@ export const updateFarmerInput = (farmerObject) => async (dispatch) => {
 
    if(results.data.message === "success"){
     notifySuccessFxn("Farmer Input Successfully Added!")
+   }
+   else{
+
+    notifyErrorFxn("Error updating input, please try again")
+
+   }
+    
+   }).catch((err)=>{
+    console.log("Error getting document:", err);
+   })
+
+}
+
+
+export const deleteFarmerSingleInput = (farmerObject) => async (dispatch) => {
+    
+ 
+
+  await  axios.post(`${baseUrl}/api/farmers/deleteSingleInput`,{...farmerObject}).then((results)=>{
+      console.log("AXIOS REQUEST FOR DELETING FARMER INPUT HAS BEGUN")
+
+   if(results.data.message === "success"){
+    notifySuccessFxn("Farmer Input Successfully Added!")
+    dispatch(saveFarmerInFocus(results.data.farmerInfo))
+    notifyErrorFxn("Input has been deleted!")
    }
    else{
 

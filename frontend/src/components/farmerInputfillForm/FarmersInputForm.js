@@ -15,6 +15,7 @@ import { addNewDeposit, filterFarmersByName, submitNewResponse, updateFarmerInpu
 import { notifySuccessFxn } from 'src/utils/toast-fxn';
 import { makeStyles } from '@mui/styles/node';
 import { saveFarmerInFocus } from 'src/redux/reducers/group.slice';
+import uuidv4 from 'src/chat-src/utils/uuidv4';
 
 
 
@@ -263,6 +264,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
 
    const inputObject =
    {
+    id:uuidv4(),
     amountSpent:formValues1['Amount Spent'],
     estHarvest:formValues1['Est. Harvest'],
     estSales:formValues2['Est. Sales'],

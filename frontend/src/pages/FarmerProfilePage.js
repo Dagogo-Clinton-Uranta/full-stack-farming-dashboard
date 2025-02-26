@@ -90,14 +90,16 @@ export default function FarmerProfilePage() {
   const { myGroups, isLoading,farmerInFocus,agentInFocus,currentDepositsToDisplay } = useSelector((state) => state.group);
   //const { students } = useSelector((state) => state.student);
   
-  console.log("farmer in focus is PROFILR PAGE-->",farmerInFocus)
+  console.log("farmer in focus is PROFILE PAGE INPUTS-->",farmerInFocus.inputs)
 
-
+  const inputsReplicated = farmerInFocus && farmerInFocus.inputs? farmerInFocus.inputs.map((item)=>(
+    {id:item.id,amountSpent:item.amountSpent,crop:"Maize",estHarvestDate:"11-10-2024",amountSpent:item.amountSpent,actHarvestDate:"11-11-2024",amountMade:item.amountMade,estReturns:item.estReturns,actual:"19%",gain:true}
+  )):[]
 
   const [updatedInputs,setUpdatedInputs] = useState([
-    {id:"1",amount:"$781.50",crop:"Maize",estHarvestDate:"11-10-2024",estSalesAmount:"$900",actHarvestDate:"11-11-2024",actSalesAmount:"$992.51",estReturns:"11%",actual:"19%",gain:true},
-   /* {id:"2",amount:"$250",crop:"Potatoes",estHarvestDate:"11-12-2024",estSalesAmount:"$350",actHarvestDate:"01-02-2025",actSalesAmount:"$330",estReturns:"22%",actual:"21%",gain:false},
-    {id:"3",amount:"$300",crop:"Tomato",estHarvestDate:"03-02-2025",estSalesAmount:"$350",actHarvestDate:"11-03-2025",actSalesAmount:"$360",estReturns:"27%",actual:"26%",gain:true},*/
+      ...inputsReplicated,
+    {id:"1",crop:"Maize",estHarvestDate:"11-10-2024",amountSpent:"$900",actHarvestDate:"11-11-2024",amountMade:"$992.51",estReturns:"11%",actual:"19%",gain:true},
+  
     ])
   
     

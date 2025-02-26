@@ -9,6 +9,9 @@ import greenboy from 'src/assets/images/cropcompany.png';
 import athlete from 'src/assets/images/cropcompany.png';
 import amfootball from 'src/assets/images/cropcompany.png';
 import { isMobile } from 'react-device-detect';
+import { FaTrash } from 'react-icons/fa';
+import { useDispatch, useSelector } from 'react-redux';
+import { deleteFarmerSingleInput } from 'src/redux/actions/group.action';
 
 const farmer1 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724863974/farmer8_l3ewpm.png"
 const farmer2 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724863990/farmer2_icjojq.png"
@@ -20,6 +23,8 @@ const farmer7 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724866568/f
 const farmer8 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724866571/farmer9_l6pqj5.png"
 const farmer9 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724866573/farmer4_mp8ffo.png"
 const farmer10 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724866573/farmer6_fnwxhj.png"
+
+
 
 const useStyles = makeStyles({
   row: {
@@ -39,7 +44,7 @@ const columns = !isMobile?
     },
   },*/
   {
-    field: 'amount', 
+    field: 'amountSpent', 
     headerName: 'Amount',
     width: 130,
     renderCell: (params) => {
@@ -48,7 +53,7 @@ const columns = !isMobile?
         
        {/* <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",fontSize:"1rem"}}><div></div> <img src={params.row.photo?params.row.photo:params.row.index === 0?farmer1:params.row.index === 1?farmer2:params.row.index ===2 ?farmer3:params.row.index ===3 ?farmer4:params.row.index ===4 ?farmer5:farmer6  } style ={{height:"50px",width:"50px",borderRadius:"50%"}}/></div>*/}
       
-       <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",fontSize:"1rem"}}>{params.row.amount}</span>
+       <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",fontSize:"1rem"}}>{params.row.amountSpent}</span>
 
       </div>;
     },
@@ -67,32 +72,34 @@ const columns = !isMobile?
     return <div style={{fontSize:"1rem"}}>{params.row.estHarvestDate}</div>;
   }, },
 
-  { field: 'estSalesAmount', headerName: 'Est Sales',  width: 130, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}>{params.row.estSalesAmount}</div>;
+  { field: 'estSales', headerName: 'Est Sales',  width: 130, renderCell: (params) => {
+    return <div style={{fontSize:"1rem"}}>{params.row.estSales}</div>;
   }, },
 
   { field: 'actHarvestDate', headerName: 'Act Harvest',  width: 130, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.actHarvestDate}</div>;
   }, },
 
-  { field: 'actSalesAmount', headerName: 'Amount',  width: 130, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}>{params.row.actSalesAmount}</div>;
+  { field: 'amountMade', headerName: 'Amount',  width: 130, renderCell: (params) => {
+    return <div style={{fontSize:"1rem"}}>{params.row.amountMade}</div>;
   }, },
   { field: 'estReturns', headerName: 'Est',  width: 130, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.estReturns}</div>;
   }, },
-  { field: 'actual', headerName: 'Actual',  width: 100, renderCell: (params) => {
-    return <div style={{fontSize:"1rem",color:params.row.gain===true?"green":"red",fontWeight:"700"}}>{params.row.actual}</div>;
+  { field: 'actReturns', headerName: 'Actual',  width: 100, renderCell: (params) => {
+    return <div style={{fontSize:"1rem",color:params.row.gain===true?"green":"red",fontWeight:"700"}}>{params.row.actReturns}</div>;
   }, },
 
-
-
-  
-  //{
-  //  field: 'actions',
-  //  headerName: '',
-  //  width: 350,
-  //},
+  {
+    field: 'actions',
+    headerName: '',
+    width: 100,
+  },
+  {
+    field: 'delete',
+    headerName: '',
+    width: 100,
+  },
 ]
 :
 [
@@ -120,17 +127,34 @@ const columns = !isMobile?
    { field: 'actual', headerName: 'Actual',  width: 130, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.actual}</div>;
   }, },
-  
+,
 ]
 
 export default function InputStats({ inputs }) {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const classes = useStyles();
+  const {farmerInFocus} = useSelector(state=> state.group)
+console.log("FARMER IN FOCUS IN INPUT STATS-->",farmerInFocus)
+
+
   const handleActionClick = (student) => {
     navigate('/dashboard/edit-student', { state: { student } });
   };
 
-  
+  const handleInputDelete = (index,inputsArray,farmerId) =>{
+     
+     let inputsArrayCopy = [...inputsArray]
+
+    const updatedInputsArray = inputsArrayCopy && inputsArrayCopy.splice(index,1)
+
+   const farmerObject = {
+      _id:farmerId,
+     inputs:updatedInputsArray,
+    }
+
+    dispatch(deleteFarmerSingleInput(farmerObject))
+  }
 
 
   return (
@@ -173,7 +197,7 @@ export default function InputStats({ inputs }) {
         //getRowClassName={(params) => (classes.row)}
         rows={inputs}
         rowHeight={80}
-        columns={columns.map((col) => {
+        columns={columns.map((col,index) => {
           if (col.field === 'actions') {
             return {
               ...col,
@@ -198,6 +222,22 @@ export default function InputStats({ inputs }) {
                 </div>
               ),
             };
+          }else if(col.field === 'delete'){
+    
+            return {
+              ...col,
+              renderCell: (params) => (
+                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              
+
+                  <span  onClick={()=>{handleInputDelete(index,inputs,farmerInFocus._id) }} style={{cursor:"pointer",color:"green",textDecoration:"underline",fontSize:"1.2rem"}}>
+                    <FaTrash />
+                    </span>
+                 
+                </div>
+              ),
+            };
+
           }
           return col;
         })}
