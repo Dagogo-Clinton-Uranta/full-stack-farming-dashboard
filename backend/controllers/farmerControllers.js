@@ -264,6 +264,31 @@ const updateFarmer = asyncHandler(async (req,res)=>{
 })
 
 
+
+
+//@desc  update a farmer
+//@route PUT /api/farmers/:id
+//@access Private/Admin
+const updateFarmerInput = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+  const {newFarmer} = req.body
+ console.log('WE ARE IN BACKEND FOR FARMER UPDATE INPUT-->',req.body._id)
+  const objectId = new mongoose.Types.ObjectId(req.body._id)
+  const farmer= await Farmer.findById(objectId)
+
+   if(farmer){
+     farmer.inputs = red.body.inputs
+     console.log('WE FOUND TOYYIB-->')
+     const updatedFarmer = await farmer.save()
+     res.status(201).json(updatedFarmer)
+   }else{
+     res.status(404)
+     throw new Error('Farmer to update inputs not found')
+   }
+
+})
+
+
 //@desc  update a farmers' count in stock because an order was made
 //@route PUT /api/farmers/ordermade
 //@access Public
@@ -358,7 +383,7 @@ const getTopFarmers = asyncHandler(async (req,res)=>{
 })
 
 
-export {getFarmers,getFarmersForOneAgent,getAllFarmers,getFarmerByPhone, getFarmerById,deleteFarmer, createFarmer, updateFarmer, updateFarmerStockCount, createFarmerReview ,getTopFarmers}
+export {getFarmers,getFarmersForOneAgent,getAllFarmers,getFarmerByPhone, getFarmerById,deleteFarmer, createFarmer, updateFarmer,updateFarmerInput, updateFarmerStockCount, createFarmerReview ,getTopFarmers}
 //exports.getFarmers = getFarmers
 //exports.getFarmerById = getFarmerById
 //exports.deleteFarmer = deleteFarmer

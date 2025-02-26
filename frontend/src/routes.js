@@ -56,7 +56,7 @@ import FarmersProductsPage from './pages/FarmersProductsPage';
 import AddAdminPage from './pages/AddAdminPage';
 import AddSuperAdminPage from './pages/AddSuperAdminPage';
 import FarmerFollowUpFillFormsPage from './pages/FarmerFollowUpFillFormsPage';
-
+import FarmerInputFillFormsPage from './pages/FarmerInputFillFormsPage';
 
 
 export default function Router() {
@@ -148,6 +148,7 @@ export default function Router() {
    { path: 'view-form', element: <ViewFormsPage /> },
    { path: 'fill-form', element: <FillFormsPage /> },
    { path: 'farmer-follow-up-fill-form', element: <FarmerFollowUpFillFormsPage /> },
+   { path: 'farmer-input-fill-form', element: <FarmerInputFillFormsPage /> },
    { path: 'farmers-intake-fill-form', element: <FarmerIntakeFillFormsPage /> },
 
       ],

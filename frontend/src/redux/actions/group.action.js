@@ -1170,6 +1170,30 @@ export const submitNewResponse = (response) => async (dispatch) => {
 
 }
 
+
+
+export const updateFarmerInput = (farmerObject) => async (dispatch) => {
+    
+ 
+
+  await  axios.post(`${baseUrl}/api/farmers/updateInput`,{...farmerObject}).then((results)=>{
+      console.log("AXIOS REQUEST FOR UPDATING FARMER INPUT HAS BEGUN")
+
+   if(results.data.message === "success"){
+    notifySuccessFxn("Farmer Input Successfully Added!")
+   }
+   else{
+
+    notifyErrorFxn("Error updating input, please try again")
+
+   }
+    
+   }).catch((err)=>{
+    console.log("Error getting document:", err);
+   })
+
+}
+
 export const submitNewResponseIntake = (response,setStep1,setStep2,setStep3) => async (dispatch) => {
     
  

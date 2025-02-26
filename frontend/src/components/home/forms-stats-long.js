@@ -331,6 +331,8 @@ export default function FormsStatsLong({ forms }) {
                  navigate('/dashboard/farmers-intake-fill-form')
                 }else if(params.row.title.includes("Farmer Follow-up Form")){
                   navigate('/dashboard/farmer-follow-up-fill-form')
+                }else if(params.row.title.includes("Farmer Input Form")){
+                  navigate('/dashboard/farmer-input-fill-form')
                 }
                 else{
                  navigate('/dashboard/fill-form')
