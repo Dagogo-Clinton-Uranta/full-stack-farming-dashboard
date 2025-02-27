@@ -92,6 +92,8 @@ export default function FarmerProfilePage() {
   
   console.log("farmer in focus is PROFILE PAGE INPUTS-->",farmerInFocus.inputs)
 
+
+ 
   const inputsReplicated = farmerInFocus && farmerInFocus.inputs? farmerInFocus.inputs.map((item)=>(
     {id:item.id,amountSpent:item.amountSpent,crop:"Maize",estHarvestDate:"11-10-2024",amountSpent:item.amountSpent,actHarvestDate:"11-11-2024",amountMade:item.amountMade,estReturns:item.estReturns,actual:"19%",gain:true}
   )):[]
@@ -101,6 +103,23 @@ export default function FarmerProfilePage() {
     {id:"1",crop:"Maize",estHarvestDate:"11-10-2024",amountSpent:"$900",actHarvestDate:"11-11-2024",amountMade:"$992.51",estReturns:"11%",actual:"19%",gain:true},
   
     ])
+
+
+    useEffect(()=>{
+
+
+      const inputsReplicated = farmerInFocus && farmerInFocus.inputs? farmerInFocus.inputs.map((item)=>(
+        {id:item.id,amountSpent:item.amountSpent,crop:"Maize",estHarvestDate:"11-10-2024",amountSpent:item.amountSpent,actHarvestDate:"11-11-2024",amountMade:item.amountMade,estReturns:item.estReturns,actual:"19%",gain:true}
+      )):[]
+  
+      setUpdatedInputs([
+        ...inputsReplicated,
+        {id:"1",crop:"Maize",estHarvestDate:"11-10-2024",amountSpent:"$900",actHarvestDate:"11-11-2024",amountMade:"$992.51",estReturns:"11%",actual:"19%",gain:true},
+      ])
+  
+  
+    },[farmerInFocus])
+  
   
     
   

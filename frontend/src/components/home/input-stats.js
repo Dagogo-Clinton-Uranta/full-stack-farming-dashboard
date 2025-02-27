@@ -153,6 +153,8 @@ console.log("FARMER IN FOCUS IN INPUT STATS-->",farmerInFocus)
      inputs:updatedInputsArray,
     }
 
+    
+
     dispatch(deleteFarmerSingleInput(farmerObject))
   }
 

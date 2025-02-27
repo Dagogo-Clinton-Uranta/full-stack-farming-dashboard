@@ -301,12 +301,12 @@ const updateFarmerInput = asyncHandler(async (req,res)=>{
 const deleteFarmerSingleInput = asyncHandler(async (req,res)=>{
   res.header("Access-Control-Allow-Origin","*")
   const {newFarmer} = req.body
- console.log('WE ARE IN BACKEND FOR FARMER DELETE INPUT-->',req.body._id)
+ console.log('WE ARE IN BACKEND FOR FARMER DELETE SINGLE INPUT-->',req.body)
   const objectId = new mongoose.Types.ObjectId(req.body._id)
   const farmer= await Farmer.findById(objectId)
 
    if(farmer){
-     farmer.inputs = red.body.inputs
+     farmer.inputs = req.body.inputs
      console.log('FOR THE FARMER WE FOUND TO DELETE INPUTS, INPUTS ARE-->',req.body.inputs)
      const updatedFarmer = await farmer.save()
      res.status(201).json(

@@ -1201,12 +1201,12 @@ export const deleteFarmerSingleInput = (farmerObject) => async (dispatch) => {
  
 
   await  axios.post(`${baseUrl}/api/farmers/deleteSingleInput`,{...farmerObject}).then((results)=>{
-      console.log("AXIOS REQUEST FOR DELETING FARMER INPUT HAS BEGUN")
+      console.log("AXIOS REQUEST FOR DELETING SINGLE FARMER INPUT HAS BEGUN")
 
    if(results.data.message === "success"){
-    notifySuccessFxn("Farmer Input Successfully Added!")
+   
     dispatch(saveFarmerInFocus(results.data.farmerInfo))
-    notifyErrorFxn("Input has been deleted!")
+    notifySuccessFxn("Input has been deleted!")
    }
    else{
 
