@@ -7,10 +7,10 @@ const Schema = mongoose.Schema
 const individualInputsSchema = mongoose.Schema({
         id:{type: String ,required:false},
          amountSpent:{type: String ,required:false},
-         estHarvest:{type: String ,required:false},
+         estHarvestDate:{type: String ,required:false},
          estSales:{type: String ,required:false},
          amountMade:{type: String ,required:false},
-         actHarvest:{type: String ,required:false},
+         actHarvestDate:{type: String ,required:false},
         estReturns:{type: String ,required:false},
          actReturns:{type: String ,required:false},
         

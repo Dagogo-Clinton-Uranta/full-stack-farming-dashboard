@@ -1220,6 +1220,34 @@ export const deleteFarmerSingleInput = (farmerObject) => async (dispatch) => {
 
 }
 
+
+
+export const updateFarmerSingleInput = (farmerObject) => async (dispatch) => {
+    
+ 
+
+  await  axios.post(`${baseUrl}/api/farmers/updateSingleInput`,{...farmerObject}).then((results)=>{
+      console.log("AXIOS REQUEST FOR UPDATING SINGLE FARMER INPUT HAS BEGUN")
+
+   if(results.data.message === "success"){
+   
+    dispatch(saveFarmerInFocus(results.data.farmerInfo))
+    notifySuccessFxn("Input has been updated!")
+   }
+   else{
+
+    notifyErrorFxn("Error updating input, please try again")
+
+   }
+    
+   }).catch((err)=>{
+    console.log("Error getting document:", err);
+   })
+
+}
+
+
+
 export const submitNewResponseIntake = (response,setStep1,setStep2,setStep3) => async (dispatch) => {
     
  

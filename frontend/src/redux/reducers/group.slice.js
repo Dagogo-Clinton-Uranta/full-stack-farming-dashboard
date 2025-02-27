@@ -40,6 +40,7 @@ const initialState = {
        totalPagesFilteredResponsesAdmin:1,
        totalPagesFilteredAgents:1,
        farmerInFocus:{},
+       inputToUpdateInFocus:{},
        productInFocus:'',
        responseInFocus:{},
        formInFocus:{},
@@ -151,6 +152,10 @@ saveCurrentLocationFilter: (state, action) => {
 
   saveFarmerInFocus: (state, action) => {
     state.farmerInFocus = action.payload;
+},
+
+saveInputToUpdateInFocus: (state, action) => {
+  state.inputToUpdateInFocus = action.payload;
 },
 
 saveProductInFocus: (state, action) => {
@@ -362,6 +367,7 @@ export const {
  saveCurrentFormsToDisplay,
  clearCurrentFormsToDisplay,
  saveFarmerInFocus,
+ saveInputToUpdateInFocus,
 
  saveProductInFocus,
  saveTotalPagesFarmers,

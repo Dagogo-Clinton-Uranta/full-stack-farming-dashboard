@@ -12,6 +12,7 @@ import { isMobile } from 'react-device-detect';
 import { FaTrash } from 'react-icons/fa';
 import { useDispatch, useSelector } from 'react-redux';
 import { deleteFarmerSingleInput } from 'src/redux/actions/group.action';
+import { saveInputToUpdateInFocus } from 'src/redux/reducers/group.slice';
 
 const farmer1 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724863974/farmer8_l3ewpm.png"
 const farmer2 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724863990/farmer2_icjojq.png"
@@ -158,6 +159,15 @@ console.log("FARMER IN FOCUS IN INPUT STATS-->",farmerInFocus)
     dispatch(deleteFarmerSingleInput(farmerObject))
   }
 
+  const handleSetInputToUpdate = (index,input)=>{
+      
+     console.log("INPUT BEING SAVED IS-->",input)
+     dispatch(saveInputToUpdateInFocus({...input,index:index}))
+
+     setTimeout((navigate('/dashboard/farmer-input-update')),1500)
+
+  }
+
 
   return (
     <div style={{ height: 550, width: '100%' }}>
@@ -213,7 +223,8 @@ console.log("FARMER IN FOCUS IN INPUT STATS-->",farmerInFocus)
                    View
               </Button> */}
 
-                  <span style={{cursor:"pointer",color:"green",textDecoration:"underline"}}>View</span>
+                  <span onClick={()=>{handleSetInputToUpdate(index,params.row) }}
+                  style={{cursor:"pointer",color:"green",textDecoration:"underline"}}>View</span>
                   {/* <Button
                     onClick={() => handleAddResult(params?.row)}
                     variant="contained"

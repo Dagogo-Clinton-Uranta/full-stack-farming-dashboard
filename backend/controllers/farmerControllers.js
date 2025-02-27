@@ -323,6 +323,31 @@ const deleteFarmerSingleInput = asyncHandler(async (req,res)=>{
 })
 
 
+const updateFarmerSingleInput = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+  const {newFarmer} = req.body
+ console.log('WE ARE IN BACKEND FOR FARMER UPDATE SINGLE INPUT-->',req.body)
+  const objectId = new mongoose.Types.ObjectId(req.body._id)
+  const farmer= await Farmer.findById(objectId)
+
+   if(farmer){
+     farmer.inputs = req.body.inputs
+     console.log('FOR THE FARMER WE FOUND TO UPDATE INPUTS, INPUTS ARE-->',req.body.inputs)
+     const updatedFarmer = await farmer.save()
+     res.status(201).json(
+      {
+        message:"success",
+      farmerInfo:updatedFarmer
+      }
+     )
+   }else{
+     res.status(404)
+     throw new Error('Farmer to update inputs not found')
+   }
+
+})
+
+
 //@desc  update a farmers' count in stock because an order was made
 //@route PUT /api/farmers/ordermade
 //@access Public
@@ -422,7 +447,8 @@ export {getFarmers,getFarmersForOneAgent,
    getFarmerById,deleteFarmer, createFarmer, 
    updateFarmer,updateFarmerInput, updateFarmerStockCount,
     createFarmerReview ,getTopFarmers,
-  deleteFarmerSingleInput
+  deleteFarmerSingleInput,
+  updateFarmerSingleInput
   }
 //exports.getFarmers = getFarmers
 //exports.getFarmerById = getFarmerById
