@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { DataGrid } from '@mui/x-data-grid';
-import { Button, CircularProgress, Divider, Grid } from '@mui/material';
+import { Button, CircularProgress, Divider, Grid, TextField } from '@mui/material';
 import { Link, useNavigate } from 'react-router-dom';
 
 import redboy from 'src/assets/images/jeansfarmer.jpeg';
@@ -127,6 +127,8 @@ export default function ProduceStatsLong({ farmers }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const classes = useStyles();
+
+  const [priceChange,setPriceChange] = React.useState('')
 
   const handleActionClick = (student) => {
     navigate('/dashboard/edit-student', { state: { student } });
@@ -269,6 +271,53 @@ export default function ProduceStatsLong({ farmers }) {
             };
 
 
+          }
+          else if(col.field === 'price'){
+            return {
+              ...col,
+              renderCell: (params,index) => (
+                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                
+
+                  <TextField 
+                   value={ params.row.price}
+                   onChange={(e) =>{ 
+                                        
+                     setPriceChange(e.target.value)
+                      if(params.row.index === index){
+                        params.row.price = e.target.value
+                      }
+                   }
+                   }
+                  
+                   inputProps={{
+                    style: { border: "0px", outline: "none", padding: "8px" }, // Removes border from input field
+                  }}
+                  sx={{
+                    cursor: "pointer",
+                    color: "#90C434",
+                    textDecoration: "#90C434",
+                    border: "0px", // Ensures no border on the outer TextField
+                    "& .MuiOutlinedInput-root": {
+                      "& fieldset": {
+                        border: "0px", // Removes border for outlined variant
+                      },
+                      "&:hover fieldset": {
+                        border: "0px", // Removes border on hover
+                      },
+                      "&.Mui-focused fieldset": {
+                        border: "0px", // Ensures no border when focused
+                      },
+                    },
+                  }}
+                  />
+               
+
+                  
+                
+                </div>
+              ),
+            };
           }
           return col;
         })}

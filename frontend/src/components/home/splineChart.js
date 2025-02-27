@@ -5,13 +5,21 @@ import Chart from 'react-apexcharts';
 
 const ApexChart = ({pointsData}) => {
     const chartRef = useRef(null);
-    const [activeRange,setActiveRange] = useState('')
+    const [activeRange,setActiveRange] = useState('1Y')
     const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     const points = pointsData?[...pointsData]: [30, 62, 40, 60, 50, 70, 53,66]
 
     // Get the current month (0-based, so January is 0, December is 11)
     const currentMonthIndex = new Date().getMonth(); 
     
+
+useEffect(()=>{
+  updateTimeRange('1Y')
+},[pointsData])
+
+
+
+
     let resultArray = [];
    console.log("TYPE OF POINTS DATA IS--->",typeof(pointsData[0]))
    
@@ -178,7 +186,8 @@ const ApexChart = ({pointsData}) => {
 
 
       <div id="chart" >
-        <Chart
+     
+       <Chart
          
           options={chartData.options}
           series={chartData.series}
@@ -186,6 +195,7 @@ const ApexChart = ({pointsData}) => {
           height={350}
           width={"100%"}
         />
+      
       </div>
       <div id="html-dist"></div>
     </div>

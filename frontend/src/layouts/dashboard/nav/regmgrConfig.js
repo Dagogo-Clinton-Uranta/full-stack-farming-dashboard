@@ -8,6 +8,7 @@ import { MdDashboard } from "react-icons/md";
 import { IoPerson } from "react-icons/io5";
 import { MdLogout } from "react-icons/md";
 import { AiOutlineForm } from "react-icons/ai";
+import { GiCorn } from 'react-icons/gi';
 
 
 
@@ -32,6 +33,11 @@ const navConfig = [
     title: 'Agents',
     path: '/dashboard/deposits-regmgr',
     icon: <FaPerson/> /*icon('student')*/,
+  },
+  {
+    title: 'Products',
+    path: '/dashboard/products',
+    icon:  <GiCorn /> /*icon('student')*/,
   },
  
   {

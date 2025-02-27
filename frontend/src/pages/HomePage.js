@@ -578,7 +578,7 @@ useEffect(()=>{
      <Grid  xs={12} container spacing={0} style={{display:"flex",justifyContent:"space-between",gap:"0rem"}}>
           <Grid item xs={8} style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"transparent",borderRadius:"2rem",padding:"0.5rem",position:"relative" }}>
             <Box sx={{ width: '100%' /*,position:"relative",top:"-1rem",left:"-1rem"*/}}>
-             {loadedFarmersPerMonth &&   <ApexChart pointsData={farmersAddedPerMonth && farmersAddedPerMonth}/>}
+             {loadedFarmersPerMonth &&farmersAddedPerMonth && farmersAddedPerMonth.length > 0 &&  <ApexChart pointsData={farmersAddedPerMonth && farmersAddedPerMonth}/>}
 
             </Box>
 
