@@ -26,6 +26,7 @@ import farmer10 from 'src/assets/images/farmer10.jpeg';
 import { saveFarmerInFocus } from 'src/redux/reducers/group.slice';
 import { useDispatch } from 'react-redux';
 import { makeStyles } from '@mui/styles';
+import { fetchFarmerById } from 'src/redux/actions/group.action';
 
 const random = Math.random()*11
 console.log("Math random is-->", random)
@@ -262,28 +263,25 @@ export default function FarmerStatsLong({ farmers }) {
 
                   <span 
 
-                   onClick={() =>{ 
-                                        
-                     setLoading(true)
-                     dispatch(saveFarmerInFocus(params.row))
-                   
-                     setTimeout(()=>{
-                   
-                     navigate('/dashboard/farmer-profile')
-                    
-                   },
-                     600)
-                   
-                   
-                     setTimeout(()=>{
-                   
-                       setLoading(false)
+                     onClick={() =>{ 
+                                          
+                       //dispatch(saveFarmerInFocus(params.row))
+                       dispatch(fetchFarmerById(params.row))    
+                       .then(()=>{ 
+                     
+                       setTimeout(()=>{
+                     
+                       navigate('/dashboard/farmer-profile')
                       
                      },
-                       1000)
-                   
-                   }
-                   }
+                       600)
+                     
+                     
+                      })
+                     
+                     }
+                     }
+
                   
                   
                   style={{cursor:"pointer",color:"#90C434",textDecoration:"#90C434"}}>

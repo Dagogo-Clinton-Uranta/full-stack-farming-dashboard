@@ -29,6 +29,8 @@ router.route('/updateSingleInput').post(updateFarmerSingleInput)
 
 router.route('/byphone').get(getFarmerByPhone)
 
+
+
 router.route('/:id/reviews').post(/*protect,*/createFarmerReview)
 router.get('/top',getTopFarmers)
 

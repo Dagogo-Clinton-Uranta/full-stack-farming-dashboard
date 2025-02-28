@@ -24,6 +24,7 @@ import farmer10 from 'src/assets/images/farmer10.jpeg';
 import { saveFarmerInFocus } from 'src/redux/reducers/group.slice';
 import { useDispatch } from 'react-redux';
 import { makeStyles } from '@mui/styles';
+import { fetchFarmerById } from 'src/redux/actions/group.action';
 
 
 const useStyles = makeStyles({
@@ -248,8 +249,9 @@ export default function FarmerStats({ farmers }) {
                   
                   onClick={() =>{ 
                      
-                        
-                    dispatch(saveFarmerInFocus(params.row))
+                    //dispatch(saveFarmerInFocus(params.row))
+                    dispatch(fetchFarmerById(params.row))    
+                    .then(()=>{ 
         
                     setTimeout(()=>{
                  
@@ -257,14 +259,9 @@ export default function FarmerStats({ farmers }) {
                    
                   },
                     600)
-        
-        
-                    setTimeout(()=>{
-                 
-                     
-                     
-                    },
-                      1000)
+
+                  
+                   })
 
                   }
                   }

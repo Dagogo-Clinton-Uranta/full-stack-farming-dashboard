@@ -693,6 +693,46 @@ export const fetchFarmerByPhone = (phone,navigate,setLoading) => async (dispatch
 }
 
 
+
+export const fetchFarmerById = (farmer) => async (dispatch) => {
+  
+  //dispatch(saveCurrentFarmersToDisplay([]));
+  //dispatch(saveTotalPagesFarmers(0))
+
+
+
+ axios.get(`${baseUrl}/api/farmers/${farmer._id}`)
+   .then((results) => {
+
+    console.log("results from fetching farmer by his/her id--->",results)
+
+     const pageFarmers = results.data
+  
+      console.log("results from ffetching farmer by id DATA--->",pageFarmers)
+
+   if (pageFarmers) {
+    
+     console.log("Farmer with this id is-->:", pageFarmers);
+     dispatch(saveFarmerInFocus(pageFarmers));
+
+  
+   } else {
+      
+       dispatch(saveFarmerInFocus(pageFarmers));
+       
+       console.log("No farmers returned, by FOR THIS ID!");
+       //notifyErrorFxn("Please Check your number and try again!");
+   }
+ }).catch((error) => {
+   console.log(" Overall Error getting document of farmer by ID:", error);
+   
+ });
+
+
+}
+
+
+
 export const fetchFarmersForOneAgent = (agentId) => async (dispatch) => {
  
 
