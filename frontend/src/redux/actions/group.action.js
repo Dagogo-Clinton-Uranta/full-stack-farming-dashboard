@@ -59,6 +59,8 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveAllSuperAdmins,
   saveAgentInFocus,
   saveFarmerInFocus,
+  saveAllProducts,
+  saveCurrentProductsToDisplay,
 
 
 } from '../reducers/group.slice';
@@ -1236,6 +1238,30 @@ export const updateFarmerInput = (farmerObject) => async (dispatch) => {
 }
 
 
+export const updateProduceCrop = (produceObject) => async (dispatch) => {
+    
+ 
+
+  await  axios.post(`${baseUrl}/api/products/updateProduce`,{...produceObject}).then((results)=>{
+      console.log("AXIOS REQUEST FOR UPDATING A PRODUCE/CROP HAS BEGUN")
+
+   if(results.data.message === "success"){
+    notifySuccessFxn("Produce Successfully Updated!")
+   }
+   else{
+
+    notifyErrorFxn("Error updating produce, please try again")
+
+   }
+    
+   }).catch((err)=>{
+    console.log("Error getting document:", err);
+   })
+
+}
+
+
+
 export const deleteFarmerSingleInput = (farmerObject) => async (dispatch) => {
     
  
@@ -1312,6 +1338,39 @@ export const submitNewResponseIntake = (response,setStep1,setStep2,setStep3) => 
    })
 
 }
+
+
+export const fetchAllFarmerProduce = () => async (dispatch) => {
+ 
+
+
+  dispatch(saveAllProducts([]));
+ 
+
+  let allProductsFromDB ;
+  
+
+
+   await  axios.get(`${baseUrl}/api/products/all`).then((results)=>{
+
+   allProductsFromDB  = results.data
+   
+
+   if ( allProductsFromDB.length > 0) {
+    dispatch(isItLoading(false));
+    console.log("All PRODUCTS FROM DB ARE--> :",  allProductsFromDB);
+ 
+    dispatch(saveAllProducts(allProductsFromDB));
+    dispatch(saveCurrentProductsToDisplay(allProductsFromDB));
+   
+  } 
+
+  })
+
+
+
+}
+
 
 
 
@@ -1731,6 +1790,41 @@ farmersFilteredByName = farmersFilteredByName
     }
 
 }
+
+
+export const filterProductsByName = (nameCharacters,allFarmers) => async (dispatch) => {
+
+  //  const selectedFormFilterRegex = selectedForm ? new RegExp(/.*/ , 'i') : null;
+    // const selectedSectionRegex = selectedSection ? new RegExp(selectedSection, 'i') : null;
+     const currentLocationFilterRegex = new RegExp(/.*/ , 'i');
+     const currentCropFilterRegex = new RegExp(/.*/ , 'i');
+  
+    let farmersFilteredByName = [...allFarmers]
+  
+  farmersFilteredByName = farmersFilteredByName
+   .filter((item)=>(
+    item.name &&  item.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(nameCharacters) || 
+    item.firstName &&   item.firstName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(nameCharacters) ||
+    item.lastName && item.lastName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(nameCharacters) 
+  
+    ))
+  
+  
+    if(farmersFilteredByName.length){
+      dispatch(saveFilteredFarmers(farmersFilteredByName));
+     // dispatch(sectionFarmersFromPage(page,allFarmers,farmersFilteredByName))
+    dispatch(saveCurrentProductsToDisplay(farmersFilteredByName/*.slice(10 * (page - 1), (10 * (page - 1)) + 10)*/  ));
+      
+    }
+    
+      else {
+    
+     
+      dispatch(saveCurrentProductsToDisplay([]/*.slice(10 * (page - 1), (10 * (page - 1)) + 10)*/ ));
+        
+      }
+  
+  }
 
 
 

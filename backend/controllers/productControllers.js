@@ -42,6 +42,35 @@ products = await Product.find({...keyword, countInStock:{$gt:0}}).limit(pageSize
 })
 
 
+const updateProduce = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+  const {newFarmer} = req.body
+ console.log('WE ARE IN BACKEND FOR PRODUCE UPDATE-->',req.body)
+  const objectId = new mongoose.Types.ObjectId(req.body._id)
+  const product= await Product.findById(objectId)
+
+   if(product){
+     product.localPrice = req.body.localPrice
+     product.basePrice = req.body.basePrice
+     product.highPrice =  req.body.highPrice
+     product.unitQuantity  = req.body.unitQuantity
+
+     console.log('FOR THE product WE FOUND TO UPDATE INPUTS, INPUTS ARE-->',req.body.inputs)
+     const updatedProduce = await product.save()
+     res.status(201).json(
+      {
+        message:"success",
+      productInfo:updatedProduce
+      }
+     )
+   }else{
+     res.status(404)
+     throw new Error('Product to update not found')
+   }
+
+})
+
+
 
 //@desc  Fetch single product
 //@route GET /api/products/:id
@@ -233,7 +262,24 @@ const getTopProducts = asyncHandler(async (req,res)=>{
 })
 
 
-export {getProducts, getProductById,deleteProduct, createProduct, updateProduct, updateProductStockCount, createProductReview ,getTopProducts}
+
+//@desc  Get all rated products
+//@route GET /api/products/all
+//@access Public
+const getAllProducts = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+
+  console.log("WE ARE IN PRODUCT CONTROLLER")
+
+ const products = await Product.find({})
+
+ console.log("PRODUCTS FOUND FROM DB INCLUDE-->",products)
+ res.json(products)
+})
+
+
+
+export {getProducts, getProductById,deleteProduct, createProduct,updateProduce, updateProduct, updateProductStockCount, createProductReview ,getTopProducts,getAllProducts}
 //exports.getProducts = getProducts
 //exports.getProductById = getProductById
 //exports.deleteProduct = deleteProduct

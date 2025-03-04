@@ -2,15 +2,19 @@ import mongoose from 'mongoose'
 //const mongoose= require('mongoose')
 
 const Schema = mongoose.Schema
-const reviewSchema = mongoose.Schema({
-  name:{type: String ,required:true},
-  rating:{type: Number ,required:true},
-  comment:{type: String ,required:true},
-  user:{type:mongoose.Schema.Types.ObjectId,required:true, ref:'User'}
-}, {timestamps:true})
+//const reviewSchema = mongoose.Schema({
+//  name:{type: String ,required:true},
+//  rating:{type: Number ,required:true},
+//  comment:{type: String ,required:true},
+//  user:{type:mongoose.Schema.Types.ObjectId,required:true, ref:'User'}
+//}, {timestamps:true})
+
+const nameSchema = mongoose.Schema({
+  name:{type: String ,required:true}
+})
 
 const productSchema =  mongoose.Schema({
-        user:{type:mongoose.Schema.Types.ObjectId,required:true, ref:'User'},
+       /* user:{type:mongoose.Schema.Types.ObjectId,required:true, ref:'User'},
         stageName:{type: String ,required:true},
         name:{type: String ,required:true},
         brand:{type:String, required:true},
@@ -21,18 +25,27 @@ const productSchema =  mongoose.Schema({
         vendorId:{type: String ,required:true},
         vendorAddress:{type: String,required:true},
         vendorAccountNumber: {type: String,required:true},
-        size:{type:String ,required:true}, /*this was formerly the category field, i named it size now */
+        size:{type:String ,required:true}, 
         description:{type:String ,required:true},
         reviews:[reviewSchema],
         rating:{type:Number ,required:true ,default:0},
         numReviews:{type:Number ,required:true ,default:0},
         price:{type:Number ,required:true ,default:0},
-        countInStock:{type:Number ,required:true ,default:0},
+        countInStock:{type:Number ,required:true ,default:0},*/
+     
+        name:{type:String ,required:true },
+        unitQuantity:{type:String,required:false ,default:"0kg"},
+        localPrice:{type:String ,required:true ,default:"0"},
+        basePrice:{type:String ,required:false ,default:"0"},
+        highPrice:{type:String ,required:false ,default:"0"},
+        otherNames:[nameSchema]
+
+
 
 },{timestamps:true /*you want a createdAt? you add timestamps:true*/})
 
 
-const Product = mongoose.model('Product',productSchema)
+const Product = mongoose.model('Products',productSchema)
 
 /*the this Product you export, you set a new instance
  of it anytime you want to save it to database

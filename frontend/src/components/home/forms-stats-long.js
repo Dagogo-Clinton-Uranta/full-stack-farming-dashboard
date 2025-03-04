@@ -26,6 +26,7 @@ import farmer10 from 'src/assets/images/farmer10.jpeg';
 import { saveResponseInFocus,clearResponseInFocus, saveFormInFocus, clearFormInFocus} from 'src/redux/reducers/group.slice';
 import { useDispatch, useSelector } from 'react-redux';
 import { makeStyles } from '@mui/styles';
+import { fetchAllFarmerProduce } from 'src/redux/actions/group.action';
 
 const random = Math.random()*11
 console.log("Math random is-->", random)
@@ -334,6 +335,15 @@ export default function FormsStatsLong({ forms }) {
                 }else if(params.row.title.includes("Farmer Input Form")){
                   navigate('/dashboard/farmer-input-fill-form')
                 }
+                 else if(params.row.title.includes("Farmer Produce Form")){
+                 dispatch(fetchAllFarmerProduce()).then(()=>{
+
+                  navigate('/dashboard/farmer-produce-fill-form')
+                 
+                })
+                  
+                
+              }
                 else{
                  navigate('/dashboard/fill-form')
                 }

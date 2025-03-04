@@ -59,6 +59,7 @@ export default function SmallCustomSearchBar({title,functionality}) {
      currentAgentsToDisplay,
     totalPagesFarmers,
     allFarmers,
+    allProducts,
     filteredFarmers,
     currentLocationFilter,
     currentCropFilter,

@@ -107,7 +107,7 @@ const orderSchema =  mongoose.Schema({
 },{timestamps:true })
 
 
-const Order = mongoose.model('Order',orderSchema)
+const Order = mongoose.model('Orders',orderSchema)
 
 /*the this Order you export, you set a new instance
  of it anytime you want to save it to database
