@@ -50,13 +50,14 @@ const updateProduce = asyncHandler(async (req,res)=>{
   const product= await Product.findById(objectId)
 
    if(product){
-     product.localPrice = req.body.localPrice
-     product.basePrice = req.body.basePrice
-     product.highPrice =  req.body.highPrice
-     product.unitQuantity  = req.body.unitQuantity
+     product.localPrice = req.body.localPrice?req.body.localPrice:product.localPrice
+     product.basePrice = req.body.basePrice?req.body.basePrice:product.basePrice
+     product.highPrice =  req.body.highPrice?req.body.highPrice:product.highPrice
+     product.unitQuantity  = req.body.unitQuantity?req.body.unitQuantity:product.unitQuantity
 
-     console.log('FOR THE product WE FOUND TO UPDATE INPUTS, INPUTS ARE-->',req.body.inputs)
+     console.log('FOR THE product WE FOUND TO UPDATE INPUTS, INPUTS ARE-->',product)
      const updatedProduce = await product.save()
+     console.log('WE HAVE SAVED UPDATED PRODUCT PRICE-->')
      res.status(201).json(
       {
         message:"success",

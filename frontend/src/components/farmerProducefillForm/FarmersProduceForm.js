@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // @mui
 import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox, Grid, Button, Avatar, FormControl, MenuItem, Select, Typography, Box, Menu,Paper} from '@mui/material';
@@ -107,21 +107,8 @@ export default function FarmersProduceForm() {
 
   const [age, setAge] = useState('');
 
-  /*
-  age: "50"
-do_you_have_identification: "no"
-do_you_sell_to_who: "market"
-do_you_use_chemicals_what_chemical: "yes"
-family_size: "8"
-name_first__last: "Baba Aregbe"
-phone_number: "8144057649"
-size_of_farm: "8 acres"
-take_a_picture: ""
-typical_harvest_size: "45 bags"
-what_crop_are_you_farming: "maize"
-what_do_you_do_with_your_harvest: "sale and family use"
-would_you_be_interested_in_organic_farming_and_training:"yes"
-*/
+  
+  
 
 
   const [sname, setSName] = useState('');
@@ -285,23 +272,38 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
 //
  //  }
 
+ const [price,setPrice] = useState(productInFocus.localPrice)
+ const [basePrice,setBasePrice] = useState(productInFocus.basePrice)
+ const [highPrice,setHighPrice] = useState(productInFocus.highPrice)
+ const [unitQuantity,setUnitQuantity] = useState(productInFocus.unitQuantity)
+
+
+ useEffect(()=>{
+
+    
+  setPrice(productInFocus.localPrice)
+ setBasePrice(productInFocus.basePrice)
+setHighPrice(productInFocus.highPrice)
+setUnitQuantity(productInFocus.unitQuantity)
+
+
+ },[productInFocus])
 
 
    const finalObject = 
     
    {
    ...productInFocus,
-   unitQuantity:formValues1['Unit Quantity'],
-   localPrice:formValues1['Price'],
-    basePrice:formValues2['Price(Base)'],
-    highPrice:formValues2['Price(High)'],
+   unitQuantity:unitQuantity/*formValues1['Unit Quantity']*/,
+   localPrice:price/*formValues1['Price']*/,
+    basePrice:basePrice/*formValues2['Price(Base)']*/,
+    highPrice:highPrice/*formValues2['Price(High)']*/,
 
    }
 
 
-
-   
  
+
 
   const handleChange1 = (promptKey) => (e) => {
     setFormValues1({
@@ -486,8 +488,8 @@ promptKey === "Price"?
 <TextField
           key={promptKey}
           label={promptKey}
-          value={productInFocus && productInFocus.phone?productInFocus.phone:productInFocus && productInFocus.phone_number?productInFocus.phone_number:productInFocus && productInFocus.phoneNumber?productInFocus.phoneNumber:formValues1[promptKey]}
-          onChange={handleChange1(promptKey)}
+          value={productInFocus && productInFocus.localPrice?price:formValues1[promptKey]}
+          onChange={(e)=>{setPrice(e.target.value)} /*handleChange1(promptKey)*/}
           sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
@@ -505,8 +507,8 @@ promptKey === "Unit Quantity"?
 <TextField
           key={promptKey}
           label={promptKey}
-          value={productInFocus && productInFocus.localPrice?productInFocus.localPrice:formValues1[promptKey]}
-          onChange={handleChange1(promptKey)}
+          value={productInFocus && productInFocus.unitQuantity?unitQuantity:formValues1[promptKey]}
+          onChange={(e)=>{setUnitQuantity(e.target.value)} /*handleChange1(promptKey)*/}
           sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
@@ -520,12 +522,12 @@ promptKey === "Unit Quantity"?
 
 :
 
-promptKey === "Price(Base)"?
+promptKey === "Base Price"?
 <TextField
           key={promptKey}
           label={promptKey}
-          value={productInFocus && productInFocus.basePrice?productInFocus.basePrice:formValues1[promptKey]}
-          onChange={handleChange1(promptKey)}
+          value={productInFocus && productInFocus.basePrice?basePrice:"formValues1[promptKey]"}
+          onChange={(e)=>{setBasePrice(e.target.value)} /*handleChange1(promptKey)*/}
           sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
@@ -538,12 +540,12 @@ promptKey === "Price(Base)"?
 
         :
 
-promptKey === "Price(High)"?
+promptKey === "High Price"?
 <TextField
           key={promptKey}
           label={promptKey}
-          value={productInFocus && productInFocus.highPrice?productInFocus.highPrice:formValues1[promptKey]}
-          onChange={handleChange1(promptKey)}
+          value={productInFocus && productInFocus.highPrice?highPrice:"formValues1[promptKey]"}
+          onChange={(e)=>{setHighPrice(e.target.value)} /*handleChange1(promptKey)*/}
           sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
@@ -603,7 +605,46 @@ promptKey === "Price(High)"?
 
        
 {Object.keys(formValues2).map((promptKey) => (
-        <TextField
+      
+      promptKey === "Base Price"?
+<TextField
+          key={promptKey}
+          label={promptKey}
+          value={productInFocus && productInFocus.basePrice?basePrice:formValues1[promptKey]}
+          onChange={(e)=>{setBasePrice(e.target.value)} /*handleChange1(promptKey)*/}
+          sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
+          InputLabelProps={{ shrink: true }}
+          InputProps={{
+            style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
+          }}
+          variant="outlined"
+          fullWidth
+          margin="normal"
+        />
+
+        :
+
+promptKey === "High Price"?
+<TextField
+          key={promptKey}
+          label={promptKey}
+          value={productInFocus && productInFocus.highPrice?highPrice:formValues1[promptKey]}
+          onChange={(e)=>{setHighPrice(e.target.value)} /*handleChange1(promptKey)*/}
+          sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
+          InputLabelProps={{ shrink: true }}
+          InputProps={{
+            style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
+          }}
+          variant="outlined"
+          fullWidth
+          margin="normal"
+        />
+
+
+
+       :
+       
+       <TextField
           key={promptKey}
           label={promptKey}
           value={formValues2[promptKey]}

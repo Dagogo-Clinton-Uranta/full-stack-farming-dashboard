@@ -10,7 +10,7 @@ const Schema = mongoose.Schema
 //}, {timestamps:true})
 
 const nameSchema = mongoose.Schema({
-  name:{type: String ,required:true}
+  name:{type: String ,required:false}
 })
 
 const productSchema =  mongoose.Schema({
@@ -33,7 +33,7 @@ const productSchema =  mongoose.Schema({
         price:{type:Number ,required:true ,default:0},
         countInStock:{type:Number ,required:true ,default:0},*/
      
-        name:{type:String ,required:true },
+        name:{type:String ,required:false },
         unitQuantity:{type:String,required:false ,default:"0kg"},
         localPrice:{type:String ,required:true ,default:"0"},
         basePrice:{type:String ,required:false ,default:"0"},
