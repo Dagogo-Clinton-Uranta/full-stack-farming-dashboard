@@ -38,6 +38,8 @@ const productSchema =  mongoose.Schema({
         localPrice:{type:String ,required:true ,default:"0"},
         basePrice:{type:String ,required:false ,default:"0"},
         highPrice:{type:String ,required:false ,default:"0"},
+        nextHarvestDate:{type:String ,required:false ,default:"0"},
+        nextHarvestQuantity:{type:String ,required:false ,default:"0"},
         otherNames:[nameSchema]
 
 

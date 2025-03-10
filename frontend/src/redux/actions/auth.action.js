@@ -5,7 +5,7 @@ import { notifyErrorFxn, notifySuccessFxn } from 'src/utils/toast-fxn';
 import { clearGroup, saveIsAgent, saveIsFarmer, saveIsAdmin,saveIsSuperAdmin } from '../reducers/group.slice';
 import { clearPitch } from '../reducers/pitch.slice';
 import baseUrl from './baseUrl';
-import { fetchAllFarmers, fetchAllResponses,fetchAgentByPhone,fetchFarmerByPhone, fetchAllForms, fetchAllAdmins, fetchFarmersForOneAgent, fetchAllResponsesForOneAgent } from './group.action';
+import { fetchAllFarmers, fetchAllResponses,fetchAgentByPhone,fetchFarmerByPhone, fetchAllForms, fetchAllAdmins, fetchFarmersForOneAgent, fetchAllResponsesForOneAgent, fetchAllFarmerProduce } from './group.action';
 import axios from 'axios';
 import { FaLaptopHouse } from 'react-icons/fa';
 
@@ -28,9 +28,10 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
 
      console.log("we have refetched all farmers")
      dispatch(fetchAllFarmers())
-     
+     dispatch(fetchAllFarmerProduce())
      dispatch(fetchAllResponses());
      dispatch(fetchAllForms());
+
      dispatch(fetchAllAdmins()).then(()=>{ 
     
     setTimeout(()=>{navigate('/dashboard/home')},3000)
@@ -46,7 +47,7 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
 
    console.log("we have refetched all farmers")
    dispatch(fetchAllFarmers())
-  
+   dispatch(fetchAllFarmerProduce())
    dispatch(fetchAllResponses());
    dispatch(fetchAllForms());
    
@@ -57,6 +58,7 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
   }
   else if(res.data.user && res.data.user.role === "Agent"){
     dispatch(fetchAllForms());
+    dispatch(fetchAllFarmerProduce())
     //dispatch(fetchAllResponsesForOneAgent(res.data.user && res.data.user._id))
     dispatch(saveIsAgent(true))
     dispatch(saveIsSuperAdmin(false))

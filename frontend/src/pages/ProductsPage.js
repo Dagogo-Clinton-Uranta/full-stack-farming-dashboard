@@ -45,6 +45,7 @@ import onion from 'src/assets/images/onion.jpeg'
 import okra from 'src/assets/images/okra.jpeg'
 import gombo from 'src/assets/images/gombo.jpeg'
 import bergine from 'src/assets/images/bergine.jpeg'
+import aubergine from 'src/assets/images/bergine.jpeg'
 import eggplant from 'src/assets/images/bergine.jpeg'
 import millet from 'src/assets/images/millet.jpeg'
 import pepper from 'src/assets/images/pepper.jpeg'
@@ -52,6 +53,8 @@ import yam from 'src/assets/images/yam.jpeg'
 import cocoyam from 'src/assets/images/cocoyam.jpeg'
 import cabbage from 'src/assets/images/cabbage.jpeg'
 import tomato from 'src/assets/images/tomato.jpeg'
+import carrot from 'src/assets/images/carrot.jpg'
+
 
 //animals/produce
 import chicken from 'src/assets/images/chicken.jpeg'
@@ -98,11 +101,14 @@ export default function ProductsPage() {
      currentFarmersToDisplay,
     totalPagesFarmers,
     allFarmers,
+    allProducts,
     filteredFarmers,
     currentLocationFilter,
     currentCropFilter,
     currentCropTypeFilter 
   } = useSelector((state) => state.group);
+
+  console.log("ALL PRODUCTS ON PRODUCTS PAGE IS--->",allProducts)
    
   const { students } = useSelector((state) => state.student);
 
@@ -155,6 +161,36 @@ const ProduceStatsArray =
 {id:4, produce:"yam",quantity:0,name:"Yam",harvestDate:"19/06/2025",harvestQuantity:"2.6",price:"90"},
 {id:5, produce:"beans",quantity:0,name:"Beans",harvestDate:"20/06/2025",harvestQuantity:"2.6",price:"110"},
 ]
+
+const imageArray = [
+ 
+  {image:maize,imageName:"maize"},
+  {image:tomato,imageName:"tomato"},
+  {image:potato,imageName:"potato"},
+  {image:onion,imageName:"onion"},
+  {image:sheep,imageName:"sheep"},
+  {image:onion,imageName:"onion"},
+  {image:gombo,imageName:"gombo"},
+  {image:millet,imageName:"millet"},
+  {image:okra,imageName:"okra"},
+  {image:cocoyam,imageName:"cocoyam"},
+  {image:pepper,imageName:"pepper"},
+  {image:pepper,imageName:"sweet pepper"},
+  {image:pepper,imageName:"chilli pepper"},
+  {image:bergine,imageName:"bergine"},
+  {image:chicken,imageName:"chicken"},
+  {image:cabbage,imageName:"cabbage"},
+  {image:cow,imageName:"cow"},
+  {image:donkey,imageName:"donkey"},
+  {image:goat,imageName:"goat"},
+  {image:horse,imageName:"horse"},
+  {image:cow,imageName:"cow"},
+  {image:cow,imageName:"corn"},
+  {image:corn,imageName:"corn"},
+  {image:carrot,imageName:"carrot"},
+  {image:aubergine,imageName:"aubergine"},
+
+  ]
 
   useEffect(() => {
     /*THIS USE EFFECT IS IMPORTANT TO ASSGIN AN ID SO MUI DATA GRID WILL ACCEPT THE DATA */
@@ -339,9 +375,9 @@ console.log("PRODUCE AND QUANTITY ARRAY IS HERE------>",produceAndQuantity);
 */}
 
 
-  setFarmersFromDB(produceAndQuantity.filter((item)=>(item.quantity > 0)))
+  //setFarmersFromDB(produceAndQuantity.filter((item)=>(item.quantity > 0)))
 
- 
+setFarmersFromDB(allProducts.map((product)=>({...product,id:product._id,image: imageArray.filter((item)=>(item.imageName.includes(product.name.toLowerCase())))?imageArray.filter((item)=>(item.imageName.includes(product.name.toLowerCase())))[0] && imageArray.filter((item)=>(item.imageName.includes(product.name.toLowerCase() )))[0].image :corn    })))
 
   }, [currentFarmersToDisplay])
 

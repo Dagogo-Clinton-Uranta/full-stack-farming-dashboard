@@ -101,18 +101,18 @@ const columns = [
     },
   */},
  
-  { field: 'quantity', headerName: 'Quantity (Tons)', width: 180,height:450, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}>{params.row.quantity && params.row.quantity}</div>;
+  { field: 'quantity', headerName: 'Unit Quantity', width: 180,height:450, renderCell: (params) => {
+    return <div style={{fontSize:"1rem"}}>{params.row.unitQuantity && params.row.unitQuantity}</div>;
   }, },
 
-  { field: 'price', headerName: 'Price (CFA)', width: 180,height:450, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}>{params.row.price}</div>;
+  { field: 'localPrice', headerName: 'Price (CFA)', width: 180,height:450, renderCell: (params) => {
+    return <div style={{fontSize:"1rem"}}>{params.row.localPrice}</div>;
   },  },
-  { field: 'harvestDate', headerName: 'Next Harvest', width: 180,height:450, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}>{"17/06/2025"}</div>;
+  { field: 'nextHarvestDate', headerName: 'Next Harvest', width: 180,height:450, renderCell: (params) => {
+    return <div style={{fontSize:"1rem"}}>{params.row.nextHarvestDate?params.row.nextHarvestDate: "17/06/2025"}</div>;
   }, },
-  { field: 'harvestQuantity', headerName: 'Next Harvest', width: 180,height:450, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}>{"2.3"}</div>;
+  { field: 'nextHarvestQuantity', headerName: 'Next Harvest', width: 180,height:450, renderCell: (params) => {
+    return <div style={{fontSize:"1rem"}}>{params.row.nextHarvestQuantity?params.row.nextHarvestQuantity: "2.3"}</div>;
   }, },
  
   {

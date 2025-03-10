@@ -61,6 +61,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveFarmerInFocus,
   saveAllProducts,
   saveCurrentProductsToDisplay,
+  saveProductInFocus,
 
 
 } from '../reducers/group.slice';
@@ -1247,6 +1248,7 @@ export const updateProduceCrop = (produceObject) => async (dispatch) => {
 
    if(results.data.message === "success"){
     notifySuccessFxn("Produce Successfully Updated!")
+    dispatch(saveProductInFocus(results.data.productInfo))
    }
    else{
 

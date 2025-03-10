@@ -272,22 +272,21 @@ export default function FarmersProduceForm() {
 //
  //  }
 
- const [price,setPrice] = useState(productInFocus.localPrice)
- const [basePrice,setBasePrice] = useState(productInFocus.basePrice)
- const [highPrice,setHighPrice] = useState(productInFocus.highPrice)
- const [unitQuantity,setUnitQuantity] = useState(productInFocus.unitQuantity)
+ const [price,setPrice] = useState(productInFocus && productInFocus.localPrice)
+ const [nextHarvestDate,setNextHarvestDate] = useState(productInFocus && productInFocus.nextHarvestDate)
+ const [nextHarvestQuantity,setNextHarvestQuantity] = useState(productInFocus && productInFocus.nextHarvestQuantity)
+ const [unitQuantity,setUnitQuantity] = useState(productInFocus && productInFocus.unitQuantity)
 
 
- useEffect(()=>{
-
-    
-  setPrice(productInFocus.localPrice)
- setBasePrice(productInFocus.basePrice)
-setHighPrice(productInFocus.highPrice)
-setUnitQuantity(productInFocus.unitQuantity)
-
-
- },[productInFocus])
+// useEffect(()=>{
+//
+//  setPrice(productInFocus.localPrice)
+// setNextHarvestDate(productInFocus.nextHarvestDate)
+//setNextHarvestQuantity(productInFocus.nextHarvestQuantity)
+//setUnitQuantity(productInFocus.unitQuantity)
+//
+//
+// },[productInFocus])
 
 
    const finalObject = 
@@ -296,8 +295,8 @@ setUnitQuantity(productInFocus.unitQuantity)
    ...productInFocus,
    unitQuantity:unitQuantity/*formValues1['Unit Quantity']*/,
    localPrice:price/*formValues1['Price']*/,
-    basePrice:basePrice/*formValues2['Price(Base)']*/,
-    highPrice:highPrice/*formValues2['Price(High)']*/,
+    nextHarvestDate:nextHarvestDate/*formValues2['Price(Base)']*/,
+    nextHarvestQuantity:nextHarvestQuantity/*formValues2['Price(High)']*/,
 
    }
 
@@ -344,7 +343,7 @@ setUnitQuantity(productInFocus.unitQuantity)
   };
 
   const submitResponse = (updatedFields) =>{
-    console.log("PROCESS BEGUN FOR UPDATING PRODUCE--->")
+    console.log("PROCESS BEGUN FOR UPDATING PRODUCE--->",updatedFields)
     setLoading(true)
    
 
@@ -522,12 +521,12 @@ promptKey === "Unit Quantity"?
 
 :
 
-promptKey === "Base Price"?
+promptKey === "Next Harvest (Date)"?
 <TextField
           key={promptKey}
           label={promptKey}
-          value={productInFocus && productInFocus.basePrice?basePrice:"formValues1[promptKey]"}
-          onChange={(e)=>{setBasePrice(e.target.value)} /*handleChange1(promptKey)*/}
+          value={productInFocus && productInFocus.nextHarvestDate?nextHarvestDate:"formValues1[promptKey]"}
+          onChange={(e)=>{setNextHarvestDate(e.target.value)} /*handleChange1(promptKey)*/}
           sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
@@ -540,12 +539,12 @@ promptKey === "Base Price"?
 
         :
 
-promptKey === "High Price"?
+promptKey === "Next Harvest (Quantity)"?
 <TextField
           key={promptKey}
           label={promptKey}
-          value={productInFocus && productInFocus.highPrice?highPrice:"formValues1[promptKey]"}
-          onChange={(e)=>{setHighPrice(e.target.value)} /*handleChange1(promptKey)*/}
+          value={productInFocus && productInFocus.nextHarvestQuantity?nextHarvestQuantity:"formValues1[promptKey]"}
+          onChange={(e)=>{setNextHarvestQuantity(e.target.value)} /*handleChange1(promptKey)*/}
           sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
@@ -606,12 +605,12 @@ promptKey === "High Price"?
        
 {Object.keys(formValues2).map((promptKey) => (
       
-      promptKey === "Base Price"?
+      promptKey === "Next Harvest (Date)"?
 <TextField
           key={promptKey}
           label={promptKey}
-          value={productInFocus && productInFocus.basePrice?basePrice:formValues1[promptKey]}
-          onChange={(e)=>{setBasePrice(e.target.value)} /*handleChange1(promptKey)*/}
+          value={productInFocus && productInFocus.nextHarvestDate?nextHarvestDate:formValues1[promptKey]}
+          onChange={(e)=>{setNextHarvestDate(e.target.value);console.log("NEXT HARVEST DATE-->",e.target.value) } /*handleChange1(promptKey)*/}
           sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
@@ -624,12 +623,12 @@ promptKey === "High Price"?
 
         :
 
-promptKey === "High Price"?
+promptKey === "Next Harvest (Quantity)"?
 <TextField
           key={promptKey}
           label={promptKey}
-          value={productInFocus && productInFocus.highPrice?highPrice:formValues1[promptKey]}
-          onChange={(e)=>{setHighPrice(e.target.value)} /*handleChange1(promptKey)*/}
+          value={productInFocus && productInFocus.nextHarvestQuantity?nextHarvestQuantity:formValues1[promptKey]}
+          onChange={(e)=>{setNextHarvestQuantity(e.target.value);console.log("NEXT HARVEST QUANTITY-->",e.target.value)} /*handleChange1(promptKey)*/}
           sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
