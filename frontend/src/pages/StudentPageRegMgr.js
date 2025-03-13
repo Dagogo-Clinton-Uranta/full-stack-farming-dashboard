@@ -61,6 +61,17 @@ export default function StudentPageRegMgr() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
+
+ 
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
+
  
   const { myGroups, isLoading,currentFarmersToDisplay,currentAgentsToDisplay,totalPagesFarmers ,totalPagesAgents} = useSelector((state) => state.group);
   const { students } = useSelector((state) => state.student);

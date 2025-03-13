@@ -62,6 +62,17 @@ export default function DepositsPage() {
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
 
+
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
+
+
   const { myGroups, isLoading,loggedInFarmer,currentDepositsToDisplay } = useSelector((state) => state.group);
   
   console.log("DEPOSITS PAGE, CURRENT DEPOSITS IS-->",currentDepositsToDisplay)

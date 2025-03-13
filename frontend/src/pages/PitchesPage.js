@@ -66,6 +66,18 @@ export default function PitchesPage() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
+
+  console.log("ON PITCHES PAGE, USER IS",user)
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
+
+
+
   const { 
     myGroups,
      isLoading,

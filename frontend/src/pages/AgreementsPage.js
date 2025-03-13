@@ -59,6 +59,17 @@ export default function AgreementsPage() {
   //const { students } = useSelector((state) => state.student);
 
 
+ 
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
+
+
   const students = [
    /* {id:"0S91dTHhu7t0Zc6645Gb" ,class:"Spring Collection",paymentStatus:"Ongoing",fname:"Mcdonalds ",lname:"",amount:"$9,700"},
     {id:"75LPiOJKwtndeC67o5d3",class:"Glamore Galore",paymentStatus:"Complete",fname:"Starbucks ",lname:"",amount:"$8,000"},

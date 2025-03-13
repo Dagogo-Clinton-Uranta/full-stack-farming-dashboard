@@ -17,6 +17,7 @@ import FillFormForm from 'src/components/fillForm/FillFormForm';
 import { useSelector } from 'react-redux';
 
 import FarmersProduceForm from 'src/components/farmerProducefillForm/FarmersProduceForm';
+import { useEffect } from 'react';
 
 // ----------------------------------------------------------------------
 
@@ -58,7 +59,17 @@ const StyledContent = styled('div')(({ theme }) => ({
 
 export default function FarmerProduceFillFormsPage() {
   const mdUp = useResponsive('up', 'md');
-  const navigate = useNavigate()
+  const navigate = useNavigate();
+  const { user } = useSelector((state) => state.auth);
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
+
 
 
 

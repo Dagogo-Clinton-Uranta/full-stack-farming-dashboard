@@ -89,7 +89,7 @@ export default function LoginPage() {
           
           <StyledContent>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '50px',position:"relative" }}>
-           {<img style={{position:"absolute",top:"-8rem"}} src={BONLOGO} width="240" height="75" />}
+           {<img style={{position:"absolute",top:"-3rem"}} src={BONLOGO} width="240" height="75" />}
           </div>
            
             {/*<Typography variant="h4" gutterBottom>

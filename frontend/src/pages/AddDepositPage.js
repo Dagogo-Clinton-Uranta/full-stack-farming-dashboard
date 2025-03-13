@@ -12,6 +12,8 @@ import { useNavigate } from 'react-router-dom';
 import { FaArrowCircleLeft } from "react-icons/fa";
 import RegisterForm from 'src/components/register/RegisterForm';
 import AddDepositForm from 'src/components/addDeposit/AddDepositForm';
+import { useSelector } from 'react-redux';
+import { useEffect } from 'react';
 
 // ----------------------------------------------------------------------
 
@@ -53,7 +55,17 @@ const StyledContent = styled('div')(({ theme }) => ({
 
 export default function AddDepositPage() {
   const mdUp = useResponsive('up', 'md');
-  const navigate = useNavigate()
+  const navigate = useNavigate();
+  const { user } = useSelector((state) => state.auth);
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
+
 
   return (
     <>

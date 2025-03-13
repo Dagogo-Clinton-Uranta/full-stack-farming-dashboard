@@ -16,6 +16,7 @@ import FillFormForm from 'src/components/fillForm/FillFormForm';
 
 import { useSelector } from 'react-redux';
 import FarmersFollowUpForm from 'src/components/farmerFollowupfillForm/FarmersFollowUpForm';
+import { useEffect } from 'react';
 
 // ----------------------------------------------------------------------
 
@@ -59,6 +60,16 @@ export default function FarmerFollowUpFillFormsPage() {
   const mdUp = useResponsive('up', 'md');
   const navigate = useNavigate()
 
+  
+  const { user } = useSelector((state) => state.auth);
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
 
 
   return (

@@ -72,6 +72,14 @@ export default function FarmerProfilePage() {
 
   const [aiForm,setAiForm] = useState(false)
  
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
 
 
   useEffect(()=>{

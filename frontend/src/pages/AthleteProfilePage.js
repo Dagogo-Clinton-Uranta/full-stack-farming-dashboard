@@ -64,6 +64,17 @@ export default function AthleteProfilePage() {
   //const { students } = useSelector((state) => state.student);
 
 
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
+
+
+
   const students = [
    {id:"0S91dTHhu7t0Zc6645Gb" ,class:"Representation",paymentStatus:"Ongoing",fname:"UfarmX ",lname:"",amount:"$0",image:vim},
     /*{id:"75LPiOJKwtndeC67o5d3",class:"Glamore Galore",paymentStatus:"Complete",fname:"Starbucks ",lname:"",amount:"$8,000",image:vim},

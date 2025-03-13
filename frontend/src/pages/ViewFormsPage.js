@@ -15,6 +15,7 @@ import AddResponseForm from 'src/components/addResponse/AddResponseForm';
 import AddFormForm from 'src/components/addForm/AddFormForm';
 
 import { useSelector } from 'react-redux';
+import { useEffect } from 'react';
 
 // ----------------------------------------------------------------------
 
@@ -57,6 +58,17 @@ const StyledContent = styled('div')(({ theme }) => ({
 export default function ViewFormsPage() {
   const mdUp = useResponsive('up', 'md');
   const navigate = useNavigate()
+
+ 
+  const { user } = useSelector((state) => state.auth);
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
 
 
 

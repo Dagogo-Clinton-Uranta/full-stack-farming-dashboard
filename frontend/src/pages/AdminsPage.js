@@ -64,9 +64,24 @@ export default function AdminsPage() {
   const theme = useTheme();
   const { page } = useParams();
     
-  const navigate = useNavigate();
+ 
   const dispatch = useDispatch();
+  
+
+
+  const navigate = useNavigate();
   const { user } = useSelector((state) => state.auth);
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
+
+
+
   const { 
     myGroups,
      isLoading,

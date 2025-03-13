@@ -16,6 +16,8 @@ import AddFarmerForm from 'src/components/addFarmer/AddFarmerForm';
 import AddAgentForm from 'src/components/addAgent/AddAgentForm';
 import AddSuperAdminForm from 'src/components/addSuperAdmin/AddSuperAdmintForm';
 import AddAdminForm from 'src/components/addAdmin/AddAdminForm';
+import { useSelector } from 'react-redux';
+import { useEffect } from 'react';
 
 // ----------------------------------------------------------------------
 
@@ -57,7 +59,17 @@ const StyledContent = styled('div')(({ theme }) => ({
 
 export default function AddSuperAdminPage() {
   const mdUp = useResponsive('up', 'md');
-  const navigate = useNavigate()
+  const navigate = useNavigate();
+  const { user } = useSelector((state) => state.auth);
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
+
 
 
   return (

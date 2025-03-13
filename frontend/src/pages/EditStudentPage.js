@@ -17,6 +17,20 @@ export default function EditStudentPage() {
   const studentData = location.state?.student;
   const [loading, setLoading] = useState(false);
 
+  
+  
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
+
+
+
+
   const [selectedOption, setSelectedOption] = useState('');
   const [activeButton, setActiveButton] = useState('1');
 

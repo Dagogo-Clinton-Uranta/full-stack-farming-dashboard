@@ -61,9 +61,19 @@ const CHART_DATA = [50, 50];
 export default function HomePage() {
   const theme = useTheme();
 
-  const navigate = useNavigate();
+
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { user } = useSelector((state) => state.auth);
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
+
  
   const[farmersFromDB,setFarmersFromDB] = useState([])
   const[loading,setLoading] = useState([])

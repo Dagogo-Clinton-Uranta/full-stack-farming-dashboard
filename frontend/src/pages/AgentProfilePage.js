@@ -60,6 +60,17 @@ export default function AgentProfilePage() {
 
   const { user } = useSelector((state) => state.auth);
 
+
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
+
+
   const { agentInFocus } = useSelector((state) => state.group);
   
  

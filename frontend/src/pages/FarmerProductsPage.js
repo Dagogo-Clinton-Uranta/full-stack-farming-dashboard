@@ -57,6 +57,17 @@ export default function FarmerProductsPage() {
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
 
+ 
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
+
+
   const { myGroups, isLoading,loggedInFarmer } = useSelector((state) => state.group);
   
   console.log("PITCHES PAGE, LOGGED IN FARMER IS-->",loggedInFarmer)

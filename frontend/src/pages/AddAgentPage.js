@@ -14,6 +14,8 @@ import RegisterForm from 'src/components/register/RegisterForm';
 import AddDepositForm from 'src/components/addDeposit/AddDepositForm';
 import AddFarmerForm from 'src/components/addFarmer/AddFarmerForm';
 import AddAgentForm from 'src/components/addAgent/AddAgentForm';
+import { useSelector } from 'react-redux';
+import { useEffect } from 'react';
 
 // ----------------------------------------------------------------------
 
@@ -55,7 +57,19 @@ const StyledContent = styled('div')(({ theme }) => ({
 
 export default function AddAgentPage() {
   const mdUp = useResponsive('up', 'md');
-  const navigate = useNavigate()
+  
+
+  const navigate = useNavigate();
+  const { user } = useSelector((state) => state.auth);
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
+
 
   return (
     <>

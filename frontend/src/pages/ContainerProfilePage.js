@@ -63,6 +63,17 @@ export default function ContainersPage() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
+
+
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
+
  
   const[farmersFromDB,setFarmersFromDB] = useState([])
   const[loading,setLoading] = useState([])

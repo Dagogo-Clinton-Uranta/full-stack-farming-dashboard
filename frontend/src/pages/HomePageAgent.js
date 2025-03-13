@@ -58,6 +58,17 @@ export default function HomePageAgent() {
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
 
+
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
+
+
   const { loggedInAgent } = useSelector((state) => state.group);
   
  

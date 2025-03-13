@@ -54,6 +54,16 @@ export default function ContainersPage() {
  //   dispatch(fetchUserData(user?.id));
  // }, [])
 
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
+
+
 
 
   const [selectedOption, setSelectedOption] = useState('');

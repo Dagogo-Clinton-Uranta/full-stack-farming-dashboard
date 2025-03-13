@@ -15,6 +15,7 @@ import AddResponseForm from 'src/components/addResponse/AddResponseForm';
 import FillFormForm from 'src/components/fillForm/FillFormForm';
 
 import { useSelector } from 'react-redux';
+import { useEffect } from 'react';
 
 // ----------------------------------------------------------------------
 
@@ -58,6 +59,16 @@ export default function FillFormsPage() {
   const mdUp = useResponsive('up', 'md');
   const navigate = useNavigate()
 
+ 
+  const { user } = useSelector((state) => state.auth);
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
 
 
   return (

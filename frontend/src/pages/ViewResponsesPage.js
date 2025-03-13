@@ -13,6 +13,7 @@ import { FaArrowCircleLeft } from "react-icons/fa";
 
 import AddResponseForm from 'src/components/addResponse/AddResponseForm';
 import { useSelector } from 'react-redux';
+import { useEffect } from 'react';
 
 // ----------------------------------------------------------------------
 
@@ -55,6 +56,16 @@ const StyledContent = styled('div')(({ theme }) => ({
 export default function ViewResponsePage() {
   const mdUp = useResponsive('up', 'md');
   const navigate = useNavigate()
+ 
+  const { user } = useSelector((state) => state.auth);
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
 
 
 

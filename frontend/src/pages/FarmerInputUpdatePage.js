@@ -18,6 +18,7 @@ import { useSelector } from 'react-redux';
 import FarmersFollowUpForm from 'src/components/farmerFollowupfillForm/FarmersFollowUpForm';
 import FarmersInputForm from 'src/components/farmerInputfillForm/FarmersInputForm';
 import FarmersInputUpdateForm from 'src/components/farmerInputUpdateForm/FarmersInputUpdateForm';
+import { useEffect } from 'react';
 
 // ----------------------------------------------------------------------
 
@@ -59,7 +60,18 @@ const StyledContent = styled('div')(({ theme }) => ({
 
 export default function FarmerInputUpdatePage() {
   const mdUp = useResponsive('up', 'md');
-  const navigate = useNavigate()
+ 
+  const navigate = useNavigate();
+  const { user } = useSelector((state) => state.auth);
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
+
 
 
 

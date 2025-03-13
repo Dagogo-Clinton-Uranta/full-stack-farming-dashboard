@@ -74,6 +74,14 @@ export default function StudentPage() {
   const [selectedLocation, setSelectedLocation] = useState(false);
   const [loadingPage,setLoadingPage] = useState(false)
 
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
 
 
       useEffect(()=>{
