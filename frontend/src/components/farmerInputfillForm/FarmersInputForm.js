@@ -266,16 +266,16 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
    {
     id:uuidv4(),
     amountSpent:formValues1['Amount Spent'],
-    estHarvest:formValues1['Est. Harvest'],
+    estHarvestDate:formValues1['Est. Harvest'],
     estSales:formValues2['Est. Sales'],
     amountMade:formValues2['Amount Made'],
-   actHarvest:formValues2['Act. Harvest'],
+   actHarvestDate:formValues2['Act. Harvest'],
    estReturns:formValues2['Act. Returns'],
   actReturns:formValues2['Act. Returns'],
 
    }
 
-
+console.log("LOOK FOR INPUT OBJECT HERE --->",inputObject)
 
    const finalObject = 
     
@@ -549,7 +549,7 @@ promptKey === "What are your difficulties"?
       
     
       <Grid item xs={12} sm={5}> 
-       <Stack spacing={3}  sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start",marginLeft:{xs:"27.5rem",sm:"0rem"}}}  >
+       <Stack spacing={3}  sx={{position:"relative",top:"-1.4rem",minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start",gap:"0.5rem",marginLeft:{xs:"27.5rem",sm:"0rem"}}}  >
        
       
 
@@ -569,8 +569,9 @@ promptKey === "What are your difficulties"?
 
 
 
-       
-{Object.keys(formValues2).map((promptKey) => (
+  
+{
+Object.keys(formValues2).map((promptKey) => (
         <TextField
           key={promptKey}
           label={promptKey}
@@ -585,7 +586,9 @@ promptKey === "What are your difficulties"?
           fullWidth
           margin="normal"
         />
-      ))}
+      ))
+
+        }
 
 
         

@@ -101,28 +101,31 @@ export default function FarmerProfilePage() {
   console.log("farmer in focus is PROFILE PAGE INPUTS-->",farmerInFocus.inputs)
 
 
- 
-  const inputsReplicated = farmerInFocus && farmerInFocus.inputs? farmerInFocus.inputs.map((item)=>(
-    {id:item.id,amountSpent:item.amountSpent,crop:"Maize",estHarvestDate:"11-10-2024",amountSpent:item.amountSpent,actHarvestDate:"11-11-2024",amountMade:item.amountMade,estReturns:item.estReturns,actual:"19%",gain:true}
-  )):[]
 
-  const [updatedInputs,setUpdatedInputs] = useState([
-      ...inputsReplicated,
-    {id:"1",crop:"Maize",estHarvestDate:"11-10-2024",amountSpent:"$900",actHarvestDate:"11-11-2024",amountMade:"$992.51",estReturns:"11%",actual:"19%",gain:true},
-  
-    ])
+  const [updatedInputs,setUpdatedInputs] = useState([])
 
 
     useEffect(()=>{
 
 
       const inputsReplicated = farmerInFocus && farmerInFocus.inputs? farmerInFocus.inputs.map((item)=>(
-        {id:item.id,amountSpent:item.amountSpent,crop:"Maize",estHarvestDate:"11-10-2024",amountSpent:item.amountSpent,actHarvestDate:"11-11-2024",amountMade:item.amountMade,estReturns:item.estReturns,actual:"19%",gain:true}
+        {_id:item._id,
+          id:item.id,
+          amountSpent:item.amountSpent,
+          crop:"Maize",
+          estHarvestDate:item.estHarvestDate,
+          actHarvestDate:item.actHarvestDate && item.actHarvestDate,
+          amountMade:item.amountMade,
+          estReturns:item.estReturns,
+          actReturns:item.actReturns,
+          estSales:item.estSales && item.estSales,
+          gain:true
+        }
       )):[]
   
       setUpdatedInputs([
         ...inputsReplicated,
-        {id:"1",crop:"Maize",estHarvestDate:"11-10-2024",amountSpent:"$900",actHarvestDate:"11-11-2024",amountMade:"$992.51",estReturns:"11%",actual:"19%",gain:true},
+        {id:"1",crop:"Maize",estHarvestDate:"11-10-2024",amountSpent:"$900",actHarvestDate:"11-11-2024",amountMade:"$992.51",estReturns:"11%",actual:"19%",gain:true}
       ])
   
   

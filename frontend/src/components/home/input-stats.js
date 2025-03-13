@@ -47,7 +47,7 @@ const columns = !isMobile?
   {
     field: 'amountSpent', 
     headerName: 'Amount',
-    width: 130,
+    width: 100,
     renderCell: (params) => {
       //const fullName = `${params.row.fName} ${params.row.lName}`;
       return <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"2.5rem",width:700,fontSize:"1rem"}}>
@@ -69,26 +69,26 @@ const columns = !isMobile?
   },  },*/
  
 
-  { field: 'estHarvestDate', headerName: 'Est Harvest',  width: 130, renderCell: (params) => {
+  { field: 'estHarvestDate', headerName: 'Est Harvest Date',  width: 100, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.estHarvestDate}</div>;
   }, },
 
-  { field: 'estSales', headerName: 'Est Sales',  width: 130, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}>{params.row.estSales}</div>;
+  { field: 'estSales', headerName: 'Est Sales',  width: 100, renderCell: (params) => {
+    return <div style={{fontSize:"1rem"}}>{params.row.estSales && params.row.estSales}</div>;
   }, },
 
-  { field: 'actHarvestDate', headerName: 'Act Harvest',  width: 130, renderCell: (params) => {
+  { field: 'actHarvestDate', headerName: 'Act Harvest Date',  width: 100, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.actHarvestDate}</div>;
   }, },
 
-  { field: 'amountMade', headerName: 'Amount',  width: 130, renderCell: (params) => {
+  { field: 'amountMade', headerName: 'Amount',  width: 100, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.amountMade}</div>;
   }, },
-  { field: 'estReturns', headerName: 'Est',  width: 130, renderCell: (params) => {
+  { field: 'estReturns', headerName: 'Est',  width: 100, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.estReturns}</div>;
   }, },
   { field: 'actReturns', headerName: 'Actual',  width: 100, renderCell: (params) => {
-    return <div style={{fontSize:"1rem",color:params.row.gain===true?"green":"red",fontWeight:"700"}}>{params.row.actReturns}</div>;
+    return <div style={{fontSize:"1rem",color:params.row.gain===true?"green":"red",fontWeight:"700"}}>{params.row.actReturns && params.row.actReturns}</div>;
   }, },
 
   {
@@ -125,8 +125,8 @@ const columns = !isMobile?
   },  },
  
 
-   { field: 'actual', headerName: 'Actual',  width: 130, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}>{params.row.actual}</div>;
+   { field: 'actReturns', headerName: 'Actual',  width: 130, renderCell: (params) => {
+    return <div style={{fontSize:"1rem"}}>{params.row.actReturns}</div>;
   }, },
 ,
 ]
@@ -143,15 +143,19 @@ console.log("FARMER IN FOCUS IN INPUT STATS-->",farmerInFocus)
     navigate('/dashboard/edit-student', { state: { student } });
   };
 
-  const handleInputDelete = (index,inputsArray,farmerId) =>{
+  const handleInputDelete = (indexId,inputsArray,farmerId) =>{
      
      let inputsArrayCopy = [...inputsArray]
+     console.log("INPUTS ARRAY COPY INDEX IS ___>",inputsArray)
 
-    const updatedInputsArray = inputsArrayCopy && inputsArrayCopy.splice(index,1)
+    const updatedInputsArray = inputsArrayCopy && inputsArrayCopy.filter((item)=>(item._id !== indexId))
+
+    console.log("UPDATED INPUTS ARRAY  IS ___>",updatedInputsArray)
+
 
    const farmerObject = {
       _id:farmerId,
-     inputs:updatedInputsArray,
+     inputs:updatedInputsArray.filter((item)=>(item.id !== '1')), //i need to filter the hardcoded entry mr dean asked me to put, so i dont add it in the db - mar 13 dagogo
     }
 
     
@@ -175,6 +179,9 @@ console.log("FARMER IN FOCUS IN INPUT STATS-->",farmerInFocus)
        <CircularProgress/>
      :
       <DataGrid
+      disableSelectionOnClick
+      onCellClick={(params, event) => event.stopPropagation()}
+      onRowClick={(params, event) => event.stopPropagation()}
       sx={{
         '& .MuiDataGrid-row': {
          
@@ -243,7 +250,7 @@ console.log("FARMER IN FOCUS IN INPUT STATS-->",farmerInFocus)
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
               
 
-                  <span  onClick={()=>{handleInputDelete(index,inputs,farmerInFocus._id) }} style={{cursor:"pointer",color:"green",textDecoration:"underline",fontSize:"1.2rem"}}>
+                  <span  onClick={()=>{handleInputDelete(params.row._id,inputs,farmerInFocus._id) }} style={{cursor:"pointer",color:"green",textDecoration:"underline",fontSize:"1.2rem"}}>
                     <FaTrash />
                     </span>
                  

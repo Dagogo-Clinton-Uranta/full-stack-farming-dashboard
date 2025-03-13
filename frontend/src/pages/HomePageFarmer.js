@@ -103,6 +103,33 @@ const [updatedInputs,setUpdatedInputs] = useState([
   // }, [])
 
 
+  useEffect(()=>{
+
+
+    const inputsReplicated = loggedInFarmer && loggedInFarmer.inputs? loggedInFarmer.inputs.map((item)=>(
+      {_id:item._id,
+        id:item.id,
+        amountSpent:item.amountSpent,
+        crop:"Maize",
+        estHarvestDate:item.estHarvestDate,
+        actHarvestDate:item.actHarvestDate && item.actHarvestDate,
+        amountMade:item.amountMade,
+        estReturns:item.estReturns,
+        actReturns:item.actReturns,
+        estSales:item.estSales && item.estSales,
+        gain:true
+      }
+    )):[]
+
+    setUpdatedInputs([
+      ...inputsReplicated,
+      {id:"1",crop:"Maize",estHarvestDate:"11-10-2024",amountSpent:"$900",actHarvestDate:"11-11-2024",amountMade:"$992.51",estReturns:"11%",actual:"19%",gain:true},
+    ])
+
+
+  },[loggedInFarmer])
+
+
    useEffect(()=>{
     if(loggedInFarmer.firstName && loggedInFarmer.lastName){
    
