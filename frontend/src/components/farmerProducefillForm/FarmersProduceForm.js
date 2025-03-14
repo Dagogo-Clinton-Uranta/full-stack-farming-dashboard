@@ -272,22 +272,33 @@ export default function FarmersProduceForm() {
 //
  //  }
 
- const [price,setPrice] = useState(productInFocus && productInFocus.localPrice)
- const [nextHarvestDate,setNextHarvestDate] = useState(productInFocus && productInFocus.nextHarvestDate)
- const [nextHarvestQuantity,setNextHarvestQuantity] = useState(productInFocus && productInFocus.nextHarvestQuantity)
- const [unitQuantity,setUnitQuantity] = useState(productInFocus && productInFocus.unitQuantity)
+ const [price,setPrice] = useState('')
+ const [nextHarvestDate,setNextHarvestDate] = useState('')
+ const [nextHarvestQuantity,setNextHarvestQuantity] = useState('')
+ const [unitQuantity,setUnitQuantity] = useState('')
 
 
-// useEffect(()=>{
-//
-//  setPrice(productInFocus.localPrice)
-// setNextHarvestDate(productInFocus.nextHarvestDate)
-//setNextHarvestQuantity(productInFocus.nextHarvestQuantity)
-//setUnitQuantity(productInFocus.unitQuantity)
-//
-//
-// },[productInFocus])
+ useEffect(()=>{
 
+  setPrice(productInFocus.localPrice)
+ setNextHarvestDate(productInFocus.nextHarvestDate)
+setNextHarvestQuantity(productInFocus.nextHarvestQuantity)
+setUnitQuantity(productInFocus.unitQuantity)
+
+
+ },[productInFocus])
+
+/**DONT DELETE THE USE EFFECT BELOW YOU NEED IT FOR FIRST ENTRY ONTO THIS PAGE */
+ useEffect(()=>{
+
+  setPrice()
+ setNextHarvestDate()
+setNextHarvestQuantity()
+setUnitQuantity()
+
+
+ },[])
+/**DONT DELETE THE USE EFFECT ABOVE YOU NEED IT FOR FIRST ENTRY ONTO THIS PAGE */
 
    const finalObject = 
     
@@ -421,15 +432,15 @@ export default function FarmersProduceForm() {
 
 
 {
-  <Grid xs={2} item style={{marginBottom: "0rem",marginRight:"1rem",marginBottom:"0.8rem"}}>
-     <Box sx={{ position: "relative", minWidth: "27.2rem" }}>
+  <Grid xs={2} item style={{marginBottom: "0rem",marginRight:"1rem",marginBottom:"0.8rem"}}  onBlur={() => setTimeout(()=>{setIsDropdownOpen(false)},200) }>
+     <Box sx={{ position: "relative", minWidth: "27.2rem" }} >
      <TextField
         fullWidth
         variant="outlined"
         value={searchValue}
         onChange={handleInputChange}
         onFocus={() => setIsDropdownOpen(true)}
-        //onBlur={handleBlur}
+       
         placeholder="Search Product"
         sx={{ color: "black", maxWidth: { xs: "16rem", sm: "100%" } }}
         InputLabelProps={{ shrink: true }}
@@ -582,7 +593,7 @@ promptKey === "Next Harvest (Quantity)"?
       
     
       <Grid item xs={12} sm={5}> 
-       <Stack spacing={3}  sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start",marginLeft:{xs:"27.5rem",sm:"0rem"}}}  >
+       <Stack spacing={3}  sx={{position:"relative",top:"-2rem",gap:"1.3rem",minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start",marginLeft:{xs:"27.5rem",sm:"0rem"}}}  >
        
       
 

@@ -1249,6 +1249,7 @@ export const updateProduceCrop = (produceObject) => async (dispatch) => {
    if(results.data.message === "success"){
     notifySuccessFxn("Produce Successfully Updated!")
     dispatch(saveProductInFocus(results.data.productInfo))
+    dispatch(fetchAllFarmerProduce())
    }
    else{
 
