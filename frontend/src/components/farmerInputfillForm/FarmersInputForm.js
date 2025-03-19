@@ -406,7 +406,7 @@ console.log("LOOK FOR INPUT OBJECT HERE --->",inputObject)
 
 
 {
-  <Grid xs={2} item style={{marginBottom: "0rem",marginRight:"1rem",marginBottom:"0.8rem"}}>
+  <Grid xs={2} item style={{marginBottom: "0rem",marginRight:"1rem",marginBottom:"0rem"}}>
      <Box sx={{ position: "relative", minWidth: "27.2rem" }}>
      <TextField
         fullWidth
@@ -549,7 +549,7 @@ promptKey === "What are your difficulties"?
       
     
       <Grid item xs={12} sm={5}> 
-       <Stack spacing={3}  sx={{position:"relative",top:"-1.4rem",minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start",gap:"0.5rem",marginLeft:{xs:"27.5rem",sm:"0rem"}}}  >
+       <Stack spacing={3}  sx={{position:"relative",top:"-2.2rem",minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start",gap:"0.05rem",marginLeft:{xs:"27.5rem",sm:"0rem"}}}  >
        
       
 

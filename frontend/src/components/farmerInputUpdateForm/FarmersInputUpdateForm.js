@@ -350,8 +350,8 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
    
    <>
 
-     <Grid item sm={5 }  xs={12}  > 
-       <Stack spacing={3}  sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start",marginLeft:{xs:"27.5rem",sm:"0rem"}}}  >
+     <Grid item sm={5 }  xs={12} sx={{}} > 
+       <Stack spacing={3}  sx={{marginTop:"-4.6rem",gap:"0.1rem",minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start",marginLeft:{xs:"27.5rem",sm:"0rem"}}}  >
    
 
 
