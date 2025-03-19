@@ -164,8 +164,8 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
 
    // Split the array into two halves
    const middleIndex = Math.ceil(formInFocus && formInFocus.fields &&  formInFocus.fields.length / 2);
-   const firstHalf = formInFocus && formInFocus.fields && formInFocus.fields.slice(0, middleIndex);
-   const secondHalf = formInFocus && formInFocus.fields && formInFocus.fields.slice(middleIndex);
+   const firstHalf = formInFocus && formInFocus.fields && formInFocus.fields.slice(0, middleIndex+1);
+   const secondHalf = formInFocus && formInFocus.fields && formInFocus.fields.slice(middleIndex+1);
  
    // Create form objects for each half
    const initialFormObject1 =firstHalf && firstHalf.reduce((acc, curr) => {
@@ -185,6 +185,9 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
    
   const modifiedFirstHalf = formValues1 && Object.keys(formValues1)
 
+ modifiedFirstHalf && modifiedFirstHalf.shift()
+ modifiedFirstHalf && modifiedFirstHalf.shift()
+ modifiedFirstHalf && modifiedFirstHalf.shift()
  modifiedFirstHalf && modifiedFirstHalf.shift()
 
  const [anchorEl, setAnchorEl] = useState(null);
@@ -419,7 +422,7 @@ console.log("LOOK FOR INPUT OBJECT HERE --->",inputObject)
         sx={{ color: "black", maxWidth: { xs: "16rem", sm: "100%" } }}
         InputLabelProps={{ shrink: true }}
         InputProps={{
-          style: { height: "3rem", paddingLeft: "1rem", color: "black" },
+          style: { height: "3rem", paddingLeft: "1rem", color: "black",fontSize:"0.65rem",fontFamily:"Poppins" },
         }}
         inputRef={inputRef}
       />
@@ -463,6 +466,29 @@ console.log("LOOK FOR INPUT OBJECT HERE --->",inputObject)
 
 
 
+{
+  <Grid xs={2} item style={{marginBottom: "0rem",marginRight:"1rem",marginBottom:"0rem"}}>
+     <Box sx={{ position: "relative", minWidth: "27.2rem" }}>
+     <TextField
+        fullWidth
+        variant="outlined"
+        value={farmerInFocus && farmerInFocus.farmerId}
+      
+        placeholder="Farmer ID"
+        sx={{ color: "black", maxWidth: { xs: "16rem", sm: "100%" } }}
+        InputLabelProps={{ shrink: true }}
+        InputProps={{
+          style: { height: "3rem", paddingLeft: "1rem", color: "black",fontSize:"0.65rem",fontFamily:"Poppins" },
+        }}
+        
+      />
+     
+     </Box>
+</Grid>
+}
+
+
+
 
 {modifiedFirstHalf.map((promptKey) => (
       
@@ -484,43 +510,7 @@ promptKey === "What is Your Phone Number?"?
           margin="normal"
         />
 
-:
 
-
-promptKey === "What do you cultivate?"?
-<TextField
-          key={promptKey}
-          label={promptKey}
-          value={farmerInFocus && farmerInFocus.crops?farmerInFocus.crops:farmerInFocus && farmerInFocus.produce?farmerInFocus.produce:farmerInFocus && farmerInFocus.farming_crop?farmerInFocus.farming_crop:farmerInFocus && farmerInFocus.crop_types?farmerInFocus.crop_types:farmerInFocus && farmerInFocus.what_crop_are_you_farming?farmerInFocus.what_crop_are_you_farming:formValues1[promptKey]}
-          onChange={handleChange1(promptKey)}
-          sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
-          InputLabelProps={{ shrink: true }}
-          InputProps={{
-            style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
-          }}
-          variant="outlined"
-          fullWidth
-          margin="normal"
-        />
-
-
-:
-
-promptKey === "What are your difficulties"?
-<TextField
-          key={promptKey}
-          label={promptKey}
-          value={farmerInFocus && farmerInFocus.challenges?farmerInFocus.challenges:formValues1[promptKey]}
-          onChange={handleChange1(promptKey)}
-          sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
-          InputLabelProps={{ shrink: true }}
-          InputProps={{
-            style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
-          }}
-          variant="outlined"
-          fullWidth
-          margin="normal"
-        />
 
 
 :
