@@ -74,7 +74,7 @@ const schema = Yup.object().shape({
   }));
 
 
-export default function FarmersProduceForm() {
+export default function FarmersInputForm() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const classes = useStyles();

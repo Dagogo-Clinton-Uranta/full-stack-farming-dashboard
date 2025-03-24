@@ -335,6 +335,11 @@ export default function FormsStatsLong({ forms }) {
                 }else if(params.row.title.includes("Farmer Input Form")){
                   navigate('/dashboard/farmer-input-fill-form')
                 }
+                else if(params.row.title.includes("Farmer Credit Analysis")){
+
+                  navigate('/dashboard/farmer-credit-analysis-form')
+                 
+                }
                  else if(params.row.title.includes("Farmer Produce Form")){
                  dispatch(fetchAllFarmerProduce()).then(()=>{
 

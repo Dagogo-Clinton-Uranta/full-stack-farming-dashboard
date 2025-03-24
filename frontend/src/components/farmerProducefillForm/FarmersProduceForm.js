@@ -278,8 +278,10 @@ export default function FarmersProduceForm() {
  const [unitQuantity,setUnitQuantity] = useState('')
 
 
- useEffect(()=>{
 
+
+ useEffect(()=>{
+  
   setPrice(productInFocus.localPrice)
  setNextHarvestDate(productInFocus.nextHarvestDate)
 setNextHarvestQuantity(productInFocus.nextHarvestQuantity)
@@ -287,6 +289,8 @@ setUnitQuantity(productInFocus.unitQuantity)
 
 
  },[productInFocus])
+
+ console.log("PRODUCT IS LOOK HERE --->",productInFocus)
 
 /**DONT DELETE THE USE EFFECT BELOW YOU NEED IT FOR FIRST ENTRY ONTO THIS PAGE */
  useEffect(()=>{
@@ -311,8 +315,6 @@ setUnitQuantity()
 
    }
 
-
- 
 
 
   const handleChange1 = (promptKey) => (e) => {
