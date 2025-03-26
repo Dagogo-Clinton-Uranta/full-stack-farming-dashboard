@@ -229,7 +229,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
   const [amountMade,setAmountMade] = useState(inputToUpdateInFocus.amountMade)
   const [actHarvestDate,setActHarvestDate] = useState(inputToUpdateInFocus.actHarvestDate)
   const [estReturns,setEstReturns] = useState(inputToUpdateInFocus.estReturns)
-  const [actReturns,setActReturns] = useState(inputToUpdateInFocus.actual)
+  const [actReturns,setActReturns] = useState(inputToUpdateInFocus.actReturns)
 
    const inputObject =
    {
@@ -245,10 +245,17 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
 
    }
 
-
+console.log("OUR INITIAL INPUT OBJECT IS--->",inputObject)
 
    const finalObject = 
-    
+   farmerInFocus.inputs && farmerInFocus.inputs.length === 0 ?
+
+    {
+      ...farmerInFocus,
+      inputs:[{...inputObject,id:uuidv4()}]
+    }
+
+   :
    {
    ...farmerInFocus,
     inputs:farmerInFocus.inputs.map((item,index)=>(item.id === inputToUpdateInFocus.id ?inputObject:item ))

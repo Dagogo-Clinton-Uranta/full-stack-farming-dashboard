@@ -122,12 +122,22 @@ export default function FarmerProfilePage() {
           gain:true
         }
       )):[]
+
+
+      if(farmerInFocus && farmerInFocus.inputs && farmerInFocus.inputs.length === 0){
   
       setUpdatedInputs([
         ...inputsReplicated,
         {id:"1",crop:"Maize",estSales:"$920",estHarvestDate:"11-10-2024",amountSpent:"$900",actHarvestDate:"11-11-2024",amountMade:"$992.51",estReturns:"11%",actual:"19%",actReturns:"19%",gain:true},
       ])
-  
+    }
+    else{
+      setUpdatedInputs([
+        ...inputsReplicated
+        /*{id:"1",crop:"Maize",estSales:"$920",estHarvestDate:"11-10-2024",amountSpent:"$900",actHarvestDate:"11-11-2024",amountMade:"$992.51",estReturns:"11%",actual:"19%",actReturns:"19%",gain:true},*/
+      ])
+
+    }
   
     },[farmerInFocus])
   

@@ -84,10 +84,10 @@ const columns = !isMobile?
   { field: 'amountMade', headerName: 'Amount',  width: 100, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.amountMade}</div>;
   }, },
-  { field: 'estReturns', headerName: 'Est',  width: 100, renderCell: (params) => {
+  { field: 'estReturns', headerName: 'Est Returns',  width: 100, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.estReturns}</div>;
   }, },
-  { field: 'actReturns', headerName: 'Actual',  width: 100, renderCell: (params) => {
+  { field: 'actReturns', headerName: 'Act Returns',  width: 100, renderCell: (params) => {
     return <div style={{fontSize:"1rem",color:params.row.gain===true?"green":"red",fontWeight:"700"}}>{params.row.actReturns && params.row.actReturns}</div>;
   }, },
 
