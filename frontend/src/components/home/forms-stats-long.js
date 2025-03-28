@@ -162,8 +162,10 @@ export default function FormsStatsLong({ forms }) {
   const dispatch = useDispatch();
   const classes = useStyles();
 
-  const { isAgent } = useSelector((state) => state.group);
+  const { isAgent,isAdmin,isSuperAdmin } = useSelector((state) => state.group);
+  const { user } = useSelector((state) => state.auth);
 
+  console.log("WE ARE IN FORM STATS AND THE USER IS AN ADMIN?--->",user)
 
   const handleActionClick = (student) => {
     navigate('/dashboard/edit-student', { state: { student } });
@@ -266,6 +268,7 @@ export default function FormsStatsLong({ forms }) {
                    {'View'}
                     </Button> */}
                 <div sx={{display:"flex",gap:"0.5rem"}}>
+                {isSuperAdmin && !isAdmin &&
                   <span 
 
 
@@ -309,7 +312,7 @@ export default function FormsStatsLong({ forms }) {
                     Edit
   
                    </span>
-
+                 }
 
                    <span 
 

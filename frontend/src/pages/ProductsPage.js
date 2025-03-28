@@ -392,7 +392,7 @@ console.log("PRODUCE AND QUANTITY ARRAY IS HERE------>",produceAndQuantity);
 
 setFarmersFromDB(allProducts.map((product)=>({...product,id:product._id,image: imageArray.filter((item)=>(item.imageName.includes(product.name.toLowerCase())))?imageArray.filter((item)=>(item.imageName.includes(product.name.toLowerCase())))[0] && imageArray.filter((item)=>(item.imageName.includes(product.name.toLowerCase() )))[0].image :corn    })))
 
-  }, [currentFarmersToDisplay])
+  }, [currentFarmersToDisplay,allProducts])
 
 
 
@@ -476,9 +476,9 @@ useEffect(()=>{
 
 </div>
 
-    {/*
+    
      <Button
-   onClick={()=>{navigate('/dashboard/add-farmer')}}
+   onClick={()=>{navigate('/dashboard/new-product')}}
          variant={'contained'}
          style={{
            minHeight: '50px',
@@ -498,7 +498,7 @@ useEffect(()=>{
         <FaPlus   style={{marginRight:"0.1rem"}}/>
         New Product
        </Button>
-      */}
+      
 
 
 </Grid>

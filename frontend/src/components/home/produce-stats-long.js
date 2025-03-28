@@ -25,6 +25,8 @@ import farmer10 from 'src/assets/images/farmer10.jpeg';
 import { saveCurrentCropFilter, saveFarmerInFocus,saveProductInFocus } from 'src/redux/reducers/group.slice';
 import { useDispatch } from 'react-redux';
 import { makeStyles } from '@mui/styles';
+import { FaTrash } from 'react-icons/fa';
+import { deleteFarmerSingleInput, deleteSingleProduct } from 'src/redux/actions/group.action';
 
 const random = Math.random()*11
 console.log("Math random is-->", random)
@@ -38,6 +40,8 @@ const useStyles = makeStyles({
   marginBottom:"3px",
   },
   });
+
+
 
 
 const columns = [
@@ -101,24 +105,30 @@ const columns = [
     },
   */},
  
-  { field: 'quantity', headerName: 'Unit Quantity', width: 150,height:450, renderCell: (params) => {
+  { field: 'quantity', headerName: 'Unit Quantity', width: 130,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.unitQuantity && params.row.unitQuantity}</div>;
   }, },
 
-  { field: 'localPrice', headerName: 'Price (CFA)', width: 140,height:450, renderCell: (params) => {
+  { field: 'localPrice', headerName: 'Price (CFA)', width: 130,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.localPrice}</div>;
   },  },
-  { field: 'nextHarvestDate', headerName: 'Next Harvest', width: 140,height:450, renderCell: (params) => {
+  { field: 'nextHarvestDate', headerName: 'Next Harvest', width: 130,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.nextHarvestDate?params.row.nextHarvestDate: "17/06/2025"}</div>;
   }, },
-  { field: 'nextHarvestQuantity', headerName: 'Next Harvest', width: 140,height:450, renderCell: (params) => {
+  { field: 'nextHarvestQuantity', headerName: 'Next Harvest', width: 130,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.nextHarvestQuantity?params.row.nextHarvestQuantity: "2.3"}</div>;
   }, },
  
   {
     field: 'actions',
     headerName: '',
-    width: 180,
+    width: 110,
+    height:250,
+  },
+  {
+    field: 'delete',
+    headerName: '',
+    width: 70,
     height:250,
   },
 ];
@@ -140,6 +150,30 @@ export default function ProduceStatsLong({ farmers }) {
     event.stopPropagation()
     
     };
+
+
+    const handleInputDelete = (productId) =>{
+     
+   //   let inputsArrayCopy = [...inputsArray]
+   //   console.log("INPUTS ARRAY COPY INDEX IS ___>",inputsArray)
+ //
+   //  const updatedInputsArray = inputsArrayCopy && inputsArrayCopy.filter((item)=>(item._id !== indexId))
+ //
+   //  console.log("UPDATED INPUTS ARRAY  IS ___>",updatedInputsArray)
+ //
+ //
+   // const farmerObject = {
+   //    _id:farmerId,
+   //   inputs:updatedInputsArray.filter((item)=>(item.id !== '1')), //i need to filter the hardcoded entry mr dean asked me to put, so i dont add it in the db - mar 13 dagogo
+   //  }
+ 
+     
+ 
+     //dispatch(deleteFarmerSingleInput(farmerObject))
+
+     console.log("PRODUCT ID TO DELETE IS -->",productId)
+     dispatch(deleteSingleProduct(productId))
+   }
     
 
   const [loading,setLoading] = React.useState(false)
@@ -270,6 +304,23 @@ export default function ProduceStatsLong({ farmers }) {
 
             };
 
+
+          }
+          else if(col.field === 'delete'){
+    
+            return {
+              ...col,
+              renderCell: (params) => (
+                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              
+
+                  <span  onClick={()=>{handleInputDelete(params.row._id/*,inputs,farmerInFocus._id*/) }} style={{cursor:"pointer",color:"green",textDecoration:"underline",fontSize:"1.2rem"}}>
+                    <FaTrash />
+                    </span>
+                 
+                </div>
+              ),
+            };
 
           }
           else if(col.field === 'price'){

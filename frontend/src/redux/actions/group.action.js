@@ -1290,6 +1290,33 @@ export const deleteFarmerSingleInput = (farmerObject) => async (dispatch) => {
 }
 
 
+export const deleteSingleProduct = (ProductId) => async (dispatch) => {
+    
+ 
+
+  await  axios.post(`${baseUrl}/api/products/deleteSingleProduct`,{productId:ProductId}).then((results)=>{
+      console.log("AXIOS REQUEST FOR DELETING SINGLE Product HAS BEGUN")
+
+   if(results.data.message === "success"){
+   
+    //dispatch(saveAllProducts(results.data.products))
+
+    dispatch(fetchAllFarmerProduce())
+    notifySuccessFxn("Product has been deleted!")
+   }
+   else{
+
+    notifyErrorFxn("Error deleting product, please try again")
+
+   }
+    
+   }).catch((err)=>{
+    console.log("Error getting document:", err);
+   })
+
+}
+
+
 
 export const updateFarmerSingleInput = (farmerObject) => async (dispatch) => {
     

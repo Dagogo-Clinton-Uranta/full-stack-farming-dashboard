@@ -28,7 +28,8 @@ router.route('/updateProduce').post(updateProduce)
 //@GET api/products/:id
 //@@Public access
 
-
+ router.route('/deleteSingleProduct').post(deleteProduct)
+ 
 router.route('/:id').get(getProductById).delete(protect,admin,deleteProduct).put(protect/*,admin*/,updateProduct)
                        /*the admin you commented out above is your defence against casual
                         users manually trying to edit a product, maybe make another middleware called merchant that grants
