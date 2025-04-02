@@ -1264,6 +1264,32 @@ export const updateProduceCrop = (produceObject) => async (dispatch) => {
 }
 
 
+export const addProduceCrop = (produceObject) => async (dispatch) => {
+    
+ 
+
+  await  axios.post(`${baseUrl}/api/products/addProduce`,{...produceObject}).then((results)=>{
+      console.log("AXIOS REQUEST FOR ADDING A PRODUCE/CROP HAS BEGUN")
+
+   if(results.data.message === "success"){
+    notifySuccessFxn("Produce Successfully Added!")
+    //dispatch(saveProductInFocus(results.data.productInfo))
+    dispatch(fetchAllFarmerProduce())
+   }
+   else{
+
+    notifyErrorFxn("Error adding in produce, please try again")
+
+   }
+    
+   }).catch((err)=>{
+    console.log("Error getting document:", err);
+   })
+
+}
+
+
+
 
 export const deleteFarmerSingleInput = (farmerObject) => async (dispatch) => {
     

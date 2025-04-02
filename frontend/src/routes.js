@@ -60,6 +60,7 @@ import FarmerInputFillFormsPage from './pages/FarmerInputFillFormsPage';
 import FarmerProduceFillFormsPage from './pages/FarmerProduceFillFormsPage';
 import FarmerInputUpdatePage from './pages/FarmerInputUpdatePage';
 import FarmerCreditAnalysisFormsPage from './pages/FarmeCreditAnalysisFormsPage';
+import AddNewProductPage from './pages/AddNewProductPage';
 
 
 export default function Router() {
@@ -156,6 +157,8 @@ export default function Router() {
    { path: 'farmer-produce-fill-form', element: <FarmerProduceFillFormsPage /> },
    { path: 'farmer-input-update', element: <FarmerInputUpdatePage /> },
    { path: 'farmers-intake-fill-form', element: <FarmerIntakeFillFormsPage /> },
+
+   { path: 'add-new-product', element: <AddNewProductPage /> },
 
       ],
     },

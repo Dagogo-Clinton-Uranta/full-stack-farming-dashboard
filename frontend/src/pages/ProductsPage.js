@@ -478,7 +478,7 @@ useEffect(()=>{
 
     
      <Button
-   onClick={()=>{navigate('/dashboard/new-product')}}
+   onClick={()=>{navigate('/dashboard/add-new-product')}}
          variant={'contained'}
          style={{
            minHeight: '50px',

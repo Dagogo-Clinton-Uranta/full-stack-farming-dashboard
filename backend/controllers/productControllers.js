@@ -72,6 +72,66 @@ const updateProduce = asyncHandler(async (req,res)=>{
 })
 
 
+//const  oldaddProduce = asyncHandler(async (req,res)=>{
+//  res.header("Access-Control-Allow-Origin","*")
+//  const {newFarmer} = req.body
+// console.log('WE ARE IN BACKEND FOR PRODUCE ADD-->',req.body)
+//  const objectId = new mongoose.Types.ObjectId(req.body._id)
+//  const product= await Product.findById(objectId)
+//
+//   if(product){
+//     product.localPrice = req.body.localPrice?req.body.localPrice:product.localPrice
+//     product.nextHarvestDate = req.body.nextHarvestDate?req.body.nextHarvestDate:product.nextHarvestDate
+//     product.nextHarvestQuantity =  req.body.nextHarvestQuantity?req.body.nextHarvestQuantity:product.nextHarvestQuantity
+//     product.unitQuantity  = req.body.unitQuantity?req.body.unitQuantity:product.unitQuantity
+//
+//     console.log('FOR THE product WE FOUND TO UPDATE INPUTS, INPUTS ARE-->',product)
+//     const updatedProduce = await product.save()
+//     console.log('WE HAVE SAVED UPDATED PRODUCT PRICE-->')
+//     res.status(201).json(
+//      {
+//        message:"success",
+//      productInfo:updatedProduce
+//      }
+//     )
+//   }else{
+//     res.status(404)
+//     throw new Error('Product to update not found')
+//   }
+//
+//})
+
+
+const addProduce = asyncHandler(async (req, res) => {
+  res.header("Access-Control-Allow-Origin", "*");
+
+  console.log("WE ARE IN BACKEND FOR PRODUCE ADD -->", req.body);
+
+  const { nextHarvestDate, nextHarvestQuantity, localPrice, name, unitQuantity } = req.body;
+
+  // Create a new produce entry
+  const newProduce = new Product({
+    nextHarvestDate,
+    nextHarvestQuantity,
+    localPrice,
+    name,
+    unitQuantity
+  });
+
+  try {
+    const savedProduce = await newProduce.save();
+    console.log("NEW PRODUCE ADDED SUCCESSFULLY -->", savedProduce);
+
+    res.status(201).json({
+      message: "success",
+      productInfo: savedProduce,
+    });
+  } catch (error) {
+    res.status(400).json({ message: "Failed to add produce", error: error.message });
+  }
+});
+
+
 
 //@desc  Fetch single product
 //@route GET /api/products/:id
@@ -285,7 +345,7 @@ const getAllProducts = asyncHandler(async (req,res)=>{
 
 
 
-export {getProducts, getProductById,deleteProduct, createProduct,updateProduce, updateProduct, updateProductStockCount, createProductReview ,getTopProducts,getAllProducts}
+export {getProducts, getProductById,deleteProduct, createProduct,addProduce,updateProduce, updateProduct, updateProductStockCount, createProductReview ,getTopProducts,getAllProducts}
 //exports.getProducts = getProducts
 //exports.getProductById = getProductById
 //exports.deleteProduct = deleteProduct
