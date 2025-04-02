@@ -165,7 +165,11 @@ export default function FormsStatsLong({ forms }) {
   const { isAgent,isAdmin,isSuperAdmin } = useSelector((state) => state.group);
   const { user } = useSelector((state) => state.auth);
 
-  console.log("WE ARE IN FORM STATS AND THE USER IS AN ADMIN?--->",user)
+  console.log("WE ARE IN FORM STATS AND THE USER IS AN ADMIN?--->",isAdmin)
+
+console.log("WE ARE IN FORM STATS AND THE USER IS A SUPER ADMIN?--->",isSuperAdmin)
+console.log("WE ARE IN FORM STATS AND THE USER IS AN AGENT?--->",isAgent)
+
 
   const handleActionClick = (student) => {
     navigate('/dashboard/edit-student', { state: { student } });

@@ -19,12 +19,13 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
 
     console.log('res.data is-->',res.data)
       
-    if(res.data.user && res.data.user.role === "SuperAdmin"){
+    if(res.data && res.data.user && res.data.user.role &&  res.data.user.role.includes("SuperAdmin") ){
        dispatch(fetchAdminById(res.data.user && res.data.user._id))
       dispatch(saveIsSuperAdmin(true))
       dispatch(saveIsAdmin(false))
       dispatch(saveIsAgent(false))
       dispatch(saveIsFarmer(false))
+
 
      console.log("we have refetched all farmers")
      dispatch(fetchAllFarmers())
@@ -33,11 +34,15 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
      dispatch(fetchAllForms());
 
      dispatch(fetchAllAdmins()).then(()=>{ 
+     
     
     setTimeout(()=>{navigate('/dashboard/home')},3000)
   })
+
+
+
   }
-  else if(res.data.user && res.data.user.role ===  "Admin"){
+  else if(res.data && res.data.user && res.data.user.role.includes("Admin")){
   
     dispatch(fetchAdminById(res.data.user && res.data.user._id))
     dispatch(saveIsSuperAdmin(false))
@@ -56,7 +61,7 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
   setTimeout(()=>{navigate('/dashboard/home-regmgr')},3000)
     })
   }
-  else if(res.data.user && res.data.user.role === "Agent"){
+  else if(res.data && res.data.user && res.data.user.role.includes("Agent")){
     dispatch(fetchAllForms());
     dispatch(fetchAllFarmerProduce())
     //dispatch(fetchAllResponsesForOneAgent(res.data.user && res.data.user._id))
@@ -77,7 +82,7 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
    
   }
 
-  else if(res.data.user && res.data.user.role === "Farmer"){
+  else if(res.data && res.data.user && res.data.user.role.includes("Farmer")){
     
     dispatch(saveIsFarmer(true))
     dispatch(saveIsAgent(false))

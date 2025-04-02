@@ -313,7 +313,7 @@ saveIsAdmin: (state, action) => {
   state.isAdmin = action.payload;
 },
 saveIsSuperAdmin: (state, action) => {
-  state.isSupsaveIsSuperAdmin = action.payload;
+  state.isSuperAdmin = action.payload;
 },
 saveIsFarmer: (state, action) => {
   state.isFarmer = action.payload;
