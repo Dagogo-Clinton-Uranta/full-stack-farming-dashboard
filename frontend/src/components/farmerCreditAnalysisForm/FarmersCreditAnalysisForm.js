@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // @mui
 import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox, Grid, Button, Avatar, FormControl, MenuItem, Select, Typography, Box, Menu,Paper} from '@mui/material';
@@ -78,6 +78,18 @@ export default function FarmersCreditAnalysisForm() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const classes = useStyles();
+
+ 
+  const { user } = useSelector((state) => state.auth);
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
+
   
   const [loading, setLoading] = useState(false);
 
@@ -96,7 +108,7 @@ export default function FarmersCreditAnalysisForm() {
    } = useSelector((state) => state.group);
 
 
-  const {user} =useSelector((state) => state.auth);
+ 
   console.log("Form IN FOCUS WHILE FILLING------->",formInFocus)
  
   console.log("logged in agent------->",loggedInAgent)
@@ -268,13 +280,13 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
    const inputObject =
    {
     id:uuidv4(),
-    amountSpent:formValues1['Amount Spent'],
-    estHarvestDate:formValues1['Est. Harvest'],
-    estSales:formValues2['Est. Sales'],
-    amountMade:formValues2['Amount Made'],
-   actHarvestDate:formValues2['Act. Harvest'],
-   estReturns:formValues2['Act. Returns'],
-  actReturns:formValues2['Act. Returns'],
+    amountSpent:formValues1 && formValues1['Amount Spent'] && formValues1['Amount Spent'],
+    estHarvestDate:formValues1 && formValues1['Est. Harvest'] && formValues1['Est. Harvest'],
+    estSales:formValues2 && formValues2['Est. Sales'] && formValues2['Est. Sales'],
+    amountMade:formValues2 &&formValues2['Amount Made'] && formValues2['Amount Made'],
+   actHarvestDate:formValues2 && formValues2['Act. Harvest'] && formValues2['Act. Harvest'],
+   estReturns:formValues2 && formValues2['Act. Returns'] && formValues2['Act. Returns'],
+  actReturns:formValues2 && formValues2['Act. Returns'] && formValues2['Act. Returns'] ,
 
    }
 

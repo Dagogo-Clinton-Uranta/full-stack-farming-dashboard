@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // @mui
 import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox, Grid, Button, Avatar, FormControl, MenuItem, Select, Typography, Box, Menu,Paper} from '@mui/material';
@@ -83,6 +83,20 @@ export default function FarmersInputUpdateForm() {
 
 
 
+ 
+  const { user } = useSelector((state) => state.auth);
+ 
+  useEffect(()=>{
+
+   if(!user || user && !user.user_id){
+    navigate('/login')
+   }
+
+  },[user])
+
+
+
+
   const { myGroups, isLoading,
     currentFarmersToDisplay,
     currentAgentsToDisplay,
@@ -97,7 +111,7 @@ export default function FarmersInputUpdateForm() {
    } = useSelector((state) => state.group);
 
 
-  const {user} =useSelector((state) => state.auth);
+
   console.log("INPUT TO UPDATE IN FOCUS IS------>",inputToUpdateInFocus)
  
   console.log("logged in agent------->",loggedInAgent)

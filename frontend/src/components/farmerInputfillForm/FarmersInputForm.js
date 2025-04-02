@@ -265,18 +265,34 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
     }
    }
 
+ //  const inputObject =
+ //  {
+ //   id:uuidv4(),
+ //   amountSpent:formValues1['Amount Spent'],
+ //   estHarvestDate:formValues1['Est. Harvest'],
+ //   estSales:formValues2['Est. Sales'],
+ //   amountMade:formValues2['Amount Made'],
+ //  actHarvestDate:formValues2['Act. Harvest'],
+ //  estReturns:formValues2['Act. Returns'],
+ // actReturns:formValues2['Act. Returns'],
+//
+ //  }
+
+
+
    const inputObject =
    {
     id:uuidv4(),
-    amountSpent:formValues1['Amount Spent'],
-    estHarvestDate:formValues1['Est. Harvest'],
-    estSales:formValues2['Est. Sales'],
-    amountMade:formValues2['Amount Made'],
-   actHarvestDate:formValues2['Act. Harvest'],
-   estReturns:formValues2['Act. Returns'],
-  actReturns:formValues2['Act. Returns'],
+    amountSpent:formValues1 && formValues1['Amount Spent'] && formValues1['Amount Spent'],
+    estHarvestDate:formValues1 && formValues1['Est. Harvest'] && formValues1['Est. Harvest'],
+    estSales:formValues2 && formValues2['Est. Sales'] && formValues2['Est. Sales'],
+    amountMade:formValues2 &&formValues2['Amount Made'] && formValues2['Amount Made'],
+   actHarvestDate:formValues2 && formValues2['Act. Harvest'] && formValues2['Act. Harvest'],
+   estReturns:formValues2 && formValues2['Act. Returns'] && formValues2['Act. Returns'],
+  actReturns:formValues2 && formValues2['Act. Returns'] && formValues2['Act. Returns'] ,
 
    }
+
 
 console.log("LOOK FOR INPUT OBJECT HERE --->",inputObject)
 

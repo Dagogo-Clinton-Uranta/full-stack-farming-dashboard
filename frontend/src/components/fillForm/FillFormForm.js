@@ -142,17 +142,17 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
 
 
    // Split the array into two halves
-   const middleIndex = Math.ceil(formInFocus && formInFocus.fields.length / 2);
-   const firstHalf = formInFocus && formInFocus.fields.slice(0, middleIndex);
-   const secondHalf = formInFocus && formInFocus.fields.slice(middleIndex);
+   const middleIndex = Math.ceil(formInFocus  && formInFocus.fields && formInFocus.fields.length / 2);
+   const firstHalf = formInFocus  && formInFocus.fields && formInFocus.fields.slice(0, middleIndex);
+   const secondHalf = formInFocus  && formInFocus.fields && formInFocus.fields.slice(middleIndex);
  
    // Create form objects for each half
-   const initialFormObject1 = firstHalf.reduce((acc, curr) => {
+   const initialFormObject1 = firstHalf && firstHalf.reduce((acc, curr) => {
      acc[curr.prompt] = ''; // Initialize each value to an empty string
      return acc;
    }, {});
  
-   const initialFormObject2 = secondHalf.reduce((acc, curr) => {
+   const initialFormObject2 = secondHalf && secondHalf.reduce((acc, curr) => {
      acc[curr.prompt] = ''; // Initialize each value to an empty string
      return acc;
    }, {});
@@ -162,7 +162,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
    const [formValues2, setFormValues2] = useState(initialFormObject2);
 
 
-  const initialFormObject = formInFocus &&formInFocus.fields.reduce((acc, curr) => {
+  const initialFormObject = formInFocus  && formInFocus.fields && formInFocus.fields.reduce((acc, curr) => {
     acc[curr.prompt] = ''; // Initialize each value to an empty string
     return acc;
   }, {});
