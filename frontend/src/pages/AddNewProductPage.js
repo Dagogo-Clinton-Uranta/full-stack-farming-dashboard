@@ -93,10 +93,10 @@ export default function AddNewProductPage() {
      
           </div>
       */}   
-          
+           
           
           <StyledContent>
-         
+            
           
              <div style={{minWidth:"1200px",maxWidth:"1200px",display:"flex",alignItems:"flex-start",justifyContent:"center",marginTop:"-5rem"}}>
           

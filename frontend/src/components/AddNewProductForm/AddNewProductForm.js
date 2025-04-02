@@ -388,6 +388,7 @@ setUnitQuantity()
 
   return (
     <>
+   
       <form >
 
 
@@ -424,12 +425,14 @@ setUnitQuantity()
      <Box sx={{ position: "relative", minWidth: "27.2rem" }} >
      <TextField
         fullWidth
+        key={"product Name"}
+        label={"Product Name"}
         variant="outlined"
         value={productName}
         onChange={(e)=>{setProductName(e.target.value)}}
         //onFocus={() => setIsDropdownOpen(true)}
        
-        placeholder="Enter Product Name"
+        placeholder=""
         sx={{ color: "black", maxWidth: { xs: "16rem", sm: "100%" } }}
         InputLabelProps={{ shrink: true }}
         InputProps={{
