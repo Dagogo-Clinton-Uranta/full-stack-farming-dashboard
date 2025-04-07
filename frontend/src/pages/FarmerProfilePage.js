@@ -20,6 +20,7 @@ import SmallCustomSearchBar from 'src/components/global/SmalllCustomSearchBar';
 import AdditionalInfoCard from 'src/components/home/additional-info-card';
 import CropDepositStats from 'src/components/home/crop-deposit-stats';
 import CropStats from 'src/components/home/crop-stats';
+import HarvestStats from 'src/components/home/harvest-stats';
 import { saveFarmerInFocus } from 'src/redux/reducers/group.slice';
 
 
@@ -55,6 +56,7 @@ import CropDepositStatsLong from 'src/components/home/crop-deposit-stats-long';
 import AgentCard from 'src/components/home/agent-card';
 import { fetchAgentById } from 'src/redux/actions/group.action';
 import InputStats from 'src/components/home/input-stats';
+
 
 const CHART_HEIGHT = 392;
 const LEGEND_HEIGHT = 72;
@@ -193,7 +195,7 @@ export default function FarmerProfilePage() {
 
 
   const [farmersFromDB,setFarmersFromDB] =  useState([]);
-
+  const [fakeHarvests,setFakeHarvests] =  useState([]);
 
   useEffect(()=>{
    
@@ -217,6 +219,8 @@ export default function FarmerProfilePage() {
       cropType:"Cash Crops",
      lastHarvest:index===0?"20":index===1?"30":"50"
      ,harvestDate:"01-01-2024",
+     harvestStart:"19-09-2025", //try to remove harvest start and harvest end once you have gotten real farmer harvest datas
+     harvestEnd:"19-10-2025",
      image:  item.toLowerCase().includes("maize")?maize :
      item.toLowerCase().includes("potato")?potato :
      item.toLowerCase().includes("corn")?corn :
@@ -248,6 +252,8 @@ export default function FarmerProfilePage() {
         cropType:"Cash Crops",
        lastHarvest:index===0?"20":index===1?"30":"50"
        ,harvestDate:"01-01-2024",
+       harvestStart:"19-09-2025", //try to remove harvest start and harvest end once you have gotten real farmer harvest data
+       harvestEnd:"19-10-2025",
        image:item.toLowerCase().includes("maize")?maize :
        item.toLowerCase().includes("corn")?corn :
        item.toLowerCase().includes("gumbo")?gombo :
@@ -289,6 +295,8 @@ export default function FarmerProfilePage() {
       cropType:"Cash Crops",
      lastHarvest:index===0?"20":index===1?"30":"50",
       harvestDate:"01-01-2024",
+      harvestStart:"19-09-2025",  //try to remove harvest start and harvest end once you have gotten real farmer harvest data
+       harvestEnd:"19-10-2025",
       image:   item.toLowerCase().includes("maize")?maize :
       item.toLowerCase().includes("corn")?corn :
       item.toLowerCase().includes("gumbo")?gombo :
@@ -316,6 +324,8 @@ export default function FarmerProfilePage() {
 
 
     setFarmersFromDB(farmersFromDBArray)
+
+    setFakeHarvests(farmersFromDBArray)
   
     console.log("farmers from DB ARRAY, WHICH I AM USING TO POPULATE CROP TABLE IS-->",farmersFromDBArray)
   
@@ -385,7 +395,7 @@ export default function FarmerProfilePage() {
        {/**here 2 */}
          <Grid container spacing={2} sx={{ padding: '10px'}}>
          <Grid item xs={12} sx={{mb: 0,mt:0,padding:"1rem"}}>
-       <p style={{fontSize: '19.23px',fontWeight:"300",position:"relative",top:"-1.7rem",left:"2rem"}}>Farm Produce, Deposits and Inputs</p>
+       <p style={{fontSize: '19.23px',fontWeight:"300",position:"relative",top:"-1.7rem",left:"2rem"}}>Farm Produce, Harvests, Deposits and Inputs</p>
         </Grid>
 
 
@@ -408,6 +418,24 @@ export default function FarmerProfilePage() {
         >
           Crops
         </Box>
+
+
+        <Box
+          onClick={() => handleToggle("Harvests")}
+          sx={{
+            padding: '10px 20px',
+            fontSize: '19.23px',
+            cursor: 'pointer',
+            position:"relative",
+            left:"2rem",
+            color: cropDisplay === "Harvests" ? 'green' : 'grey',
+            fontWeight: cropDisplay === "Harvests" ? 'bold' : 'normal',
+            transition: 'color 0.3s ease',
+          }}
+        >
+          Harvests
+        </Box>
+
         <Box
           onClick={() => handleToggle("Crop Deposits")}
           sx={{
@@ -451,7 +479,7 @@ export default function FarmerProfilePage() {
             width: '7rem',
             
             transition: 'transform 0.3s ease',
-            transform: cropDisplay ==="Crops" ? 'translateX(0)' :( cropDisplay ==="Crop Deposits"? 'translateX(120%)':'translateX(240%)') ,
+            transform: cropDisplay ==="Crops" ? 'translateX(0)' :( cropDisplay ==="Harvests"? 'translateX(100%)':  cropDisplay ==="Crop Deposits"?'translateX(240%)':'translateX(360%)' ) ,
           }}
         >
 
@@ -560,6 +588,14 @@ export default function FarmerProfilePage() {
         <Grid item xs={12} md={12} lg={12} >
            <div style={{background: '#FFFFFF',  padding: '10px',marginTop:"-6.5rem"}}>
           <CropStats crops={farmersFromDB}/> 
+           </div>
+           </Grid>
+
+         :
+       cropDisplay === "Harvests" ? 
+        <Grid item xs={12} md={12} lg={12} >
+           <div style={{background: '#FFFFFF',  padding: '10px',marginTop:"-6.5rem"}}>
+          <HarvestStats crops={fakeHarvests}/> 
            </div>
            </Grid>
 

@@ -295,7 +295,7 @@ useEffect(()=>{
                 p: 0,
                 display: 'flex',
                 flexDirection: 'column',
-                marginTop:"-1rem",
+                marginTop:"0rem",
                 marginLeft:"1rem",
                 height: 'max-content',
                 //border: '1px solid #F8F8F8',
