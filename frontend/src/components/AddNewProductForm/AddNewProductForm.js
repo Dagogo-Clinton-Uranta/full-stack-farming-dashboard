@@ -12,7 +12,7 @@ import * as Yup from 'yup';
 import { useDispatch, useSelector } from 'react-redux';
 import { signup, uploadImage } from 'src/redux/actions/auth.action';
 import { addNewDeposit, addProduceCrop, filterFarmersByName,filterProductsByName, submitNewResponse, updateFarmerInput, updateFormFields, updateProduceCrop } from 'src/redux/actions/group.action';
-import { notifySuccessFxn } from 'src/utils/toast-fxn';
+import { notifyErrorFxn, notifySuccessFxn } from 'src/utils/toast-fxn';
 import { makeStyles } from '@mui/styles/node';
 import { saveProductInFocus } from 'src/redux/reducers/group.slice';
 import uuidv4 from 'src/chat-src/utils/uuidv4';
@@ -368,11 +368,41 @@ setUnitQuantity()
   const submitResponse = (updatedFields) =>{
     console.log("PROCESS BEGUN FOR UPDATING PRODUCE--->",updatedFields)
     setLoading(true)
+
+let productFound = false
+const nameToBeAdded = updatedFields.name && updatedFields.name
+
+        const nameRegex = nameToBeAdded ? new RegExp(nameToBeAdded, 'i') : null;
+
+allProducts.forEach((product)=>{
+
+  console.log("PRODUCT MATCH IS RUNNING-->")
+      if( //CHECK EACH PRODUCT'S NAME FOR PRODUCT BEING ADDED
+      product.otherNames &&   product.otherNames.some((item)=>(
+        nameRegex.test(item)) 
+      )
+    
+    ||
+    nameRegex.test(product.name)
+      ){
+        console.log("PRODUCT MATCH IS TRUE-->",product)
+        productFound = true
+      }
+    }
+)
+
+
+
+console.log("PRODUCT MATCH IS ENDED-->",productFound)
    
-
-  // dispatch(updateProduceCrop(updatedFields))
+if(productFound){
+  notifyErrorFxn("This product already exists, please change the product name")
+  setLoading(false)
+  return
+}
+   else{
    dispatch(addProduceCrop(updatedFields))
-
+   }
   setTimeout( ()=>{setLoading(false) },2500)
  
   }

@@ -225,7 +225,7 @@ useEffect(()=>{
   <FaCircleArrowLeft onClick={()=>{navigate(-1)}} style={{color:"#0A6054",fontSize:"1.8rem"}} />
       <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
 
-     <div style={{position:"relative",left:"2rem"}}> Edit Product Details for: <b>{productInFocus.name}</b> </div>
+     <div style={{position:"relative",left:"2.6rem"}}> Edit Product Details for: <b>{productInFocus.name}</b> </div>
      
      </div>
       

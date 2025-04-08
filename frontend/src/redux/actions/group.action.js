@@ -1994,12 +1994,15 @@ else{
 export const filterFarmersByCrop = (selectedSection, allFarmers, filteredFarmers = [], page, currentLocationFilter, currentCropFilter, currentCropTypeFilter) => async (dispatch) => {
   
   dispatch(saveCurrentCropFilter(selectedSection));
+  
+  const selectedSection2 = selectedSection.toLowerCase()
+
 
   // Function to escape special characters in the filter values for safe regex usage
   const escapeRegExp = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
   // Create case-insensitive regular expressions for each filter criterion
-  const selectedSectionRegex = selectedSection ? new RegExp(selectedSection, 'i') : null;
+  const selectedSectionRegex = selectedSection2 ? new RegExp(selectedSection2, 'i') : null;
   const currentLocationFilterRegex = new RegExp(currentLocationFilter, 'i');
   const currentCropTypeFilterRegex = new RegExp(currentCropTypeFilter, 'i');
 
@@ -2022,6 +2025,7 @@ export const filterFarmersByCrop = (selectedSection, allFarmers, filteredFarmers
       ))
       .filter(item => (
         (item.farming_crop && selectedSectionRegex.test(item.farming_crop)) ||
+       
         (item.crop_types && selectedSectionRegex.test(item.crop_types)) ||
         (item.what_crop_are_you_farming && selectedSectionRegex.test(item.what_crop_are_you_farming)) ||
         (item.produce && selectedSectionRegex.test(item.produce))
