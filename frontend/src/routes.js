@@ -62,6 +62,7 @@ import FarmerInputUpdatePage from './pages/FarmerInputUpdatePage';
 import FarmerCreditAnalysisFormsPage from './pages/FarmeCreditAnalysisFormsPage';
 import AddNewProductPage from './pages/AddNewProductPage';
 import FarmerHarvestCycleFormsPage from './pages/FarmerHarvestCycleFormsPage';
+import MarketInsightsPage from './pages/MarketInsightsPage';
 
 
 export default function Router() {
@@ -103,6 +104,8 @@ export default function Router() {
   { path: 'farmers-products', element: <FarmersProductsPage /> },
 
         { path: 'profile', element: <ProfilePage /> },
+
+        { path: 'market-insights', element: <MarketInsightsPage /> },
         
         { path: 'containers', element: <ContainersPage /> },
         { path: 'containers-regmgr', element: <ContainersPageRegMgr /> },

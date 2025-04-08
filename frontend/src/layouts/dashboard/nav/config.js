@@ -1,5 +1,5 @@
 // component
-import { FaPerson } from 'react-icons/fa6';
+import { FaChartBar, FaPerson } from 'react-icons/fa6';
 import { useSelector } from 'react-redux';
 import { PiShippingContainer } from "react-icons/pi";
 import { FaWpforms } from "react-icons/fa";
@@ -65,6 +65,12 @@ const navConfig = [
      path: '/dashboard/containers',
     //path: '#',
     icon:<PiShippingContainer /> /*icon('settings')*/,
+  },
+  {
+    title: 'Market Insights',
+     path: '/dashboard/market-insights',
+    //path: '#',
+    icon:<FaChartBar /> /*icon('settings')*/,
   },
 
  
