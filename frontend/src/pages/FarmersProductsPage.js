@@ -57,6 +57,7 @@ import FarmerProduceStatsLong from 'src/components/home/farmer-produce-stats-lon
 import SmallCustomSearchBar from 'src/components/global/SmalllCustomSearchBar';
 import FarmerStatsGpsLong from 'src/components/home/farmer-stats-gps-long';
 import { FaCircleArrowLeft, FaPlus } from 'react-icons/fa6';
+import EditProductForm from 'src/components/EditProductForm/EditProductForm';
 
 
 export default function FarmersProductsPage() {
@@ -178,7 +179,7 @@ export default function FarmersProductsPage() {
 useEffect(()=>{
   /**THIS USE EFFECT IS TO CLEAR UP FILTERS ANYTIME THE PAGE IS RELOADED, FOR A FRESH START */
   /**THIS USE EFFECT HAS TO BE BELOW THE PAGE ONE SO THAT */
-  dispatch(filterFarmersByCrop(productInFocus,allFarmers,filteredFarmers,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter))  
+  dispatch(filterFarmersByCrop(productInFocus.name,allFarmers,filteredFarmers,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter))  
         // dispatch(sectionFarmersFromPage(1,[],allFarmers))
      return ()=>{
       dispatch(saveCurrentCropTypeFilter(/.*/));
@@ -218,7 +219,23 @@ useEffect(()=>{
       </Helmet>
 
 {
-      <Container maxWidth="xl" style={{scale:"0.9",position:"relative",top:"-5rem",left:"-2rem"}} >
+      <Container maxWidth="xl" style={{scale:"0.9",position:"relative",top:"2rem",left:"-2rem"}} >
+  
+
+  <FaCircleArrowLeft onClick={()=>{navigate(-1)}} style={{color:"#0A6054",fontSize:"1.8rem"}} />
+      <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
+
+     <div style={{position:"relative",left:"2rem"}}> Edit Product Details for: <b>{productInFocus.name}</b> </div>
+     
+     </div>
+      
+      <Grid container spacing={2} alignItems="center" justifyContent="flex-start" style={{display:"flex",alignItems:"flex-start",justifyContent:"flex-start",marginTop:"0.3rem",marginBottom:"3rem",paddingRight:"0rem"}}> 
+      
+
+         <EditProductForm/>
+
+      
+      </Grid>
       
    
      <Grid container spacing={2} alignItems="center" justifyContent="flex-start" style={{display:"flex",alignItems:"flex-start",justifyContent:"flex-start",marginTop:"0.3rem",paddingRight:"0rem"}}> 
@@ -228,11 +245,11 @@ useEffect(()=>{
 
   
      <Grid item xs={12} style={{display:"flex",justifyContent:"flex-start",alignItems:"center",marginTop:"1rem" ,gap:"1rem"}}>
-      <FaCircleArrowLeft onClick={()=>{navigate(-1)}} style={{color:"#0A6054",fontSize:"1.8rem"}} />
+      
       <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
 
      <h1 style={{fontWeight:"500",marginBottom:"0rem"}}>Farmers</h1>
-     <div> Farmers that produce <b>{productInFocus}</b> </div>
+     <div> Farmers that produce <b>{productInFocus.name}</b> </div>
      
      </div>
 

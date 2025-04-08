@@ -50,6 +50,7 @@ const updateProduce = asyncHandler(async (req,res)=>{
   const product= await Product.findById(objectId)
 
    if(product){
+    product.name = req.body.name?req.body.name:product.name
      product.localPrice = req.body.localPrice?req.body.localPrice:product.localPrice
      product.nextHarvestDate = req.body.nextHarvestDate?req.body.nextHarvestDate:product.nextHarvestDate
      product.nextHarvestQuantity =  req.body.nextHarvestQuantity?req.body.nextHarvestQuantity:product.nextHarvestQuantity

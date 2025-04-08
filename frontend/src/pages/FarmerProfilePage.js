@@ -105,6 +105,7 @@ export default function FarmerProfilePage() {
 
 
   const [updatedInputs,setUpdatedInputs] = useState([])
+  const [fakeHarvests,setFakeHarvests] =  useState([]);
 
 
     useEffect(()=>{
@@ -144,6 +145,37 @@ export default function FarmerProfilePage() {
     },[farmerInFocus])
   
   
+
+
+    useEffect(()=>{
+
+
+      const harvestsReplicated = farmerInFocus && farmerInFocus.inputs? farmerInFocus.inputs.map((item)=>(
+        {...item,
+          harvestDate:item.harvestEnd?item.harvestEnd:" 04-12-2025"
+        }
+      )):[]
+
+
+      if(farmerInFocus && !farmerInFocus.harvests||farmerInFocus && farmerInFocus.harvests &&  farmerInFocus.harvests.length === 0){
+  
+      setFakeHarvests([
+        ...harvestsReplicated,
+        {id:"1",cropName:"Maize",harvestQuantity:"2 tons",harvestStart:"09-08-2025", harvestEnd:"09-09-2025",harvestDate:"09-09-2025"},
+      ])
+    }
+    else{
+      setFakeHarvests([
+        ...harvestsReplicated,
+        /*{id:"1",crop:"Maize",estSales:"$920",estHarvestDate:"11-10-2024",amountSpent:"$900",actHarvestDate:"11-11-2024",amountMade:"$992.51",estReturns:"11%",actual:"19%",actReturns:"19%",gain:true},*/
+      ])
+
+    }
+  
+    },[farmerInFocus])
+  
+
+
     
   
   const cropsStatic = [
@@ -195,7 +227,7 @@ export default function FarmerProfilePage() {
 
 
   const [farmersFromDB,setFarmersFromDB] =  useState([]);
-  const [fakeHarvests,setFakeHarvests] =  useState([]);
+ 
 
   useEffect(()=>{
    
@@ -325,7 +357,7 @@ export default function FarmerProfilePage() {
 
     setFarmersFromDB(farmersFromDBArray)
 
-    setFakeHarvests(farmersFromDBArray)
+    //setFakeHarvests(farmerInFocus.harvests && farmerInFocus.harvests)
   
     console.log("farmers from DB ARRAY, WHICH I AM USING TO POPULATE CROP TABLE IS-->",farmersFromDBArray)
   

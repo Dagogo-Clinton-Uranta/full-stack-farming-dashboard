@@ -61,6 +61,7 @@ import FarmerProduceFillFormsPage from './pages/FarmerProduceFillFormsPage';
 import FarmerInputUpdatePage from './pages/FarmerInputUpdatePage';
 import FarmerCreditAnalysisFormsPage from './pages/FarmeCreditAnalysisFormsPage';
 import AddNewProductPage from './pages/AddNewProductPage';
+import FarmerHarvestCycleFormsPage from './pages/FarmerHarvestCycleFormsPage';
 
 
 export default function Router() {
@@ -153,10 +154,13 @@ export default function Router() {
    { path: 'fill-form', element: <FillFormsPage /> },
    { path: 'farmer-follow-up-fill-form', element: <FarmerFollowUpFillFormsPage /> },
    { path: 'farmer-input-fill-form', element: <FarmerInputFillFormsPage /> },
+   { path: 'farmer-harvest-cycle-form', element: <FarmerHarvestCycleFormsPage /> },
    { path: 'farmer-credit-analysis-form', element: <FarmerCreditAnalysisFormsPage /> },
    { path: 'farmer-produce-fill-form', element: <FarmerProduceFillFormsPage /> },
    { path: 'farmer-input-update', element: <FarmerInputUpdatePage /> },
    { path: 'farmers-intake-fill-form', element: <FarmerIntakeFillFormsPage /> },
+
+   
 
    { path: 'add-new-product', element: <AddNewProductPage /> },
 

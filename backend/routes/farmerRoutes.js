@@ -1,7 +1,7 @@
 import express from 'express'
 //const express= require('express')
 
-import {getFarmers,getFarmersForOneAgent, getFarmerById,deleteFarmer,createFarmer, updateFarmer,getTopFarmers,createFarmerReview, updateFarmerStockCount, getFarmerByPhone,getAllFarmers,updateFarmerInput, deleteFarmerSingleInput,updateFarmerSingleInput} from '../controllers/farmerControllers.js'
+import {getFarmers,getFarmersForOneAgent, getFarmerById,deleteFarmer,createFarmer, updateFarmer,getTopFarmers,createFarmerReview, updateFarmerStockCount, getFarmerByPhone,getAllFarmers,updateFarmerInput, updateFarmerHarvest,deleteFarmerSingleInput,updateFarmerSingleInput} from '../controllers/farmerControllers.js'
 //const {getFarmers, getFarmerById,deleteFarmer,createFarmer, updateFarmer,getTopFarmers,createFarmerReview, updateFarmerStockCount}= require('../controllers/productControllers.js')
 
 import {protect,admin} from '../Middleware/authMiddleware.js'
@@ -21,6 +21,7 @@ router.route('/').get(getFarmers).post(/*protect,*/createFarmer)
 router.route('/all').get(getAllFarmers)
 
 router.route('/updateInput').post(updateFarmerInput)
+router.route('/updateHarvest').post(updateFarmerHarvest)
 
 router.route('/deleteSingleInput').post(deleteFarmerSingleInput)
 

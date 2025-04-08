@@ -1239,6 +1239,29 @@ export const updateFarmerInput = (farmerObject) => async (dispatch) => {
 }
 
 
+export const updateFarmerHarvest = (farmerObject) => async (dispatch) => {
+    
+ 
+
+  await  axios.post(`${baseUrl}/api/farmers/updateHarvest`,{...farmerObject}).then((results)=>{
+      console.log("AXIOS REQUEST FOR UPDATING FARMER HARVEST HAS BEGUN")
+
+   if(results.data.message === "success"){
+    notifySuccessFxn("Farmer Harvest Successfully Added!")
+   }
+   else{
+
+    notifyErrorFxn("Error updating harvest, please try again")
+
+   }
+    
+   }).catch((err)=>{
+    console.log("Error getting document:", err);
+   })
+
+}
+
+
 export const updateProduceCrop = (produceObject) => async (dispatch) => {
     
  

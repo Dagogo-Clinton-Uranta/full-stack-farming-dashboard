@@ -300,6 +300,36 @@ const updateFarmerInput = asyncHandler(async (req,res)=>{
 })
 
 
+
+//@desc  update a farmer's harvest
+//@route PUT /api/farmers/updateFarmerHarvest
+//@access Private/Admin
+const updateFarmerHarvest = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+  const {newFarmer} = req.body
+ console.log('WE ARE IN BACKEND FOR FARMER UPDATE INPUT-->',req.body._id)
+  const objectId = new mongoose.Types.ObjectId(req.body._id)
+  const farmer= await Farmer.findById(objectId)
+
+   if(farmer){
+    console.log('FOR THE FARMER WE FOUND-->',farmer)
+    console.log('OUR HARVESTS ARE-->',req.body.harvests)
+     farmer.harvests = req.body.harvests
+     
+     const updatedFarmer = await farmer.save()
+     res.status(201).json(
+      {
+      message:"success",
+      farmerInfo:updatedFarmer
+    })
+   }else{
+     res.status(404)
+     throw new Error('Farmer to update inputs not found')
+   }
+
+})
+
+
 //@desc  delete a farmer
 //@route POST /api/farmers/deleteFarmerSingleInput
 
@@ -450,7 +480,7 @@ const getTopFarmers = asyncHandler(async (req,res)=>{
 export {getFarmers,getFarmersForOneAgent,
   getAllFarmers,getFarmerByPhone,
    getFarmerById,deleteFarmer, createFarmer, 
-   updateFarmer,updateFarmerInput, updateFarmerStockCount,
+   updateFarmer,updateFarmerInput,updateFarmerHarvest, updateFarmerStockCount,
     createFarmerReview ,getTopFarmers,
   deleteFarmerSingleInput,
   updateFarmerSingleInput

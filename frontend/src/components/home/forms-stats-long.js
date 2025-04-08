@@ -356,6 +356,11 @@ console.log("WE ARE IN FORM STATS AND THE USER IS AN AGENT?--->",isAgent)
                   
                 
               }
+              else if(params.row.title.includes("Farmer Harvest Cycle Form")){
+                navigate('/dashboard/farmer-harvest-cycle-form')
+                 
+               
+             }
                 else{
                  navigate('/dashboard/fill-form')
                 }

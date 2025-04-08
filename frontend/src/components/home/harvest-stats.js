@@ -52,10 +52,10 @@ const columns = !isMobile? [
     return <div style={{fontSize:"1rem"}}>{params.row.harvestEnd && params.row.harvestEnd }</div>;
   }, },
   { field: 'lastHarvest', headerName: 'Harvest Quantity',  width: 130, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}>{params.row.lastHarvest}</div>;
+    return <div style={{fontSize:"1rem"}}>{params.row.harvestQuantity && params.row.harvestQuantity}</div>;
   }, },
   { field: 'harvestDate', headerName: 'Date', width: 130, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}>{params.row.harvestDate && params.row.harvestDate }</div>;
+    return <div style={{fontSize:"1rem"}}>{params.row.harvestDate && params.row.harvestEnd }</div>;
   }, },
   {
     field: 'delete',

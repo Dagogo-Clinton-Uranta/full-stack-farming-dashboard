@@ -233,14 +233,14 @@ export default function ProduceStatsLong({ farmers }) {
                    onClick={() =>{ 
                                         
                      setLoading(true)
-                     dispatch(saveProductInFocus(params.row.produce))
+                     dispatch(saveProductInFocus(params.row))
                      //dispatch(saveCurrentCropFilter(params.row.produce))
                      setTimeout(()=>{
                    
                      navigate('/dashboard/farmer-products')
                     
                    },
-                     800)
+                     1300)
                    
                    
                      setTimeout(()=>{

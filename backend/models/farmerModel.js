@@ -18,6 +18,19 @@ const individualInputsSchema = mongoose.Schema({
 
 }, {timestamps:false})
 
+
+const individualHarvestsSchema = mongoose.Schema({
+        id:{type: String ,required:false},
+         cropName:{type: String ,required:false},
+         harvestStart:{type: String ,required:false},
+         harvestEnd:{type: String ,required:false},
+        harvestQuantity:{type: String ,required:false},
+        
+        
+
+
+}, {timestamps:false})
+
 const farmersSchema =  mongoose.Schema({
    
        uuid:{type:String ,required:false },
@@ -57,6 +70,7 @@ const farmersSchema =  mongoose.Schema({
         harvestSize:{type:String ,required:false },
         harvestPurpose:{type:String ,required:false },
         inputs:[individualInputsSchema],
+        harvests:[individualHarvestsSchema],
         
         firstName:{type:String ,required:false },
         lastName:{type:String ,required:false },

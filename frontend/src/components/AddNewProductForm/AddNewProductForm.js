@@ -278,6 +278,15 @@ export default function AddNewProductForm() {
  const [nextHarvestQuantity,setNextHarvestQuantity] = useState('')
  const [unitQuantity,setUnitQuantity] = useState('')
 
+ const [teacherPassportFile,setTeacherPassportFile] = useState('')
+
+
+   const handleTeacherPassportFile = (event) => {
+    setTeacherPassportFile({
+      selectedFile: event.target.files[0],
+      selectedFileName: event.target.files[0].name,
+    });
+  };
 
 
 
@@ -562,7 +571,7 @@ setUnitQuantity()
       
     
       <Grid item xs={12} sm={5}> 
-       <Stack spacing={3}  sx={{position:"relative",top:"-2rem",gap:"1.3rem",minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start",marginLeft:{xs:"27.5rem",sm:"0rem"}}}  >
+       <Stack spacing={3}  sx={{position:"relative",top:"1.5rem",gap:"1.3rem",minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start",marginLeft:{xs:"27.5rem",sm:"0rem"}}}  >
        
       
 
@@ -616,6 +625,31 @@ setUnitQuantity()
           margin="normal"
         />
 
+
+
+<span style={{position:"relative",top:"-2.5rem"}}>
+<TextField
+          key={"product image"}
+          label={"Product Image"}
+          value={teacherPassportFile.selectedFileName}
+          placeholder={"click to select an image"}
+         // onChange={(e)=>{setNextHarvestQuantity(e.target.value);console.log("NEXT HARVEST QUANTITY-->",e.target.value)} }
+         // sx={{ color: 'black',maxWidth:{xs:"30rem",sm:"100%"} }}
+          style={{minWidth:"100%"}}
+          InputLabelProps={{ shrink: true }}
+          InputProps={{
+            style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
+          }}
+          variant="outlined"
+          fullWidth
+          margin="normal"
+        />
+
+
+           
+              <input type="file" style={{ display: 'block',opacity:"0",position:"absolute",height:"3rem",width:"16rem",top:"0.75rem" }} onChange={handleTeacherPassportFile} />
+   </span>   
+       
 </>
      }
 

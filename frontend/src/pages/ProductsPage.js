@@ -482,14 +482,14 @@ useEffect(()=>{
          variant={'contained'}
          style={{
            minHeight: '50px',
-           maxWidth: '150px',
+           minWidth: '160px',
            backgroundColor: '#0A6054',
         
 
            color: 'white',
            border: '1px solid black',
            fontWeight:"400",
-           fontSize:"1.1rem",
+           fontSize:"1rem",
            borderRadius: '5px',
            marginRight: '12px',
          }}
