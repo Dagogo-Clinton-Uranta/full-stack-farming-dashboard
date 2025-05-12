@@ -46,6 +46,7 @@ import FeesImg from 'src/assets/images/money_2.png';
 import ApexChart from 'src/components/home/splineChart';
 import ContainerCardSmall from 'src/components/listcards/container-card-small';
 
+
 const CHART_HEIGHT = 392;
 const LEGEND_HEIGHT = 72;
 
@@ -57,19 +58,19 @@ export default function HomePageAgent() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
-
+  const { loggedInAgent } = useSelector((state) => state.group);
 
  
   useEffect(()=>{
-
-   if(!user || user && !user.user_id){
-    navigate('/login')
-   }
+  console.log("INSIDE AGENT, USER IS",loggedInAgent)
+//   if(!user || user && !user.user_id){  DONT UNCOMMENT THIS OUT
+//     navigate('/login')
+//    }
 
   },[user])
 
 
-  const { loggedInAgent } = useSelector((state) => state.group);
+ 
   
  
   const[farmersFromDB,setFarmersFromDB] = useState([])
@@ -88,11 +89,11 @@ export default function HomePageAgent() {
 
 
 
- // useEffect(() => {
- //   if(!loggedInAgent||loggedInAgent &&  !loggedInAgent.firstName){
- //    return navigate("/login");
- //   }
- //  }, [])
+  useEffect(() => {
+    if(!loggedInAgent||loggedInAgent &&  !loggedInAgent.user_id){
+     return navigate("/login");
+    }
+   }, [])
 
   console.log("HOME PAGE, LOGGED IN AGENT IS-->",loggedInAgent)
 

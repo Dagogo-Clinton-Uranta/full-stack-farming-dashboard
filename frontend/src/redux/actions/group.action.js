@@ -631,7 +631,7 @@ export const fetchAgentByPhone = (phone,navigate,setLoading) => async (dispatch)
 
    if (pageAgents) {
      dispatch(isItLoading(false));
-     console.log("Farmer with this number-->:", pageAgents);
+     console.log("Agent with this number-->:", pageAgents);
      dispatch(saveLoggedInAgent(pageAgents));
 
    

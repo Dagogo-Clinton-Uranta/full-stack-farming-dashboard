@@ -118,57 +118,10 @@ export default function FarmersInputUpdateForm() {
 
   console.log("farmer in focus------->",farmerInFocus)
 
-  const [age, setAge] = useState('');
-
-  /*
-  age: "50"
-do_you_have_identification: "no"
-do_you_sell_to_who: "market"
-do_you_use_chemicals_what_chemical: "yes"
-family_size: "8"
-name_first__last: "Baba Aregbe"
-phone_number: "8144057649"
-size_of_farm: "8 acres"
-take_a_picture: ""
-typical_harvest_size: "45 bags"
-what_crop_are_you_farming: "maize"
-what_do_you_do_with_your_harvest: "sale and family use"
-would_you_be_interested_in_organic_farming_and_training:"yes"
-*/
-
-
-  const [sname, setSName] = useState('');
-  const [fname, setFName] = useState('');
-  const [lname, setLName] = useState('');
-  const [email, setEmail] = useState('');
-  const [sport, setSport] = useState('');
-
-  const [phoneNumber, setPhoneNumber] = useState('');
-  const [country, setCountry] = useState('');
-  const [countryState, setCountryState] = useState('');
-
-  const [quality,setQuality]=  useState('');
-  const [quantity,setQuantity]=  useState('');
-  const [containerNumber,setContainerNumber]=  useState('');
-  const [containerName,setContainerName]=  useState('');
-  const [farmerName,setFarmerName]=  useState('');
-  const [product,setProduct]=  useState('');
-
-  const [cost,setCost]=  useState('');
-  const [dateOfArrival,setDateOfArrival]=  useState('');
-  const [additionalInfo,setAdditionalInfo]=  useState('');
-  
-
   
   const [picture, setPicture] = useState('');
 
- const [part1, setPart1] = useState(true);
- const [part2, setPart2] = useState(false);
-
-
-
-  const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
+ 
   const [selectedFile, setSelectedFile] = useState({selectedFile: [], selectedFileName: []});
   const [file, setFile] = useState();
 
