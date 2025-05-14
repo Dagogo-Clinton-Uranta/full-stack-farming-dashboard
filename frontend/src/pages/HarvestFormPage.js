@@ -11,6 +11,7 @@ import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import FarmersFollowUpForm from 'src/components/farmerFollowupfillForm/FarmersFollowUpForm';
 import FarmersInputForm from 'src/components/farmerInputfillForm/FarmersInputForm';
+import HarvestInputForm from 'src/components/HarvestInputfillForm/HarvesrInputForm';
 import { useEffect } from 'react';
 
 // ----------------------------------------------------------------------
@@ -80,7 +81,8 @@ export default function HarvestInputFormPage() {
              <div style={{minWidth:"1200px",maxWidth:"1200px",display:"flex",alignItems:"flex-start",justifyContent:"center",marginTop:"-5rem"}}>
           
             
-            <FarmersInputForm />
+            {/* <FarmersInputForm /> */}
+            <HarvestInputForm />
             </div>
           
           

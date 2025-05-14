@@ -339,6 +339,8 @@ console.log("WE ARE IN FORM STATS AND THE USER IS AN AGENT?--->",isAgent)
                  navigate('/dashboard/farmers-intake-fill-form')
                 }else if(params.row.title.includes("Farmer Follow-up Form")){
                   navigate('/dashboard/farmer-follow-up-fill-form')
+                }else if(params.row.title.includes("Farmer Add Harvest Form")){
+                  navigate("/dashboard/harvest-input-fill-form")
                 }else if(params.row.title.includes("Farmer Input Form")){
                   navigate('/dashboard/farmer-input-fill-form')
                 }
