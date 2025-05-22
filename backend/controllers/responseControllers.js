@@ -73,6 +73,27 @@ console.log("count of response docs is --->",count)
 })
 
 
+const getSpecificResponse = asyncHandler(async (req, res) => {
+  // res.header("Access-Control-Allow-Origin","*")
+  const username = req.body.username;
+
+  console.log(username);
+
+  try{
+    const responses = await Response.findOne({
+      $or: [
+        { "responseObject.name": username },
+        { "responseObject.name_first__last": username }
+      ]
+    });
+
+    res.json({ msg: "Responses successfully fetched!", data: responses });
+  } catch(err) {
+    res.json({ msg: "No data to be fetched!", data: null });
+  }
+})
+
+
 //@desc  Fetch all responses in one go
 //@route GET /api/responses/all
 //@access Public
@@ -211,7 +232,6 @@ const createResponse = asyncHandler(async (req,res)=>{
 const updateResponse = asyncHandler(async (req,res)=>{
  
 
-
   res.header("Access-Control-Allow-Origin","*")
   const {fields} = req.body
  
@@ -242,6 +262,62 @@ const updateResponse = asyncHandler(async (req,res)=>{
 
 })
 
+
+
+//@desc  update a response and corresponding farmer
+//@route POST /api/responses/update-response-and-farmer
+//@access Public
+const updateResponseAndFarmer = asyncHandler(async (req,res)=>{
+ 
+
+  res.header("Access-Control-Allow-Origin","*")
+  const {fields} = req.body
+ 
+  const objectId = new mongoose.Types.ObjectId(fields._id)
+  let response= await Response.findById(objectId)
+  console.log('BACKEND FOR UPDATING RESPONSES HAS BEEN REACHED--->',fields)
+ // console.log('THE RESPONSE TO UPDATE HAS BEEN FOUND',response)
+   if(response){
+      response.responseObject = fields.responseObject
+      response.agent_user_id = new mongoose.Types.ObjectId(fields.agent_user_id)
+      response.agentName = fields.agentName
+      response.form_id = new mongoose.Types.ObjectId(fields.form_id)
+      response.formName = fields.formName
+
+
+      
+   //console.log('THE RESPONSE TO UPDATE HAS BEEN FOUND',Response)
+     /*const updatedResponse =*/ await response.save()
+
+
+   }else{
+    console.log('THE RESPONSE  FAILED TO UPDATE')
+     //res.status(304)
+    // throw new Error('Response not found')
+     res.status(200).json({message:"failure"})
+   }
+
+
+
+
+   const objectIdFarmer = new mongoose.Types.ObjectId(fields._id);
+
+   const updatedFarmer = await Farmer.findOneAndUpdate(
+     { OriginalResponseId: objectIdFarmer },
+     { $set: fields.responseObject },
+     { new: true }
+   );
+   
+   if (updatedFarmer) {
+     console.log('Farmer fields updated successfully:', updatedFarmer);
+   } else {
+     console.log('No farmer found with the specified OriginalResponseId');
+     res.status(200).json({ message: "failure" });
+   }   
+
+  res.status(200).json({message:"success"})
+
+})
 
 
 
@@ -432,7 +508,7 @@ const getTopResponses = asyncHandler(async (req,res)=>{
 })
 
 
-export {getResponses,getAllResponses,getAllResponsesForOneAgent,getResponseByPhone, getResponseById,deleteResponse, createResponse, updateResponse, updateResponseStockCount, createResponseReview ,getTopResponses}
+export {getResponses,getAllResponses,getAllResponsesForOneAgent,getResponseByPhone, updateResponseAndFarmer, getResponseById,deleteResponse, createResponse, updateResponse, updateResponseStockCount, createResponseReview ,getTopResponses, getSpecificResponse}
 //exports.getResponses = getResponses
 //exports.getResponseById = getResponseById
 //exports.deleteResponse = deleteResponse

@@ -1,7 +1,7 @@
 import express from 'express'
 //const express= require('express')
 
-import {getResponses,getAllResponses,getAllResponsesForOneAgent, /*getDepositById,*/ createResponse,updateResponse, getLastThreeResponses, /*deleteResponses,updateResponses,getTopResponses,createResponsesReview, updateResponsestockCount, getResponsesByPhone,*/} from '../controllers/responseControllers.js'
+import {getResponses,getAllResponses,getAllResponsesForOneAgent, updateResponseAndFarmer, /*getDepositById,*/ createResponse,updateResponse, getLastThreeResponses, getSpecificResponse, /*deleteResponses,updateResponses,getTopResponses,createResponsesReview, updateResponsestockCount, getResponsesByPhone,*/} from '../controllers/responseControllers.js'
 //const {getResponses, getResponsesById,deleteResponses,createResponses, updateResponses,getTopResponses,createResponsesReview, updateResponsestockCount}= require('../controllers/productControllers.js')
 
 import {protect,admin} from '../Middleware/authMiddleware.js'
@@ -16,9 +16,11 @@ const router = express.Router()
 //router.route('/ordermade').put(/*protect,admin,*/updateResponsestockCount)
 router.route('/').get(getResponses).post(/*protect,*/createResponse)
 
-router.route('/update').post(/*protect,*/updateResponse)
+router.route('/update').post(/*protect,*/updateResponse);
+router.route('/update-response-and-farmer').post(/*protect,*/updateResponseAndFarmer); // updateResponseAndFarmer
 
 router.route('/all').get(getAllResponses)
+router.route("/specific").post(getSpecificResponse);
 router.route('/oneagent').get(getAllResponsesForOneAgent)
 router.route('/lastthree').get(getLastThreeResponses)
 
