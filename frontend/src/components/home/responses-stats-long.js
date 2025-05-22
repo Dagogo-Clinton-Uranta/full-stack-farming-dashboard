@@ -221,7 +221,10 @@ export default function ResponsesStatsLong({ farmers }) {
                   <span 
 
 
-                     onClick={() =>{ 
+                     onClick={() =>{
+                      
+                      console.log(params.row.responseObject);
+                      console.log(params.row);
                                           
                        setLoading(true)
                      if(params.row.responseObject){

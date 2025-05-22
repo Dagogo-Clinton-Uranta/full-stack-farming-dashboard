@@ -9,7 +9,12 @@ import { fCurrency } from 'src/utils/formatNumber';
 import PieChartOne from './pie-chart-one';
 import PieChartTwo from './pie-chart-two';
 import redboy from 'src/assets/images/redboy.jpeg';
-import fakeMaps from 'src/assets/images/fake-maps.jpeg'
+import fakeMaps from 'src/assets/images/fake-maps.jpeg';
+
+import { fetchSpecificResponse } from 'src/redux/actions/group.action';
+
+// MUI Pencil Icon
+import CreateIcon from '@mui/icons-material/Create';
 
 import farmer1 from 'src/assets/images/jeansfarmer.jpeg';
 import farmer2 from 'src/assets/images/farmer2.jpeg';
@@ -50,6 +55,8 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
   const { user } = useSelector((state) => state.auth);
   console.log("data in farmer-->",data)
   const navigate = useNavigate()
+
+  const dispatch = useDispatch()
 
  
 
@@ -466,6 +473,8 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
       
 
         </Grid>
+
+        {/* <Box sx={{ display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>Hello</Box> */}
         
 
 
@@ -578,7 +587,22 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
         </Grid>
 
 
-
+       <Box 
+        sx={{ display: "flex", justifyContent: "flex-end", width: "100%" }}
+        onClick={ () => {
+          const username = data.name_first__last || data.name;
+          // console.log(username);
+          dispatch(fetchSpecificResponse(username));
+          // dispatch(fetchSpecificResponse(username)) // Put username/Id
+          setTimeout(() => {
+            navigate("/dashboard/view-response")
+          }, 2000);
+        } }
+       >
+        <Box sx={{ justifySelf: "flex-end", marginRight: "10%", marginTop: "-5%", cursor: "pointer" }}>
+          <CreateIcon />
+        </Box>
+       </Box>
 
       </Grid>
       <br />

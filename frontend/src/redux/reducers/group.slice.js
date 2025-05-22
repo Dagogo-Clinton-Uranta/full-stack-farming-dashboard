@@ -14,7 +14,9 @@ const initialState = {
        allForms: [], 
        filteredForms:[],
        allResponses: [],
-       allResponsesAdmin: [],  
+       specificResponse: [],
+       allResponsesAdmin: [], 
+       specificResponseToDisplay: {},
        
        filteredResponses:[],
        filteredResponsesAdmin:[],
@@ -148,6 +150,10 @@ saveCurrentCropTypeFilter: (state, action) => {
   state.currentCropTypeFilter = action.payload;
 },
 
+saveSpecificResponseToDisplay: (state, action) => {
+  state.specificResponseToDisplay = action.payload;
+},
+
 saveCurrentLocationFilter: (state, action) => {
   state.currentLocationFilter = action.payload;
 },
@@ -251,6 +257,7 @@ clearFilteredResponses: (state, action) => {
     clearFilteredForms: (state, action) => {
       state.filteredForms =initialState.filteredForms;
       },
+      
     
 
 
@@ -395,6 +402,8 @@ export const {
  saveCurrentCropTypeFilter,
 
  saveCurrentFormFilter,
+
+ saveSpecificResponseToDisplay,
 
  saveCurrentAgentsToDisplay,
  saveAgentInFocus,
