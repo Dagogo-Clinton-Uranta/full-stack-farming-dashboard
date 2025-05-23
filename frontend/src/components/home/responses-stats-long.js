@@ -224,6 +224,8 @@ export default function ResponsesStatsLong({ farmers }) {
                      onClick={() =>{ 
                                           
                        setLoading(true)
+
+                      
                      if(params.row.responseObject){
                        dispatch(saveResponseInFocus(params.row))
                       }

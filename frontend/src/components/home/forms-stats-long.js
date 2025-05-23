@@ -342,6 +342,7 @@ console.log("WE ARE IN FORM STATS AND THE USER IS AN AGENT?--->",isAgent)
                 }else if(params.row.title.includes("Farmer Input Form")){
                   navigate('/dashboard/farmer-input-fill-form')
                 }
+               
                 else if(params.row.title.includes("Farmer Credit Analysis")){
 
                   navigate('/dashboard/farmer-credit-analysis-form')
