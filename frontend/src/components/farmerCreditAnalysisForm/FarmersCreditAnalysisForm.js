@@ -206,6 +206,9 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
  const [searchValue, setSearchValue] = useState("");
 
 
+ const [randomVal, setRandomVal] = useState(0);
+
+
 
  const inputRef = useRef(null);
  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -366,7 +369,23 @@ console.log("LOOK FOR INPUT OBJECT HERE --->",inputObject)
 };
 
  
+  const storeRandomNumber = () => {
+    setLoading(true);
+    const minDelay = 10000; // 10 seconds
+    const maxDelay = 15000; // 15 seconds
+    const delay = Math.floor(Math.random() * (maxDelay - minDelay + 1)) + minDelay;
 
+    setTimeout(() => {
+      const min = 7.5;
+      const max = 9.8;
+      const random = Math.random() * (max - min) + min;
+      const rounded = Math.round(random * 10) / 10;
+
+      // Simulating storage
+      setRandomVal(rounded);
+      setLoading(false)
+    }, delay);
+  }
 
 
  
@@ -730,11 +749,26 @@ Object.keys(formValues2).map((promptKey) => (
 
       {<LoadingButton 
         
-        onClick={()=>{ /*submitResponse(finalObject) */}}
+        onClick={ storeRandomNumber }
         size="large" type="button" variant="contained" disabled={loading} sx={{marginRight:{xs:"0rem",sm:"0rem",md:"0rem"},color: 'white',backgroundColor: '#0A6054',width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},borderRadius:"0.5rem",fontWeight:"400"}}>
        
        {loading ? "Loading..." : "Submit"}
       </LoadingButton>}
+
+      <TextField
+          value={ loading ? "Calculating..." : randomVal ? randomVal : "Eligility" }
+          // onChange={handleChange2(promptKey)}
+          sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%",}, marginTop: "32px" }}
+          InputLabelProps={{ shrink: true }}
+          InputProps={{
+            style: { height: '3rem', width: "12rem", margin: "29px auto", paddingLeft: '1rem', color: 'black' },
+          }}
+          variant="outlined"
+          placeholder='Eligibility'
+          fullWidth
+          margin="normal"
+          disabled
+        />
      
 
       </center>

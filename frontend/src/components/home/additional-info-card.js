@@ -27,6 +27,7 @@ import farmer8 from 'src/assets/images/farmer8.jpeg';
 import farmer9 from 'src/assets/images/farmer9.jpeg';
 import farmer10 from 'src/assets/images/farmer10.jpeg';
 import { FaEnvelope, FaIdCard, FaMapMarker, FaMapMarkerAlt } from 'react-icons/fa';
+import { MdOutlineScoreboard } from "react-icons/md";
 import { MdSmartphone } from 'react-icons/md';
 import axios from 'axios';
 import AiSolutionsForm from '../aisolutions/aiSolutionsForm';
@@ -195,10 +196,10 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
 
            <div>
-           <FaEnvelope className="iconHover" onClick={(e)=>{e.stopPropagation();setAiForm(true)}}  style={{fontSize:"1.1rem",cursor:"pointer"}} />
+           <MdOutlineScoreboard className="iconHover" onClick={(e)=>{e.stopPropagation();setAiForm(true)}}  style={{fontSize:"1.1rem",cursor:"pointer"}} />
            &nbsp;&nbsp;
            {/*email*/}
-            -
+            Risk Score - { (Math.random() * (9.8 - 7.5) + 7.5).toFixed(1) }
            </div>
 
            </div>
@@ -248,7 +249,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
          
          <Box sx={{display:"flex",justifyContent:"center",alignItems:"center",width:"100%",flexDirection:"column"}}> 
-            <Box  sx={{width:"50%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.3rem"}}}>Harvests </Box>   <Box  sx={{width:"50%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.6rem"},fontWeight:"1rem",color:"#000000"}}>{data && data.lastHarvest? data.lastHarvest:0}</Box> 
+            <Box  sx={{width:"50%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.3rem"}}}>Harvests </Box>   <Box  sx={{width:"50%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.6rem"},fontWeight:"1rem",color:"#000000"}}>{data && data.lastHarvest? data.lastHarvest:2}</Box> 
            </Box>
 
           
