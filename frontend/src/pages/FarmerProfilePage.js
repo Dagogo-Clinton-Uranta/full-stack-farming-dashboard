@@ -292,6 +292,8 @@ export default function FarmerProfilePage() {
      item.toLowerCase().includes("potato")?potato :
      item.toLowerCase().includes("corn")?corn : 
      item.toLowerCase().includes("maïs")?corn :
+     item.toLowerCase().includes("anana")?plantain :
+     item.toLowerCase().includes("plantain")?plantain :
      item.toLowerCase().includes("mil")?millet :
      item.toLowerCase().includes("gumbo")?gombo :
      item.toLowerCase().includes("okra")?okra :
@@ -340,6 +342,8 @@ export default function FarmerProfilePage() {
        item.toLowerCase().includes("pigeon")?pigeon :
        item.toLowerCase().includes("cocoyam")?cocoyam :
        item.toLowerCase().includes("onion")?onion :
+       item.toLowerCase().includes("anana")?plantain :
+     item.toLowerCase().includes("plantain")?plantain :
        item.toLowerCase().includes("oignon")?onion :
        item.toLowerCase().includes("pepper")?pepper :
        item.toLowerCase().includes("bergine")?bergine :
@@ -379,6 +383,8 @@ export default function FarmerProfilePage() {
       item.toLowerCase().includes("okra")?okra :
       item.toLowerCase().includes("okro")?okra :
       item.toLowerCase().includes("tomat")?tomato :
+      item.toLowerCase().includes("anana")?plantain :
+     item.toLowerCase().includes("plantain")?plantain :
       item.toLowerCase().includes("millet")?millet :
       item.toLowerCase().includes("maïs")?corn :
       item.toLowerCase().includes("mil")?millet :
