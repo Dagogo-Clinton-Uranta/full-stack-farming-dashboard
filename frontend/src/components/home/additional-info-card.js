@@ -61,7 +61,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
   const dispatch = useDispatch()
 
  
-
+console.log("IMAGE IN ADDITIONAL CARD IS__>",image)
 
 
   const [mapsLocation,setMapsLocation] = useState(' ')
@@ -117,7 +117,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
       <Grid container alignItems="center">
         <Grid item xs={6} sm={2} style={{ textAlign: 'center',height:"10.5rem",display:"flex" ,justifyContent:"flex-start",position:"relative",bottom:"0.3rem",left:"-1rem"}}>
           
-          <img src={image}
+          <img src={image && image}
 
            onError={({ currentTarget }) => {
              currentTarget.onerror = null; 

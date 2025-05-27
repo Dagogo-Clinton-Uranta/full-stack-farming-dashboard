@@ -39,6 +39,9 @@ import yam from 'src/assets/images/yam.jpeg'
 import cocoyam from 'src/assets/images/cocoyam.jpeg'
 import cabbage from 'src/assets/images/cabbage.jpeg'
 import tomato from 'src/assets/images/tomato.jpeg'
+import cassava from 'src/assets/images/cassava.jpeg'
+import peas from 'src/assets/images/peas.jpeg'
+import pigeon from 'src/assets/images/pigeon.jpeg'
 
 
 
@@ -152,7 +155,36 @@ export default function FarmerProfilePage() {
 
       const harvestsReplicated = farmerInFocus && farmerInFocus.inputs? farmerInFocus.inputs.map((item)=>(
         {...item,
-          harvestDate:item.harvestEnd?item.harvestEnd:" 04-12-2025"
+          harvestDate:item.harvestEnd?item.harvestEnd:" 04-12-2025",
+          image:item.name && item.name.toLowerCase().includes("maiz")?maize :
+          item.name && item.name.toLowerCase().includes("corn")?corn :
+          item.name && item.name.toLowerCase().includes("gumbo")?gombo :
+          item.name && item.name.toLowerCase().includes("okra")?okra :
+          item.name && item.name.toLowerCase().includes("okro")?okra :
+          item.name && item.name.toLowerCase().includes("tomat")?tomato :
+          item.name && item.name.toLowerCase().includes("millet")?millet :
+          item.name && item.name.toLowerCase().includes("maïs")?corn :
+          item.name && item.name.toLowerCase().includes("mil")?millet :
+          item.name && item.name.toLowerCase().includes("yam")?yam :
+          item.name && item.name.toLowerCase().includes("cassava")?cassava :
+          item.name && item.name.toLowerCase().includes("pea")?peas :
+          item.name && item.name.toLowerCase().includes("pigeon")?pigeon :
+          item.name && item.name.toLowerCase().includes("cocoyam")?cocoyam :
+          item.name && item.name.toLowerCase().includes("onion")?onion :
+          item.name && item.name.toLowerCase().includes("oignon")?onion :
+          item.name && item.name.toLowerCase().includes("pepper")?pepper :
+          item.name && item.name.toLowerCase().includes("bergine")?bergine :
+          item.name && item.name.toLowerCase().includes("cabbage")?cabbage :
+          item.name && item.name.toLowerCase().includes("chicken")?chicken :
+          item.name && item.name.toLowerCase().includes("ulet")?chicken :
+          item.name && item.name.toLowerCase().includes("mouton")?sheep:
+          item.name && item.name.toLowerCase().includes("vache")?cow :
+          item.name && item.name.toLowerCase().includes("ane")?donkey :
+          item.name && item.name.toLowerCase().includes("âne")?donkey :
+          item.name && item.name.toLowerCase().includes("chiévres")?goat :
+          item.name && item.name.toLowerCase().includes("chèvres")?goat :
+          item.name && item.name.toLowerCase().includes("cheval")?horse :
+          corn
         }
       )):[]
 
@@ -161,12 +193,15 @@ export default function FarmerProfilePage() {
   
       setFakeHarvests([
         ...harvestsReplicated,
-        {id:"1",cropName:"Maize",harvestQuantity:"2 tons",harvestStart:"09-08-2025", harvestEnd:"09-09-2025",harvestDate:"09-09-2025"},
+        {id:"1",cropName:"Maize",harvestQuantity:"2 tons",harvestStart:"09-08-2025", harvestEnd:"09-09-2025",harvestDate:"09-09-2025",
+        image:maize
+        },
       ])
     }
     else{
       setFakeHarvests([
         ...harvestsReplicated,
+        
         /*{id:"1",crop:"Maize",estSales:"$920",estHarvestDate:"11-10-2024",amountSpent:"$900",actHarvestDate:"11-11-2024",amountMade:"$992.51",estReturns:"11%",actual:"19%",actReturns:"19%",gain:true},*/
       ])
 
@@ -255,13 +290,17 @@ export default function FarmerProfilePage() {
      harvestEnd:"19-10-2025",
      image:  item.toLowerCase().includes("maize")?maize :
      item.toLowerCase().includes("potato")?potato :
-     item.toLowerCase().includes("corn")?corn :
+     item.toLowerCase().includes("corn")?corn : 
+     item.toLowerCase().includes("maïs")?corn :
+     item.toLowerCase().includes("mil")?millet :
      item.toLowerCase().includes("gumbo")?gombo :
      item.toLowerCase().includes("okra")?okra :
      item.toLowerCase().includes("okro")?okra :
      item.toLowerCase().includes("tomat")?tomato :
      item.toLowerCase().includes("millet")?millet :
      item.toLowerCase().includes("yam")?yam :
+     item.toLowerCase().includes("cassava")?cassava :
+     item.toLowerCase().includes("pigeon")?pigeon :
      item.toLowerCase().includes("cocoyam")?cocoyam :
      item.toLowerCase().includes("onion")?onion :
      item.toLowerCase().includes("oignon")?onion :
@@ -293,7 +332,12 @@ export default function FarmerProfilePage() {
        item.toLowerCase().includes("okro")?okra :
        item.toLowerCase().includes("tomat")?tomato :
        item.toLowerCase().includes("millet")?millet :
+       item.toLowerCase().includes("maïs")?corn :
+       item.toLowerCase().includes("mil")?millet :
        item.toLowerCase().includes("yam")?yam :
+       item.toLowerCase().includes("cassava")?cassava :
+       item.toLowerCase().includes("pea")?peas :
+       item.toLowerCase().includes("pigeon")?pigeon :
        item.toLowerCase().includes("cocoyam")?cocoyam :
        item.toLowerCase().includes("onion")?onion :
        item.toLowerCase().includes("oignon")?onion :
@@ -336,7 +380,12 @@ export default function FarmerProfilePage() {
       item.toLowerCase().includes("okro")?okra :
       item.toLowerCase().includes("tomat")?tomato :
       item.toLowerCase().includes("millet")?millet :
+      item.toLowerCase().includes("maïs")?corn :
+      item.toLowerCase().includes("mil")?millet :
       item.toLowerCase().includes("yam")?yam :
+      item.toLowerCase().includes("cassava")?cassava :
+      item.toLowerCase().includes("pea")?peas :
+      item.toLowerCase().includes("pigeon")?pigeon :
       item.toLowerCase().includes("cocoyam")?cocoyam :
       item.toLowerCase().includes("onion")?onion :
       item.toLowerCase().includes("oignon")?onion :
@@ -408,7 +457,7 @@ export default function FarmerProfilePage() {
      
           <Grid container spacing={2} style={{marginTop:"2rem"}}>
            <div style={{ background: '#FFFFFF', paddingLeft: '2rem',width:"97%",margin:"0 auto",position:"relative",left:"0.2rem" }}>
-              <AdditionalInfoCard data={farmerInFocus && farmerInFocus} headerOne={'Statistics'} headerTwo={'Profile'} value={''} type={'one'} image={farmerInFocus?farmerInFocus.photo:farmerInFocus && farmerInFocus.image} index={farmerInFocus && farmerInFocus.index} farmName={''/*'Jenkins Farm'*/} farmerName={farmerInFocus && farmerInFocus.farmerName?farmerInFocus.farmerName:farmerInFocus && farmerInFocus.firstName && farmerInFocus.lastName?farmerInFocus.firstName + " " + farmerInFocus.lastName:"Joe Thomas"} city={farmerInFocus.location?farmerInFocus.location:"Dakar, Senegal"} email={"default@gmail.com"} agentId={farmerInFocus && farmerInFocus.agentAddedId} farmerId={farmerInFocus && farmerInFocus.farmerId} phoneNumber={farmerInFocus && farmerInFocus.phone_number?farmerInFocus.phone_number:"+221 555-380-1000"} setAiForm={setAiForm} aiForm={aiForm}/>
+              <AdditionalInfoCard data={farmerInFocus && farmerInFocus} headerOne={'Statistics'} headerTwo={'Profile'} value={''} type={'one'} image={farmerInFocus && farmerInFocus.photo?farmerInFocus.photo:farmerInFocus &&farmerInFocus.take_a_picture ?farmerInFocus.take_a_picture:farmerInFocus.image && farmerInFocus.image} index={farmerInFocus && farmerInFocus.index} farmName={''/*'Jenkins Farm'*/} farmerName={farmerInFocus && farmerInFocus.farmerName?farmerInFocus.farmerName:farmerInFocus && farmerInFocus.firstName && farmerInFocus.lastName?farmerInFocus.firstName + " " + farmerInFocus.lastName:"Joe Thomas"} city={farmerInFocus.location?farmerInFocus.location:"Dakar, Senegal"} email={"default@gmail.com"} agentId={farmerInFocus && farmerInFocus.agentAddedId} farmerId={farmerInFocus && farmerInFocus.farmerId} phoneNumber={farmerInFocus && farmerInFocus.phone_number?farmerInFocus.phone_number:"+221 555-380-1000"} setAiForm={setAiForm} aiForm={aiForm}/>
             </div>
           </Grid>
 
