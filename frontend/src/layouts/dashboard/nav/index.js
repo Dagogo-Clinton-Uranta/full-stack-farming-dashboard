@@ -60,7 +60,7 @@ export default function Nav({ openNav, onCloseNav }) {
       sx={{
         height: 1,
         '& .simplebar-content': { height: 1, display: 'flex', flexDirection: 'column' },
-        backgroundColor:"#FFF"
+        backgroundColor:"#122F2B"
       }}
     >
       <Box sx={{ px: 2.5, py: 3, display: 'inline-flex' }}>{/* <Logo /> */}</Box>
@@ -95,7 +95,8 @@ export default function Nav({ openNav, onCloseNav }) {
               // bgcolor: '#60A1EC',
              // bgcolor: '#21712E',
              // bgcolor: '#F0F0F0',
-              bgColor:"#FFF",
+              bgColor:"#122F2B",
+              backgroundColor:"#122F2B",
               color:"black",
               borderRightStyle: 'dashed',
             },
@@ -139,7 +140,7 @@ export default function Nav({ openNav, onCloseNav }) {
             sx: { 
                 width: NAV_WIDTH,
                 //bgcolor: '#21712E',
-                bgcolor: '#F0F0F0',
+                bgcolor: '#122F2B',
                 color:"black"
              },
           }}

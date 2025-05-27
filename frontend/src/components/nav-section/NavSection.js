@@ -52,13 +52,13 @@ function NavItem({ item }) {
       component={RouterLink}
       to={path}
       sx={{
-        color: '#000000',
+        color: '#FFF',
         fontSize: '18px',
         fontWeight: '300',
        // backgroundColor:  title=== "Deals" && (location.pathname === '/dashboard/individual-campaign') && "#0A6054",
         '&.active': {
           //color: '#FFFFFF',
-          color: '#000000',
+          color: '#90C434',
           // bgcolor: '#66000000',
           //backgroundColor: path != '#' && '#0A6054'|| title=== "Deals" && (location.pathname === '/dashboard/individual-campaign') && "#0A6054",
           fontWeight: '300',
@@ -76,7 +76,7 @@ function NavItem({ item }) {
             height: '70%',
             borderTopLeft:"1rem",
             borderBottomLeftt:"1rem",
-            backgroundColor: '#0A6054',
+            backgroundColor: '#90C434',
             //clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0.1rem, 0.2rem  0 0)',
             clipPath: 'inset(0 0 0 0 round 60% 0% 0 60%)'
           },
