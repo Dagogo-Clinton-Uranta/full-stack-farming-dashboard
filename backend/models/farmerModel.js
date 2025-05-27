@@ -78,7 +78,7 @@ const farmersSchema =  mongoose.Schema({
         password:{type:String ,required:false,default:0},
         OriginalResponseId:{type:mongoose.Schema.Types.ObjectId,required:false, ref:'responsesdbs'},
 
-},{timestamps:true /*you want a createdAt? you add timestamps:true*/})
+},{timestamps:true, strict: false /*you want a createdAt? you add timestamps:true*/})
 
 
 const Farmers = mongoose.model('Farmers',farmersSchema)

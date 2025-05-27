@@ -352,7 +352,12 @@ const handleChange = (e) => {
 
       <LoadingButton 
         
-        onClick={()=>{dispatch(updateResponse(responseInFocus))}}
+        onClick={()=>{
+          dispatch(updateResponse(responseInFocus));
+          setTimeout( () => {
+            navigate(-1);
+          }, 2000 )
+        }}
         size="large" type="button" variant="contained" disabled={loading} sx={{ width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},color: 'white',backgroundColor:'#0A6054',borderRadius:"0.5rem",marginRight:"1rem",fontWeight:"400",}} >
        
         

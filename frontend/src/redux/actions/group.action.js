@@ -9,6 +9,8 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   clearCurrentFarmersToDisplay,
 
   saveTotalPagesFarmers,
+  saveSpecificResponseToDisplay,
+  saveResponseInFocus,
 
   saveCurrentResponsesToDisplay,
   saveCurrentResponsesToDisplayAdmin,
@@ -834,6 +836,21 @@ let farmersFromDBArray = []
 
 }
 
+// Fetch a specific response
+export const fetchSpecificResponse = (username) => async (dispatch) => {
+
+  // console.log("This should show propely", baseUrl, username);
+
+  await axios.post(`${baseUrl}/api/responses/specific`, { username })
+    .then( result => {
+      // console.log("Here is the get Specific input respinse: ", result.data.data);
+      // dispatch(saveSpecificResponseToDisplay(result.data.data))
+      dispatch(saveResponseInFocus(result.data.data));
+      console.log("Data sent successfully!");
+    } )
+    .catch( err => console.log("The get specific input error ended") )
+
+}
 
 
 export const fetchAllResponses = () => async (dispatch) => {
@@ -1150,7 +1167,7 @@ export const fetchAllResponsesForOneAgentAdminModule = (agentId) => async (dispa
     
  
 
-    await  axios.post(`${baseUrl}/api/responses/update`,{fields:fields}).then((results)=>{
+    await  axios.post(`${baseUrl}/api/responses/update-response-and-farmer`,{fields:fields}).then((results)=>{
         console.log("AXIOS REQUEST FOR UPDATING RESPONSE HAS BEGUN")
   
      if(results.data.message === "success"){
