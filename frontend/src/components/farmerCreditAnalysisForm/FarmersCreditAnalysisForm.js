@@ -299,7 +299,7 @@ console.log("LOOK FOR INPUT OBJECT HERE --->",inputObject)
     
    {
    ...farmerInFocus,
-    inputs:farmerInFocus.inputs?[...farmerInFocus.inputs,inputObject]:[inputObject]
+    inputs:farmerInFocus && farmerInFocus.inputs?[...farmerInFocus.inputs,inputObject]:[inputObject]
    }
 
 
@@ -471,7 +471,7 @@ console.log("LOOK FOR INPUT OBJECT HERE --->",inputObject)
             borderRadius: "5px",
           }}
         >
-          {currentFarmersToDisplay.slice(0,10).map((item) => (
+          {currentFarmersToDisplay && currentFarmersToDisplay.slice(0,10).map((item) => (
             <Box
               key={item.user_id}
               sx={{
@@ -756,19 +756,49 @@ Object.keys(formValues2).map((promptKey) => (
       </LoadingButton>}
 
       <TextField
-          value={ loading ? "Calculating..." : randomVal ? randomVal : "Eligibility" }
-          // onChange={handleChange2(promptKey)}
-          sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%",}, marginTop: "32px" }}
-          InputLabelProps={{ shrink: true }}
-          InputProps={{
-            style: { height: '3rem', width: "12rem", margin: "29px auto", paddingLeft: '1rem', color: 'black' },
-          }}
-          variant="outlined"
-          placeholder='Eligibility'
-          fullWidth
-          margin="normal"
-          disabled
-        />
+  value={loading ? "Calculating..." : randomVal ? randomVal : "Eligibility"}
+  sx={{
+    maxWidth: { xs: "16rem", sm: "26rem" },
+    marginTop: "32px",
+    '& .MuiInputBase-root': {
+      color: 'black',
+      textAlign: 'center',
+      justifyContent: 'center', // horizontally center text
+    },
+    '& .MuiInputBase-input': {
+      textAlign: 'center',      // center input text
+      padding: 0,
+      height: '3rem',
+      lineHeight: '3rem',
+      color: 'black',
+    },
+    '& .Mui-disabled': {
+      WebkitTextFillColor: 'black', // ensures black text on disabled field
+    },
+    '& .MuiOutlinedInput-notchedOutline': {
+      borderColor: 'gray', // optional: set border color if needed
+    },
+    '& .MuiInputBase-input::placeholder': {
+      color: 'black',
+      opacity: 1,
+    },
+  }}
+  InputLabelProps={{ shrink: true }}
+  InputProps={{
+    style: {
+      height: '3rem',
+      width: '26rem',
+      margin: '29px auto',
+      paddingLeft: '1rem',
+      justifyContent: 'center', // horizontal alignment
+    },
+  }}
+  variant="outlined"
+  placeholder="Eligibility"
+  fullWidth
+  margin="normal"
+  disabled
+/>
      
 
       </center>
