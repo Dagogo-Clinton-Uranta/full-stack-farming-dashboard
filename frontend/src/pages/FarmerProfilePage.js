@@ -295,6 +295,7 @@ export default function FarmerProfilePage() {
      item.toLowerCase().includes("anana")?plantain :
      item.toLowerCase().includes("plantain")?plantain :
      item.toLowerCase().includes("mil")?millet :
+     item.toLowerCase().includes("beans")?millet :
      item.toLowerCase().includes("gumbo")?gombo :
      item.toLowerCase().includes("okra")?okra :
      item.toLowerCase().includes("okro")?okra :
@@ -334,6 +335,7 @@ export default function FarmerProfilePage() {
        item.toLowerCase().includes("okro")?okra :
        item.toLowerCase().includes("tomat")?tomato :
        item.toLowerCase().includes("millet")?millet :
+       item.toLowerCase().includes("beans")?millet :
        item.toLowerCase().includes("maïs")?corn :
        item.toLowerCase().includes("mil")?millet :
        item.toLowerCase().includes("yam")?yam :
@@ -386,6 +388,7 @@ export default function FarmerProfilePage() {
       item.toLowerCase().includes("anana")?plantain :
      item.toLowerCase().includes("plantain")?plantain :
       item.toLowerCase().includes("millet")?millet :
+      item.toLowerCase().includes("beans")?millet :
       item.toLowerCase().includes("maïs")?corn :
       item.toLowerCase().includes("mil")?millet :
       item.toLowerCase().includes("yam")?yam :
