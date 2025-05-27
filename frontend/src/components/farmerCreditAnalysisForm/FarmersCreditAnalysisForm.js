@@ -382,7 +382,7 @@ console.log("LOOK FOR INPUT OBJECT HERE --->",inputObject)
       const rounded = Math.round(random * 10) / 10;
 
       // Simulating storage
-      setRandomVal(rounded);
+      setRandomVal(farmerInFocus && farmerInFocus.riskScore?farmerInFocus.riskScore:rounded);
       setLoading(false)
     }, delay);
   }
@@ -756,7 +756,7 @@ Object.keys(formValues2).map((promptKey) => (
       </LoadingButton>}
 
       <TextField
-          value={ loading ? "Calculating..." : randomVal ? randomVal : "Eligility" }
+          value={ loading ? "Calculating..." : randomVal ? randomVal : "Eligibility" }
           // onChange={handleChange2(promptKey)}
           sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%",}, marginTop: "32px" }}
           InputLabelProps={{ shrink: true }}

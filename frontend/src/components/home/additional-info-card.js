@@ -27,11 +27,12 @@ import farmer8 from 'src/assets/images/farmer8.jpeg';
 import farmer9 from 'src/assets/images/farmer9.jpeg';
 import farmer10 from 'src/assets/images/farmer10.jpeg';
 import { FaEnvelope, FaIdCard, FaMapMarker, FaMapMarkerAlt } from 'react-icons/fa';
-import { MdOutlineScoreboard } from "react-icons/md";
+import { MdOutlineMultilineChart, MdOutlineScoreboard } from "react-icons/md";
 import { MdSmartphone } from 'react-icons/md';
 import axios from 'axios';
 import AiSolutionsForm from '../aisolutions/aiSolutionsForm';
 import { saveTotalPagesAgents } from 'src/redux/reducers/group.slice';
+import { IoAnalyticsSharp } from 'react-icons/io5';
 
 function preventDefault(event) {
   event.preventDefault();
@@ -196,10 +197,10 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
 
            <div>
-           <MdOutlineScoreboard className="iconHover" onClick={(e)=>{e.stopPropagation();setAiForm(true)}}  style={{fontSize:"1.1rem",cursor:"pointer"}} />
+           <IoAnalyticsSharp className="iconHover" onClick={(e)=>{e.stopPropagation();setAiForm(true)}}  style={{fontSize:"1.1rem",cursor:"pointer"}} />
            &nbsp;&nbsp;
            {/*email*/}
-            Risk Score - { (Math.random() * (9.8 - 7.5) + 7.5).toFixed(1) }
+             - {data && data.riskScore && data.riskScore}
            </div>
 
            </div>
