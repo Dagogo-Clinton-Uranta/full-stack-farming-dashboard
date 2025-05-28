@@ -12,6 +12,7 @@ const CustomToggleSwitchVendors = ({activeButton, setActiveButton, handleSeedsCl
         overflow: 'hidden',
         padding: '4px',
         backgroundColor: '#F5F5F5',
+        fontFamily:"Poppins",
       }}
     >
       <Button
@@ -24,6 +25,7 @@ const CustomToggleSwitchVendors = ({activeButton, setActiveButton, handleSeedsCl
           border: 'none',
           borderRadius: '20px',
           marginRight: '4px',
+          fontFamily:"Poppins",
         }}
         onClick={handleFertilizersClick}
       >
@@ -38,6 +40,7 @@ const CustomToggleSwitchVendors = ({activeButton, setActiveButton, handleSeedsCl
           color: activeButton === 'Seeds' ? '#FFF' : '#000',
           border: 'none',
           borderRadius: '20px',
+          fontFamily:"Poppins",
         }}
         onClick={handleSeedsClick}
       >
@@ -53,6 +56,7 @@ const CustomToggleSwitchVendors = ({activeButton, setActiveButton, handleSeedsCl
           color: activeButton === 'Equipment' ? '#FFF' : '#000',
           border: 'none',
           borderRadius: '20px',
+          fontFamily:"Poppins",
         }}
         onClick={handleEquipmentClick}
       >
@@ -69,6 +73,7 @@ const CustomToggleSwitchVendors = ({activeButton, setActiveButton, handleSeedsCl
           color: activeButton === 'Services' ? '#FFF' : '#000',
           border: 'none',
           borderRadius: '20px',
+          fontFamily:"Poppins",
         }}
         onClick={handleServicesClick}
       >

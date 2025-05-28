@@ -644,7 +644,8 @@ export default function CreditScorePage() {
        
                <Box mt={3} display="flex" flexDirection="column" gap={2}>
                  {[{title:'Previous Yield Input',detail:'High Impact'}, {title:'Real Time Pricing Advantage',detail:'High Impact'}, {title:'Future Pricing Outlook',detail:'Medium Impact'}].map((label, index) => (
-                   <Box style={{fontFamily:"Poppins"}} key={index} display="flex" alignItems="flex-start">
+                   <Box style={{fontFamily:"Poppins"}} key={index} display="flex" alignItems="flex-start" justifyContent="space-between">
+                  <Box style={{fontFamily:"Poppins"}} key={index} display="flex" alignItems="flex-start">
                      
                      <IoCheckmarkCircleOutline  style={{ color: '#0A9C36', marginRight:"8px",marginTop:"0px",fontSize:"25px" }} />
 
@@ -657,6 +658,63 @@ export default function CreditScorePage() {
                        </Typography>
                      </Box>
                    </Box>
+
+                     <Box sx={{width:"20%"}}>
+                            {/* Labels above progress bar */}
+                    <Box display="flex" justifyContent="flex-end" mb={0.5}>
+                  
+                      <Typography sx={{ fontSize: '12px', color: '#5F5F5F',fontFamily:"Poppins" }}>
+                        80%
+                      </Typography>
+                    </Box>
+                
+                    {/* Progress bar */}
+                    <Box
+                      sx={{
+                        height: 10,
+                        width: '100%',
+                        backgroundColor: '#E3DDDD',
+                        borderRadius: 5,
+                        overflow: 'hidden',
+                        mb: 1,
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          borderRadius: 5,
+                          width: farmerInFocus && farmerInFocus.riskScore?
+                          
+                          (farmerInFocus.riskScore< 4?
+                          "75%"
+                          :
+                          4<farmerInFocus.riskScore< 7?
+                         "75%"
+                         :
+                        "75%"
+                           )
+                          :
+                          '#0A9C36',
+                          height: '100%',
+                          backgroundColor: farmerInFocus && farmerInFocus.riskScore?
+                          
+                          (farmerInFocus.riskScore< 4?
+                          "#0A9C36"
+                          :
+                          4<farmerInFocus.riskScore< 7?
+                         "#0A9C36"
+                         :
+                        "#0A9C36"
+                           )
+                          :
+                          '#0A9C36',
+                        }}
+                      />
+                    </Box>
+                    </Box>
+
+
+                  </Box>
+
                  ))}
                </Box>
              </Box>
