@@ -115,7 +115,7 @@ export default function CreditScorePage() {
   const { myGroups, isLoading,
     currentFarmersToDisplay,currentAgentsToDisplay,
     totalPagesFarmers,allFarmers,filteredFarmers,
-    currentDepositsToDisplay,tablesSet
+    currentDepositsToDisplay,tablesSet,farmerInFocus
    } = useSelector((state) => state.group);
   //const { students } = useSelector((state) => state.student);
 
@@ -305,27 +305,52 @@ export default function CreditScorePage() {
 
                                <Box display="flex" mt={4} gap={3}>
                   {/* Left Box - Flex 1 */}
-                  <Box flex={1} display="flex" flexDirection="column" alignItems="flex-start">
-                    <Typography variant="h3" fontWeight={700} color="#141B34">
-                      7.5
+                  <Box flex={1} display="flex" flexDirection="column" alignItems="center" sx={{position:"relative",top:"-1rem"}}>
+                    <Typography variant="h3" fontWeight={700} color="#141B34" style={{fontFamily:"Poppins"}}>
+                     { farmerInFocus && farmerInFocus.riskScore?farmerInFocus.riskScore:"7.5"}
                     </Typography>
-                    <Typography sx={{ color: '#5F5F5F', fontSize: '14px', mb: 1 }}>out of 9.8</Typography>
+                    <Typography sx={{ color: '#5F5F5F', fontSize: '14px', mb: 1,fontFamily:"Poppins" }}>out of 10</Typography>
                     <Button
                       variant="contained"
                       sx={{
-                        backgroundColor: '#ED9E0B',
+                        fontFamily:"Poppins",
+                        backgroundColor: farmerInFocus && farmerInFocus.riskScore?
+                          
+                        (farmerInFocus.riskScore< 4?
+                        "#DF2007"
+                        :
+                        4<farmerInFocus.riskScore< 7?
+                       "#ED9E0B"
+                       :
+                      "#0A9C36"
+                         )
+                        :
+                        '#0A9C36',
                         borderRadius: '2rem',
                         color: 'white',
                         textTransform: 'none',
                         paddingX: 3,
-                        fontWeight: 600,
+                        fontWeight: 400,
                         fontSize: '0.875rem',
                         '&:hover': {
                           backgroundColor: '#db8e04',
                         },
                       }}
                     >
-                      Good
+                      {
+                     farmerInFocus && farmerInFocus.riskScore?
+                    ( farmerInFocus.riskScore< 4?
+                      "Poor"
+                      :
+                      4<farmerInFocus.riskScore< 7?
+                     "Good"
+                     :
+                    "Excellent"
+                     
+                    )
+                     : 
+                     "Good"
+                      }
                     </Button>
                   </Box>
                 
@@ -333,10 +358,10 @@ export default function CreditScorePage() {
                   <Box flex={7}>
                     {/* Labels above progress bar */}
                     <Box display="flex" justifyContent="space-between" mb={0.5}>
-                      <Typography sx={{ fontSize: '12px', color: '#5F5F5F' }}>
+                      <Typography sx={{ fontSize: '12px', color: '#5F5F5F',fontFamily:"Poppins" }}>
                         Poor (300 - 579)
                       </Typography>
-                      <Typography sx={{ fontSize: '12px', color: '#5F5F5F' }}>
+                      <Typography sx={{ fontSize: '12px', color: '#5F5F5F',fontFamily:"Poppins" }}>
                         Excellent (750 - 850)
                       </Typography>
                     </Box>
@@ -354,18 +379,62 @@ export default function CreditScorePage() {
                     >
                       <Box
                         sx={{
-                          width: '50%',
+                          width: farmerInFocus && farmerInFocus.riskScore?
+                          
+                          (farmerInFocus.riskScore< 4?
+                          "20%"
+                          :
+                          4<farmerInFocus.riskScore< 7?
+                         "50%"
+                         :
+                        "85%"
+                           )
+                          :
+                          '#0A9C36',
                           height: '100%',
-                          backgroundColor: '#0A6054',
+                          backgroundColor: farmerInFocus && farmerInFocus.riskScore?
+                          
+                          (farmerInFocus.riskScore< 4?
+                          "#DF2007"
+                          :
+                          4<farmerInFocus.riskScore< 7?
+                         "#ED9E0B"
+                         :
+                        "#0A9C36"
+                           )
+                          :
+                          '#0A9C36',
                         }}
                       />
                     </Box>
                 
                     {/* Text below progress bar */}
                     <Box display="flex" alignItems="center">
-                      <ArrowUpward fontSize="small" sx={{ color: '#0A6054', mr: 0.5 }} />
-                      <Typography sx={{ color: '#0A6054', fontSize: '14px' }}>
-                        1.1 points this month
+                      <ArrowUpward fontSize="small" sx={{ color: farmerInFocus && farmerInFocus.riskScore?
+                          
+                          (farmerInFocus.riskScore< 4?
+                          "#DF2007"
+                          :
+                          4<farmerInFocus.riskScore< 7?
+                         "#ED9E0B"
+                         :
+                        "#0A9C36"
+                           )
+                          :
+                          '#0A9C36', mr: 0.5 }} />
+                      <Typography sx={{ color: farmerInFocus && farmerInFocus.riskScore?
+                          
+                          (farmerInFocus.riskScore< 4?
+                          "#DF2007"
+                          :
+                          4<farmerInFocus.riskScore< 7?
+                         "#ED9E0B"
+                         :
+                        "#0A9C36"
+                           )
+                          :
+                          '#0A9C36', fontSize: '14px',fontFamily:"Poppins" }}>
+                        1.1 point(s) this month
                       </Typography>
                     </Box>
                   </Box>
@@ -374,7 +443,7 @@ export default function CreditScorePage() {
                      <Box
                       sx={{
                         backgroundColor: 'white',
-                        width: '90%',
+                        width: '100%',
                         textAlign: 'right',
                         mt: 4,
                         pl: 2,
@@ -391,7 +460,20 @@ export default function CreditScorePage() {
                           <MdShowChart />
                           </Box>
                           <Typography variant="h6" fontWeight={500} color="#141B34" fontFamily="Poppins">
-                            Good Progress
+                           { 
+                           
+                            farmerInFocus && farmerInFocus.riskScore?
+                          
+                          (farmerInFocus.riskScore< 4?
+                          "Small Setback"
+                          :
+                          4<farmerInFocus.riskScore< 7?
+                         "Good Progress"
+                         :
+                        "Good Progress"
+                           )
+                          :
+                          'Good Progress'}
                           </Typography>
                         </Box>
                       </Box>
@@ -405,7 +487,23 @@ export default function CreditScorePage() {
                           textAlign: 'left',
                         }}
                       >
-                        Your credit score has improved by 1.1 point(s) this month. Keep up the good work with consistent payments and farm performance.
+
+
+                     { farmerInFocus && farmerInFocus.riskScore?
+                          
+                          (farmerInFocus.riskScore< 4?
+                          "Your credit score has decreased by 0.2 points this month. Don't be discouraged—continue making timely payments and improving farm performance to get back on track."
+                          :
+                          4<farmerInFocus.riskScore< 7?
+                         "Your credit score has improved by 1.1 point(s) this month. Keep up the good work with consistent payments and farm performance"
+                         :
+                        " Your credit score has improved by 1.1 point(s) this month. Keep up the good work with consistent payments and farm performance."
+                           )
+                          :
+                          ' Your credit score has improved by 1.1 point(s) this month. Keep up the good work with consistent payments and farm performance.'
+                          }
+
+                       
                       </Typography>
                     </Box>
              </Box>
@@ -424,6 +522,7 @@ export default function CreditScorePage() {
                backgroundColor: '#F3F3F3',
                boxShadow: '0px 2px 10px rgba(0, 0, 0, 0.1)',
                p: 3,
+               height:"24.6rem"
              }}
            >
              <Box sx={{ width: '50%' ,fontFamily:"Poppins"}}>
@@ -438,7 +537,7 @@ export default function CreditScorePage() {
                  {[{title:'Equipment Loans',detail:'up to $50,000'}, {title:'Seasonal Credit',detail:'6.5% APR'}, {title:'Vendor Credit',detail:'30-day terms'}, {title:'Premium Rates',detail:'Need 7.5+ Credit Score'}].map((label, index) => (
                    <Box key={index} display="flex" alignItems="flex-start" style={{fontFamily:"Poppins"}}>
                      
-                     <IoCheckmarkCircleOutline  style={{ color: '#000', marginRight:"8px",marginTop:"0px",fontSize:"25px" }} />
+                     <IoCheckmarkCircleOutline  style={{ color: '#0A9C36', marginRight:"8px",marginTop:"0px",fontSize:"25px" }} />
 
                      <Box>
                        <Typography sx={{ fontWeight: 600, color: '#141B34', lineHeight: 1.2 }} style={{fontFamily:"Poppins"}}>
@@ -507,8 +606,8 @@ export default function CreditScorePage() {
           </Grid>
 
 
-    <Grid container spacing={1} sx={{marginBottom:"1.5rem",position:"relative",left:"4rem"}}>
-    <Grid item xs={12} md={6} lg={6}>
+    <Grid container spacing={1} sx={{marginBottom:"1.5rem",position:"relative",left:"0rem"}}>
+    <Grid item xs={12} md={5.5} lg={5.5} >
     <Paper
              elevation={3}
              sx={{
@@ -516,6 +615,7 @@ export default function CreditScorePage() {
                backgroundColor: '#F3F3F3',
                boxShadow: '0px 2px 10px rgba(0, 0, 0, 0.1)',
                p: 3,
+               
                
              }}
            >
@@ -528,10 +628,10 @@ export default function CreditScorePage() {
                </Typography>
        
                <Box mt={3} display="flex" flexDirection="column" gap={2}>
-                 {[{title:'Payment History',detail:'High Impact'}, {title:'Farm Performance',detail:'High Impact'}, {title:'Financial Stability',detail:'Medium Impact'}].map((label, index) => (
+                 {[{title:'Previous Yield Input',detail:'High Impact'}, {title:'Real Time Pricing Advantage',detail:'High Impact'}, {title:'Future Pricing Outlook',detail:'Medium Impact'}].map((label, index) => (
                    <Box style={{fontFamily:"Poppins"}} key={index} display="flex" alignItems="flex-start">
                      
-                     <IoCheckmarkCircleOutline  style={{ color: '#000', marginRight:"8px",marginTop:"0px",fontSize:"25px" }} />
+                     <IoCheckmarkCircleOutline  style={{ color: '#0A9C36', marginRight:"8px",marginTop:"0px",fontSize:"25px" }} />
 
                      <Box>
                        <Typography sx={{ fontWeight: 600, color: '#141B34', lineHeight: 1.2 }} style={{fontFamily:"Poppins"}}>
@@ -550,7 +650,7 @@ export default function CreditScorePage() {
 
 
 
-          <Grid item xs={12} md={6} lg={6}>
+          <Grid item xs={12} md={5.5} lg={5.5}>
                  <Paper
              elevation={3}
              sx={{
@@ -561,7 +661,7 @@ export default function CreditScorePage() {
                
              }}
            >
-             <Box sx={{ width: '50%' ,fontFamily:"Poppins sans-serif"}}>
+             <Box sx={{ width: '60%' ,fontFamily:"Poppins sans-serif"}}>
                <Typography variant="h4" fontWeight={700} color="#141B34" style={{fontFamily:"Poppins"}}>
                  Recent Activity
                </Typography>
@@ -569,11 +669,11 @@ export default function CreditScorePage() {
                  Latest events affecting your score
                </Typography>
        
-               <Box mt={3} display="flex" flexDirection="column" gap={2}>
-                 {[{title:'Payment Made',detail:'Fertilizer loan payment - $320'}, {title:'Deposit Recorded',detail:'Maize harvest - 500kg'}, {title:'Credit Inquiry',detail:'Equipment loan application'}].map((label, index) => (
+               <Box mt={3} display="flex" flexDirection="column" gap={2} sx={{width:"max-content"}}>
+                 {[{title:'Equipment Loan Payment - $150',detail:'2 weeks ago'}, {title:'Premium Maize Harvest - 1,200kg',detail:'1 month ago'}, {title:'Reached Excellent Credit Tier',detail:"2 months ago"}].map((label, index) => (
                    <Box key={index} display="flex" alignItems="flex-start">
                      
-                     <IoCheckmarkCircleOutline  style={{ color: '#000', marginRight:"8px",marginTop:"0px",fontSize:"25px" }} />
+                     <IoCheckmarkCircleOutline  style={{ color: '#0A9C36', marginRight:"8px",marginTop:"0px",fontSize:"25px" }} />
 
                      <Box>
                        <Typography sx={{ fontWeight: 600, color: '#141B34', lineHeight: 1.2 }} style={{fontFamily:"Poppins"}}>
