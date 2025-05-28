@@ -29,7 +29,7 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CustomToggleSwitchVendors from 'src/components/buttons/CustomToggleSwitchVendors';
 import { IoCheckmarkCircleOutline } from 'react-icons/io5';
 import { MdShowChart } from 'react-icons/md';
-import { ArrowUpward } from '@mui/icons-material';
+import { ArrowDownward, ArrowUpward } from '@mui/icons-material';
 
 
 
@@ -313,7 +313,7 @@ export default function CreditScorePage() {
                        (farmerInFocus.riskScore< 4?
                        "#DF2007"
                        :
-                       4<farmerInFocus.riskScore< 7?
+                     farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
                       "#ED9E0B"
                       :
                      "#0A9C36"
@@ -333,7 +333,7 @@ export default function CreditScorePage() {
                         (farmerInFocus.riskScore< 4?
                         "#DF2007"
                         :
-                        4<farmerInFocus.riskScore< 7?
+                      farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
                        "#ED9E0B"
                        :
                       "#0A9C36"
@@ -356,7 +356,7 @@ export default function CreditScorePage() {
                     ( farmerInFocus.riskScore< 4?
                       "Poor"
                       :
-                      4<farmerInFocus.riskScore< 7?
+                    farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
                      "Good"
                      :
                     "Excellent"
@@ -398,7 +398,7 @@ export default function CreditScorePage() {
                           (farmerInFocus.riskScore< 4?
                           "20%"
                           :
-                          4<farmerInFocus.riskScore< 7?
+                        farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
                          "50%"
                          :
                         "85%"
@@ -411,7 +411,7 @@ export default function CreditScorePage() {
                           (farmerInFocus.riskScore< 4?
                           "#DF2007"
                           :
-                          4<farmerInFocus.riskScore< 7?
+                        farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
                          "#ED9E0B"
                          :
                         "#0A9C36"
@@ -424,31 +424,59 @@ export default function CreditScorePage() {
                 
                     {/* Text below progress bar */}
                     <Box display="flex" alignItems="center">
+
+                     {farmerInFocus && farmerInFocus.riskScore> 4 &&
                       <ArrowUpward fontSize="small" sx={{ color: farmerInFocus && farmerInFocus.riskScore?
                           
                           (farmerInFocus.riskScore< 4?
                           "#DF2007"
                           :
-                          4<farmerInFocus.riskScore< 7?
+                          farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
                          "#ED9E0B"
                          :
                         "#0A9C36"
                            )
                           :
                           '#0A9C36', mr: 0.5 }} />
+                          }
+
+
+                  {farmerInFocus && farmerInFocus.riskScore<= 4 &&
+                      <ArrowDownward fontSize="small" sx={{ color: farmerInFocus && farmerInFocus.riskScore?
+                          
+                          (farmerInFocus.riskScore< 4?
+                          "#DF2007"
+                          :
+                        farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
+                         "#DF2007"
+                         :
+                        "#DF2007"
+                           )
+                          :
+                          '#DF2007', mr: 0.5 }} />
+                          }
+
+
                       <Typography sx={{ color: farmerInFocus && farmerInFocus.riskScore?
                           
                           (farmerInFocus.riskScore< 4?
                           "#DF2007"
                           :
-                          4<farmerInFocus.riskScore< 7?
+                        farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
                          "#ED9E0B"
                          :
                         "#0A9C36"
                            )
                           :
                           '#0A9C36', fontSize: '14px',fontFamily:"Poppins" }}>
-                        1.1 point(s) this month
+                       
+                       
+                       {farmerInFocus &&  farmerInFocus.riskScore< 4?
+                       "0.2 point(s) this month"
+                       :
+                       "1.1 point(s) this month"
+                         }
+
                       </Typography>
                     </Box>
                   </Box>
@@ -481,7 +509,7 @@ export default function CreditScorePage() {
                           (farmerInFocus.riskScore< 4?
                           "Small Setback"
                           :
-                          4<farmerInFocus.riskScore< 7?
+                        farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
                          "Good Progress"
                          :
                         "Good Progress"
@@ -508,7 +536,7 @@ export default function CreditScorePage() {
                           (farmerInFocus.riskScore< 4?
                           "Your credit score has decreased by 0.2 points this month. Don't be discouraged—continue making timely payments and improving farm performance to get back on track."
                           :
-                          4<farmerInFocus.riskScore< 7?
+                        farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
                          "Your credit score has improved by 1.1 point(s) this month. Keep up the good work with consistent payments and farm performance"
                          :
                         " Your credit score has improved by 1.1 point(s) this month. Keep up the good work with consistent payments and farm performance."
@@ -687,7 +715,7 @@ export default function CreditScorePage() {
                           (farmerInFocus.riskScore< 4?
                           "75%"
                           :
-                          4<farmerInFocus.riskScore< 7?
+                        farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
                          "75%"
                          :
                         "75%"
@@ -700,7 +728,7 @@ export default function CreditScorePage() {
                           (farmerInFocus.riskScore< 4?
                           "#0A9C36"
                           :
-                          4<farmerInFocus.riskScore< 7?
+                        farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
                          "#0A9C36"
                          :
                         "#0A9C36"
