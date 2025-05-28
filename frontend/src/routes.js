@@ -64,6 +64,7 @@ import AddNewProductPage from './pages/AddNewProductPage';
 import FarmerHarvestCycleFormsPage from './pages/FarmerHarvestCycleFormsPage';
 import MarketInsightsPage from './pages/MarketInsightsPage';
 import HarvestInputFormPage from './pages/HarvestFormPage';
+import CreditScorePage from './pages/CreditScorePage';
 
 
 export default function Router() {
@@ -78,7 +79,7 @@ export default function Router() {
         { path: 'home-agent', element: <HomePageAgent /> },
         { path: 'home-farmer', element: <HomePageFarmer /> },
        
-
+        { path: 'credit-score', element: <CreditScorePage /> },
         { path: 'deposits', element: <StudentPage /> },
         { path: 'deposits-regmgr', element: <StudentPageRegMgr /> },
         { path: 'deposits-farmer', element: <DepositsPage /> },
