@@ -100,15 +100,15 @@ export default function CreditScorePage() {
   };
   
   const handleSeedsClick = () => {
-  setActiveButton('Seeds');
+  setActiveButton('Fertilizers');
   };
 
   const handleEquipmentClick = () => {
-    setActiveButton('Equipment');
+    setActiveButton('Fertilizers');
     };
 
     const handleServicesClick = () => {
-      setActiveButton('Services');
+      setActiveButton('Fertilizers');
       };
   
 
@@ -257,7 +257,7 @@ export default function CreditScorePage() {
 
     </Grid> 
       
-        <Grid container spacing={3}>
+        <Grid container spacing={3} style={{width:"113%",marginTop:"1rem"}}>
          {/* <Grid item xs={12} md={12} lg={6}>
             <div style={{ background:'white', padding: '10px',position:"relative",left:"-2rem" }}>
            
@@ -290,6 +290,7 @@ export default function CreditScorePage() {
                backgroundColor: '#F3F3F3',
                boxShadow: '0px 2px 10px rgba(0, 0, 0, 0.1)',
                p: 3,
+               height:"25rem"
              }}
            >
              <Box sx={{ width: '100%' ,fontFamily:"Poppins"}}>
@@ -306,7 +307,20 @@ export default function CreditScorePage() {
                                <Box display="flex" mt={4} gap={3}>
                   {/* Left Box - Flex 1 */}
                   <Box flex={1} display="flex" flexDirection="column" alignItems="center" sx={{position:"relative",top:"-1rem"}}>
-                    <Typography variant="h3" fontWeight={700} color="#141B34" style={{fontFamily:"Poppins"}}>
+                    <Typography variant="h3" fontWeight={700} color="#141B34" style={{fontFamily:"Poppins",
+                       color: farmerInFocus && farmerInFocus.riskScore?
+                          
+                       (farmerInFocus.riskScore< 4?
+                       "#DF2007"
+                       :
+                       4<farmerInFocus.riskScore< 7?
+                      "#ED9E0B"
+                      :
+                     "#0A9C36"
+                        )
+                       :
+                       '#0A9C36',
+                    }}>
                      { farmerInFocus && farmerInFocus.riskScore?farmerInFocus.riskScore:"7.5"}
                     </Typography>
                     <Typography sx={{ color: '#5F5F5F', fontSize: '14px', mb: 1,fontFamily:"Poppins" }}>out of 10</Typography>
@@ -358,12 +372,12 @@ export default function CreditScorePage() {
                   <Box flex={7}>
                     {/* Labels above progress bar */}
                     <Box display="flex" justifyContent="space-between" mb={0.5}>
-                      <Typography sx={{ fontSize: '12px', color: '#5F5F5F',fontFamily:"Poppins" }}>
+                     {/* <Typography sx={{ fontSize: '12px', color: '#5F5F5F',fontFamily:"Poppins" }}>
                         Poor (300 - 579)
-                      </Typography>
-                      <Typography sx={{ fontSize: '12px', color: '#5F5F5F',fontFamily:"Poppins" }}>
-                        Excellent (750 - 850)
-                      </Typography>
+                    </Typography>*/}
+                      {/*<Typography sx={{ fontSize: '12px', color: '#5F5F5F',fontFamily:"Poppins" }}>
+                        Excellent (7 - 9.8)
+                      </Typography>*/}
                     </Box>
                 
                     {/* Progress bar */}
@@ -522,10 +536,10 @@ export default function CreditScorePage() {
                backgroundColor: '#F3F3F3',
                boxShadow: '0px 2px 10px rgba(0, 0, 0, 0.1)',
                p: 3,
-               height:"24.6rem"
+               height:"25rem"
              }}
            >
-             <Box sx={{ width: '50%' ,fontFamily:"Poppins"}}>
+             <Box sx={{ width: '100%' ,fontFamily:"Poppins"}}>
                <Typography variant="h4" fontWeight={700} color="#141B34" style={{fontFamily:"Poppins"}}>
                  Credit Benefits
                </Typography>
@@ -534,7 +548,7 @@ export default function CreditScorePage() {
                </Typography>
        
                <Box mt={3} display="flex" flexDirection="column" gap={2} style={{fontFamily:"Poppins"}}>
-                 {[{title:'Equipment Loans',detail:'up to $50,000'}, {title:'Seasonal Credit',detail:'6.5% APR'}, {title:'Vendor Credit',detail:'30-day terms'}, {title:'Premium Rates',detail:'Need 7.5+ Credit Score'}].map((label, index) => (
+                 {[{title:'Equipment Loans',detail:'up to N500,000'}, {title:'Seasonal Credit',detail:'6.5% APR'}, {title:'Vendor Credit',detail:'30-day terms'}, {title:'Premium Rates',detail:'Need 7.5+ Credit Score'}].map((label, index) => (
                    <Box key={index} display="flex" alignItems="flex-start" style={{fontFamily:"Poppins"}}>
                      
                      <IoCheckmarkCircleOutline  style={{ color: '#0A9C36', marginRight:"8px",marginTop:"0px",fontSize:"25px" }} />
@@ -560,7 +574,7 @@ export default function CreditScorePage() {
 
         <br />
 
-        <Grid item /*xs={6}*/ style={{flexDirection:"column" ,width:"max-content",display: 'flex',justifyContent:"space-between", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:'transparent'/*"#F9F9F9"*/,borderRadius:"2rem",padding:"0.5rem",width:"98%",position:"relative",left:"3%" }}>
+        <Grid item /*xs={6}*/ style={{flexDirection:"column" ,width:"max-content",display: 'flex',justifyContent:"space-between", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:'transparent'/*"#F9F9F9"*/,borderRadius:"2rem",padding:"0.5rem",width:"98%",position:"relative",left:"0%" }}>
            {/* <Box sx={{ width: '100%' }}>
               <Button
                 variant={'contained'}
@@ -615,11 +629,12 @@ export default function CreditScorePage() {
                backgroundColor: '#F3F3F3',
                boxShadow: '0px 2px 10px rgba(0, 0, 0, 0.1)',
                p: 3,
+               height:"25rem"
                
                
              }}
            >
-             <Box sx={{ width: '50%' ,fontFamily:"Poppins"}}>
+             <Box sx={{ width: '100%' ,fontFamily:"Poppins"}}>
                <Typography variant="h4" fontWeight={700} color="#141B34" style={{fontFamily:"Poppins"}}>
                  Score Breakdown
                </Typography>
@@ -658,10 +673,11 @@ export default function CreditScorePage() {
                backgroundColor: '#F3F3F3',
                boxShadow: '0px 2px 10px rgba(0, 0, 0, 0.1)',
                p: 3,
+               height:"25rem"
                
              }}
            >
-             <Box sx={{ width: '60%' ,fontFamily:"Poppins sans-serif"}}>
+             <Box sx={{ width: '100%' ,fontFamily:"Poppins sans-serif"}}>
                <Typography variant="h4" fontWeight={700} color="#141B34" style={{fontFamily:"Poppins"}}>
                  Recent Activity
                </Typography>
@@ -670,7 +686,7 @@ export default function CreditScorePage() {
                </Typography>
        
                <Box mt={3} display="flex" flexDirection="column" gap={2} sx={{width:"max-content"}}>
-                 {[{title:'Equipment Loan Payment - $150',detail:'2 weeks ago'}, {title:'Premium Maize Harvest - 1,200kg',detail:'1 month ago'}, {title:'Reached Excellent Credit Tier',detail:"2 months ago"}].map((label, index) => (
+                 {[{title:'Equipment Loan Payment - N80,000',detail:'2 weeks ago'}, {title:'Premium Maize Harvest - 1,200kg',detail:'1 month ago'}, {title:'Reached Excellent Credit Tier',detail:"2 months ago"}].map((label, index) => (
                    <Box key={index} display="flex" alignItems="flex-start">
                      
                      <IoCheckmarkCircleOutline  style={{ color: '#0A9C36', marginRight:"8px",marginTop:"0px",fontSize:"25px" }} />
