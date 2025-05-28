@@ -1,5 +1,23 @@
 import { Helmet } from 'react-helmet-async';
-import { Grid, Container, Typography, Paper, Button, MenuItem, FormControl, Select, Box, CircularProgress } from '@mui/material';
+import { Grid, Container, Typography, Paper, Button, MenuItem, FormControl, Select, Box, CircularProgress
+  
+ } from '@mui/material';
+
+
+import {
+ 
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  
+} from '@mui/material';
+
+
+
+
 import { useEffect, useState } from 'react';
 import { fCurrency, fNumber } from '../utils/formatNumber';
 import { useNavigate } from 'react-router-dom';
@@ -104,7 +122,7 @@ export default function CreditScorePage() {
   };
 
   const handleEquipmentClick = () => {
-    setActiveButton('Fertilizers');
+    setActiveButton('Equipment');
     };
 
     const handleServicesClick = () => {
@@ -258,28 +276,7 @@ export default function CreditScorePage() {
     </Grid> 
       
         <Grid container spacing={3} style={{width:"113%",marginTop:"1rem"}}>
-         {/* <Grid item xs={12} md={12} lg={6}>
-            <div style={{ background:'white', padding: '10px',position:"relative",left:"-2rem" }}>
-           
-
-       <CampaignCard headerOne={'Statistics'} headerTwo={'Profile'} value={''} type={'one'} image={noimage} farmName={'Super Admin'} farmerName={"Joe Thomas"} city={"Dakar, Senegal"} email={"default@gmail.com"} phoneNumber={"+221 555-380-1000"} />
-            </div>
-          </Grid> */}
-
-         {/* <Grid item xs={8} md={12} lg={6}>
-            <div style={{ background: 'white', padding: '10px',position:"relative",left:"0rem" }}>
-              <ScrollingCampaignCard scrollItems={currentAgentsToDisplay} headerOne={'Statistics'} headerTwo={'Agents'} value={''} type={'two'}  farmName={'Jenkins Farm'} farmerName={"Djibril Cisse"} city={"Dakar, Senegal"} email={"default@ufarmx.com"} phoneNumber={"+221 555-123-1000"}  image={redboy}/>
-            </div>
-          </Grid> */}
-
-
-          {/*
-          <Grid container spacing={2} style={{marginTop:"2rem"}}>
-          <div style={{ background: '#F8F8F8', padding: '10px',width:"100%" }}>
-              <AdditionalInfoCard headerOne={'Statistics'} headerTwo={'Agent'} value={''} type={'two'}  farmName={'Jenkins Farm'} farmerName={"Djibril Cisse"} city={"Dakar, Senegal"} email={"djibril@ufarmx.com"} phoneNumber={"+221 555-123-1000"}  image={redboy}/>
-            </div>
-          </Grid>
-            */}
+        
  <Grid container spacing={2} sx={{marginBottom:"1.5rem"}}>
          
  <Grid item xs={12} md={7} lg={7}>
@@ -648,6 +645,7 @@ export default function CreditScorePage() {
           </Grid>
 
 
+{activeButton === "Fertilizers" && 
     <Grid container spacing={1} sx={{marginBottom:"1.5rem",position:"relative",left:"0rem"}}>
     <Grid item xs={12} md={5.5} lg={5.5} >
     <Paper
@@ -792,11 +790,191 @@ export default function CreditScorePage() {
            </Paper>
           </Grid>
 
+       </Grid>
+   }
+
+
+
+
+
+{activeButton === "Equipment" && 
+    <Grid container spacing={1} sx={{marginBottom:"1.5rem",position:"relative",left:"0rem",width:"100%"}}>
+       <Paper
+elevation={3}
+sx={{
+  borderRadius: '1.5rem',
+  backgroundColor: '#F3F3F3',
+  boxShadow: '0px 2px 10px rgba(0, 0, 0, 0.1)',
+  p: 3,
+  
+  width:"100%"
+}}
+>
+<Box sx={{ width: '100%' ,fontFamily:"Poppins"}}>
+  <Typography variant="h4" fontWeight={700} color="#141B34" style={{fontFamily:"Poppins"}}>
+    Credit Score History
+  </Typography>
+  <Typography variant="body2" sx={{ fontFamily:"Poppins" ,fontSize: '12px', color: '#5F5F5F', mt: 0.5 ,}}>
+  Track your credit score changes over time
+  </Typography>
+
+
+
+
+    
+
+        <Box
+         sx={{
+           backgroundColor: 'white',
+           width: '100%',
+           textAlign: 'right',
+           mt: 4,
+           pl: 2,
+           pr: 2,
+           pt: 2,
+           pb: 2,
+           borderRadius: '1rem',
+           boxShadow: '0px 1px 5px rgba(0, 0, 0, 0.05)',
+         }}
+       >
+        {/*INSERT CODE BELOW */}
+
+        <TableContainer component={Box} sx={{ boxShadow: 'none' }}>
+  <Table sx={{ borderCollapse: 'separate', borderSpacing: 0 }}>
+    <TableHead>
+      <TableRow>
+        {['Month', 'Score Change', 'Rating'].map((header, index) => (
+          <TableCell
+            key={index}
+            sx={{
+              fontWeight: 600,
+              fontSize: '12px',
+              fontFamily:"Poppins",
+              color: '#141B34',
+              backgroundColor:"#FFF",
+              borderBottom: '0px solid #E0E0E0',
+              borderRight: 'none',
+              paddingY: 1,
+              paddingX: 2,
+            }}
+          >
+            {header}
+          </TableCell>
+        ))}
+      </TableRow>
+    </TableHead>
+    <TableBody>
+      {[
+        { month: 'May 2025', change: 1.4, score: 8.7 },
+        { month: 'Apr 2025', change: -1.1, score: 7.3 },
+        { month: 'Mar 2025', change: 0.9, score: 8.2 },
+        { month: 'Feb 2025', change: -0.5, score: 7.8 },
+        { month: 'Jan 2025', change: 1.2, score: 7.6 },
+        { month: 'Dec 2024', change: 0.3, score: 6.4 },
+      ].map((row, index) => (
+        <TableRow key={index}>
+          <TableCell
+            sx={{
+              fontSize: '12px',
+              color: '#141B34',
+              fontFamily:"Poppins",
+              borderBottom: '1px solid #E0E0E0',
+              borderRight: 'none',
+              paddingY: 1,
+              paddingX: 2,
+            }}
+          >
+            {row.month}
+          </TableCell>
+          <TableCell
+            sx={{
+              fontSize: '12px',
+              color: '#141B34',
+              fontFamily:"Poppins",
+              borderBottom: '1px solid #E0E0E0',
+              borderRight: 'none',
+              paddingY: 1,
+              paddingX: 2,
+            }}
+          >
+            {row.score}
+          </TableCell>
+          <TableCell
+            sx={{
+              fontSize: '12px',
+              fontWeight: 500,
+              borderBottom: '1px solid #E0E0E0',
+              borderRight: 'none',
+              paddingY: 1,
+              paddingX: 2,
+              position:"relative",
+              top:"0.62rem",
+              color: row.change >= 0 ? '#0A6054' : '#D32F2F',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '4px',
+            }}
+          >
+            {row.change >= 0 ? (
+              <>
+                <ArrowUpward sx={{ fontSize: 16 }} />
+                +{row.change}
+              </>
+            ) : (
+              <>
+                <ArrowDownward sx={{ fontSize: 16 }} />
+                {row.change}
+              </>
+            )}
+          </TableCell>
+          <TableCell
+            sx={{
+              borderBottom: '1px solid #E0E0E0',
+              borderRight: 'none',
+              paddingY: 1,
+              paddingX: 2,
+            }}
+          >
+            <Button
+              size="small"
+              variant="contained"
+              sx={{
+                backgroundColor: '#ED9E0B',
+                borderRadius: '2rem',
+                color: 'white',
+                textTransform: 'none',
+                fontSize: '12px',
+                fontWeight: 500,
+                paddingX: 2,
+                '&:hover': {
+                  backgroundColor: '#db8e04',
+                },
+              }}
+            >
+              Good
+            </Button>
+          </TableCell>
+        </TableRow>
+      ))}
+    </TableBody>
+  </Table>
+</TableContainer>
+
+         {/*INSERT CODE ABOVE */}
+
+       </Box>
+</Box>
+</Paper>
+
+  </Grid> 
+
+   }
         
-        </Grid> 
+       
 
-
-
+          
+         
+       
           
         
         </Grid>
