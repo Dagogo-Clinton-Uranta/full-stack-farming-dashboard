@@ -749,13 +749,13 @@ Object.keys(formValues2).map((promptKey) => (
 
       {<LoadingButton 
         
-        onClick={ storeRandomNumber }
+        onClick={ /*storeRandomNumber*/ ()=>{navigate('/dashboard/credit-score')} }
         size="large" type="button" variant="contained" disabled={loading} sx={{marginRight:{xs:"0rem",sm:"0rem",md:"0rem"},color: 'white',backgroundColor: '#0A6054',width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},borderRadius:"0.5rem",fontWeight:"400"}}>
        
        {loading ? "Loading..." : "Submit"}
       </LoadingButton>}
 
-      <TextField
+ { /*    <TextField
   value={loading ? "Calculating..." : randomVal ? randomVal : "Eligibility"}
   sx={{
     maxWidth: { xs: "16rem", sm: "26rem" },
@@ -798,7 +798,7 @@ Object.keys(formValues2).map((promptKey) => (
   fullWidth
   margin="normal"
   disabled
-/>
+/> */}
      
 
       </center>
