@@ -28,6 +28,8 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 
 import CustomToggleSwitchVendors from 'src/components/buttons/CustomToggleSwitchVendors';
 import { IoCheckmarkCircleOutline } from 'react-icons/io5';
+import { MdShowChart } from 'react-icons/md';
+import { ArrowUpward } from '@mui/icons-material';
 
 
 
@@ -280,42 +282,170 @@ export default function CreditScorePage() {
             */}
  <Grid container spacing={2} sx={{marginBottom:"1.5rem"}}>
          
-         
+ <Grid item xs={12} md={7} lg={7}>
+                 <Paper
+             elevation={3}
+             sx={{
+               borderRadius: '1.5rem',
+               backgroundColor: '#F3F3F3',
+               boxShadow: '0px 2px 10px rgba(0, 0, 0, 0.1)',
+               p: 3,
+             }}
+           >
+             <Box sx={{ width: '100%' ,fontFamily:"Poppins"}}>
+               <Typography variant="h4" fontWeight={700} color="#141B34" style={{fontFamily:"Poppins"}}>
+                 Your Credit Score
+               </Typography>
+               <Typography variant="body2" sx={{ fontFamily:"Poppins" ,fontSize: '12px', color: '#5F5F5F', mt: 0.5 ,}}>
+                 Based on your performance
+               </Typography>
+
+
+
+
+                               <Box display="flex" mt={4} gap={3}>
+                  {/* Left Box - Flex 1 */}
+                  <Box flex={1} display="flex" flexDirection="column" alignItems="flex-start">
+                    <Typography variant="h3" fontWeight={700} color="#141B34">
+                      7.5
+                    </Typography>
+                    <Typography sx={{ color: '#5F5F5F', fontSize: '14px', mb: 1 }}>out of 9.8</Typography>
+                    <Button
+                      variant="contained"
+                      sx={{
+                        backgroundColor: '#ED9E0B',
+                        borderRadius: '2rem',
+                        color: 'white',
+                        textTransform: 'none',
+                        paddingX: 3,
+                        fontWeight: 600,
+                        fontSize: '0.875rem',
+                        '&:hover': {
+                          backgroundColor: '#db8e04',
+                        },
+                      }}
+                    >
+                      Good
+                    </Button>
+                  </Box>
+                
+                  {/* Right Box - Flex 7 */}
+                  <Box flex={7}>
+                    {/* Labels above progress bar */}
+                    <Box display="flex" justifyContent="space-between" mb={0.5}>
+                      <Typography sx={{ fontSize: '12px', color: '#5F5F5F' }}>
+                        Poor (300 - 579)
+                      </Typography>
+                      <Typography sx={{ fontSize: '12px', color: '#5F5F5F' }}>
+                        Excellent (750 - 850)
+                      </Typography>
+                    </Box>
+                
+                    {/* Progress bar */}
+                    <Box
+                      sx={{
+                        height: 10,
+                        width: '100%',
+                        backgroundColor: '#E3DDDD',
+                        borderRadius: 5,
+                        overflow: 'hidden',
+                        mb: 1,
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          width: '50%',
+                          height: '100%',
+                          backgroundColor: '#0A6054',
+                        }}
+                      />
+                    </Box>
+                
+                    {/* Text below progress bar */}
+                    <Box display="flex" alignItems="center">
+                      <ArrowUpward fontSize="small" sx={{ color: '#0A6054', mr: 0.5 }} />
+                      <Typography sx={{ color: '#0A6054', fontSize: '14px' }}>
+                        1.1 points this month
+                      </Typography>
+                    </Box>
+                  </Box>
+                </Box>
+       
+                     <Box
+                      sx={{
+                        backgroundColor: 'white',
+                        width: '90%',
+                        textAlign: 'right',
+                        mt: 4,
+                        pl: 2,
+                        pr: 2,
+                        pt: 2,
+                        pb: 2,
+                        borderRadius: '1rem',
+                        boxShadow: '0px 1px 5px rgba(0, 0, 0, 0.05)',
+                      }}
+                    >
+                      <Box display="flex" alignItems="center" justifyContent="flex-start" sx={{ mb: 1 }}>
+                        <Box display="flex" alignItems="center">
+                          <Box sx={{ mr: 1 }}>
+                          <MdShowChart />
+                          </Box>
+                          <Typography variant="h6" fontWeight={500} color="#141B34" fontFamily="Poppins">
+                            Good Progress
+                          </Typography>
+                        </Box>
+                      </Box>
+                    
+                      <Typography
+                        variant="body2"
+                        sx={{
+                          fontFamily: 'Poppins',
+                          fontSize: '14px',
+                          color: '#5F5F5F',
+                          textAlign: 'left',
+                        }}
+                      >
+                        Your credit score has improved by 1.1 point(s) this month. Keep up the good work with consistent payments and farm performance.
+                      </Typography>
+                    </Box>
+             </Box>
+           </Paper>
+          </Grid>
 
          
         
 
 
-          <Grid item xs={12} md={5} lg={5}>
+          <Grid item xs={12} md={4} lg={4}>
                  <Paper
              elevation={3}
              sx={{
                borderRadius: '1.5rem',
-               backgroundColor: 'white',
+               backgroundColor: '#F3F3F3',
                boxShadow: '0px 2px 10px rgba(0, 0, 0, 0.1)',
                p: 3,
              }}
            >
              <Box sx={{ width: '50%' ,fontFamily:"Poppins"}}>
-               <Typography variant="h6" fontWeight={700} color="#141B34">
-                 Recent Activity
+               <Typography variant="h4" fontWeight={700} color="#141B34" style={{fontFamily:"Poppins"}}>
+                 Credit Benefits
                </Typography>
-               <Typography variant="body2" sx={{ fontSize: '12px', color: '#5F5F5F', mt: 0.5 }}>
+               <Typography variant="body2" sx={{ fontSize: '12px', color: '#5F5F5F', mt: 0.5 }} style={{fontFamily:"Poppins"}}>
                  Latest events affecting your score
                </Typography>
        
-               <Box mt={3} display="flex" flexDirection="column" gap={2}>
-                 {['Equipment Loans', 'Crop Insurance', 'Fertilizer Subsidy', 'Soil Health Program'].map((label, index) => (
-                   <Box key={index} display="flex" alignItems="flex-start">
+               <Box mt={3} display="flex" flexDirection="column" gap={2} style={{fontFamily:"Poppins"}}>
+                 {[{title:'Equipment Loans',detail:'up to $50,000'}, {title:'Seasonal Credit',detail:'6.5% APR'}, {title:'Vendor Credit',detail:'30-day terms'}, {title:'Premium Rates',detail:'Need 7.5+ Credit Score'}].map((label, index) => (
+                   <Box key={index} display="flex" alignItems="flex-start" style={{fontFamily:"Poppins"}}>
                      
                      <IoCheckmarkCircleOutline  style={{ color: '#000', marginRight:"8px",marginTop:"0px",fontSize:"25px" }} />
 
                      <Box>
-                       <Typography sx={{ fontWeight: 600, color: '#141B34', lineHeight: 1.2 }}>
-                         {label}
+                       <Typography sx={{ fontWeight: 600, color: '#141B34', lineHeight: 1.2 }} style={{fontFamily:"Poppins"}}>
+                         {label.title}
                        </Typography>
-                       <Typography sx={{ fontWeight: 300, color: '#5F5F5F', fontSize: '14px', mt: '2px' }}>
-                         Up to $50,000
+                       <Typography sx={{ fontWeight: 300, color: '#5F5F5F', fontSize: '14px', mt: '2px' }} style={{fontFamily:"Poppins"}}>
+                         {label.detail}
                        </Typography>
                      </Box>
                    </Box>
@@ -383,31 +513,31 @@ export default function CreditScorePage() {
              elevation={3}
              sx={{
                borderRadius: '1.5rem',
-               backgroundColor: 'white',
+               backgroundColor: '#F3F3F3',
                boxShadow: '0px 2px 10px rgba(0, 0, 0, 0.1)',
                p: 3,
                
              }}
            >
              <Box sx={{ width: '50%' ,fontFamily:"Poppins"}}>
-               <Typography variant="h6" fontWeight={700} color="#141B34">
+               <Typography variant="h4" fontWeight={700} color="#141B34" style={{fontFamily:"Poppins"}}>
                  Score Breakdown
                </Typography>
-               <Typography variant="body2" sx={{ fontSize: '12px', color: '#5F5F5F', mt: 0.5 }}>
+               <Typography variant="body2" sx={{ fontSize: '12px', color: '#5F5F5F', mt: 0.5 }} style={{fontFamily:"Poppins"}}>
                  Key Factors affecting your credit score
                </Typography>
        
                <Box mt={3} display="flex" flexDirection="column" gap={2}>
                  {[{title:'Payment History',detail:'High Impact'}, {title:'Farm Performance',detail:'High Impact'}, {title:'Financial Stability',detail:'Medium Impact'}].map((label, index) => (
-                   <Box key={index} display="flex" alignItems="flex-start">
+                   <Box style={{fontFamily:"Poppins"}} key={index} display="flex" alignItems="flex-start">
                      
                      <IoCheckmarkCircleOutline  style={{ color: '#000', marginRight:"8px",marginTop:"0px",fontSize:"25px" }} />
 
                      <Box>
-                       <Typography sx={{ fontWeight: 600, color: '#141B34', lineHeight: 1.2 }}>
+                       <Typography sx={{ fontWeight: 600, color: '#141B34', lineHeight: 1.2 }} style={{fontFamily:"Poppins"}}>
                          {label.title}
                        </Typography>
-                       <Typography sx={{ fontWeight: 300, color: '#5F5F5F', fontSize: '14px', mt: '2px' }}>
+                       <Typography sx={{ fontWeight: 300, color: '#5F5F5F', fontSize: '14px', mt: '2px' }} style={{fontFamily:"Poppins"}}>
                          {label.detail}
                        </Typography>
                      </Box>
@@ -425,17 +555,17 @@ export default function CreditScorePage() {
              elevation={3}
              sx={{
                borderRadius: '1.5rem',
-               backgroundColor: 'white',
+               backgroundColor: '#F3F3F3',
                boxShadow: '0px 2px 10px rgba(0, 0, 0, 0.1)',
                p: 3,
                
              }}
            >
              <Box sx={{ width: '50%' ,fontFamily:"Poppins sans-serif"}}>
-               <Typography variant="h6" fontWeight={700} color="#141B34">
+               <Typography variant="h4" fontWeight={700} color="#141B34" style={{fontFamily:"Poppins"}}>
                  Recent Activity
                </Typography>
-               <Typography variant="body2" sx={{ fontSize: '12px', color: '#5F5F5F', mt: 0.5 }}>
+               <Typography variant="body2" sx={{ fontSize: '12px', color: '#5F5F5F', mt: 0.5 }} style={{fontFamily:"Poppins"}}>
                  Latest events affecting your score
                </Typography>
        
@@ -446,10 +576,10 @@ export default function CreditScorePage() {
                      <IoCheckmarkCircleOutline  style={{ color: '#000', marginRight:"8px",marginTop:"0px",fontSize:"25px" }} />
 
                      <Box>
-                       <Typography sx={{ fontWeight: 600, color: '#141B34', lineHeight: 1.2 }}>
+                       <Typography sx={{ fontWeight: 600, color: '#141B34', lineHeight: 1.2 }} style={{fontFamily:"Poppins"}}>
                          {label.title}
                        </Typography>
-                       <Typography sx={{ fontWeight: 300, color: '#5F5F5F', fontSize: '14px', mt: '2px' }}>
+                       <Typography sx={{ fontWeight: 300, color: '#5F5F5F', fontSize: '14px', mt: '2px' }} style={{fontFamily:"Poppins"}}>
                          {label.detail}
                        </Typography>
                      </Box>
