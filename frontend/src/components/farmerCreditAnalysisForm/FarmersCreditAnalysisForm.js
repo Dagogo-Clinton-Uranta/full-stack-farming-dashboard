@@ -376,6 +376,7 @@ console.log("LOOK FOR INPUT OBJECT HERE --->",inputObject)
     const delay = Math.floor(Math.random() * (maxDelay - minDelay + 1)) + minDelay;
 
     setTimeout(() => {
+      navigate('/dashboard/credit-score')
       const min = 7.5;
       const max = 9.8;
       const random = Math.random() * (max - min) + min;
@@ -749,7 +750,7 @@ Object.keys(formValues2).map((promptKey) => (
 
       {<LoadingButton 
         
-        onClick={ /*storeRandomNumber*/ ()=>{navigate('/dashboard/credit-score')} }
+        onClick={ storeRandomNumber }
         size="large" type="button" variant="contained" disabled={loading} sx={{marginRight:{xs:"0rem",sm:"0rem",md:"0rem"},color: 'white',backgroundColor: '#0A6054',width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},borderRadius:"0.5rem",fontWeight:"400"}}>
        
        {loading ? "Loading..." : "Submit"}
