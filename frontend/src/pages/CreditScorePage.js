@@ -118,7 +118,7 @@ export default function CreditScorePage() {
   };
   
   const handleSeedsClick = () => {
-  setActiveButton('Fertilizers');
+  setActiveButton('Seeds');
   };
 
   const handleEquipmentClick = () => {
@@ -126,7 +126,7 @@ export default function CreditScorePage() {
     };
 
     const handleServicesClick = () => {
-      setActiveButton('Fertilizers');
+      setActiveButton('Services');
       };
   
 
@@ -798,7 +798,7 @@ export default function CreditScorePage() {
 
 
 {activeButton === "Equipment" && 
-    <Grid container spacing={1} sx={{marginBottom:"1.5rem",position:"relative",left:"0rem",width:"100%"}}>
+    <Grid container spacing={1} sx={{marginBottom:"1.5rem",position:"relative",left:"0rem",width:"100%",height:"30.5rem"}}>
        <Paper
 elevation={3}
 sx={{
@@ -808,6 +808,7 @@ sx={{
   p: 3,
   
   width:"100%"
+  ,height:"30.5rem"
 }}
 >
 <Box sx={{ width: '100%' ,fontFamily:"Poppins"}}>
@@ -908,6 +909,7 @@ sx={{
               paddingY: 1,
               paddingX: 2,
               position:"relative",
+              fontFamily:"Poppins",
               top:"0.62rem",
               color: row.change >= 0 ? '#0A6054' : '#D32F2F',
               display: 'flex',
@@ -944,6 +946,7 @@ sx={{
                 color: 'white',
                 textTransform: 'none',
                 fontSize: '12px',
+                fontFamily:"Poppins",
                 fontWeight: 500,
                 paddingX: 2,
                 '&:hover': {
@@ -969,6 +972,381 @@ sx={{
   </Grid> 
 
    }
+
+
+
+
+{activeButton === "Services" && 
+    <Grid container spacing={1} sx={{marginBottom:"1.5rem",position:"relative",left:"0rem",width:"100%",height:"30.5rem"}}>
+<Paper
+  elevation={3}
+  sx={{
+    borderRadius: '1.5rem',
+    backgroundColor: '#F3F3F3',
+    boxShadow: '0px 2px 10px rgba(0, 0, 0, 0.1)',
+    p: 3,
+    width: "100%"
+    ,height:"30.5rem"
+  }}
+>
+  <Box sx={{ width: '100%', fontFamily: "Poppins" }}>
+    <Typography variant="h4" fontWeight={700} color="#141B34" style={{ fontFamily: "Poppins" }}>
+    Improvement Recommendations
+    </Typography>
+    <Typography
+      variant="body2"
+      sx={{ fontFamily: "Poppins", fontSize: '12px', color: '#5F5F5F', mt: 0.5 }}
+    >
+     Personalized tips to boost your credit score
+    </Typography>
+
+    {/* Parent container for 4 boxes */}
+    <Box
+      sx={{
+        display: "flex",
+        flexWrap: "wrap",
+        justifyContent: "space-between",
+        mt: 4,
+        gap: 2
+      }}
+    >
+      {/* Box 1 */}
+      <Box
+        sx={{
+          backgroundColor: 'white',
+          width: { xs: '100%', sm: '48%' },
+          textAlign: 'right',
+          p: 2,
+          borderRadius: '1rem',
+          boxShadow: '0px 1px 5px rgba(0, 0, 0, 0.05)',
+        }}
+      >
+        <Box display="flex" alignItems="center" justifyContent="flex-start" sx={{ mb: 1 }}>
+         
+          <Typography variant="h6" fontWeight={500} color="#141B34" fontFamily="Poppins">
+            Good Progress
+          </Typography>
+        </Box>
+        <Typography
+          variant="body2"
+          sx={{
+            fontFamily: 'Poppins',
+            fontSize: '14px',
+            color: '#5F5F5F',
+            textAlign: 'left',
+          }}
+        >
+          Pay down existing credit to below 30% of available limits
+        </Typography>
+
+
+
+        <Typography
+          variant="body2"
+          sx={{
+            fontFamily: 'Poppins',
+            fontSize: '14px',
+            color: '#5F5F5F',
+            textAlign: 'left',
+            mt:0.6
+          }}
+        >
+          High Impact 1 - 2 months
+        </Typography>
+      </Box>
+
+      {/* Box 2 */}
+      <Box
+        sx={{
+          backgroundColor: 'white',
+          width: { xs: '100%', sm: '48%' },
+          textAlign: 'right',
+          p: 2,
+          borderRadius: '1rem',
+          boxShadow: '0px 1px 5px rgba(0, 0, 0, 0.05)',
+        }}
+      >
+        <Box display="flex" alignItems="center" justifyContent="flex-start" sx={{ mb: 1 }}>
+          <Box sx={{ mr: 1 }}>
+            <MdShowChart />
+          </Box>
+          <Typography variant="h6" fontWeight={500} color="#141B34" fontFamily="Poppins">
+           Increase Farm Diversification
+          </Typography>
+        </Box>
+        <Typography
+          variant="body2"
+          sx={{
+            fontFamily: 'Poppins',
+            fontSize: '14px',
+            color: '#5F5F5F',
+            textAlign: 'left',
+          }}
+        >
+         Add 1-2 new crop varieties to reduce risk and improve stability
+        </Typography>
+
+
+
+        <Typography
+          variant="body2"
+          sx={{
+            fontFamily: 'Poppins',
+            fontSize: '14px',
+            color: '#5F5F5F',
+            textAlign: 'left',
+            mt:0.6
+          }}
+        >
+          Medium Impact - Next Season
+        </Typography>
+      </Box>
+
+      {/* Box 3 */}
+      <Box
+        sx={{
+          backgroundColor: 'white',
+          width: { xs: '100%', sm: '48%' },
+          textAlign: 'right',
+          p: 2,
+          borderRadius: '1rem',
+          boxShadow: '0px 1px 5px rgba(0, 0, 0, 0.05)',
+        }}
+      >
+        <Box display="flex" alignItems="center" justifyContent="flex-start" sx={{ mb: 1 }}>
+          <Box sx={{ mr: 1 }}>
+            <MdShowChart />
+          </Box>
+          <Typography variant="h6" fontWeight={500} color="#141B34" fontFamily="Poppins">
+            Build Emergency Fund
+          </Typography>
+        </Box>
+        <Typography
+          variant="body2"
+          sx={{
+            fontFamily: 'Poppins',
+            fontSize: '14px',
+            color: '#5F5F5F',
+            textAlign: 'left',
+          }}
+        >
+          Save 3-6 months of operating expenses for financial stability
+        </Typography>
+
+
+        <Typography
+          variant="body2"
+          sx={{
+            fontFamily: 'Poppins',
+            fontSize: '14px',
+            color: '#5F5F5F',
+            textAlign: 'left',
+            mt:0.6
+          }}
+        >
+          Medium Impact - 6 - 12 Months
+        </Typography>
+      </Box>
+
+      {/* Box 4 */}
+      <Box
+        sx={{
+          backgroundColor: 'white',
+          width: { xs: '100%', sm: '48%' },
+          textAlign: 'right',
+          p: 2,
+          borderRadius: '1rem',
+          boxShadow: '0px 1px 5px rgba(0, 0, 0, 0.05)',
+        }}
+      >
+        <Box display="flex" alignItems="center" justifyContent="flex-start" sx={{ mb: 1 }}>
+          <Box sx={{ mr: 1 }}>
+            <MdShowChart />
+          </Box>
+          <Typography variant="h6" fontWeight={500} color="#141B34" fontFamily="Poppins">
+          Establish Regular Deposits
+          </Typography>
+        </Box>
+        <Typography
+          variant="body2"
+          sx={{
+            fontFamily: 'Poppins',
+            fontSize: '14px',
+            color: '#5F5F5F',
+            textAlign: 'left',
+          }}
+        >
+         Maintain consistent monthly deposits to show stable income.
+        </Typography>
+
+        <Typography
+          variant="body2"
+          sx={{
+            fontFamily: 'Poppins',
+            fontSize: '14px',
+            color: '#5F5F5F',
+            textAlign: 'left',
+            mt:0.6
+          }}
+        >
+          Low Impact - Ongoing
+        </Typography>
+      </Box>
+    </Box>
+  </Box>
+</Paper>
+
+
+  </Grid> 
+
+   }
+
+
+
+
+
+{activeButton === "Seeds" && 
+    <Grid container spacing={1} sx={{marginBottom:"1.5rem",position:"relative",left:"0rem",width:"100%",height:"30.5rem"}}>
+
+<Paper
+  elevation={3}
+  sx={{
+    borderRadius: '1.5rem',
+    backgroundColor: '#F3F3F3',
+    boxShadow: '0px 2px 10px rgba(0, 0, 0, 0.1)',
+    p: 3,
+    width: "100%",
+    height:"30.5rem"
+  }}
+>
+  <Box sx={{ width: '100%', fontFamily: "Poppins" }}>
+    <Typography variant="h4" fontWeight={700} color="#141B34" style={{ fontFamily: "Poppins" }}>
+      Credit Score Factors
+    </Typography>
+    <Typography
+      variant="body2"
+      sx={{ fontFamily: "Poppins", fontSize: '12px', color: '#5F5F5F', mt: 0.5 }}
+    >
+      Detailed breakdown of what affects your agricultural credit score
+    </Typography>
+
+    {/* Parent container for 2 boxes */}
+    <Box
+      sx={{
+        display: "flex",
+        flexWrap: "wrap",
+        justifyContent: "space-between",
+        mt: 4,
+        gap: 2
+      }}
+    >
+      {/* Box 1 */}
+      <Box
+        sx={{
+          backgroundColor: 'white',
+          width: { xs: '100%', sm: '48%' },
+          textAlign: 'left',
+          p: 2,
+          borderRadius: '1rem',
+          boxShadow: '0px 1px 5px rgba(0, 0, 0, 0.05)',
+        }}
+      >
+        {/* Progress Bar 1 */}
+        <Typography sx={{ fontSize: '14px', fontWeight: 600, mb: 0.5,fontFamily:"Poppins" }}>
+          Payment History
+        </Typography>
+        <Typography sx={{ fontSize: '12px', color: '#5F5F5F',mt: 0.2,mb: 0.8,fontFamily:"Poppins" }}>
+          High Impact
+        </Typography>
+        <Box sx={{ position: 'relative', width: '92%', backgroundColor: '#E3DDDD', height: 10, borderRadius: 5, mb: 0.5 }}>
+          <Box sx={{ width: '85%', height: '100%', backgroundColor: '#0A9C36',borderRadius: 5, }} />
+          <Box sx={{ position: 'absolute', top: '-2px', right: '-30px', fontSize: '12px',fontFamily:"Poppins" }}>85%</Box>
+        </Box>
+        <Typography sx={{ fontSize: '12px', color: '#5F5F5F', mb: 2,mt:1,fontFamily:"Poppins" }}>
+          Consistent on-time payments for farm supplies and loans
+        </Typography>
+
+        {/* Progress Bar 2 */}
+        <Typography sx={{ fontSize: '14px', fontWeight: 600, mb: 0.5 ,fontFamily:"Poppins"}}>
+          Farm Performance
+        </Typography>
+        <Typography sx={{ fontSize: '12px', color: '#5F5F5F',mt: 0.2,mb: 0.8,fontFamily:"Poppins" }}>
+          High Impact
+        </Typography>
+        <Box sx={{ position: 'relative', width: '92%', backgroundColor: '#E3DDDD', height: 10, borderRadius: 5, mb: 0.5 }}>
+          <Box sx={{ width: '85%', height: '100%', backgroundColor: '#0A9C36',borderRadius: 5, }} />
+          <Box sx={{ position: 'absolute', top: '-2px', right: '-30px', fontSize: '12px',fontFamily:"Poppins" }}>85%</Box>
+        </Box>
+        <Typography sx={{ fontSize: '12px', color: '#5F5F5F', mb: 2,mt:1,fontFamily:"Poppins" }}>
+          Strong crop yields and deposit consistency
+        </Typography>
+
+        {/* Progress Bar 3 */}
+        <Typography sx={{ fontSize: '14px', fontWeight: 600, mb: 0.5 ,fontFamily:"Poppins"}}>
+          Financial Stability
+        </Typography>
+        <Typography sx={{ fontSize: '12px', color: '#5F5F5F', mt: 0.2,mb: 0.8 ,fontFamily:"Poppins"}}>
+          Medium Impact
+        </Typography>
+        <Box sx={{ position: 'relative', width: '92%', backgroundColor: '#E3DDDD', height: 10, borderRadius: 5, mb: 0.5 }}>
+          <Box sx={{ width: '85%', height: '100%', backgroundColor: '#0A9C36',borderRadius: 5, }} />
+          <Box sx={{ position: 'absolute', top: '-2px', right: '-30px', fontSize: '12px',fontFamily:"Poppins" }}>85%</Box>
+        </Box>
+        <Typography sx={{ fontSize: '12px', color: '#5F5F5F',mt:1,fontFamily:"Poppins" }}>
+        Stable income but room for improvement in savings
+        </Typography>
+      </Box>
+
+      {/* Box 2 */}
+      <Box
+        sx={{
+          backgroundColor: 'white',
+          width: { xs: '100%', sm: '48%' },
+          textAlign: 'left',
+          p: 2,
+          borderRadius: '1rem',
+          boxShadow: '0px 1px 5px rgba(0, 0, 0, 0.05)',
+        }}
+      >
+        {/* Progress Bar 1 */}
+        <Typography sx={{ fontSize: '14px', fontWeight: 600, mb: 0.5,fontFamily:"Poppins" }}>
+          Market Engagement
+        </Typography>
+        <Typography sx={{ fontSize: '12px', color: '#5F5F5F', mt: 0.2,mb: 0.8 ,fontFamily:"Poppins"}}>
+          Medium Impact
+        </Typography>
+        <Box sx={{ position: 'relative', width: '92%', backgroundColor: '#E3DDDD', height: 10, borderRadius: 5, mb: 0.5 }}>
+          <Box sx={{ width: '85%', height: '100%', backgroundColor: '#0A9C36',borderRadius: 5,fontFamily:"Poppins" }} />
+          <Box sx={{ position: 'absolute', top: '-2px', right: '-30px', fontSize: '12px' ,fontFamily:"Poppins"}}>85%</Box>
+        </Box>
+        <Typography sx={{ fontSize: '12px', color: '#5F5F5F', mb: 2 ,mt:1,fontFamily:"Poppins"}}>
+        Regular market participation with growing vendor relationships
+        </Typography>
+
+        {/* Progress Bar 2 */}
+        <Typography sx={{ fontSize: '14px', fontWeight: 600, mb: 0.5,fontFamily:"Poppins" }}>
+          Credit Utilization
+        </Typography>
+        <Typography sx={{ fontSize: '12px', color: '#5F5F5F', mt: 0.2,mb: 0.8 ,fontFamily:"Poppins"}}>
+          Low Impact
+        </Typography>
+        <Box sx={{ position: 'relative', width: '92%', backgroundColor: '#E3DDDD', height: 10, borderRadius: 5, mb: 0.5 }}>
+          <Box sx={{ width: '85%', height: '100%', backgroundColor: '#0A9C36',borderRadius: 5, }} />
+          <Box sx={{ position: 'absolute', top: '-2px', right: '-30px', fontSize: '12px' ,fontFamily:"Poppins"}}>85%</Box>
+        </Box>
+        <Typography sx={{ fontSize: '12px', color: '#5F5F5F',mt:1,fontFamily:"Poppins" }}>
+        High utilization of available credit limits
+        </Typography>
+      </Box>
+    </Box>
+  </Box>
+</Paper>
+
+  </Grid> 
+
+   }
+
+
         
        
 
