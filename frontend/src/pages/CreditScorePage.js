@@ -262,13 +262,15 @@ export default function CreditScorePage() {
         </Button>*/}
 
 
-        <Button
+       {/*
+       <Button
           variant="contained"
           style={{ minHeight: '60px', width:'175px', backgroundColor: '#0A6054',borderRadius:"10px",fontSize:"18px",fontWeight:"300"}}
         >
           
-         {/*<FaCartShopping style={{marginRight:"10px",fontSize:"22px"}}/>*/}  View Credit Score
+        View Credit Score
         </Button>
+    */}
     </div>
      
      </div>
@@ -639,7 +641,7 @@ export default function CreditScorePage() {
 
              
 
-              <CustomSearchBar  title="Search products"/>
+             {/* <CustomSearchBar  title="Search products"/>*/}
 
              <span style={{marginTop:"10px",marginLeft:"-10px"}}>  <CustomToggleSwitchVendors activeButton={activeButton} setActiveButton={setActiveButton} handleFertilizersClick={handleFertilizersClick} handleSeedsClick={handleSeedsClick}  handleEquipmentClick={handleEquipmentClick}  handleServicesClick={handleServicesClick} /></span>
           </Grid>
