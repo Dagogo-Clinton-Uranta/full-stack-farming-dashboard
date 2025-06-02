@@ -242,7 +242,7 @@ console.log("IMAGE IN ADDITIONAL CARD IS__>",image)
 
              <div style={{display:"flex",flexDirection:"row",width:"100%",alignItems:"flex-start",justifyContent:"flex-start",gap:"0rem",position:"relative",top:"-1.55rem"}}>
                  
-                 <div style={{display:"flex",flexDirection:"row",width:"100%",justifyContent:"flex-start",alignItems:"center",gap:"1rem",textAlign:"left",color:"black",position:"relative",left:"0.9rem"}}>
+                 <div style={{cursor:"pointer",display:"flex",flexDirection:"row",width:"100%",justifyContent:"flex-start",alignItems:"center",gap:"1rem",textAlign:"left",color:"black",position:"relative",left:"0.9rem"}}>
                  
               
                  
@@ -302,10 +302,24 @@ console.log("IMAGE IN ADDITIONAL CARD IS__>",image)
                         paddingX: 3,
                         fontWeight: 400,
                         fontSize: '0.675rem',
-                       
-                      //  '&:hover': {
-                      //    backgroundColor: '#db8e04',
-                      //  },
+                        '&:hover': {
+                          backgroundColor: data && data.riskScore?
+                          
+                          (data.riskScore< 4?
+                          "#DF200733"
+                          :
+                        data.riskScore >=4 && data.riskScore <7?
+                         "#ED9E0B33"
+                         :
+                        "#0A9C3633"
+                           )
+                          :
+                          '#0A9C3633', // prevent background color change
+                          color: 'inherit',           // prevent text color change
+                          cursor: 'default',          // optional: don't show pointer cursor
+                          boxShadow: 'none',          // prevent elevation
+                        },
+                     
                       }}
                     >
                       {

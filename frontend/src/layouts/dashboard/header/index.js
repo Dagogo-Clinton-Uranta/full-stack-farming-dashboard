@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 // @mui
 import { styled } from '@mui/material/styles';
-import { Box, Stack, AppBar, Toolbar, IconButton, Typography, Grid, Button } from '@mui/material';
+import { Box, Stack, AppBar, Toolbar, IconButton, Typography, Grid, Button, Modal } from '@mui/material';
 // utils
 import { bgBlur } from '../../../utils/cssStyles';
 // components
@@ -16,6 +16,9 @@ import CustomSearchBar from 'src/components/global/CustomSearchBar';
 import { useLocation } from 'react-router-dom';
 import { FaRegBell } from "react-icons/fa6";
 import { BsChatText } from "react-icons/bs";
+
+import { useState } from 'react';
+import AiSolutionsFormModal from 'src/components/aisolutions/aiSolutionsFormModal';
 
 // ----------------------------------------------------------------------
 
@@ -68,6 +71,11 @@ export default function Header({ onOpenNav }) {
   const { myGroups, isLoading,farmerInFocus } = useSelector((state) => state.group);
   const location = useLocation()
 
+  const [open, setOpen] = useState(false);
+
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
+
    console.log("Location state is-->,",location)
 
   return (
@@ -104,16 +112,67 @@ export default function Header({ onOpenNav }) {
         {/* <Searchbar /> */}
         {/* <Searchbar2 /> */}
         <Box sx={{ display:"flex" }} >
-        <Typography variant="h6" sx={{color: '#000000', fontSize: '16px',padding:"0.3rem",borderRadius:"50%",backgroundColor:"#F0F0F0" }}>
+        <Typography variant="h6" sx={{cursor:"pointer",color: '#000000', fontSize: '16px',padding:"0.3rem",borderRadius:"50%",backgroundColor:"#F0F0F0" }}>
         {/*user && user.userType === "business"?"Joe Thomas": user && user.lastName && user.firstName? user.lastName && user.firstName?user.firstName  + " " + user.lastName:"Norman Stevens":"Joe Thomas"*/} &nbsp;
         <FaRegBell />
         </Typography>
 
 
-        <Typography variant="h6" sx={{color: '#000000', fontSize: '16px',padding:"0.3rem",borderRadius:"50%",backgroundColor:"#F0F0F0",marginLeft:"1rem",marginRight:"1rem"}}>
+        <Typography variant="h6" sx={{cursor:"pointer",color: '#000000', fontSize: '16px',padding:"0.3rem",borderRadius:"50%",backgroundColor:"#F0F0F0",marginLeft:"1rem",marginRight:"1rem"}}>
         {/*user && user.userType === "business"?"Joe Thomas": user && user.lastName && user.firstName? user.lastName && user.firstName?user.firstName  + " " + user.lastName:"Norman Stevens":"Joe Thomas"*/} &nbsp;
-        <BsChatText />
+        <BsChatText  onClick={handleOpen} />
         </Typography>
+
+
+
+        <Modal open={open} onClose={handleClose}
+       slots={{ backdrop: 'div' }}
+       slotProps={{
+         backdrop: {
+           style: {
+             //backgroundColor: 'rgba(0, 0, 0, 0.5)',
+             height: '95rem',
+             border:"0px solid transparent"
+
+           },
+         },
+       }}
+      
+      >
+        <Box
+          sx={{
+            position: 'absolute',
+            top: '60%',
+            left: '85%', // 20% to the right
+            transform: 'translate(-70%, -50%)',
+            bgcolor: 'white',
+            border:"0px solid transparent",
+            borderRadius:"0px",
+            boxShadow: 0,
+            display:"flex",
+            alignItems:"center",
+            justifyContent:"center",
+            p: 4,
+            borderRadius: '1rem',
+            height: '90vh',
+            overflowY: 'auto',
+            overflowX: 'none',
+           // width: { xs: '100%', sm: '95%', md: '85%' }, // wider width
+           width:'60vh'
+          }}
+
+         
+        >
+        
+            
+              <AiSolutionsFormModal   handleClose={handleClose} />
+           
+       
+        </Box>
+      </Modal>
+ 
+
+
 
         <Stack
           direction="row"
