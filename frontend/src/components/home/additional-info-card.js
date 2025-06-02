@@ -31,7 +31,7 @@ import { MdOutlineMultilineChart, MdOutlineScoreboard } from "react-icons/md";
 import { MdSmartphone } from 'react-icons/md';
 import axios from 'axios';
 import AiSolutionsForm from '../aisolutions/aiSolutionsForm';
-import { saveTotalPagesAgents } from 'src/redux/reducers/group.slice';
+import { saveFarmerInFocus, saveTotalPagesAgents } from 'src/redux/reducers/group.slice';
 import { IoAnalyticsSharp } from 'react-icons/io5';
 import { BsSpeedometer } from 'react-icons/bs';
 
@@ -246,7 +246,13 @@ console.log("IMAGE IN ADDITIONAL CARD IS__>",image)
                  
               
                  
-                 <BsSpeedometer style={{fontSize:"1.5rem",top:"-14px",position:"relative",left:"0.5rem"}} /> 
+                 <BsSpeedometer 
+                 onClick={()=>{
+                  dispatch(saveFarmerInFocus(data));
+                  setTimeout(()=>{navigate('/dashboard/credit-score')},1300)
+                 }}
+                 
+                 style={{fontSize:"1.5rem",top:"-14px",position:"relative",left:"0.5rem"}} /> 
                  
                  <div style={{display:"flex",flexDirection:"column"}}> 
                   Credit Score:
