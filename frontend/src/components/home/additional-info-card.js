@@ -26,13 +26,14 @@ import farmer7 from 'src/assets/images/farmer7.jpeg';
 import farmer8 from 'src/assets/images/farmer8.jpeg';
 import farmer9 from 'src/assets/images/farmer9.jpeg';
 import farmer10 from 'src/assets/images/farmer10.jpeg';
-import { FaEnvelope, FaIdCard, FaMapMarker, FaMapMarkerAlt } from 'react-icons/fa';
+import { FaChevronDown, FaEnvelope, FaIdCard, FaMapMarker, FaMapMarkerAlt } from 'react-icons/fa';
 import { MdOutlineMultilineChart, MdOutlineScoreboard } from "react-icons/md";
 import { MdSmartphone } from 'react-icons/md';
 import axios from 'axios';
 import AiSolutionsForm from '../aisolutions/aiSolutionsForm';
 import { saveTotalPagesAgents } from 'src/redux/reducers/group.slice';
 import { IoAnalyticsSharp } from 'react-icons/io5';
+import { BsSpeedometer } from 'react-icons/bs';
 
 function preventDefault(event) {
   event.preventDefault();
@@ -106,7 +107,7 @@ console.log("IMAGE IN ADDITIONAL CARD IS__>",image)
 
   return (
     <>
-      <Grid container alignItems="center" style={{ padding: '10px' }} onClick={()=>{setAiForm(false)}}>
+      <Grid container alignItems="center" style={{ padding: '10px',backgroundColor:"transparent" }} onClick={()=>{setAiForm(false)}}>
 
      {aiForm &&
         <AiSolutionsForm setAiForm={setAiForm} />
@@ -114,8 +115,10 @@ console.log("IMAGE IN ADDITIONAL CARD IS__>",image)
 
 
 
-      <Grid container alignItems="center">
-        <Grid item xs={6} sm={2} style={{ textAlign: 'center',height:"10.5rem",display:"flex" ,justifyContent:"flex-start",position:"relative",bottom:"0.3rem",left:"-1rem"}}>
+      <Grid xs={12} sm={12}  container alignItems="center" sx={{borderRadius:"1rem",display:"flex",gap:"1rem",width:"100%",alignItems:"center"}}>
+       
+      <Grid xs={6.7} sm={6.7} style={{display:"flex",flexDirection:"row",width:"100%",alignItems:"center",justifyContent:"flex-start",backgroundColor:"#FFF",borderRadius:"1rem"}}>
+        <Grid item xs={12} sm={12} style={{ textAlign: 'center',height:"10.5rem",display:"flex" ,justifyContent:"flex-start",position:"relative",bottom:"0.3rem",left:"-1rem"}}>
           
           <img src={image && image}
 
@@ -131,7 +134,7 @@ console.log("IMAGE IN ADDITIONAL CARD IS__>",image)
         </Grid>
 
 
-       <Grid xs={6} sm={4} style={{display:"flex",flexDirection:"column",width:"100%",alignItems:"center",justifyContent:"flex-start"}}>
+       <Grid xs={8} sm={8} style={{display:"flex",flexDirection:"column",width:"100%",alignItems:"center",justifyContent:"flex-start",backgroundColor:"#FFF"}}>
 
        <div style={{display:"flex",flexDirection:"column",width:"100%",alignItems:"flex-start",justifyContent:"center",gap:"1rem",position:"relative"}}>
            
@@ -232,25 +235,182 @@ console.log("IMAGE IN ADDITIONAL CARD IS__>",image)
 
 
 
+         </Grid>
+
+
+         <Grid xs={12} sm={12} style={{display:"flex",flexDirection:"column",width:"100%",alignItems:"flex-start",justifyContent:"flex-start",backgroundColor:"#FFF"}}>
+
+             <div style={{display:"flex",flexDirection:"row",width:"100%",alignItems:"flex-start",justifyContent:"flex-start",gap:"0rem",position:"relative",top:"-1.55rem"}}>
+                 
+                 <div style={{display:"flex",flexDirection:"row",width:"100%",justifyContent:"flex-start",alignItems:"center",gap:"1rem",textAlign:"left",color:"black",position:"relative",left:"0.9rem"}}>
+                 
+              
+                 
+                 <BsSpeedometer style={{fontSize:"1.5rem",top:"-14px",position:"relative",left:"0.5rem"}} /> 
+                 
+                 <div style={{display:"flex",flexDirection:"column"}}> 
+                  Credit Score:
+                  
+                   <b> 
+                    <Box flex={1} display="flex" flexDirection="row" alignItems="center" sx={{position:"relative",top:"-0.3rem",gap:"0rem"}}>
+                    <Typography variant="h3" fontWeight={700} color="#141B34" style={{fontFamily:"Poppins",
+                    scale:"0.7",
+                       color: data && data.riskScore?
+                          
+                       (data.riskScore< 4?
+                       "#DF2007"
+                       :
+                     data.riskScore >=4 && data.riskScore <7?
+                      "#ED9E0B"
+                      :
+                     "#0A9C36"
+                        )
+                       :
+                       '#0A9C36',
+                    }}>
+                     { data && data.riskScore?data.riskScore:"7.5"}
+                    </Typography>
+                   
+                    <Button
+                      variant="contained"
+                      sx={{
+                        scale:"0.7",
+                        position:"relative",
+                        left:"-0.5rem",
+                        fontFamily:"Poppins",
+                        backgroundColor: data && data.riskScore?
+                          
+                        (data.riskScore< 4?
+                        "#DF200733"
+                        :
+                      data.riskScore >=4 && data.riskScore <7?
+                       "#ED9E0B33"
+                       :
+                      "#0A9C3633"
+                         )
+                        :
+                        '#0A9C3633',
+                        borderRadius: '2rem',
+                        color: 'white',
+                        textTransform: 'none',
+                        paddingX: 3,
+                        fontWeight: 400,
+                        fontSize: '0.675rem',
+                       
+                      //  '&:hover': {
+                      //    backgroundColor: '#db8e04',
+                      //  },
+                      }}
+                    >
+                      {
+                     data && data.riskScore?
+                    ( data.riskScore< 4?
+                      <span style={{opacity:1,
+                        color: data && data.riskScore?
+                          
+                       ( data.riskScore< 4?
+                        "#DF2007"
+                        :
+                      data.riskScore >=4 && data.riskScore <7?
+                       "#ED9E0B"
+                       :
+                      "#0A9C36")
+                      :
+                      "#0A9C36"
+
+                      }}>Poor</span>
+                      :
+                    data.riskScore >=4 && data.riskScore <7?
+                    <span style={{opacity:1,
+                      
+                      color: data && data.riskScore?
+                          
+                       ( data.riskScore< 4?
+                        "#DF2007"
+                        :
+                      data.riskScore >=4 && data.riskScore <7?
+                       "#ED9E0B"
+                       :
+                      "#0A9C36")
+                      :
+                      "#0A9C36"
+
+
+
+                     }}>Good</span>
+                     :
+                     <span style={{opacity:1,
+                      color: data && data.riskScore?
+                          
+                       ( data.riskScore< 4?
+                        "#DF2007"
+                        :
+                      data.riskScore >=4 && data.riskScore <7?
+                       "#ED9E0B"
+                       :
+                      "#0A9C36")
+                      :
+                      "#0A9C36"
+
+                     }}>Excellent</span>
+                     
+                    )
+                     : 
+                     <span style={{opacity:1,
+                      color: data && data.riskScore?
+                          
+                       ( data.riskScore< 4?
+                        "#DF2007"
+                        :
+                      data.riskScore >=4 && data.riskScore <7?
+                       "#ED9E0B"
+                       :
+                      "#0A9C36")
+                      :
+                      "#0A9C36"
+
+                     }}>Good</span>
+                      }
+                    </Button>
+                  </Box>
+                  
+                  </b>
+                   
+                   </div>    
+                   
+                   <FaChevronDown  style={{fontSize:"1rem",top:"-14px",left:"-18px",position:"relative"}}/>
+                 
+             
+            
+             
+                 </div>
+             
+         
+             
+               </div>
+
+
+
+
+  </Grid>
        </Grid>
 
 
-
-       <Grid item xs={12} sm={6} style={{ textAlign: 'center',height:"10.5rem",display:"flex" ,justifyContent:"center"}}>
+       <Grid item xs={5} sm={5} style={{ textAlign: 'center',height:"10.5rem",display:"flex" ,justifyContent:"center",background:"white",borderRadius:"1rem"}}>
           
 
          <Box sx={{display:"flex",justifyContent:"center", alignItems:"center",width:"100%",flexDirection:"column"}}> 
-            <Box  sx={{width:"80%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.3rem"}}}>Farm Size/ha </Box>   <Box  sx={{width:"50%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.6rem"},fontWeight:"1rem",color:"#000000"}}>{data && data.farmSize?data.farmSize.slice(0,3):0}{/*data.farmSize && !data.farmSize.includes("hect") && " Hectares"*/} </Box> 
+            <Box  sx={{width:"80%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.1rem"}}}>Farm Size/ha </Box>   <Box  sx={{width:"50%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.6rem"},fontWeight:"1rem",color:"#000000"}}>{data && data.farmSize?data.farmSize.slice(0,3):0}{/*data.farmSize && !data.farmSize.includes("hect") && " Hectares"*/} </Box> 
            </Box>
 
            <Box sx={{display:"flex",justifyContent:"center",alignItems:"flex-start",width:"100%",flexDirection:"column"}}> 
-            <Box  sx={{width:"30%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.3rem"}}}>Crops/Livestock </Box>   <Box  sx={{width:"50%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.6rem"},fontWeight:"1rem",color:"#000000"}}> 1 </Box> 
+            <Box  sx={{width:"30%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.1rem"}}}>Crops/Livestock </Box>   <Box  sx={{width:"50%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.6rem"},fontWeight:"1rem",color:"#000000"}}> 1 </Box> 
            </Box>
 
 
          
          <Box sx={{display:"flex",justifyContent:"center",alignItems:"center",width:"100%",flexDirection:"column"}}> 
-            <Box  sx={{width:"50%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.3rem"}}}>Harvests </Box>   <Box  sx={{width:"50%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.6rem"},fontWeight:"1rem",color:"#000000"}}>{data && data.lastHarvest? data.lastHarvest:2}</Box> 
+            <Box  sx={{width:"50%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.1rem"}}}>Harvests </Box>   <Box  sx={{width:"50%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.6rem"},fontWeight:"1rem",color:"#000000"}}>{data && data.lastHarvest? data.lastHarvest:2}</Box> 
            </Box>
 
           
@@ -266,9 +426,11 @@ console.log("IMAGE IN ADDITIONAL CARD IS__>",image)
 
 
       <br/>
-      <Divider style={{width:"100%"}} />
+      {/*<Divider style={{width:"100%"}} />*/}
       <br/>
 
+
+     <Grid container  sx={{borderRadius:"1rem",background:"#FFF",color:"black",marginTop:"2rem",padding:"20px",/*display:"flex",alignItems:"flex-start",justifyContent:"flex-start",flexDirection:{sm:"row",xs:"column"}*/  }}>
         <Grid item xs={6}>
           <Typography color="textPrimary" variant="h6" component="p" style={{ color: '#000000', fontSize: '22.23px',fontWeight:"300" }}>
             {/*headerOne*/'Information'}
@@ -310,9 +472,9 @@ console.log("IMAGE IN ADDITIONAL CARD IS__>",image)
            }
           </Grid>
         </Grid>
-      </Grid>
+      
      
-      <br />
+       <br />
 
 
 
@@ -607,6 +769,10 @@ console.log("IMAGE IN ADDITIONAL CARD IS__>",image)
        </Box>
 
       </Grid>
+    </Grid>
+
+    </Grid>
+
       <br />
     </>
   );

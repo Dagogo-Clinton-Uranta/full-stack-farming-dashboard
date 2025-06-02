@@ -88,7 +88,7 @@ export default function AiSolutionsForm({setAiForm}) {
   <>
 
     <div onClick={(e)=>{e.stopPropagation()}} 
-     style={{position:"absolute",top:"-0%",left:"52%",backgroundColor:'#F5F5F5',/*backgroundColor:"#40255F",*/color:"black",zIndex:"200",width:"33rem",height:"129vh",padding:"50px",paddingTop:"20px",paddingBottom:"18px",fontFamily:"Libre Baskerville",border:"3px #F5F5F5 solid"}}> 
+     style={{position:"absolute",top:"-0%",left:"52%",backgroundColor:'#F5F5F5',/*backgroundColor:"#40255F",*/color:"black",zIndex:"200",width:"33rem",height:"129vh",padding:"50px",paddingTop:"20px",paddingBottom:"18px",fontFamily:"Poppins",border:"3px #F5F5F5 solid"}}> 
 
        
     
@@ -96,7 +96,7 @@ export default function AiSolutionsForm({setAiForm}) {
               
               <Typography  onClick={()=>{setAiForm(false)}} 
               variant="p" gutterBottom style={{cursor:"pointer",marginTop:"0rem",fontFamily:"Libre Baskerville, sans-serif", color:"black",display:"flex",justifyContent:"flex-start",alignItems:"center"}}>
-               <PiCaretRight />  Close
+               <PiCaretRight  />  Close
              </Typography>
               
               
