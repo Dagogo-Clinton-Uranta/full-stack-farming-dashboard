@@ -242,15 +242,18 @@ console.log("IMAGE IN ADDITIONAL CARD IS__>",image)
 
              <div style={{display:"flex",flexDirection:"row",width:"100%",alignItems:"flex-start",justifyContent:"flex-start",gap:"0rem",position:"relative",top:"-1.55rem"}}>
                  
-                 <div style={{cursor:"pointer",display:"flex",flexDirection:"row",width:"100%",justifyContent:"flex-start",alignItems:"center",gap:"1rem",textAlign:"left",color:"black",position:"relative",left:"0.9rem"}}>
-                 
-              
-                 
-                 <BsSpeedometer 
+                 <div
                  onClick={()=>{
                   dispatch(saveFarmerInFocus(data));
                   setTimeout(()=>{navigate('/dashboard/credit-score')},1300)
                  }}
+                 
+                 style={{cursor:"pointer",display:"flex",flexDirection:"row",width:"100%",justifyContent:"flex-start",alignItems:"center",gap:"1rem",textAlign:"left",color:"black",position:"relative",left:"0.9rem"}}>
+                 
+              
+                 
+                 <BsSpeedometer 
+                 
                  
                  style={{fontSize:"1.5rem",top:"-14px",position:"relative",left:"0.5rem"}} /> 
                  
