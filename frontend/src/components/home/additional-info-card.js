@@ -200,10 +200,10 @@ console.log("IMAGE IN ADDITIONAL CARD IS__>",image)
 
 
            <div>
-           <IoAnalyticsSharp className="iconHover" onClick={(e)=>{e.stopPropagation();setAiForm(true)}}  style={{fontSize:"1.1rem",cursor:"pointer"}} />
+           <FaEnvelope className="iconHover" /*onClick={(e)=>{e.stopPropagation();setAiForm(true)}}*/  style={{fontSize:"1.1rem",cursor:"pointer"}} />
            &nbsp;&nbsp;
            {/*email*/}
-             - {data && data.riskScore && data.riskScore}
+             - {/*data && data.riskScore && data.riskScore*/}
            </div>
 
            </div>
