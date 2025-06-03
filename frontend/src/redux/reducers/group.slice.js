@@ -53,7 +53,7 @@ const initialState = {
        isSuperAdmin:false,
        isFarmer:false,
        tablesSet:false,
-
+      chatGptAnswer:'',
 
        currentCropFilter:/.*/ ,
        currentCropTypeFilter:/.*/ ,
@@ -202,6 +202,9 @@ saveAgentInFocus: (state, action) => {
   },
   saveAllProducts: (state, action) => {
     state.allProducts = action.payload;
+},
+saveChatGptAnswer: (state, action) => {
+  state.chatGptAnswer = action.payload;
 },
 saveCurrentProductsToDisplay: (state, action) => {
   state.currentProductsToDisplay = action.payload;
@@ -359,6 +362,7 @@ export const {
  saveAllProducts,
  saveCurrentProductsToDisplay,
  saveAllAdmins,
+ saveChatGptAnswer,
  saveAllSuperAdmins,
  saveAllFarmersForThisAgent,
  saveFilteredFarmers,

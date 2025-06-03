@@ -8,6 +8,7 @@ import { LoadingButton } from '@mui/lab';
 
 import { useDispatch, useSelector } from 'react-redux';
 import { PiCaretRight } from 'react-icons/pi';
+import { fetchChatGptAnswer } from 'src/redux/actions/group.action';
 
 //import { makeStyles } from '@mui/styles/node';
 
@@ -76,10 +77,17 @@ export default function AiSolutionsFormModal({handleClose}) {
    
   };
 
+  const { farmerInFocus, chatGptAnswer } = useSelector((state) => state.group);
 
+  const [answered,setAnswered]=  useState(false)
 
+  const [questionAsked,setQuestionAsked]=  useState('')
+
+  console.log("CHAT GPT ANSWER IS -->",chatGptAnswer)
 
   return(
+
+   
 
   <>
 
@@ -150,7 +158,8 @@ export default function AiSolutionsFormModal({handleClose}) {
 
        
           
-
+       {!answered?
+         <>
           <Grid container direction="row" sx={{mt:8}}>
             <Grid item xs={12} style={{display:"flex",justifyContent:"flex-start",alignItems:"flex-start",flexDirection:"column"}}>
               
@@ -167,9 +176,9 @@ export default function AiSolutionsFormModal({handleClose}) {
                 <textarea rows={6} 
                 name="Do you recomend hiring this candidate ?"
                 placeholder='Ask Anything...'
-                value={''}
+                value={questionAsked}
                 style={{backgroundColor:"#EBEBED",borderRadius:"0.3rem",width:"100%",border:"1px solid #E0E0E0",padding:"1.5rem",fontFamily:"Poppins",fontSize:"0.7rem",marginBottom:"1rem",color:"black"}}
-                onChange={(e) => console.log(e.target.value)}
+                onChange={(e) => setQuestionAsked(e.target.value)}
                 
                 >
                 </textarea>
@@ -182,21 +191,77 @@ export default function AiSolutionsFormModal({handleClose}) {
             </Grid>
 
           </Grid>
-
-
-
-          
-
          
-
-
 
 
           <Grid item  xs={12} style={{display:"flex",justifyContent:"center",alignItems:"center",flexDirection:"column",gap:"1rem"}} >
               
-              <Button onClick={()=>{/*dispatch(updateCandidateToSelectionReviewed(candidateObj && candidateObj.id))*//*;setAiForm(false)*/ }} style={{width:"8rem",color:"black",paddingLeft:"0.8rem",paddingRight:"0.8rem",backgroundColor:"#e0dcdc", boxShadow:" 0 8px 16px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19)",fontFamily:"Public Sans, sans-serif",fontSize:"0.7rem"}}>Send</Button>
+              <Button onClick={()=>{setAnswered(true);
+                dispatch(fetchChatGptAnswer(questionAsked,
+
+                farmerInFocus && farmerInFocus.location?farmerInFocus.location:farmerInFocus && farmerInFocus.locationName?farmerInFocus.locationName :"-",
+                
+                (farmerInFocus.farming_crop && farmerInFocus.farming_crop ||
+                farmerInFocus.crop_types && farmerInFocus.crop_types ||
+                farmerInFocus.what_crop_are_you_farming && farmerInFocus.what_crop_are_you_farming ||
+                farmerInFocus.produce && farmerInFocus.produce|| "-")
+              
+              )) 
+                }} style={{width:"8rem",color:"black",paddingLeft:"0.8rem",paddingRight:"0.8rem",backgroundColor:"#e0dcdc", boxShadow:" 0 8px 16px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19)",fontFamily:"Public Sans, sans-serif",fontSize:"0.7rem"}}>Send</Button>
 
              </Grid>
+
+          </>
+
+             :
+
+        <>
+             <Grid container direction="row" sx={{mt:8}}>
+            <Grid item xs={12} style={{display:"flex",justifyContent:"flex-start",alignItems:"flex-start",flexDirection:"column"}}>
+              
+              <div style={inputContainerBig}>
+                {/*<TextField
+                  name="email"
+                  required
+                  type="email"
+                  placeholder=''
+                  onChange={(e) => setEmail(e.target.value)}
+                  style={inputStyle}
+                />*/}
+
+                <textarea rows={6} 
+                name="Do you recomend hiring this candidate ?"
+                placeholder='Loading Your Answer...'
+                value={chatGptAnswer?chatGptAnswer:"Loading Your Answer..."}
+                style={{backgroundColor:"#EBEBED",borderRadius:"0.3rem",width:"100%",border:"1px solid #E0E0E0",padding:"1.5rem",fontFamily:"Poppins",fontSize:"0.7rem",marginBottom:"1rem",color:"black"}}
+                //onChange={(e) => console.log(e.target.value)}
+                readOnly
+                
+                >
+                </textarea>
+
+
+
+
+
+              </div>
+            </Grid>
+
+          </Grid>
+         
+
+
+          <Grid item  xs={12} style={{display:"flex",justifyContent:"center",alignItems:"center",flexDirection:"column",gap:"1rem"}} >
+              
+              <Button onClick={()=>{setAnswered(false)}} style={{width:"8rem",color:"black",paddingLeft:"0.8rem",paddingRight:"0.8rem",backgroundColor:"#e0dcdc", boxShadow:" 0 8px 16px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19)",fontFamily:"Public Sans, sans-serif",fontSize:"0.7rem"}}>Ask Again</Button>
+
+             </Grid>
+        </>
+
+             }
+
+
+
 
     </div>
 

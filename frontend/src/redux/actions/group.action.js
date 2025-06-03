@@ -64,6 +64,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveAllProducts,
   saveCurrentProductsToDisplay,
   saveProductInFocus,
+  saveChatGptAnswer,
 
 
 } from '../reducers/group.slice';
@@ -849,6 +850,33 @@ export const fetchSpecificResponse = (username) => async (dispatch) => {
       console.log("Data sent successfully!");
     } )
     .catch( err => console.log("The get specific input error ended") )
+
+}
+
+
+
+
+// Fetch chat gpt answer 
+export const fetchChatGptAnswer = (question, location,product) => async (dispatch) => {
+
+
+  const apiEndpoint =`https://pmserver.vercel.app/api/om/chatgpt`
+
+
+  const prompt = ` As a farmer located in - ${location}, who harvests, ${product} ,${question}?`
+
+
+  const jobResponse = await axios.post(apiEndpoint,{prompt:prompt})
+
+     console.log("OUR RESPONSE FROM OUR BACKEND, WHICH CALLS CHAT GPT-->",/*JSON.parse(*/jobResponse.data.text/*)*/)
+
+     const fullJobDetailsResponse = /*JSON.parse(*/jobResponse.data.text/*)*/
+
+ 
+
+     if(fullJobDetailsResponse){
+      dispatch(saveChatGptAnswer(fullJobDetailsResponse && fullJobDetailsResponse))
+     }
 
 }
 
