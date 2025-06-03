@@ -230,7 +230,42 @@ export default function CreditScorePage() {
   const [selectedFilter, setSelectedFilter] = useState('');
 
 
+  const riskScore = farmerInFocus?.riskScore;
 
+  const creditScoreFactors = {};
+  
+  if (riskScore !== undefined && riskScore !== null) {
+    const base = riskScore * 10; // convert to percentage (e.g., 7 -> 70)
+    const total = base * 5;      // total should sum to this (e.g., 7 -> 350%)
+    
+    const min = base * 0.8;
+    const max = base * 1.2;
+  
+    // Generate 5 values that:
+    //  - are within min-max
+    //  - add up to `total`
+    const rawValues = [];
+  
+    for (let i = 0; i < 4; i++) {
+      const val = Math.random() * (max - min) + min;
+      rawValues.push(val);
+    }
+  
+    // Ensure total adds up to exactly the desired total
+    const sumSoFar = rawValues.reduce((acc, val) => acc + val, 0);
+    rawValues.push(total - sumSoFar);
+  
+    // Optionally, shuffle the array so the fifth one isn't always "adjusted"
+    rawValues.sort(() => Math.random() - 0.5);
+  
+    // Assign to keys with "%" string
+    const keys = ["paymentHistory", "farmPerformance", "financialStability", "marketEngagement", "creditUtil"];
+    keys.forEach((key, idx) => {
+      creditScoreFactors[key] = `${rawValues[idx].toFixed(0)}%`;
+    });
+  }
+
+  console.log("CREDIT UTIL NUMBER->", parseFloat(creditScoreFactors.creditUtil))
 
 
   return (
@@ -1261,8 +1296,21 @@ sx={{
           High Impact
         </Typography>
         <Box sx={{ position: 'relative', width: '92%', backgroundColor: '#E3DDDD', height: 10, borderRadius: 5, mb: 0.5 }}>
-          <Box sx={{ width: '85%', height: '100%', backgroundColor: '#0A9C36',borderRadius: 5, }} />
-          <Box sx={{ position: 'absolute', top: '-2px', right: '-30px', fontSize: '12px',fontFamily:"Poppins" }}>85%</Box>
+          <Box sx={{ width: creditScoreFactors.paymentHistory, height: '100%', 
+             backgroundColor: farmerInFocus && parseFloat(creditScoreFactors.paymentHistory)?
+                          
+             (parseFloat(creditScoreFactors.paymentHistory)< 40?
+              "#DF2007"
+             :
+           parseFloat(creditScoreFactors.paymentHistory) >=40 && parseFloat(creditScoreFactors.paymentHistory) <70?
+           "#ED9E0B" 
+            :
+           "#0A9C36"
+              )
+             :
+             '#0A9C36',
+          borderRadius: 5, }} />
+          <Box sx={{ position: 'absolute', top: '-2px', right: '-40px', fontSize: '12px',fontFamily:"Poppins" }}>{" "}{creditScoreFactors.paymentHistory}</Box>
         </Box>
         <Typography sx={{ fontSize: '12px', color: '#5F5F5F', mb: 2,mt:1,fontFamily:"Poppins" }}>
           Consistent on-time payments for farm supplies and loans
@@ -1276,8 +1324,21 @@ sx={{
           High Impact
         </Typography>
         <Box sx={{ position: 'relative', width: '92%', backgroundColor: '#E3DDDD', height: 10, borderRadius: 5, mb: 0.5 }}>
-          <Box sx={{ width: '85%', height: '100%', backgroundColor: '#0A9C36',borderRadius: 5, }} />
-          <Box sx={{ position: 'absolute', top: '-2px', right: '-30px', fontSize: '12px',fontFamily:"Poppins" }}>85%</Box>
+          <Box sx={{ width: creditScoreFactors.farmPerformance, height: '100%',
+               backgroundColor: farmerInFocus && parseFloat(creditScoreFactors.farmPerformance)?
+                          
+               (parseFloat(creditScoreFactors.farmPerformance)< 40?
+               "#DF2007"
+               :
+             parseFloat(creditScoreFactors.farmPerformance) >=40 && parseFloat(creditScoreFactors.farmPerformance) <70?
+             "#ED9E0B"
+              :
+             "#0A9C36"
+                )
+               :
+               '#0A9C36',
+           borderRadius: 5, }} />
+        <Box sx={{ position: 'absolute', top: '-2px', right: '-40px', fontSize: '12px',fontFamily:"Poppins" }}>{" "}{creditScoreFactors.farmPerformance}</Box>
         </Box>
         <Typography sx={{ fontSize: '12px', color: '#5F5F5F', mb: 2,mt:1,fontFamily:"Poppins" }}>
           Strong crop yields and deposit consistency
@@ -1291,8 +1352,21 @@ sx={{
           Medium Impact
         </Typography>
         <Box sx={{ position: 'relative', width: '92%', backgroundColor: '#E3DDDD', height: 10, borderRadius: 5, mb: 0.5 }}>
-          <Box sx={{ width: '85%', height: '100%', backgroundColor: '#0A9C36',borderRadius: 5, }} />
-          <Box sx={{ position: 'absolute', top: '-2px', right: '-30px', fontSize: '12px',fontFamily:"Poppins" }}>85%</Box>
+          <Box sx={{ width: creditScoreFactors.financialStability, height: '100%',
+               backgroundColor: farmerInFocus && parseFloat(creditScoreFactors.financialStability)?
+                          
+               (parseFloat(creditScoreFactors.financialStability)< 40?
+               "#DF2007"
+               :
+             parseFloat(creditScoreFactors.financialStability) >=40 && parseFloat(creditScoreFactors.financialStability) <70?
+             "#ED9E0B"
+              :
+             "#0A9C36"
+                )
+               :
+               '#0A9C36',
+           borderRadius: 5, }} />
+          <Box sx={{ position: 'absolute', top: '-2px', right: '-40px', fontSize: '12px',fontFamily:"Poppins" }}>{" "}{creditScoreFactors.financialStability}</Box>
         </Box>
         <Typography sx={{ fontSize: '12px', color: '#5F5F5F',mt:1,fontFamily:"Poppins" }}>
         Stable income but room for improvement in savings
@@ -1318,8 +1392,21 @@ sx={{
           Medium Impact
         </Typography>
         <Box sx={{ position: 'relative', width: '92%', backgroundColor: '#E3DDDD', height: 10, borderRadius: 5, mb: 0.5 }}>
-          <Box sx={{ width: '85%', height: '100%', backgroundColor: '#0A9C36',borderRadius: 5,fontFamily:"Poppins" }} />
-          <Box sx={{ position: 'absolute', top: '-2px', right: '-30px', fontSize: '12px' ,fontFamily:"Poppins"}}>85%</Box>
+          <Box sx={{ width: creditScoreFactors.marketEngagement, height: '100%',
+               backgroundColor: farmerInFocus && parseFloat(creditScoreFactors.marketEngagement)?
+                          
+               (parseFloat(creditScoreFactors.marketEngagement)< 40?
+               "#DF2007"
+               :
+             parseFloat(creditScoreFactors.marketEngagement) >=40 && parseFloat(creditScoreFactors.marketEngagement) <70?
+             "#ED9E0B"
+              :
+             "#0A9C36"
+                )
+               :
+               '#0A9C36',
+           borderRadius: 5,fontFamily:"Poppins" }} />
+          <Box sx={{ position: 'absolute', top: '-2px', right: '-40px', fontSize: '12px' ,fontFamily:"Poppins"}}>{" "}{creditScoreFactors.marketEngagement}</Box>
         </Box>
         <Typography sx={{ fontSize: '12px', color: '#5F5F5F', mb: 2 ,mt:1,fontFamily:"Poppins"}}>
         Regular market participation with growing vendor relationships
@@ -1333,8 +1420,21 @@ sx={{
           Low Impact
         </Typography>
         <Box sx={{ position: 'relative', width: '92%', backgroundColor: '#E3DDDD', height: 10, borderRadius: 5, mb: 0.5 }}>
-          <Box sx={{ width: '85%', height: '100%', backgroundColor: '#0A9C36',borderRadius: 5, }} />
-          <Box sx={{ position: 'absolute', top: '-2px', right: '-30px', fontSize: '12px' ,fontFamily:"Poppins"}}>85%</Box>
+          <Box sx={{ width: creditScoreFactors.creditUtil, height: '100%',
+              backgroundColor: farmerInFocus && parseFloat(creditScoreFactors.creditUtil)?
+                          
+              (parseFloat(creditScoreFactors.creditUtil)< 40?
+              "#DF2007"
+              :
+            parseFloat(creditScoreFactors.creditUtil) >=40 && parseFloat(creditScoreFactors.creditUtil) <70?
+            "#ED9E0B"
+             :
+            "#0A9C36"
+               )
+              :
+              '#0A9C36',
+          borderRadius: 5, }} />
+          <Box sx={{ position: 'absolute', top: '-2px', right: '-40px', fontSize: '12px' ,fontFamily:"Poppins"}}>{creditScoreFactors.creditUtil}</Box>
         </Box>
         <Typography sx={{ fontSize: '12px', color: '#5F5F5F',mt:1,fontFamily:"Poppins" }}>
         High utilization of available credit limits
