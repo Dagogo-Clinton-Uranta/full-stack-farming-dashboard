@@ -10,41 +10,8 @@ import { fetchUserData } from 'src/redux/actions/auth.action';
 import merge from 'lodash/merge';
 // @mui
 import { useTheme, styled } from '@mui/material/styles';
-import { fetchMyTransactions } from 'src/redux/actions/transaction.action';
-import CustomToggleSwitch from 'src/components/buttons/CustomToogleSwitch';
-import CustomSearchBar from 'src/components/global/CustomSearchBar';
-import SearchIcon from '@mui/icons-material/Search';
-import ViewStudents from 'src/components/students/ViewStudents';
-import AddStudent from 'src/components/students/AddStudent';
-import { getStudents } from 'src/redux/actions/student.action';
-
-import CampaignCard from 'src/components/listcards/campaign-card';
-
-import redboy from 'src/assets/images/jeansfarmer.jpeg';
-import greenboy from 'src/assets/images/farmer2.jpeg';
-import athlete from 'src/assets/images/farmer3.jpeg';
-
-import amfootball from 'src/assets/images/farmer4.jpeg'
-
-import PitchCard from 'src/components/listcards/pitch-card';
-import Paginate from 'src/components/buttons/Paginate';
-
-import Pagination from '@mui/material/Pagination';
-import Stack from '@mui/material/Stack';
 
 
-/*import farmer1 from 'src/assets/images/jeansfarmer.jpeg';
-import farmer2 from 'src/assets/images/farmer2.jpeg';
-import farmer3 from 'src/assets/images/farmer3.jpeg';
-import farmer4 from 'src/assets/images/farmer4.jpeg';
-import farmer5 from 'src/assets/images/farmer5.jpeg';
-import farmer6 from 'src/assets/images/farmer6.jpeg';
-import farmer7 from 'src/assets/images/farmer7.jpeg';
-import farmer8 from 'src/assets/images/farmer8.jpeg';
-import farmer9 from 'src/assets/images/farmer9.jpeg';
-import farmer10 from 'src/assets/images/farmer10.jpeg';*/
-
-import noimage from 'src/assets/images/no-image.jpg';
 
 
 

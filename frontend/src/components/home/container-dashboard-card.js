@@ -7,19 +7,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { fCurrency } from 'src/utils/formatNumber';
 import PieChartOne from './pie-chart-one';
 import PieChartTwo from './pie-chart-two';
-import redboy from 'src/assets/images/redboy.jpeg';
 
-
-import farmer1 from 'src/assets/images/jeansfarmer.jpeg';
-import farmer2 from 'src/assets/images/farmer2.jpeg';
-import farmer3 from 'src/assets/images/farmer3.jpeg';
-import farmer4 from 'src/assets/images/farmer4.jpeg';
-import farmer5 from 'src/assets/images/farmer5.jpeg';
-import farmer6 from 'src/assets/images/farmer6.jpeg';
-import farmer7 from 'src/assets/images/farmer7.jpeg';
-import farmer8 from 'src/assets/images/farmer8.jpeg';
-import farmer9 from 'src/assets/images/farmer9.jpeg';
-import farmer10 from 'src/assets/images/farmer10.jpeg';
 
 import { PiDeviceMobileCameraLight } from "react-icons/pi";
 import { CiLocationOn } from "react-icons/ci";

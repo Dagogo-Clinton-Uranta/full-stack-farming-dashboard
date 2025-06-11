@@ -45,9 +45,7 @@ import horse from 'src/assets/images/horse.jpeg'
 
 
 
-import amfootball from 'src/assets/images/amfootball.jpeg'
-import PitchCard from 'src/components/listcards/pitch-card';
-import CropStats from 'src/components/home/crop-stats';
+
 import CropDepositStatsLong from 'src/components/home/crop-deposit-stats-long';
 import SmallCustomSearchBar from 'src/components/global/SmalllCustomSearchBar';
 

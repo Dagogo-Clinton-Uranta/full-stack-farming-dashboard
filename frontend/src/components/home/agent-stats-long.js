@@ -3,10 +3,7 @@ import { DataGrid } from '@mui/x-data-grid';
 import { Button, CircularProgress, Divider, Grid } from '@mui/material';
 import { Link, useNavigate } from 'react-router-dom';
 
-import redboy from 'src/assets/images/jeansfarmer.jpeg';
-import greenboy from 'src/assets/images/farmer2.jpeg';
-import athlete from 'src/assets/images/farmer3.jpeg';
-import amfootball from 'src/assets/images/farmer4.jpeg';
+
 import { saveFarmerInFocus,saveAgentInFocus } from 'src/redux/reducers/group.slice';
 import { fetchAllResponsesForOneAgent, fetchAllResponsesForOneAgentAdminModule, fetchFarmersForOneAgent } from 'src/redux/actions/group.action';
 import { useDispatch } from 'react-redux';

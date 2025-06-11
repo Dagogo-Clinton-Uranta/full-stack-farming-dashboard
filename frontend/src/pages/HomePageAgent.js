@@ -15,16 +15,7 @@ import CustomSearchBar from 'src/components/global/CustomSearchBar';
 import DashboardCard from 'src/components/home/dashboard-card';
 
 import TeacherImg from '../assets/images/dashboard/teacher.png';
-import StudentImg from '../assets/images/dashboard/student.png';
-import PieChartCard from 'src/components/home/pie-chart-card';
-import CampaignCard from 'src/components/home/campaign-card';
-import CustomChart from 'src/components/home/custom-chart';
-import { getStudents } from 'src/redux/actions/student.action';
-import StudentFinanceStats from 'src/components/home/student-finance-stats';
-import redboy from 'src/assets/images/redboy.jpeg'
-import jeansfarmer from 'src/assets/images/jeansfarmer.jpeg'
-import blank from 'src/assets/images/rec.png'
-import noimage from 'src/assets/images/no-image.jpg'
+
 
 
 import farmer1 from 'src/assets/images/jeansfarmer.jpeg';
@@ -34,10 +25,7 @@ import farmer4 from 'src/assets/images/farmer4.jpeg';
 import cropcompany from 'src/assets/images/cropcompany.jpeg'
 
 import SmallCustomSearchBar from 'src/components/global/SmalllCustomSearchBar';
-import AdditionalInfoCard from 'src/components/home/additional-info-card';
-import CropDepositStats from 'src/components/home/crop-deposit-stats';
-import CropStats from 'src/components/home/crop-stats';
-import ScrollingCampaignCard from 'src/components/home/scrolling-campaign-card';
+
 import FarmerStats from 'src/components/home/farmer-stats';
 import { fetchFarmersFromPage,fetchAgentsFromPage, fetchFarmersForOneAgent } from 'src/redux/actions/group.action';
 import ContainerHomeCard from 'src/components/home/container-home-card';

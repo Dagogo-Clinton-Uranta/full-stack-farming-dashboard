@@ -9,32 +9,7 @@ import { fetchUserData } from 'src/redux/actions/auth.action';
 import merge from 'lodash/merge';
 // @mui
 import { useTheme, styled } from '@mui/material/styles';
-import { fetchMyTransactions } from 'src/redux/actions/transaction.action';
-import CustomToggleSwitch from 'src/components/buttons/CustomToogleSwitch';
-import CustomSearchBar from 'src/components/global/CustomSearchBar';
-import SearchIcon from '@mui/icons-material/Search';
-import ViewStudents from 'src/components/students/ViewStudents';
-import AddStudent from 'src/components/students/AddStudent';
-import { getStudents } from 'src/redux/actions/student.action';
 
-import CampaignCard from 'src/components/listcards/campaign-card';
-
-import redboy from 'src/assets/images/cropcompany.png';
-import greenboy from 'src/assets/images/cropcompany.png';
-import athlete from 'src/assets/images/cropcompany.png';
-import amfootball from 'src/assets/images/cropcompany.png'
-
-
-import agent1 from 'src/assets/images/agent1.jpeg';
-import agent2 from 'src/assets/images/agent2.jpeg';
-import agent3 from 'src/assets/images/agent3.jpeg';
-import agent4 from 'src/assets/images/agent4.jpeg';
-
-import agent5 from 'src/assets/images/agent5.jpeg';
-import agent6 from 'src/assets/images/agent6.jpeg';
-import agent7 from 'src/assets/images/agent7.jpeg';
-import agent8 from 'src/assets/images/agent10.jpeg';
-import agent9 from 'src/assets/images/agent9.jpeg';
 
 import  noimage from 'src/assets/images/no-image.jpg';
 

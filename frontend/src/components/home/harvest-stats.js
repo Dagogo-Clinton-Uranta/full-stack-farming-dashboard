@@ -7,7 +7,7 @@ import { makeStyles } from '@mui/styles';
 import redboy from 'src/assets/images/corn.jpeg';
 import greenboy from 'src/assets/images/potato.jpeg';
 import athlete from 'src/assets/images/plantain.jpeg';
-import amfootball from 'src/assets/images/amfootball.jpeg'
+
 import { isMobile } from 'react-device-detect';
 import { FaTrash } from 'react-icons/fa';
 

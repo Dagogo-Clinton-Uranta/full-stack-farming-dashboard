@@ -3,10 +3,6 @@ import { DataGrid } from '@mui/x-data-grid';
 import { Button, Divider, Grid } from '@mui/material';
 import { Link, useNavigate } from 'react-router-dom';
 
-import redboy from 'src/assets/images/redboy.jpeg';
-import greenboy from 'src/assets/images/greenboy.jpeg';
-import athlete from 'src/assets/images/athlete.jpeg';
-import amfootball from 'src/assets/images/amfootball.jpeg'
 
 
 

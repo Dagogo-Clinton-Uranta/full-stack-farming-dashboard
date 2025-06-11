@@ -9,19 +9,7 @@ import SearchIcon from '@mui/icons-material/Search';
 import { fetchUserData } from 'src/redux/actions/auth.action';
 // @mui
 import { useTheme, styled } from '@mui/material/styles';
-import { fetchMyTransactions } from 'src/redux/actions/transaction.action';
-import HomeCoolersCard from 'src/components/home/home-coolers-card';
-import CustomSearchBar from 'src/components/global/CustomSearchBar';
-import DashboardCard from 'src/components/home/dashboard-card';
 
-import TeacherImg from '../assets/images/dashboard/teacher.png';
-import StudentImg from '../assets/images/dashboard/student.png';
-import PieChartCard from 'src/components/home/pie-chart-card';
-import CampaignCard from 'src/components/home/campaign-card';
-import CustomChart from 'src/components/home/custom-chart';
-import { getStudents } from 'src/redux/actions/student.action';
-import StudentFinanceStats from 'src/components/home/student-finance-stats';
-import redboy from 'src/assets/images/redboy.jpeg'
 //import jeansfarmer from 'src/assets/images/jeansfarmer.jpeg'
 
 import SmallCustomSearchBar from 'src/components/global/SmalllCustomSearchBar';

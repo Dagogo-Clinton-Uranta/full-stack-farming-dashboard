@@ -4,10 +4,7 @@ import { Button, CircularProgress, Divider, Grid } from '@mui/material';
 import { Link, useNavigate } from 'react-router-dom';
 import { makeStyles } from '@mui/styles';
 
-import redboy from 'src/assets/images/cropcompany.png';
-import greenboy from 'src/assets/images/cropcompany.png';
-import athlete from 'src/assets/images/cropcompany.png';
-import amfootball from 'src/assets/images/cropcompany.png';
+
 import { isMobile } from 'react-device-detect';
 
 const farmer1 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724863974/farmer8_l3ewpm.png"

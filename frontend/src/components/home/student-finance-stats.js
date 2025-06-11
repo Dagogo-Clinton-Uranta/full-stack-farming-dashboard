@@ -3,10 +3,9 @@ import { DataGrid } from '@mui/x-data-grid';
 import { Button, Divider, Grid } from '@mui/material';
 import { Link, useNavigate } from 'react-router-dom';
 
-import redboy from 'src/assets/images/redboy.jpeg';
-import greenboy from 'src/assets/images/greenboy.jpeg';
-import athlete from 'src/assets/images/athlete.jpeg';
-import amfootball from 'src/assets/images/amfootball.jpeg'
+import greenboy from 'src/assets/images/agent1.jpeg';
+import athlete from 'src/assets/images/agent1.jpeg';
+
 
 
 const columns = [
@@ -25,7 +24,7 @@ const columns = [
       const fullName = `${params.row.fName} ${params.row.lName}`;
       return <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"1.5rem",width:"60%"}}>
         
-        <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start"}}><div>{/*THE NUMBERS SHPULD GO HERE */}</div> <img src={params.row.id === '0S91dTHhu7t0Zc6645Gb'?redboy:params.row.id === '75LPiOJKwtndeC67o5d3'?greenboy:params.row.id === '8Gnbs3WPwJ7ZzzvHgORs'?athlete:amfootball} style ={{height:"40px",width:"50px",borderRadius:"8px"}}/></div>
+        <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start"}}><div>{/*THE NUMBERS SHPULD GO HERE */}</div> <img src={params.row.id === '0S91dTHhu7t0Zc6645Gb'?athlete:params.row.id === '75LPiOJKwtndeC67o5d3'?greenboy:params.row.id === '8Gnbs3WPwJ7ZzzvHgORs'?athlete:athlete} style ={{height:"40px",width:"50px",borderRadius:"8px"}}/></div>
       
        <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left"}}>{fullName}</span>
 

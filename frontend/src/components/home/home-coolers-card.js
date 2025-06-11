@@ -9,7 +9,7 @@ import { Divider, Chip, Grid, Paper, Typography, Box, Avatar, Button, ButtonBase
 import { borderRadius } from '@mui/system';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import RectangleIMG from '../../assets/images/cooler-img.png';
+import RectangleIMG from '../../assets/images/agent1.jpeg';
 import { useNavigate } from 'react-router-dom';
 
 
