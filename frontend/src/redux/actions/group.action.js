@@ -2,6 +2,7 @@ import { db, fb, auth, storage } from '../../config/firebase';
 import { clearUser, loginFailed, loginSuccess, logoutFxn, signupFailed, storeUserData } from '../reducers/auth.slice';
 import { v4 as uuidv4 } from 'uuid';
 import { notifyErrorFxn, notifySuccessFxn } from 'src/utils/toast-fxn';
+import {S3} from 'aws-sdk'
 import { isItLoading, saveAllGroup, saveEmployeer,
    saveGroupMembers, saveMyGroup, 
   savePrivateGroup, savePublicGroup,
@@ -71,6 +72,14 @@ import { isItLoading, saveAllGroup, saveEmployeer,
 import axios from 'axios';
 import baseUrl from './baseUrl';
 import { useSelector } from 'react-redux';
+
+
+const s3 = new S3({
+  accessKeyId:process.env.REACT_APP_ACCESS_KEY_ID,
+  secretAccessKey:process.env.REACT_APP_SECRET_ACCESS_KEY,
+  region:process.env.REACT_APP_REGION,
+});
+
 
 
 
@@ -1321,7 +1330,7 @@ export const updateProduceCrop = (produceObject) => async (dispatch) => {
    }
    else{
 
-    notifyErrorFxn("Error updating produce, please try again")
+    notifyErrorFxn("Error updating produce please try again")
 
    }
     
@@ -1438,11 +1447,38 @@ export const updateFarmerSingleInput = (farmerObject) => async (dispatch) => {
 
 
 
-export const submitNewResponseIntake = (response,setStep1,setStep2,setStep3) => async (dispatch) => {
-    
- 
+export const submitNewResponseIntake = (response,photo,setStep1,setStep2,setStep3) => async (dispatch) => {
+  const uploadToS3 = async (file) => {
 
-  await  axios.post(`${baseUrl}/api/responses/`,{...response}).then((results)=>{
+    console.log("PABOUT TO SEND TO S3--->",file)
+
+
+    const params = {
+      Body: file, // Blob
+      Bucket:process.env.REACT_APP_S3_BUCKET,
+      Key: file.name, // Unique filename
+      ContentType: 'image/png', // Ensure correct MIME type
+    };
+
+
+
+     
+    
+    const data = await s3.upload( {
+      Body: file, // Blob
+      Bucket:process.env.REACT_APP_S3_BUCKET,
+      Key: file.name, // Unique filename
+      ContentType: 'image/png', // Ensure correct MIME type
+    }).promise();
+    return data.Location; // S3 file URL 
+  };
+
+
+
+  uploadToS3(photo)
+  .then( async(res) => {
+
+  await axios.post(`${baseUrl}/api/responses/`,{...response,responseObject:{...response.responseObject,photo:res}}).then((results)=>{
       console.log("AXIOS REQUEST FOR ADDING NEW RESPONSE HAS BEGUN")
 
    if(results.data.message === "success"){
@@ -1459,6 +1495,10 @@ export const submitNewResponseIntake = (response,setStep1,setStep2,setStep3) => 
     
    }).catch((err)=>{
     console.log("Error getting document:", err);
+   })
+
+  }).catch((err)=>{
+    console.log("Error UPLOADING TO S3:", err);
    })
 
 }

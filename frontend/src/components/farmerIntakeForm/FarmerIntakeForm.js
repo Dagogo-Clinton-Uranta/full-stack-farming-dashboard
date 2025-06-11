@@ -328,15 +328,18 @@ const getGeolocation = () =>{
   };
 
 
-  const submitResponse = (updatedFields) =>{
-    console.log("PROCESS BEGUN--->")
+  const submitResponse = (updatedFields,photo) =>{
+    console.log("PROCESS BEGUN--->",photo)
     setLoading(true)
    
 if(gpsLocation.longitude === null ||gpsLocation.latitude === null ){
  notifyErrorFxn("Please Fetch Co-ordinates, before Submitting!")
 }
+else if(!photo){
+  notifyErrorFxn("Please Upload a photo before submitting!")
+}
 else{
-   dispatch(submitNewResponseIntake(updatedFields,setStep1,setStep2,setStep3))
+   dispatch(submitNewResponseIntake(updatedFields,photo,setStep1,setStep2,setStep3))
 }
   setTimeout( ()=>{setLoading(false) },2500)
  
@@ -1620,7 +1623,7 @@ else{
 
 <LoadingButton 
  
- onClick={()=>{ submitResponse(finalObject)  }}
+ onClick={()=>{ submitResponse(finalObject,selectedFile && selectedFile.selectedFile)  }}
  size="large" type="button" variant="contained" disabled={loading} sx={{ width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},fontWeight:"500",color: 'white',backgroundColor: '#0A6054',borderRadius:"0.5rem"}}>
 
  {loading ? "Loading..." : "Submit"}

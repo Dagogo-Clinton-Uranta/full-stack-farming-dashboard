@@ -265,7 +265,7 @@ export default function CreditScorePage() {
     });
   }
 
-  console.log("CREDIT UTIL NUMBER->", parseFloat(creditScoreFactors.creditUtil))
+
 
 
   return (
