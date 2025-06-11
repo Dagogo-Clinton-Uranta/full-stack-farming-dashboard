@@ -265,7 +265,38 @@ export default function CreditScorePage() {
     });
   }
 
-
+  const overview = {};
+  
+  if (riskScore !== undefined && riskScore !== null) {
+    const base = riskScore * 10; // convert to percentage (e.g., 7 -> 70)
+    const total = base * 3;      // total should sum to this (e.g., 7 -> 210%)
+    
+    const min = base * 0.8;
+    const max = base * 1.2;
+  
+    // Generate 5 values that:
+    //  - are within min-max
+    //  - add up to `total`
+    const rawValues = [];
+  
+    for (let i = 0; i < 2; i++) {
+      const val = Math.random() * (max - min) + min;
+      rawValues.push(val);
+    }
+  
+    // Ensure total adds up to exactly the desired total
+    const sumSoFar = rawValues.reduce((acc, val) => acc + val, 0);
+    rawValues.push(total - sumSoFar);
+  
+    // Optionally, shuffle the array so the fifth one isn't always "adjusted"
+    rawValues.sort(() => Math.random() - 0.5);
+  
+    // Assign to keys with "%" string
+    const keys = ["one", "two", "three"];
+    keys.forEach((key, idx) => {
+      overview[key] = `${rawValues[idx].toFixed(0)}%`;
+    });
+  }
 
 
   return (
@@ -706,7 +737,7 @@ export default function CreditScorePage() {
                </Typography>
        
                <Box mt={3} display="flex" flexDirection="column" gap={2}>
-                 {[{title:'Previous Yield Input',detail:'High Impact'}, {title:'Real Time Pricing Advantage',detail:'High Impact'}, {title:'Future Pricing Outlook',detail:'Medium Impact'}].map((label, index) => (
+                 {[{title:'Previous Yield Input',detail:'High Impact'}].map((label, index) => (
                    <Box style={{fontFamily:"Poppins"}} key={index} display="flex" alignItems="flex-start" justifyContent="space-between">
                   <Box style={{fontFamily:"Poppins"}} key={index} display="flex" alignItems="flex-start">
                      
@@ -727,7 +758,7 @@ export default function CreditScorePage() {
                     <Box display="flex" justifyContent="flex-end" mb={0.5}>
                   
                       <Typography sx={{ fontSize: '12px', color: '#5F5F5F',fontFamily:"Poppins" }}>
-                        80%
+                        {overview && overview.one}
                       </Typography>
                     </Box>
                 
@@ -745,26 +776,16 @@ export default function CreditScorePage() {
                       <Box
                         sx={{
                           borderRadius: 5,
-                          width: farmerInFocus && farmerInFocus.riskScore?
-                          
-                          (farmerInFocus.riskScore< 4?
-                          "75%"
-                          :
-                        farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
-                         "75%"
-                         :
-                        "75%"
-                           )
-                          :
-                          '#0A9C36',
+
+                         width: overview.one,
                           height: '100%',
-                          backgroundColor: farmerInFocus && farmerInFocus.riskScore?
+                          backgroundColor: farmerInFocus && parseFloat(overview.one)?
                           
-                          (farmerInFocus.riskScore< 4?
-                          "#0A9C36"
+                          (parseFloat(overview.one)< 40?
+                          "#DF2007"
                           :
-                        farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
-                         "#0A9C36"
+                        parseFloat(overview.one) >=40 && parseFloat(overview.one) <70?
+                        "#ED9E0B"
                          :
                         "#0A9C36"
                            )
@@ -773,12 +794,165 @@ export default function CreditScorePage() {
                         }}
                       />
                     </Box>
+
+
+             
                     </Box>
 
 
                   </Box>
 
-                 ))}
+                 )
+                 
+                 
+                 )}
+                 
+                 
+                 
+                 
+                 
+                 {[{title:'Real Time Pricing Advantage',detail:'High Impact'}].map((label, index) => (
+                  <Box style={{fontFamily:"Poppins"}} key={index} display="flex" alignItems="flex-start" justifyContent="space-between">
+                 <Box style={{fontFamily:"Poppins"}} key={index} display="flex" alignItems="flex-start">
+                    
+                    <IoCheckmarkCircleOutline  style={{ color: '#0A9C36', marginRight:"8px",marginTop:"0px",fontSize:"25px" }} />
+
+                    <Box>
+                      <Typography sx={{ fontWeight: 600, color: '#141B34', lineHeight: 1.2 }} style={{fontFamily:"Poppins"}}>
+                        {label.title}
+                      </Typography>
+                      <Typography sx={{ fontWeight: 300, color: '#5F5F5F', fontSize: '14px', mt: '2px' }} style={{fontFamily:"Poppins"}}>
+                        {label.detail}
+                      </Typography>
+                    </Box>
+                  </Box>
+
+                    <Box sx={{width:"20%"}}>
+                           {/* Labels above progress bar */}
+                   <Box display="flex" justifyContent="flex-end" mb={0.5}>
+                 
+                     <Typography sx={{ fontSize: '12px', color: '#5F5F5F',fontFamily:"Poppins" }}>
+                       {overview && overview.two}
+                     </Typography>
+                   </Box>
+               
+                   {/* Progress bar */}
+                   <Box
+                     sx={{
+                       height: 10,
+                       width: '100%',
+                       backgroundColor: '#E3DDDD',
+                       borderRadius: 5,
+                       overflow: 'hidden',
+                       mb: 1,
+                     }}
+                   >
+                     <Box
+                       sx={{
+                         borderRadius: 5,
+
+                        width: overview.two,
+                         height: '100%',
+                         backgroundColor: farmerInFocus && parseFloat(overview.two)?
+                         
+                         (parseFloat(overview.two)< 40?
+                         "#DF2007"
+                         :
+                       parseFloat(overview.two) >=40 && parseFloat(overview.two) <70?
+                       "#ED9E0B"
+                        :
+                       "#0A9C36"
+                          )
+                         :
+                         '#0A9C36',
+                       }}
+                     />
+                   </Box>
+
+
+            
+                   </Box>
+
+
+                 </Box>
+
+                )
+                
+                
+                )}
+                
+                
+                
+                
+                {[{title:'Future Pricing Outlook',detail:'Medium Impact'}].map((label, index) => (
+                  <Box style={{fontFamily:"Poppins"}} key={index} display="flex" alignItems="flex-start" justifyContent="space-between">
+                 <Box style={{fontFamily:"Poppins"}} key={index} display="flex" alignItems="flex-start">
+                    
+                    <IoCheckmarkCircleOutline  style={{ color: '#0A9C36', marginRight:"8px",marginTop:"0px",fontSize:"25px" }} />
+
+                    <Box>
+                      <Typography sx={{ fontWeight: 600, color: '#141B34', lineHeight: 1.2 }} style={{fontFamily:"Poppins"}}>
+                        {label.title}
+                      </Typography>
+                      <Typography sx={{ fontWeight: 300, color: '#5F5F5F', fontSize: '14px', mt: '2px' }} style={{fontFamily:"Poppins"}}>
+                        {label.detail}
+                      </Typography>
+                    </Box>
+                  </Box>
+
+                    <Box sx={{width:"20%"}}>
+                           {/* Labels above progress bar */}
+                   <Box display="flex" justifyContent="flex-end" mb={0.5}>
+                 
+                     <Typography sx={{ fontSize: '12px', color: '#5F5F5F',fontFamily:"Poppins" }}>
+                       {overview && overview.three}
+                     </Typography>
+                   </Box>
+               
+                   {/* Progress bar */}
+                   <Box
+                     sx={{
+                       height: 10,
+                       width: '100%',
+                       backgroundColor: '#E3DDDD',
+                       borderRadius: 5,
+                       overflow: 'hidden',
+                       mb: 1,
+                     }}
+                   >
+                     <Box
+                       sx={{
+                         borderRadius: 5,
+
+                        width: overview.three,
+                         height: '100%',
+                         backgroundColor: farmerInFocus && parseFloat(overview.three)?
+                         
+                         (parseFloat(overview.three)< 40?
+                         "#DF2007"
+                         :
+                       parseFloat(overview.three) >=40 && parseFloat(overview.three) <70?
+                       "#ED9E0B"
+                        :
+                       "#0A9C36"
+                          )
+                         :
+                         '#0A9C36',
+                       }}
+                     />
+                   </Box>
+
+
+            
+                   </Box>
+
+
+                 </Box>
+
+                )
+                
+                
+                )}
                </Box>
              </Box>
            </Paper>
