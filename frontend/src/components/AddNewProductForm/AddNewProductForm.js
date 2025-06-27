@@ -278,11 +278,14 @@ export default function AddNewProductForm() {
  const [nextHarvestQuantity,setNextHarvestQuantity] = useState('')
  const [unitQuantity,setUnitQuantity] = useState('')
 
- const [teacherPassportFile,setTeacherPassportFile] = useState('')
+ const [image,setImage] = useState({
+  selectedFile: '',
+  selectedFileName:'',
+})
 
 
-   const handleTeacherPassportFile = (event) => {
-    setTeacherPassportFile({
+   const handleImageUpload = (event) => {
+    setImage({
       selectedFile: event.target.files[0],
       selectedFileName: event.target.files[0].name,
     });
@@ -292,10 +295,10 @@ export default function AddNewProductForm() {
 
  useEffect(()=>{
   
-  setPrice(productInFocus.localPrice)
- setNextHarvestDate(productInFocus.nextHarvestDate)
-setNextHarvestQuantity(productInFocus.nextHarvestQuantity)
-setUnitQuantity(productInFocus.unitQuantity)
+//  setPrice(productInFocus.localPrice)
+//  setNextHarvestDate(productInFocus.nextHarvestDate)
+//  setNextHarvestQuantity(productInFocus.nextHarvestQuantity)
+//  setUnitQuantity(productInFocus.unitQuantity)
 
 
  },[productInFocus])
@@ -322,7 +325,7 @@ setUnitQuantity()
    localPrice:price/*formValues1['Price']*/,
     nextHarvestDate:nextHarvestDate/*formValues2['Price(Base)']*/,
     nextHarvestQuantity:nextHarvestQuantity/*formValues2['Price(High)']*/,
-
+   image:image.selectedFile
    }
 
 
@@ -661,7 +664,7 @@ if(productFound){
 <TextField
           key={"product image"}
           label={"Product Image"}
-          value={teacherPassportFile.selectedFileName}
+          value={image.selectedFileName}
           placeholder={"click to select an image"}
          // onChange={(e)=>{setNextHarvestQuantity(e.target.value);console.log("NEXT HARVEST QUANTITY-->",e.target.value)} }
          // sx={{ color: 'black',maxWidth:{xs:"30rem",sm:"100%"} }}
@@ -677,7 +680,7 @@ if(productFound){
 
 
            
-              <input type="file" style={{ display: 'block',opacity:"0",position:"absolute",height:"3rem",width:"16rem",top:"0.75rem" }} onChange={handleTeacherPassportFile} />
+              <input type="file" style={{ display: 'block',opacity:"0",position:"absolute",height:"3rem",width:"16rem",top:"0.75rem" }} onChange={handleImageUpload} />
    </span>   
        
 </>

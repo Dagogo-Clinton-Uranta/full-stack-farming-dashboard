@@ -152,13 +152,15 @@ const deleteAgent = asyncHandler(async (req,res)=>{
 const createAgent = asyncHandler(async (req,res)=>{
   res.header("Access-Control-Allow-Origin","*")
   
-    
+    console.log("WE AHVE REACHED CREATE NEW AGENT!--->",req.body)
   const user = new User({
     firstName:req.body.firstName,
     lastName:req.body.lastName,
     agentId:req.body.agentId,
     gender:req.body.gender,
-   
+    image:req.body.image,
+    is_active:true,
+    email:req.body.email,
    // photo:,
     phone:req.body.phone,
     role:"Agent",

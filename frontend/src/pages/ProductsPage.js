@@ -390,7 +390,7 @@ console.log("PRODUCE AND QUANTITY ARRAY IS HERE------>",produceAndQuantity);
 
   //setFarmersFromDB(produceAndQuantity.filter((item)=>(item.quantity > 0)))
 
-setFarmersFromDB(allProducts.map((product)=>({...product,id:product._id,image: imageArray.filter((item)=>(item.imageName.includes(product.name.toLowerCase())))?imageArray.filter((item)=>(item.imageName.includes(product.name.toLowerCase())))[0] && imageArray.filter((item)=>(item.imageName.includes(product.name.toLowerCase() )))[0].image :corn    })))
+setFarmersFromDB(allProducts.map((product)=>({...product,id:product._id,image:product.image?product.image:imageArray.filter((item)=>(item.imageName.includes(product.name.toLowerCase())))?imageArray.filter((item)=>(item.imageName.includes(product.name.toLowerCase())))[0] && imageArray.filter((item)=>(item.imageName.includes(product.name.toLowerCase() )))[0].image :corn    })))
 
   }, [currentFarmersToDisplay,allProducts])
 

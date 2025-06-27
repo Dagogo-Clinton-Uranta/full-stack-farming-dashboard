@@ -13,6 +13,7 @@ const agentsSchema =  mongoose.Schema({
         agentId:{type:String ,required:false },
         firstName:{type:String ,required:false },
         lastName:{type:String ,required:false },
+        image:{type:String ,required:false },
         username:{type:String ,required:true ,default:0},
         gender:{type:String ,required:false },
         age:{type:String ,required:false },
@@ -22,7 +23,7 @@ const agentsSchema =  mongoose.Schema({
        
         user_id:{type:mongoose.Schema.Types.ObjectId,required:false, ref:'users'},
 
-},{timestamps:true /*you want a createdAt? you add timestamps:true*/})
+},{timestamps:true,strict:false /*you want a createdAt? you add timestamps:true*/})
 
 
 

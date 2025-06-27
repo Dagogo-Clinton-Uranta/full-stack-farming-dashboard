@@ -10,7 +10,7 @@ const userSchema =  mongoose.Schema({
 
         email:{type:String, required:false},
         phone:{type:String, required:false},
-        is_active:{type:String, required:true},
+        is_active:{type:String, required:false},
         passWord:{type:String, required:false},
         role:{type:String, required:false},
 
@@ -40,7 +40,7 @@ const userSchema =  mongoose.Schema({
         /* maybe an address entry for merchants ? */
         /*maybe an account number entry, so we can verify that you have an account at bridgeway */
 
-},{timestamps:true })
+},{timestamps:true,strict:false })
 
 userSchema.methods.matchPassword = async function(enteredPassword){
   return await bcrypt.compare(enteredPassword,this.password)

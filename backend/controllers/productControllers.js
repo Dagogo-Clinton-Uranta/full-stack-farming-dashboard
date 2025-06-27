@@ -108,7 +108,7 @@ const addProduce = asyncHandler(async (req, res) => {
 
   console.log("WE ARE IN BACKEND FOR PRODUCE ADD -->", req.body);
 
-  const { nextHarvestDate, nextHarvestQuantity, localPrice, name, unitQuantity } = req.body;
+  const { nextHarvestDate, nextHarvestQuantity, localPrice, name, image,unitQuantity } = req.body;
 
   // Create a new produce entry
   const newProduce = new Product({
@@ -116,6 +116,7 @@ const addProduce = asyncHandler(async (req, res) => {
     nextHarvestQuantity,
     localPrice,
     name,
+    image,
     unitQuantity
   });
 

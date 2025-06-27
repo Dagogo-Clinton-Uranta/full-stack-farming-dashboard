@@ -129,7 +129,7 @@ const handleChange = (e) => {
   
 const generatedString =uuidv4()
 
-  const userSignup = (e) => {
+  const addAgent = (e) => {
     e.preventDefault();
     setLoading(true);
     const agentInfo = {
@@ -138,7 +138,8 @@ const generatedString =uuidv4()
      country,
      firstName,
       lastName,
-     
+      email,
+      image:selectedFile.selectedFile,
        agentId:Math.floor(Math.random() * 1000).toString().padStart(3, '0'),
 
       phone,
@@ -149,7 +150,7 @@ const generatedString =uuidv4()
   }
 
 
-  // const userSignup = (e) => {
+  // const addAgent = (e) => {
   //   e.preventDefault();
   //   setLoading(true);
   //   const user = {fname, lname, email, password};
@@ -158,7 +159,7 @@ const generatedString =uuidv4()
 
   return (
     <>
-      <form onSubmit={userSignup}>
+      <form onSubmit={addAgent}>
 
 { 
 <>
@@ -274,7 +275,7 @@ const generatedString =uuidv4()
       </Grid> 
 
      
-     <Grid item xs={5} style={{marginTop:"-1.5rem"}}> 
+     <Grid item xs={5} style={{marginTop:"2.5rem"}}> 
       <Stack spacing={3} >
        
       <TextField name="lname" required label="Last Name" value={lastName} onChange={(e) => setLastName(e.target.value)} InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}/>
@@ -283,6 +284,8 @@ const generatedString =uuidv4()
       
 
         <TextField name="phone" required label="Phone" value={phone} onChange={(e) => setPhone(e.target.value)} InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}/>
+
+        <TextField name="email" required label="Email" value={email} onChange={(e) => setEmail(e.target.value)} InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}/>
        
         {/*<TextField name="familySize" required label="Family size"  value={familySize} onChange={(e) => setFamilySize(e.target.value)} InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}/>*/}
       

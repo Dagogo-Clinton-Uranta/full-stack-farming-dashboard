@@ -113,14 +113,52 @@ export const addNewFarmer = (farmerInfo) => async (dispatch) => {
 
 export const addNewAgent = (farmerInfo) => async (dispatch) => {
   
+
+  const uploadToS3 = async (file) => {
+
+    console.log("PABOUT TO SEND TO S3--->",file)
+
+
+    const params = {
+      Body: file, // Blob
+      Bucket:process.env.REACT_APP_S3_BUCKET,
+      Key: file.name, // Unique filename
+      ContentType: 'image/png', // Ensure correct MIME type
+    };
+
+
+
+     
+    
+    const data = await s3.upload( {
+      Body: file, // Blob
+      Bucket:process.env.REACT_APP_S3_BUCKET,
+      Key: file.name, // Unique filename
+      ContentType: 'image/png', // Ensure correct MIME type
+    }).promise();
+    return data.Location; // S3 file URL 
+  };
+
+
+
+  uploadToS3(farmerInfo.image && farmerInfo.image)
+  .then( async(res) => { 
+
+console.log("AGENTS RES IS --->",res)
+
   console.log("ADDING NEW Agent")
-  axios.post(`${baseUrl}/api/agents`,farmerInfo)
+  axios.post(`${baseUrl}/api/agents`,{...farmerInfo,image:res})
   .then(()=>{
     console.log("we have refetched all agents")
    dispatch(fetchAgentsFromPage())
   }).then(()=>{
     notifySuccessFxn('Agent Successfully Added!')
   })
+
+}).catch((error) => {
+  console.log("General Error adding new agent:", error);
+  dispatch(isItLoading(false));
+});
 
 }
 
@@ -1342,10 +1380,38 @@ export const updateProduceCrop = (produceObject) => async (dispatch) => {
 
 
 export const addProduceCrop = (produceObject) => async (dispatch) => {
+  const uploadToS3 = async (file) => {
+
+    console.log("PABOUT TO SEND TO S3--->",file)
+
+
+    const params = {
+      Body: file, // Blob
+      Bucket:process.env.REACT_APP_S3_BUCKET,
+      Key: file.name, // Unique filename
+      ContentType: 'image/png', // Ensure correct MIME type
+    };
+
+
+
+     
     
+    const data = await s3.upload( {
+      Body: file, // Blob
+      Bucket:process.env.REACT_APP_S3_BUCKET,
+      Key: file.name, // Unique filename
+      ContentType: 'image/png', // Ensure correct MIME type
+    }).promise();
+    return data.Location; // S3 file URL 
+  };
+
+
+
+  uploadToS3(produceObject.image && produceObject.image)
+  .then( async(res) => {   
  
 
-  await  axios.post(`${baseUrl}/api/products/addProduce`,{...produceObject}).then((results)=>{
+  await  axios.post(`${baseUrl}/api/products/addProduce`,{...produceObject,image:res}).then((results)=>{
       console.log("AXIOS REQUEST FOR ADDING A PRODUCE/CROP HAS BEGUN")
 
    if(results.data.message === "success"){
@@ -1360,7 +1426,11 @@ export const addProduceCrop = (produceObject) => async (dispatch) => {
    }
     
    }).catch((err)=>{
-    console.log("Error getting document:", err);
+    console.log("Error getting uploading product:", err);
+   })
+
+  }).catch((err)=>{
+    console.log("GENERAL Error getting uploading product:", err);
    })
 
 }

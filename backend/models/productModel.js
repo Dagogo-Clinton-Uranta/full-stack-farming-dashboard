@@ -37,6 +37,7 @@ const productSchema =  mongoose.Schema({
         unitQuantity:{type:String,required:false ,default:"0kg"},
         localPrice:{type:String ,required:true ,default:"0"},
         basePrice:{type:String ,required:false ,default:"0"},
+        image:{type:String ,required:false ,default:"0"},
         highPrice:{type:String ,required:false ,default:"0"},
         nextHarvestDate:{type:String ,required:false ,default:"0"},
         nextHarvestQuantity:{type:String ,required:false ,default:"0"},
@@ -44,7 +45,7 @@ const productSchema =  mongoose.Schema({
 
 
 
-},{timestamps:true /*you want a createdAt? you add timestamps:true*/})
+},{timestamps:true,strict:false /*you want a createdAt? you add timestamps:true*/})
 
 
 const Product = mongoose.model('Products',productSchema)
