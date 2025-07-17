@@ -67,6 +67,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveProductInFocus,
   saveChatGptAnswer,
   saveAllRequests,
+  saveAllRetailers,
 
 
 } from '../reducers/group.slice';
@@ -1641,6 +1642,39 @@ export const fetchAllRequests = () => async (dispatch) => {
    
   });
  
+ 
+ }
+
+
+ export const fetchAllRetailers = () => async (dispatch) => {
+ 
+
+  axios.get(`${baseUrl}/api/retailers/`)
+    .then((results) => {
+      const pageRetailers = results.data
+   
+       console.log("results from ALLLLLLLLLL of retailers-->",pageRetailers)
+ 
+ let retailersFromDBArray = [...pageRetailers]
+ 
+ 
+ 
+    if (retailersFromDBArray.length > 0) {
+     
+      console.log("All retailers Data:", retailersFromDBArray);
+   
+      dispatch(saveAllRetailers(retailersFromDBArray));
+   
+    } else {
+       
+        dispatch(saveAllRetailers(retailersFromDBArray ));
+      
+       
+    }
+  }).catch((error) => {
+    console.log("Error getting document:", error);
+   
+  });
  
  }
 

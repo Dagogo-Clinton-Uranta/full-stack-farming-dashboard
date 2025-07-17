@@ -66,6 +66,7 @@ import MarketInsightsPage from './pages/MarketInsightsPage';
 import HarvestInputFormPage from './pages/HarvestFormPage';
 import CreditScorePage from './pages/CreditScorePage';
 import RequestsPage from './pages/RequestsPage';
+import RetailersPage from './pages/RetailersPage';
 
 
 export default function Router() {
@@ -109,6 +110,7 @@ export default function Router() {
         { path: 'profile', element: <ProfilePage /> },
 
         { path: 'requests', element: <RequestsPage /> },
+        { path: 'retailers', element: <RetailersPage /> },
 
         { path: 'market-insights', element: <MarketInsightsPage /> },
         

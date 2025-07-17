@@ -8,7 +8,8 @@ import baseUrl from './baseUrl';
 import { fetchAllFarmers, fetchAllResponses,fetchAgentByPhone,
   fetchFarmerByPhone, fetchAllForms, fetchAllAdmins, 
   fetchFarmersForOneAgent, fetchAllResponsesForOneAgent, 
-  fetchAllFarmerProduce, fetchAllRequests } from './group.action';
+  fetchAllFarmerProduce, fetchAllRequests, 
+  fetchAllRetailers} from './group.action';
 import axios from 'axios';
 import { FaLaptopHouse } from 'react-icons/fa';
 
@@ -36,6 +37,7 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
      dispatch(fetchAllResponses());
      dispatch(fetchAllForms());
      dispatch(fetchAllRequests());
+     dispatch(fetchAllRetailers());
 
 
      dispatch(fetchAllAdmins()).then(()=>{ 
@@ -61,7 +63,7 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
    dispatch(fetchAllResponses());
    dispatch(fetchAllForms());
    dispatch(fetchAllRequests());
-
+   dispatch(fetchAllRetailers());
    
    dispatch(saveIsSuperAdmin(true))
    dispatch(fetchAllFarmers()).then(()=>{  
