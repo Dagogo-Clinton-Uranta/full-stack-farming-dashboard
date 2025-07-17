@@ -46,7 +46,11 @@ const navConfig = [
     path: '/dashboard/products',
     icon: <GiCorn />,
   },
- 
+  {
+    title: 'Requests',
+    path: '/dashboard/requests',
+    icon: <FaWpforms /> /*icon('report')*/,
+  },
   {
     title: 'Responses',
     path: '/dashboard/responses',

@@ -56,6 +56,13 @@ import orderRoutes from './routes/orderRoutes.js'
 import uploadRoutes from './routes/uploadRoutes.js'
 //const uploadRoutes =require('./routes/uploadRoutes.js')
 
+import requestRoutes from './routes/requestRoutes.js'
+//const requestRoutes =require('./routes/requestRoutes.js')
+
+
+import retailerRoutes from './routes/retailerRoutes.js'
+//const reatilerRoutes =require('./routes/retailerRoutes.js')
+
 import {presentAdminMessage} from './controllers/userControllers.js'
 //const {authUser, getUserProfile, registerUser,updateUserProfile,getUsers, deleteUser,getUserById, updateUser} =require('../controllers/userControllers.js')
 
@@ -90,6 +97,8 @@ app.use('/api/farmers',farmerRoutes)
 app.use('/api/forms',formRoutes)
 app.use('/api/deposits',depositRoutes)
 app.use('/api/responses',responsesRoutes)
+app.use('/api/requests',requestRoutes)
+app.use('/api/retailers',retailerRoutes)
 
 app.use('/api/agents',agentRoutes)
 

@@ -44,7 +44,7 @@ useEffect(()=>{
     options: {
       chart: {
         id:'my-area-chart',
-        height: 350,
+        height: 750,
         type: 'area',
         events: {
             mounted: (chart) => {
@@ -101,7 +101,7 @@ useEffect(()=>{
       },
       yaxis: {
         min: 0,  // Set minimum value for y-axis
-        max: 400, // Set maximum value for y-axis
+        max: 800, // Set maximum value for y-axis
         title: {
             text: 'Overview',
             rotate: 0, // Makes the title vertical

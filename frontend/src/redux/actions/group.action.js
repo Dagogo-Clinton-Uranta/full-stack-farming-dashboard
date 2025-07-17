@@ -66,6 +66,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveCurrentProductsToDisplay,
   saveProductInFocus,
   saveChatGptAnswer,
+  saveAllRequests,
 
 
 } from '../reducers/group.slice';
@@ -1601,6 +1602,84 @@ export const fetchAllFarmerProduce = () => async (dispatch) => {
 
   })
 
+
+
+}
+
+
+export const fetchAllRequests = () => async (dispatch) => {
+ 
+
+
+
+
+
+  axios.get(`${baseUrl}/api/requests/all`)
+    .then((results) => {
+      const pageRequests = results.data
+   
+       console.log("results from ALLLLLLLLLL of requests-->",pageRequests)
+ 
+ let requestsFromDBArray = [...pageRequests.requests]
+ 
+ 
+ 
+    if (requestsFromDBArray.length > 0) {
+     
+      console.log("All requests Data:", requestsFromDBArray);
+   
+      dispatch(saveAllRequests(requestsFromDBArray));
+   
+    } else {
+       
+        dispatch(saveAllRequests(requestsFromDBArray ));
+      
+       
+    }
+  }).catch((error) => {
+    console.log("Error getting document:", error);
+   
+  });
+ 
+ 
+ }
+
+
+
+
+export const fetchRetailerFarmerById = (farmerId) => async (dispatch) => {
+  
+  //dispatch(saveCurrentFarmersToDisplay([]));
+  //dispatch(saveTotalPagesFarmers(0))
+
+
+
+ axios.get(`${baseUrl}/api/retailer-farmers/${farmerId}`)
+   .then((results) => {
+
+    console.log("results from fetching farmer by his/her id--->",results)
+
+     const pageFarmers = results.data
+  
+      console.log("results from ffetching farmer by id DATA--->",pageFarmers)
+
+   if (pageFarmers) {
+    
+     console.log("Farmer with this id is-->:", pageFarmers);
+     dispatch(saveFarmerInFocus(results.data));
+
+  
+   } else {
+      
+       dispatch(saveFarmerInFocus(results.data));
+       
+       console.log("No farmers returned, by FOR THIS ID!");
+       //notifyErrorFxn("Please Check your number and try again!");
+   }
+ }).catch((error) => {
+   console.log(" Overall Error getting document of farmer by ID:", error);
+   
+ });
 
 
 }
