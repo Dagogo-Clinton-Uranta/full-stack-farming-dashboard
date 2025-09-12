@@ -235,7 +235,7 @@ setTimeout(()=>{
      <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
      
      <h1 style={{fontWeight:"500",marginBottom:"0rem"}}>Retailers</h1>
-     <div>Create,edit and manage Retailers</div>
+     <div>Create,edit and manage retailers</div>
      
      </div>
      

@@ -43,14 +43,8 @@ const useStyles = makeStyles({
 
 
 const columns =  !isMobile ? [
-  {/*
-    field: 'id',
-    headerName: '#', 
-    width: 250,
-    renderCell: (params) => {
-    },
-  */},
-  { field: 'createdAt', headerName: 'Date', width: 200,height:450, renderCell: (params) => {
+ 
+  { field: 'createdAt', headerName: 'Date', width: 180,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem",display:"flex",flexDirection:"column"}}>
       {params.row.createdAt && new Date(params.row.createdAt).toDateString() }
       
@@ -72,52 +66,33 @@ const columns =  !isMobile ? [
     renderCell: (params) => {
       
       //const fullName = `${params.row.fName} ${params.row.lName}`;
-      return <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"2.5rem",width:450}}>
-        
-        <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start"}}><div>{/*THE NUMBERS SHOULD GO HERE */}</div> 
-        
-     {/*   
-        <img src={noimage} 
-        alt='farmer photo'
-       loading='lazy'
-      onLoad={({ currentTarget }) => {
-          currentTarget.onerror = null; 
-          currentTarget.src=`${params.row.photo}`;
-       }} 
-       
-
-        onError={({ currentTarget }) => {
-          currentTarget.onerror = null; 
-          currentTarget.src=params.row.index === 0 ? farmer1 : params.row.index === 1 ? farmer2: params.row.index === 2 ? farmer3: params.row.index === 3 ?farmer4 : params.row.index === 4 ?farmer5 : params.row.index === 5 ?farmer6 : params.row.index === 6 ?farmer7 : params.row.index === 7 ? farmer8: params.row.index === 8 ? farmer9: params.row.index === 9 ?farmer10 :farmer10 ;
-       }} 
-
-  style ={{height:"50px",width:"60px",borderRadius:"16px"}}/>
-
-      */}
-  
-  </div>
+      return <div style={{display:"flex",alignItems:"flex-start",justifyContent:"flex-start",gap:"2.5rem",width:450}}>
       
-       <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",width:"40px",fontSize:"1rem",position:"relative"}}>{params.row.email||params.row.companyEmail }</span>
+      
+       <span style={{display:"flex",alignItems:"flex-start",justifyContent:"flex-start",textAlign:"left",width:"40px",fontSize:"1rem",position:"relative"}}>{params.row.email||params.row.companyEmail }</span>
 
       </div>;
     },
   },
-  { field: 'companyName', headerName: 'Company Name', width: 170,height:450, renderCell: (params) => {
+  { field: 'companyName', headerName: 'Company Name', width: 190,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.companyName}</div>;
   }},
-  { field: 'address', headerName: ' Address', width: 170,height:450, renderCell: (params) => {
-    return <div style={{fontSize:"1rem"}}>{params.row.address||params.row.companyAddress}</div>;
+  { field: 'address', headerName: ' Address', width: 240,height:450, renderCell: (params) => {
+    return <div style={{fontSize:"1rem", whiteSpace: "normal",
+    wordBreak: "break-word",
+    lineHeight: "1.4",
+    overflow: "visible"}}>{params.row.address||params.row.companyAddress}</div>;
   }},
  /* { field: 'location', headerName: 'Location',  width: 250,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}> {params.row.location}</div>;
   }, },*/
  
-  /*{
+  {
     field: 'actions',
     headerName: 'Action',
-    width: 150,
+    width: 100,
     height:250,
-  },*/
+  },
 ]
 :
 
@@ -235,9 +210,9 @@ export default function RetailerStatsLong({ forms }) {
               ...col,
               renderCell: (params) => (
                 <div style={{ display: 'flex', justifyContent: 'space-between' ,gap:"5rem"}}>
-                 {/* <Button
+                 <span
                     onClick={() =>{ 
-                     
+                     /*
                       setLoading(true)
                    if(params.row.responseObject){
                       dispatch(saveResponseInFocus(params.row))
@@ -263,14 +238,14 @@ export default function RetailerStatsLong({ forms }) {
                        
                       },
                         1000)
-
+                      */
                     }
                      }
                     variant="contained"
-                    style={{ minWidth: '130px', backgroundColor: "#2DA840", marginRight: '20px' }}
+                    style={{ cursor:"pointer",color:"#0A6054" }}
                   >
                    {'View'}
-                    </Button> */}
+                    </span> 
                 <div sx={{display:"flex",gap:"0.5rem"}}>
                 {/*isSuperAdmin && !isAdmin &&
                   <span 
@@ -348,7 +323,7 @@ export default function RetailerStatsLong({ forms }) {
                 </div>
 
 
-            {isAgent &&
+            {/*isAgent &&
                    <span 
 
 
@@ -386,7 +361,7 @@ export default function RetailerStatsLong({ forms }) {
                          1000)
                      
                      }
-                      }
+                    }
                   
                   
                   style={{cursor:"pointer",color:"#90C434",textDecoration:"underline"}}>
@@ -394,7 +369,7 @@ export default function RetailerStatsLong({ forms }) {
   
                    </span>
                  
-                 }
+                 */}
 
                  
 
