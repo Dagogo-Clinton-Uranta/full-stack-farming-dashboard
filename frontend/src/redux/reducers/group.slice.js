@@ -159,7 +159,9 @@ saveSpecificResponseToDisplay: (state, action) => {
 saveCurrentLocationFilter: (state, action) => {
   state.currentLocationFilter = action.payload;
 },
-
+saveRequestInFocus: (state, action) => {
+  state.requestInFocus = action.payload;
+},
   saveFarmerInFocus: (state, action) => {
     state.farmerInFocus = action.payload;
 },
@@ -430,6 +432,7 @@ export const {
  saveTotalPagesFilteredFarmers,
  saveTotalPagesFilteredResponses,
  saveTotalPagesFilteredResponsesAdmin,
+ saveRequestInFocus,
 
  saveLoggedInAgent,
  saveLoggedInFarmer,
