@@ -1688,7 +1688,7 @@ export const fetchRetailerFarmerById = (farmerId) => async (dispatch) => {
 
 
 
- axios.get(`${baseUrl}/api/retailer-farmers/${farmerId}`)
+ axios.get(`https://ufarmx-business-server.vercel.app/api/retailer-farmers/${farmerId}`)
    .then((results) => {
 
     console.log("results from fetching farmer by his/her id--->",results)
@@ -1719,21 +1719,21 @@ export const fetchRetailerFarmerById = (farmerId) => async (dispatch) => {
 }
 
 
-export const updateRequestDetails = (requestObject,token) => async (dispatch,getState) => {
+export const updateRequestDetails = (requestObject/*,token*/) => async (dispatch,getState) => {
  
 
-  console.log("WE ARE FETCHING ALL FARMERS FOR ONE RETAILER, DO WE HAVE A TOKEN?-->",token)
-  const config = {
+  //console.log("WE ARE FETCHING ALL FARMERS FOR ONE RETAILER, DO WE HAVE A TOKEN?-->",token)
+  /*const config = {
     headers:{
       'Content-type':"application/json",
       Authorization:`Bearer ${token}`
     }
-   }
+   }*/
 
 
 
 
- axios.post(`https://ufarmx-business-server/api/requests/updaterequestdetails`,config)
+  axios.post(`https://ufarmx-business-server.vercel.app/api/requests/updaterequestdetails`,requestObject/*,config*/)
    .then((results) => {
      const pageRequests = results.data
   

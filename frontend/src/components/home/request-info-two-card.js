@@ -46,7 +46,7 @@ export default function RequestInfoTwoCard() {
   }
 
   return (
-    <Grid container spacing={2} sx={{ width: "100%" }}>
+    <Grid container spacing={2} sx={{ width: "100%",fontFamily:"Poppins" }}>
       {/* Left Box */}
       <Grid item xs={12} md={6}>
         <Card sx={{ borderRadius: 3, height: "100%" }}>
@@ -62,7 +62,7 @@ export default function RequestInfoTwoCard() {
                 {/* Header */}
                 <Box display="flex" alignItems="center" justifyContent="space-between" gap={1}>
                   <Typography variant="h6" fontWeight="bold">
-                    Amira Khan
+                    {requestInFocus && requestInFocus.farmerName?requestInFocus.farmerName:"Amira Khan"}
                   </Typography>
                   <Chip
                     label="My Farmer"
