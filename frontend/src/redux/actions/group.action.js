@@ -1719,6 +1719,55 @@ export const fetchRetailerFarmerById = (farmerId) => async (dispatch) => {
 }
 
 
+export const updateRequestDetails = (requestObject,token) => async (dispatch,getState) => {
+ 
+
+  console.log("WE ARE FETCHING ALL FARMERS FOR ONE RETAILER, DO WE HAVE A TOKEN?-->",token)
+  const config = {
+    headers:{
+      'Content-type':"application/json",
+      Authorization:`Bearer ${token}`
+    }
+   }
+
+
+
+
+ axios.post(`https://ufarmx-business-server/api/requests/updaterequestdetails`,config)
+   .then((results) => {
+     const pageRequests = results.data
+  
+      console.log("results from ONE PARTICULAR REQUEST-->",pageRequests)
+
+let requestsFromDBArray = [...pageRequests.requests]
+
+
+
+   if (pageRequests && pageRequests.message === 'success') {
+    
+    // console.log("All requests Data:", requestsFromDBArray);
+  
+     //dispatch(saveAllRequests(requestsFromDBArray));
+
+     notifySuccessFxn("Request has been updated!");
+  
+   } else {
+      notifyErrorFxn("Error updating request,please try again");
+      // dispatch(saveAllRequests(requestsFromDBArray ));
+     
+      
+   }
+ }).catch((error) => {
+   console.log("Error getting document:", error);
+   notifyErrorFxn("Error updating request,please try again");
+  
+ });
+
+
+}
+
+
+
 
 
 export const fetchAllForms = () => async (dispatch) => {
