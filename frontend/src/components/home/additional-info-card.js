@@ -423,7 +423,7 @@ console.log("IMAGE IN ADDITIONAL CARD IS__>",image)
           
 
          <Box sx={{display:"flex",justifyContent:"center", alignItems:"center",width:"100%",flexDirection:"column"}}> 
-            <Box  sx={{width:"80%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.1rem"}}}>Farm Size/ha </Box>   <Box  sx={{width:"50%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.6rem"},fontWeight:"1rem",color:"#000000"}}>{data && data.farmSize?data.farmSize.slice(0,3):0}{/*data.farmSize && !data.farmSize.includes("hect") && " Hectares"*/} </Box> 
+            <Box  sx={{width:"80%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.1rem"}}}>Farm Size/ha </Box>   <Box  sx={{width:"50%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.6rem"},fontWeight:"1rem",color:"#000000"}}>{data && data.farmSize?(data.farmSize).toString().substring(0,3):0}{/*data.farmSize && !data.farmSize.includes("hect") && " Hectares"*/} </Box> 
            </Box>
 
            <Box sx={{display:"flex",justifyContent:"center",alignItems:"flex-start",width:"100%",flexDirection:"column"}}> 
@@ -625,7 +625,7 @@ console.log("IMAGE IN ADDITIONAL CARD IS__>",image)
            </Box>
 
            <Box sx={{display:"flex",justifyContent:"space-between",width:"100%"}}> 
-            <Box  sx={{width:"60%",textAlign:"left"}}>Farm Size </Box>   <Box  sx={{width:"40%",textAlign:"left"}}>{data.farmSize && data.farmSize}{data.farmSize && !data.farmSize.includes("hect") && " Hectares"} </Box> 
+            <Box  sx={{width:"60%",textAlign:"left"}}>Farm Size </Box>   <Box  sx={{width:"40%",textAlign:"left"}}>{data.farmSize && data.farmSize}{data.farmSize && !(data.farmSize.toString().includes("hect")) && " Hectares"} </Box> 
            </Box>
 
 
