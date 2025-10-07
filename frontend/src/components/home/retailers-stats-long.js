@@ -23,7 +23,7 @@ import farmer10 from 'src/assets/images/farmer10.jpeg';
 
 
 
-import { saveResponseInFocus,clearResponseInFocus, saveFormInFocus, clearFormInFocus} from 'src/redux/reducers/group.slice';
+import { saveResponseInFocus,clearResponseInFocus, saveFormInFocus, clearFormInFocus, saveRetailerInFocus, clearRetailerInFocus} from 'src/redux/reducers/group.slice';
 import { useDispatch, useSelector } from 'react-redux';
 import { makeStyles } from '@mui/styles';
 import { fetchAllFarmerProduce, fetchFarmerById, fetchRetailerFarmerById } from 'src/redux/actions/group.action';
@@ -212,21 +212,21 @@ export default function RetailerStatsLong({ forms }) {
                 <div style={{ display: 'flex', justifyContent: 'space-between' ,gap:"5rem"}}>
                  <span
                     onClick={() =>{ 
-                     /*
+                     
                       setLoading(true)
-                   if(params.row.responseObject){
-                      dispatch(saveResponseInFocus(params.row))
+                   if(params.row){
+                      dispatch(saveRetailerInFocus(params.row))
                      }
                  else {
 
-                  dispatch(clearResponseInFocus(params.row))
+                  dispatch(clearRetailerInFocus(params.row))
                  }
 
 
 
                       setTimeout(()=>{
                    
-                      navigate('/dashboard/view-response')
+                      navigate('/dashboard/view-retailer')
                      
                     },
                       1200)
@@ -238,7 +238,7 @@ export default function RetailerStatsLong({ forms }) {
                        
                       },
                         1000)
-                      */
+                      
                     }
                      }
                     variant="contained"

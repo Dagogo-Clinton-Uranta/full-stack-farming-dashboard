@@ -68,6 +68,7 @@ import CreditScorePage from './pages/CreditScorePage';
 import RequestsPage from './pages/RequestsPage';
 import RetailersPage from './pages/RetailersPage';
 import FarmerRequestPage from './pages/FarmerRequestPage';
+import ViewRetailersPage from './pages/ViewRetailersPage';
 
 
 export default function Router() {
@@ -162,6 +163,7 @@ export default function Router() {
    },
    { path: 'responses-regmgr',element: <ResponsesPageRegMgr /> },
    { path: 'view-response', element: <ViewResponsePage /> },
+   { path: 'view-retailer', element: <ViewRetailersPage /> },
    { path: 'view-form', element: <ViewFormsPage /> },
    { path: 'fill-form', element: <FillFormsPage /> },
    { path: 'farmer-follow-up-fill-form', element: <FarmerFollowUpFillFormsPage /> },

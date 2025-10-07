@@ -49,6 +49,7 @@ const initialState = {
        inputToUpdateInFocus:{},
        productInFocus:'',
        responseInFocus:{},
+       retailerInFocus:{},
        formInFocus:{},
        isAgent:false,
        isAdmin:false,
@@ -177,10 +178,17 @@ saveProductInFocus: (state, action) => {
 saveResponseInFocus: (state, action) => {
   state.responseInFocus = action.payload;
 },
+saveRetailerInFocus: (state, action) => {
+  state.retailerInFocus = action.payload;
+},
 
 
 clearResponseInFocus: (state, action) => {
   state.responseInFocus = {}
+},
+
+clearRetailerInFocus: (state, action) => {
+  state.retailerInFocus = {}
 },
 
 saveFormInFocus: (state, action) => {
@@ -424,7 +432,9 @@ export const {
  saveCurrentAgentsToDisplay,
  saveAgentInFocus,
  saveResponseInFocus,
+ saveRetailerInFocus,
  clearResponseInFocus,
+ clearRetailerInFocus,
  saveFormInFocus,
  clearFormInFocus,
  saveTotalPagesAgents,

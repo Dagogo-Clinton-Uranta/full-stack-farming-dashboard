@@ -274,6 +274,39 @@ const updateProduce = asyncHandler(async (req,res)=>{
 })
 
 
+//@desc  update a retailer
+//@route POST /api/retailers/update-retailer
+//@access Public
+const updateRetailer = asyncHandler(async (req,res)=>{
+ 
+
+  res.header("Access-Control-Allow-Origin","*")
+  const {fields} = req.body
+ 
+  const objectId = new mongoose.Types.ObjectId(fields._id)
+  let response= await Response.findById(objectId)
+  console.log('BACKEND FOR UPDATING RESPONSES HAS BEEN REACHED--->',fields)
+ // console.log('THE RESPONSE TO UPDATE HAS BEEN FOUND',response)
+ if (response) {
+  // Spread the fields into the existing response object
+  for (const [key, value] of Object.entries(fields)) {
+    response[key] = value;
+  }
+  }
+else{
+    console.log('THE RETAILER  FAILED TO UPDATE')
+     //res.status(304)
+    // throw new Error('Response not found')
+     res.status(200).json({message:"failure"})
+   }
+
+  
+
+  res.status(200).json({message:"success"})
+
+})
+
+
 //const  oldaddProduce = asyncHandler(async (req,res)=>{
 //  res.header("Access-Control-Allow-Origin","*")
 //  const {newFarmer} = req.body
@@ -547,7 +580,7 @@ const getAllRetailerProducts = asyncHandler(async (req,res)=>{
 
 
 
-export {getRetailers,addNewRetailer,getProducts, getProductById,deleteProduct, createProduct,addProduce,updateProduce, updateProduct, updateProductStockCount, createProductReview ,getTopProducts,getAllRetailerProducts}
+export {getRetailers,addNewRetailer,getProducts,updateRetailer, getProductById,deleteProduct, createProduct,addProduce,updateProduce, updateProduct, updateProductStockCount, createProductReview ,getTopProducts,getAllRetailerProducts}
 //exports.getProducts = getProducts
 //exports.getProductById = getProductById
 //exports.deleteProduct = deleteProduct

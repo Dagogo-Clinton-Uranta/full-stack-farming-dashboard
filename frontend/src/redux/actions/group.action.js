@@ -1263,6 +1263,30 @@ export const fetchAllResponsesForOneAgentAdminModule = (agentId) => async (dispa
   }
 
 
+
+  export const updateRetailer = (fields) => async (dispatch) => {
+    
+ 
+
+    await  axios.post(`${baseUrl}/api/retailers/update-retailer`,{fields:fields}).then((results)=>{
+        console.log("AXIOS REQUEST FOR UPDATING RESPONSE HAS BEGUN")
+  
+     if(results.data.message === "success"){
+      notifySuccessFxn("Response Successfully Updated!")
+     }
+     else{
+  
+      notifyErrorFxn("Error updating Response, please try again")
+  
+     }
+      
+     }).catch((err)=>{
+      console.log("Error updating response:", err);
+     })
+  
+  }
+
+
 export const updateFormFields = (id,fields) => async (dispatch) => {
     
  
