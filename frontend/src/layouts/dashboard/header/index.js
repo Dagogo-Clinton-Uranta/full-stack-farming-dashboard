@@ -44,7 +44,7 @@ const StyledToolbar = styled(Toolbar)(({ theme }) => ({
     minHeight: HEADER_DESKTOP,
     padding: theme.spacing(0, 5),
     width:"100%",
-    paddingLeft:"4rem",
+    paddingLeft:"2rem",
     paddingRight:"8rem",
    
     display:"flex",
@@ -118,7 +118,7 @@ export default function Header({ onOpenNav }) {
         </Typography>
 
 
-        <Typography variant="h6" sx={{cursor:"pointer",color: '#000000', fontSize: '16px',padding:"0.3rem",borderRadius:"50%",backgroundColor:"#F0F0F0",marginLeft:"1rem",marginRight:"1rem"}}>
+        <Typography variant="h6" sx={{cursor:"pointer",color: '#000000', fontSize: '16px',padding:"0.3rem",borderRadius:"50%",backgroundColor:"#F0F0F0",marginLeft:"1rem",marginRight:"1rem", }}>
         {/*user && user.userType === "business"?"Joe Thomas": user && user.lastName && user.firstName? user.lastName && user.firstName?user.firstName  + " " + user.lastName:"Norman Stevens":"Joe Thomas"*/} &nbsp;
         <BsChatText  onClick={handleOpen} />
         </Typography>
@@ -177,6 +177,7 @@ export default function Header({ onOpenNav }) {
         <Stack
           direction="row"
           alignItems="center"
+          sx={{display:{md: 'block', xs: 'none'}}}
           spacing={{
             xs: 0.5,
             sm: 1,

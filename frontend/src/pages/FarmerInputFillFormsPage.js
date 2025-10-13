@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 // @mui
 import { styled } from '@mui/material/styles';
-import { Link, Container, Typography, Divider, Stack, Button } from '@mui/material';
+import { Link, Container, Typography, Divider, Stack, Button, Box } from '@mui/material';
 // hooks
 import useResponsive from '../hooks/useResponsive';
 
@@ -98,11 +98,11 @@ export default function FarmerInputFillFormsPage() {
           <StyledContent>
          
           
-             <div style={{minWidth:"1200px",maxWidth:"1200px",display:"flex",alignItems:"flex-start",justifyContent:"center",marginTop:"-5rem"}}>
+             <Box sx={{minWidth:{md:"1200px", xs: '100%'},maxWidth:"1200px",display:"flex",alignItems:"flex-start",justifyContent:"center",marginTop:"-5rem"}}>
           
             
             <FarmersInputForm />
-            </div>
+            </Box>
           
           
           

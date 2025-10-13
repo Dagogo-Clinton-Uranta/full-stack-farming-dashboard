@@ -325,7 +325,7 @@ export default function CropProfilePage() {
          <Grid container spacing={2} sx={{background: '#F8F8F8', padding: '10px'}}>
        
        {/**here 2 */}
-         <Grid container spacing={2} sx={{ padding: '10px'}}>
+         <Grid container spacing={2} sx={{ padding: '10px', display: {sm: 'flex', xs: 'none'}}}>
          <Grid item xs={3} sx={{mb: 0}}>
        <p style={{fontSize:"24px",fontWeight:"600",position:"relative",top:"-1.2rem",left:"2rem"}}>Crop Deposits</p>
         </Grid>

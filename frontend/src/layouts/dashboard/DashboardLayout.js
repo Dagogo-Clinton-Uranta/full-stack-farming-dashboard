@@ -22,6 +22,7 @@ const Main = styled('div')(({ theme }) => ({
   overflow: 'auto',
   minHeight: '100%',
   paddingTop: APP_BAR_MOBILE + 24,
+  paddingLeft: APP_BAR_MOBILE - 25,
   backgroundColor: '#F8FAFA',
   marginTop:"-20px",
   paddingBottom: theme.spacing(10),

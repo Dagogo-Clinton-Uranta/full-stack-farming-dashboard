@@ -462,389 +462,449 @@ useEffect(()=>{
   );*/}
 
   return (
-    <>
-
-      <Helmet>
-        <title> UfarmX </title>
-      </Helmet>
-
-      <Container maxWidth="xl" style={{scale:"0.9",position:"relative",top:"-3rem",left:"-2rem"}}>
-        
-        {/* <SearchBox style={{ width: '100%' }} /> */}
-
-         <Grid item xs={12} style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"2rem"}}>
-         
-         <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
-         
-         <h1 style={{fontWeight:"500",marginBottom:"0rem"}}>Welcome {user && user.firstName?user.firstName:"User"} 👋</h1>
-         <div>{new Date().toDateString()}</div>
-         
-         </div>
-         
-         </Grid> 
-      
-        <Grid container spacing={3}>
-         {/* <Grid item xs={12} md={12} lg={6}>
-            <div style={{ background:'white', padding: '10px',position:"relative",left:"-2rem" }}>
-           
-
-       <CampaignCard headerOne={'Statistics'} headerTwo={'Profile'} value={''} type={'one'} image={noimage} farmName={'Super Admin'} farmerName={"Joe Thomas"} city={"Dakar, Senegal"} email={"default@gmail.com"} phoneNumber={"+221 555-380-1000"} />
-            </div>
-          </Grid> */}
-
-         {/* <Grid item xs={8} md={12} lg={6}>
-            <div style={{ background: 'white', padding: '10px',position:"relative",left:"0rem" }}>
-              <ScrollingCampaignCard scrollItems={currentAgentsToDisplay} headerOne={'Statistics'} headerTwo={'Agents'} value={''} type={'two'}  farmName={'Jenkins Farm'} farmerName={"Djibril Cisse"} city={"Dakar, Senegal"} email={"default@ufarmx.com"} phoneNumber={"+221 555-123-1000"}  image={redboy}/>
-            </div>
-          </Grid> */}
-
-
-          {/*
-          <Grid container spacing={2} style={{marginTop:"2rem"}}>
-          <div style={{ background: '#F8F8F8', padding: '10px',width:"100%" }}>
-              <AdditionalInfoCard headerOne={'Statistics'} headerTwo={'Agent'} value={''} type={'two'}  farmName={'Jenkins Farm'} farmerName={"Djibril Cisse"} city={"Dakar, Senegal"} email={"djibril@ufarmx.com"} phoneNumber={"+221 555-123-1000"}  image={redboy}/>
-            </div>
-          </Grid>
-            */}
- <Grid container spacing={2}>
-          {/* First Grid Item */}
-          <Grid item xs={12} md={4} lg={4}>
-            <Paper
-              sx={{
-                p: 0,
-                display: 'flex',
-                flexDirection: 'column',
-                height: 'max-content',
-                border: '1px solid #F8F8F8',
-                backgroundColor: '#F8F8F8',
-                borderRadius: '10px',
-              }}
-            >
-              <DashboardCard header={'Farmer'} value={ currentFarmersToDisplay ?currentFarmersToDisplay.length :'0'} img={TeacherImg} additions={farmersAddedPerMonth ?farmersAddedPerMonth[farmersAddedPerMonth.length-1]:'0'} />
-            </Paper>
-          </Grid>
-
-          {/* Second Grid Item */}
-          <Grid item xs={12} md={4} lg={4}>
-            <Paper
-              sx={{
-                p: 0,
-                display: 'flex',
-                flexDirection: 'column',
-                height: 'max-content',
-                border: '1px solid #F8F8F8',
-                backgroundColor: '#F8F8F8',
-                borderRadius: '10px',
-              }}
-            >
-              <DashboardCard
-                header={'Agent'}
-                value={ currentAgentsToDisplay ?currentAgentsToDisplay.length :'0'}
-                img={StudentImg}
-                additions={agentsAddedPerMonth ?agentsAddedPerMonth[0]:'0'} 
-              />
-            </Paper>
-          </Grid>
-
-        
-
-          {/* Fourth Grid Item */}
-          <Grid item xs={12} md={4} lg={4}>
-            <Paper
-              sx={{
-                p: 0,
-                display: 'flex',
-                flexDirection: 'column',
-                height: 'max-content',
-                border: '1px solid #F8F8F8',
-                backgroundColor: '#F8F8F8',
-              
-                borderRadius: '10px',
-              }}
-            >
-              <DashboardCard header={'Farm'} value={allLandSize?allLandSize.toLocaleString():'2,004'} additions={totalLandForCurrentMonth &&  totalLandForCurrentMonth} img={FeesImg}  />
-            </Paper>
-          </Grid>
-        </Grid>
-        <br />
-
-        <br />
-
-
-     <Grid  xs={12} container spacing={0} style={{display:"flex",justifyContent:"space-between",gap:"0rem"}}>
+      <>
+  
+        <Helmet>
+          <title> UfarmX </title>
+        </Helmet>
+  
+        <Container maxWidth="xl" sx={{
+          scale: {xs: "1", sm: "0.9"},
+          position: "relative",
+          top: {xs: "0rem", sm: "-3rem"},
+          left: {xs: "0rem", sm: "-2rem"},
+          padding: {xs: "1rem", sm: "0rem"}
+        }}>
+          
+          {/* <SearchBox style={{ width: '100%' }} /> */}
+  
+  
+     <Grid item xs={12} sx={{
+       display: "flex",
+       justifyContent: "space-between",
+       alignItems: "center",
+       marginBottom: {xs: "1rem", sm: "2rem"},
+       flexDirection: {xs: "column", sm: "row"},
+       gap: {xs: "1rem", sm: "0rem"}
+     }}>
+  
+       <div style={{
+         display: "flex",
+         flexDirection: "column",
+         justifyContent: "flex-start",
+         alignItems: {xs: "center", sm: "flex-start"},
+         textAlign: {xs: "center", sm: "left"}
+       }}>
        
+       <h1 style={{fontWeight:"500",marginBottom:"0rem", fontSize: {xs: "1.5rem", sm: "2rem"}}}>Welcome {user && user.firstName?user.firstName:"User"} 👋</h1>
+       <div style={{fontSize: {xs: "0.9rem", sm: "1rem"}}}>{new Date().toDateString()}</div>
+       
+       </div>
+  
+      </Grid> 
         
-          <Grid item xs={8} style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"transparent",borderRadius:"2rem",padding:"0.5rem",position:"relative" }}>
-            <Box sx={{ width: '100%' /*,position:"relative",top:"-1rem",left:"-1rem"*/}}>
-             {loadedFarmersPerMonth  &&  <ApexChart pointsData={farmersAddedPerMonth && farmersAddedPerMonth}/>}
-
-            </Box>
-
-         
+          <Grid container spacing={3}>
+           {/* <Grid item xs={12} md={12} lg={6}>
+              <div style={{ background:'white', padding: '10px',position:"relative",left:"-2rem" }}>
+             
+  
+         <CampaignCard headerOne={'Statistics'} headerTwo={'Profile'} value={''} type={'one'} image={noimage} farmName={'Super Admin'} farmerName={"Joe Thomas"} city={"Dakar, Senegal"} email={"default@gmail.com"} phoneNumber={"+221 555-380-1000"} />
+              </div>
+            </Grid> */}
+  
+           {/* <Grid item xs={8} md={12} lg={6}>
+              <div style={{ background: 'white', padding: '10px',position:"relative",left:"0rem" }}>
+                <ScrollingCampaignCard scrollItems={currentAgentsToDisplay} headerOne={'Statistics'} headerTwo={'Agents'} value={''} type={'two'}  farmName={'Jenkins Farm'} farmerName={"Djibril Cisse"} city={"Dakar, Senegal"} email={"default@ufarmx.com"} phoneNumber={"+221 555-123-1000"}  image={redboy}/>
+              </div>
+            </Grid> */}
+  
+  
+            {/*
+            <Grid container spacing={2} style={{marginTop:"2rem"}}>
+            <div style={{ background: '#F8F8F8', padding: '10px',width:"100%" }}>
+                <AdditionalInfoCard headerOne={'Statistics'} headerTwo={'Agent'} value={''} type={'two'}  farmName={'Jenkins Farm'} farmerName={"Djibril Cisse"} city={"Dakar, Senegal"} email={"djibril@ufarmx.com"} phoneNumber={"+221 555-123-1000"}  image={redboy}/>
+              </div>
+            </Grid>
+              */}
+   <Grid container spacing={2}>
+            {/* First Grid Item */}
+            <Grid item xs={12} sm={6} md={4} lg={4}>
+              <Paper
+                sx={{
+                  p: 0,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  height: 'max-content',
+                  border: '1px solid #F8F8F8',
+                  backgroundColor: '#F8F8F8',
+                  borderRadius: '10px',
+                }}
+              >
+                <DashboardCard header={'Farmer'} value={ currentFarmersToDisplay ?currentFarmersToDisplay.length :'0'} img={TeacherImg} additions={farmersAddedPerMonth ?farmersAddedPerMonth[farmersAddedPerMonth.length-1]:'0'} />
+              </Paper>
+            </Grid>
+  
+            {/* Second Grid Item */}
+            <Grid item xs={12} sm={6} md={4} lg={4}>
+              <Paper
+                sx={{
+                  p: 0,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  height: 'max-content',
+                  border: '1px solid #F8F8F8',
+                  backgroundColor: '#F8F8F8',
+                  borderRadius: '10px',
+                }}
+              >
+                <DashboardCard
+                  header={'Agent'}
+                  value={ currentAgentsToDisplay ?currentAgentsToDisplay.length :'0'}
+                  img={StudentImg}
+                  additions={agentsAddedPerMonth ?agentsAddedPerMonth[0]:'0'} 
+                />
+              </Paper>
+            </Grid>
+  
+          
+  
+            {/* Fourth Grid Item */}
+            <Grid item xs={12} sm={6} md={4} lg={4}>
+              <Paper
+                sx={{
+                  p: 0,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  height: 'max-content',
+                  border: '1px solid #F8F8F8',
+                  backgroundColor: '#F8F8F8',
+                
+                  borderRadius: '10px',
+                }}
+              >
+                <DashboardCard header={'Farm'} value={allLandSize?allLandSize.toLocaleString():'2,004'} additions={totalLandForCurrentMonth &&  totalLandForCurrentMonth} img={FeesImg}  />
+              </Paper>
+            </Grid>
           </Grid>
-     
-
-          <Grid item xs={4} style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"transparent",borderRadius:"2rem",padding:"0.5rem",position:"relative"}}>
-            
-            <Box sx={{ width: '100%' /*,position:"relative",top:"-1rem",left:"-1rem"*/}}>
-            <div style={{background: 'white', height:"23.5rem", padding: '10px',display:"flex",flexDirection:"column",gap:"1rem"}}>
-            <div>Containers</div>
-
-               <ContainerCardSmall pic={cropcompany} collection={'VELIGNARA'} about={"Dakar, Senegal"} signed={`Last Deposit: ${updatedCropDeposits &&updatedCropDeposits[0] && updatedCropDeposits[0].depositDate.replace(/\//g, '-')}`} containerName={'Velignara'}/>
-               <ContainerCardSmall pic={cropcompany} collection={'VELIGNARA'} about={"Dakar, Senegal"} signed={"Last Deposit: 01-01-2024"} containerName={'Velignara'}/>
-               
+          <br />
+  
+          <br />
+  
+  
+       {/* KEEPING CONTAINERS SECTION EXACTLY AS IT WAS WORKING */}
+       <Grid container spacing={0} style={{display:"flex",justifyContent:"space-between",gap:"0rem"}}>
+            <Grid item xs={12} md={8} style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"transparent",borderRadius:"2rem",padding:"0.5rem",position:"relative" }}>
+              <Box sx={{ width: '100%' /*,position:"relative",top:"-1rem",left:"-1rem"*/}}>
+               {loadedFarmersPerMonth &&farmersAddedPerMonth && farmersAddedPerMonth.length > 0 &&  <ApexChart pointsData={farmersAddedPerMonth && farmersAddedPerMonth}/>}
+  
+              </Box>
+  
+           
+            </Grid>
+  
+  
+            <Grid item xs={12} md={4} style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"transparent",borderRadius:"2rem",padding:"0.5rem",position:"relative"}}>
               
-              
-                </div>
-
-            </Box>
-
+              <Box sx={{ width: '100%' /*,position:"relative",top:"-1rem",left:"-1rem"*/}}>
+              <div style={{background: 'white', height:"23.5rem", padding: '10px',display:"flex",flexDirection:"column",gap:"1rem"}}>
+              <div>Containers</div>
+  
+                 <ContainerCardSmall pic={cropcompany} collection={'VELIGNARA'} about={"Dakar, Senegal"} signed={`Last Deposit: ${updatedCropDeposits &&updatedCropDeposits[0] && updatedCropDeposits[0].depositDate.replace(/\//g, '-')}`} containerName={'Velignara'}/>
+                 <ContainerCardSmall pic={cropcompany} collection={'VELIGNARA'} about={"Dakar, Senegal"} signed={"Last Deposit: 01-01-2024"} containerName={'Velignara'}/>
+                 
+                
+                
+                  </div>
+  
+              </Box>
+  
+           
+            </Grid>
+      
+       </Grid>
+  
+  
+            <Grid container spacing={2} sx={{
+              background: 'white'/*'#F8F8F8'*/, 
+              padding: {xs: '5px', sm: '10px'},
+              marginTop: {xs: '1rem', sm: '0rem'}
+            }}>
          
+         {/**here 2 */}
+           <Grid container spacing={2} sx={{ padding: {xs: '5px', sm: '10px'}}}>
+           <Grid item xs={12} sm={3} sx={{mb: 0}}>
+         <p style={{
+           fontSize: {xs: "20px", sm: "24px"},
+           fontWeight: "600",
+           position: "relative",
+           top: {xs: "0rem", sm: "-1.2rem"},
+           left: {xs: "0rem", sm: "2rem"},
+           textAlign: {xs: "center", sm: "left"}
+         }}>Farmers</p>
           </Grid>
+        
+        
+        
+         <Grid item xs={6} sm={2} sx={{mb: 0, display: {xs: "none", sm: "block"}}}>
+      <FormControl sx={{ minWidth: 140, background: 'white', opacity: "0"  }}>
+           <Select
+             value={selectedClass}
+             disabled={true}
+             onChange={(e) => setSelectedClass(e.target.value)}
+             displayEmpty
+             label=""
+             sx={{
+               height: 45,
+               minWidth: 140,
+               p: 1,
+             }}
+           >
+             <MenuItem value="">
+               Select Type
+             </MenuItem>
+         <MenuItem value={'JSS 1'}>1</MenuItem>
+         <MenuItem value={'JSS 2'}>2</MenuItem>
+         <MenuItem value={'JSS 3'}>3</MenuItem>
+         <MenuItem value={'SS 1'}>4</MenuItem>
+        
+           </Select>
+         </FormControl>
+       </Grid>
     
-     </Grid>
-
-
-          <Grid container spacing={2} sx={{background: 'white'/*'#F8F8F8'*/, padding: '10px'}}>
-       
-       {/**here 2 */}
-         <Grid container spacing={2} sx={{ padding: '10px'}}>
-         <Grid item xs={3} sx={{mb: 0}}>
-       <p style={{fontSize:"24px",fontWeight:"600",position:"relative",top:"-1.2rem",left:"2rem"}}>Farmers</p>
-        </Grid>
-      
-      
-      
-       <Grid xs={2} item sx={{mb: 0}}>
-    <FormControl sx={{ minWidth: 140, background: 'white',opacity:"0"  }}>
-         <Select
-           value={selectedClass}
-           disabled={true}
-           onChange={(e) => setSelectedClass(e.target.value)}
-           displayEmpty
-           label=""
-           sx={{
-             height: 45,
-             minWidth: 140,
-             p: 1,
-           }}
-         >
-           <MenuItem value="">
-             Select Type
-           </MenuItem>
-       <MenuItem value={'JSS 1'}>1</MenuItem>
-       <MenuItem value={'JSS 2'}>2</MenuItem>
-       <MenuItem value={'JSS 3'}>3</MenuItem>
-       <MenuItem value={'SS 1'}>4</MenuItem>
-      
-         </Select>
-       </FormControl>
-     </Grid>
+      <Grid item xs={6} sm={2} sx={{mb: 0, display: {xs: "none", sm: "block"}}}>
+      <FormControl sx={{ minWidth: 140, background: 'white', opacity: "0"  }}>
+           <Select
+             disabled={true}
+             value={selectedSection}
+             onChange={(e) => setSelectedSection(e.target.value)}
+             displayEmpty
+             label=""
+             sx={{
+               height: 45,
+               minWidth: 140,
+               p: 1,
+             }}
+           >
+             <MenuItem value="">
+               Select Class
+             </MenuItem>
+             <MenuItem value={1}>1</MenuItem>
+             <MenuItem value={2}>2</MenuItem>
+             <MenuItem value={3}>3</MenuItem>
+            
+           </Select>
+         </FormControl>
+       </Grid>
+       &nbsp; &nbsp;
   
-    <Grid xs={2} item sx={{mb: 0}}>
-    <FormControl sx={{ minWidth: 140, background: 'white',opacity:"0"  }}>
-         <Select
-           disabled={true}
-           value={selectedSection}
-           onChange={(e) => setSelectedSection(e.target.value)}
-           displayEmpty
-           label=""
-           sx={{
-             height: 45,
-             minWidth: 140,
-             p: 1,
-           }}
-         >
-           <MenuItem value="">
-             Select Class
-           </MenuItem>
-           <MenuItem value={1}>1</MenuItem>
-           <MenuItem value={2}>2</MenuItem>
-           <MenuItem value={3}>3</MenuItem>
-          
-         </Select>
-       </FormControl>
-     </Grid>
-     &nbsp; &nbsp;
-
-     <Box sx={{ width: '20%', marginTop: '1.2%',}}>
-       <SmallCustomSearchBar   title={"Search Crop"} />
-     </Box>
-     
-     <Box sx={{ flexGrow: 1}}>
-       <Button
-         variant="contained"
-         style={{ height: '45px', minWidth: '45px', backgroundColor: '#000000',  marginTop: '9.5%' }}
-       >
-         <SearchIcon />
-       </Button>
-     </Box>
-
-     <Grid item sx={{mb: 0}}>
-    <FormControl sx={{ minWidth: 140, background: 'white' }}>
-         <Select
-           value={selectedFilter}
-           onChange={(e) => setSelectedFilter(e.target.value)}
-           displayEmpty
-           label=""
-           sx={{
-             height: 45,
-             minWidth: 120,
-             p: 1,
-           }}
-         >
-           <MenuItem value="">
-             Filter By
-           </MenuItem>
-           <MenuItem value={1}>Option 1</MenuItem>
-           <MenuItem value={2}>Option 2</MenuItem>
-           <MenuItem value={3}>Option 3</MenuItem>
-         </Select>
-       </FormControl>
-     </Grid>
-   </Grid>
-   {/*here */}
-
-           <Grid item xs={12} md={12} lg={12} >
-           <div style={{background:'white' /*'#F8F8F8'*/,  padding: '10px',marginTop:"-2.5rem"}}>
-        { 
-        
-        farmersFromDB && farmersFromDB.length?  
-        <FarmerStats  farmers={farmersFromDB}/> 
-        :
+       <Box sx={{ width: {xs: "100%", sm: "20%"}, marginTop: {xs: "0.5%", sm: "1.2%"}}}>
+         <SmallCustomSearchBar title={"Search Crop"} />
+       </Box>
        
-        loading?
-        <center style={{marginTop:"6rem"}}>
-        <CircularProgress/>
-        </center>
-        : 
-        "No farmers fetched."
-
-
-          }
-           </div>
-           </Grid>
-           
-         </Grid>
-
-
-
-
-         <Grid container spacing={2} sx={{background:'white' /*'#F8F8F8'*/, padding: '10px',marginTop:"2rem"}}>
-       
-       {/**here 2 */}
-         <Grid container spacing={2} sx={{ padding: '10px'}}>
-         <Grid item xs={3} sx={{mb: 0}}>
-       <p style={{fontSize:"24px",fontWeight:"600",position:"relative",top:"-1.2rem",left:"2rem"}}>Crop Deposits</p>
-        </Grid>
-      
-      
-      
-       <Grid xs={2} item sx={{mb: 0}}>
-    <FormControl sx={{ minWidth: 140, background: 'white',opacity:"0" }}>
-         <Select
-           value={selectedClass}
-           disabled={true}
-           onChange={(e) => setSelectedClass(e.target.value)}
-           displayEmpty
-           label=""
-           sx={{
-             height: 45,
-             minWidth: 140,
-             p: 1,
+       <Box sx={{ flexGrow: 1, display: {xs: "none", sm: "block"}}}>
+         <Button
+           variant="contained"
+           sx={{ 
+             height: '45px', 
+             minWidth: '45px', 
+             backgroundColor: '#000000',  
+             marginTop: '9.5%' 
            }}
          >
-           <MenuItem value="">
-             Select Type
-           </MenuItem>
-       <MenuItem value={'JSS 1'}>1</MenuItem>
-       <MenuItem value={'JSS 2'}>2</MenuItem>
-       <MenuItem value={'JSS 3'}>3</MenuItem>
-       <MenuItem value={'SS 1'}>4</MenuItem>
-      
-         </Select>
-       </FormControl>
-     </Grid>
+           <SearchIcon />
+         </Button>
+       </Box>
   
-    <Grid xs={2} item sx={{mb: 0}}>
-    <FormControl sx={{ minWidth: 140, background: 'white',opacity:"0"  }}>
-         <Select
-           disabled={true}
-           value={selectedSection}
-           onChange={(e) => setSelectedSection(e.target.value)}
-           displayEmpty
-           label=""
-           sx={{
-             height: 45,
-             minWidth: 140,
-             p: 1,
-           }}
-         >
-           <MenuItem value="">
-             Select Class
-           </MenuItem>
-           <MenuItem value={1}>1</MenuItem>
-           <MenuItem value={2}>2</MenuItem>
-           <MenuItem value={3}>3</MenuItem>
+       <Grid item sx={{mb: 0, width: {xs: "100%", sm: "auto"}, marginTop: {xs: "1rem", sm: "0"}}}>
+      <FormControl sx={{ minWidth: {xs: "100%", sm: 140}, background: 'white' }}>
+           <Select
+             value={selectedFilter}
+             onChange={(e) => setSelectedFilter(e.target.value)}
+             displayEmpty
+             label=""
+             sx={{
+               height: 45,
+               minWidth: {xs: "100%", sm: 120},
+               p: 1,
+             }}
+           >
+             <MenuItem value="">
+               Filter By
+             </MenuItem>
+             <MenuItem value={1}>Option 1</MenuItem>
+             <MenuItem value={2}>Option 2</MenuItem>
+             <MenuItem value={3}>Option 3</MenuItem>
+           </Select>
+         </FormControl>
+       </Grid>
+     </Grid>
+     {/*here */}
+  
+             <Grid item xs={12} md={12} lg={12}>
+             <div style={{
+               background: 'white' /*'#F8F8F8'*/,  
+               padding: '10px',
+               marginTop: {xs: "0rem", sm: "-2.5rem"}
+             }}>
+          { 
           
-         </Select>
-       </FormControl>
-     </Grid>
-     &nbsp; &nbsp;
-
-     <Box sx={{ width: '20%', marginTop: '1.2%',}}>
-       <SmallCustomSearchBar   title={"Search Crop"} />
-     </Box>
-     
-     <Box sx={{ flexGrow: 1}}>
-       <Button
-         variant="contained"
-         style={{ height: '45px', minWidth: '45px', backgroundColor: '#000000',  marginTop: '9.5%' }}
-       >
-         <SearchIcon />
-       </Button>
-     </Box>
-
-     <Grid item sx={{mb: 0}}>
-    <FormControl sx={{ minWidth: 140, background: 'white' }}>
-         <Select
-           value={selectedFilter}
-           onChange={(e) => setSelectedFilter(e.target.value)}
-           displayEmpty
-           label=""
-           sx={{
-             height: 45,
-             minWidth: 120,
-             p: 1,
-           }}
-         >
-           <MenuItem value="">
-             Filter By
-           </MenuItem>
-           <MenuItem value={1}>Option 1</MenuItem>
-           <MenuItem value={2}>Option 2</MenuItem>
-           <MenuItem value={3}>Option 3</MenuItem>
-         </Select>
-       </FormControl>
-     </Grid>
-   </Grid>
-   {/*here */}
-
-           <Grid item xs={12} md={12} lg={12} >
-           <div style={{background:'white' /*'#F8F8F8'*/,  padding: '10px',marginTop:"-2.5rem",fontSize:"1rem !important",}}>
-        { updatedCropDeposits && <CropDepositStats cropDeposits={updatedCropDeposits}/> }
-           </div>
+          farmersFromDB && farmersFromDB.length?  
+          <FarmerStats  farmers={farmersFromDB}/> 
+          :
+         
+          loading?
+          <center style={{marginTop:"6rem"}}>
+          <CircularProgress/>
+          </center>
+          : 
+          "No farmers fetched."
+  
+  
+            }
+             </div>
+             </Grid>
+             
            </Grid>
-           
-         </Grid>
-
-
-
-
-          
+  
+  
+  
+  
+           <Grid container spacing={2} sx={{
+             background: 'white' /*'#F8F8F8'*/, 
+             padding: {xs: '5px', sm: '10px'},
+             marginTop: {xs: "1rem", sm: "2rem"}
+           }}>
+         
+         {/**here 2 */}
+           <Grid container spacing={2} sx={{ padding: {xs: '5px', sm: '10px'}}}>
+           <Grid item xs={12} sm={3} sx={{mb: 0}}>
+         <p style={{
+           fontSize: {xs: "20px", sm: "24px"},
+           fontWeight: "600",
+           position: "relative",
+           top: {xs: "0rem", sm: "-1.2rem"},
+           left: {xs: "0rem", sm: "2rem"},
+           textAlign: {xs: "center", sm: "left"}
+         }}>Crop Deposits</p>
+          </Grid>
         
-        </Grid>
-      </Container>
-    </>
-  );
+        
+        
+         <Grid item xs={6} sm={2} sx={{mb: 0, display: {xs: "none", sm: "block"}}}>
+      <FormControl sx={{ minWidth: 140, background: 'white', opacity: "0" }}>
+           <Select
+             value={selectedClass}
+             disabled={true}
+             onChange={(e) => setSelectedClass(e.target.value)}
+             displayEmpty
+             label=""
+             sx={{
+               height: 45,
+               minWidth: 140,
+               p: 1,
+             }}
+           >
+             <MenuItem value="">
+               Select Type
+             </MenuItem>
+         <MenuItem value={'JSS 1'}>1</MenuItem>
+         <MenuItem value={'JSS 2'}>2</MenuItem>
+         <MenuItem value={'JSS 3'}>3</MenuItem>
+         <MenuItem value={'SS 1'}>4</MenuItem>
+        
+           </Select>
+         </FormControl>
+       </Grid>
+    
+      <Grid item xs={6} sm={2} sx={{mb: 0, display: {xs: "none", sm: "block"}}}>
+      <FormControl sx={{ minWidth: 140, background: 'white', opacity: "0"  }}>
+           <Select
+             disabled={true}
+             value={selectedSection}
+             onChange={(e) => setSelectedSection(e.target.value)}
+             displayEmpty
+             label=""
+             sx={{
+               height: 45,
+               minWidth: 140,
+               p: 1,
+             }}
+           >
+             <MenuItem value="">
+               Select Class
+             </MenuItem>
+             <MenuItem value={1}>1</MenuItem>
+             <MenuItem value={2}>2</MenuItem>
+             <MenuItem value={3}>3</MenuItem>
+            
+           </Select>
+         </FormControl>
+       </Grid>
+       &nbsp; &nbsp;
+  
+       <Box sx={{ width: {xs: "100%", sm: "20%"}, marginTop: {xs: "0.5%", sm: "1.2%"}}}>
+         <SmallCustomSearchBar title={"Search Crop"} />
+       </Box>
+       
+       <Box sx={{ flexGrow: 1, display: {xs: "none", sm: "block"}}}>
+         <Button
+           variant="contained"
+           sx={{ 
+             height: '45px', 
+             minWidth: '45px', 
+             backgroundColor: '#000000',  
+             marginTop: '9.5%' 
+           }}
+         >
+           <SearchIcon />
+         </Button>
+       </Box>
+  
+       <Grid item sx={{mb: 0, width: {xs: "100%", sm: "auto"}, marginTop: {xs: "1rem", sm: "0"}}}>
+      <FormControl sx={{ minWidth: {xs: "100%", sm: 140}, background: 'white' }}>
+           <Select
+             value={selectedFilter}
+             onChange={(e) => setSelectedFilter(e.target.value)}
+             displayEmpty
+             label=""
+             sx={{
+               height: 45,
+               minWidth: {xs: "100%", sm: 120},
+               p: 1,
+             }}
+           >
+             <MenuItem value="">
+               Filter By
+             </MenuItem>
+             <MenuItem value={1}>Option 1</MenuItem>
+             <MenuItem value={2}>Option 2</MenuItem>
+             <MenuItem value={3}>Option 3</MenuItem>
+           </Select>
+         </FormControl>
+       </Grid>
+     </Grid>
+     {/*here */}
+  
+             <Grid item xs={12} md={12} lg={12}>
+             <div style={{
+               background: 'white' /*'#F8F8F8'*/,  
+               padding: '10px',
+               marginTop: {xs: "0rem", sm: "-2.5rem"},
+               fontSize: "1rem !important"
+             }}>
+          { updatedCropDeposits && <CropDepositStats cropDeposits={updatedCropDeposits}/> }
+             </div>
+             </Grid>
+             
+           </Grid>
+  
+  
+  
+  
+            
+          
+          </Grid>
+        </Container>
+      </>
+    );
 }

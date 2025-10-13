@@ -385,7 +385,15 @@ setUnitQuantity(productInFocus.unitQuantity)
 
 <>
  
-     <Grid container xs={12} spacing={2} style={{width:"1100px",display:"flex", alignItems:"center",justifyContent:"center",gap:"4rem"}}>  
+     <Grid container spacing={2} sx={{
+       width: {xs: "100%", sm: "1100px"},
+       display: "flex", 
+       alignItems: "center",
+       justifyContent: "center",
+       gap: {xs: "1rem", sm: "4rem"},
+       margin: "0 auto",
+       padding: {xs: "0 1rem", sm: "0"}
+     }}>  
     
     
     {/* <Grid item xs={10}style={{width:"900px",display:"flex",alignItems:"flex-end", justifyContent:"flex-start"}}>
@@ -402,8 +410,16 @@ setUnitQuantity(productInFocus.unitQuantity)
    
    <>
 
-     <Grid item sm={fields && fields.length < 2 ?12:5 }  xs={12}  > 
-       <Stack spacing={3}  sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start",marginLeft:{xs:"27.5rem",sm:"0rem"}}}  >
+     <Grid item xs={12} sm={fields && fields.length < 2 ? 12 : 5}> 
+       <Stack spacing={3} sx={{
+         minHeight: "100%",
+         paddingTop: "0rem", 
+         display: "flex", 
+         alignItems: {xs: "center", sm: "flex-start"},
+         justifyContent: "flex-start",
+         marginLeft: {xs: "0rem", sm: "0rem"},
+         width: "100%"
+       }}  >
    
 
 
@@ -412,8 +428,13 @@ setUnitQuantity(productInFocus.unitQuantity)
 
 
 {
-  <Grid xs={2} item style={{marginBottom: "0rem",marginRight:"1rem",marginBottom:"0.8rem"}}  onBlur={() => setTimeout(()=>{setIsDropdownOpen(false)},200) }>
-     <Box sx={{ position: "relative", minWidth: "27.2rem" }} >
+  <Grid item xs={12} sx={{
+    marginBottom: "0rem",
+    marginRight: {xs: "0rem", sm: "1rem"},
+    marginBottom: "0.8rem",
+    width: "100%"
+  }}  onBlur={() => setTimeout(()=>{setIsDropdownOpen(false)},200) }>
+     <Box sx={{ position: "relative", width: "100%", minWidth: {xs: "auto", sm: "27.2rem"} }} >
      <TextField
         fullWidth
         key={"product Name"}
@@ -424,7 +445,7 @@ setUnitQuantity(productInFocus.unitQuantity)
         //onFocus={() => setIsDropdownOpen(true)}
        
         placeholder=""
-        sx={{ color: "black", maxWidth: { xs: "16rem", sm: "100%" } }}
+        sx={{ color: "black", width: "100%" }}
         InputLabelProps={{ shrink: true }}
         InputProps={{
           style: { height: "3rem", paddingLeft: "1rem", color: "black" },
@@ -482,7 +503,7 @@ setUnitQuantity(productInFocus.unitQuantity)
           label={"Price"}
           value={price}
           onChange={(e)=>{setPrice(e.target.value)} /*handleChange1(promptKey)*/}
-          sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
+          sx={{ color: 'black', width: "100%" }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
             style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
@@ -498,7 +519,7 @@ setUnitQuantity(productInFocus.unitQuantity)
           label={"Unit Quantity"}
           value={unitQuantity}
           onChange={(e)=>{setUnitQuantity(e.target.value)} /*handleChange1(promptKey)*/}
-          sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
+          sx={{ color: 'black', width: "100%" }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
             style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
@@ -553,7 +574,18 @@ setUnitQuantity(productInFocus.unitQuantity)
       
     
       <Grid item xs={12} sm={5}> 
-       <Stack spacing={3}  sx={{position:"relative",top:"1.5rem",gap:"1.3rem",minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start",marginLeft:{xs:"27.5rem",sm:"0rem"}}}  >
+       <Stack spacing={3} sx={{
+         position: "relative",
+         top: {xs: "0rem", sm: "1.5rem"},
+         gap: {xs: "1rem", sm: "1.3rem"},
+         minHeight: "100%",
+         paddingTop: "0rem", 
+         display: "flex", 
+         alignItems: {xs: "center", sm: "flex-start"},
+         justifyContent: "flex-start",
+         marginLeft: {xs: "0rem", sm: "0rem"},
+         width: "100%"
+       }}  >
        
       
 
@@ -582,7 +614,7 @@ setUnitQuantity(productInFocus.unitQuantity)
           label={"Next Harvest Date"}
           value={nextHarvestDate}
           onChange={(e)=>{setNextHarvestDate(e.target.value);console.log("NEXT HARVEST DATE-->",e.target.value) } /*handleChange1(promptKey)*/}
-          sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
+          sx={{ color: 'black', width: "100%" }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
             style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
@@ -597,7 +629,7 @@ setUnitQuantity(productInFocus.unitQuantity)
           label={"Next Harvest Quantity"}
           value={nextHarvestQuantity}
           onChange={(e)=>{setNextHarvestQuantity(e.target.value);console.log("NEXT HARVEST QUANTITY-->",e.target.value)} /*handleChange1(promptKey)*/}
-          sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
+          sx={{ color: 'black', width: "100%" }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
             style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
@@ -609,15 +641,14 @@ setUnitQuantity(productInFocus.unitQuantity)
 
 
 
-<span style={{position:"relative",top:"-2.5rem"}}>
+<span style={{position:"relative",top:{xs: "0rem", sm: "-2.5rem"}, width: "100%"}}>
 <TextField
           key={"product image"}
           label={"Product Image"}
           value={teacherPassportFile.selectedFileName}
           placeholder={"click to select an image"}
          // onChange={(e)=>{setNextHarvestQuantity(e.target.value);console.log("NEXT HARVEST QUANTITY-->",e.target.value)} }
-         // sx={{ color: 'black',maxWidth:{xs:"30rem",sm:"100%"} }}
-          style={{minWidth:"100%"}}
+         sx={{ color: 'black', width: "100%" }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
             style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
@@ -629,7 +660,17 @@ setUnitQuantity(productInFocus.unitQuantity)
 
 
            
-              <input type="file" style={{ display: 'block',opacity:"0",position:"absolute",height:"3rem",width:"16rem",top:"0.75rem" }} onChange={handleTeacherPassportFile} />
+              <input type="file" style={{ 
+                display: 'block',
+                opacity: "0",
+                position: "absolute",
+                height: "3rem",
+                width: {xs: "100%", sm: "16rem"},
+                top: "0.75rem",
+                left: "0"
+              }} 
+              onChange={handleTeacherPassportFile} 
+              />
    </span>   
        
 </>
@@ -705,12 +746,28 @@ setUnitQuantity(productInFocus.unitQuantity)
   
      
        <center>
-     
+       <Stack 
+         direction={{ xs: "column", sm: "row" }} 
+         spacing={2} 
+         alignItems="center" 
+         justifyContent="center"
+         sx={{ width: "100%", maxWidth: "1100px", margin: "0 auto", padding: "0 1rem" }}
+       >
       
        <LoadingButton 
         
         onClick={()=>{navigate(-1)}}
-        size="large" type="button" variant="contained" disabled={loading} sx={{ width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},color: '#21712E', border:"1px solid #21712E",backgroundColor: '#F2F4F7',borderRadius:"0.5rem",marginRight:"1rem",fontWeight:"400"}}>
+        size="large" type="button" variant="contained" disabled={loading} sx={{ 
+          width: {xs: "100%", sm: "auto"},
+          minWidth: {xs: "auto", sm: "12rem"},
+          color: '#21712E', 
+          border: "1px solid #21712E",
+          backgroundColor: '#F2F4F7',
+          borderRadius: "0.5rem",
+          marginRight: {xs: "0rem", sm: "1rem"},
+          marginBottom: {xs: "1rem", sm: "0rem"},
+          fontWeight: "400"
+        }}>
        
         
        { "Back"}
@@ -721,10 +778,19 @@ setUnitQuantity(productInFocus.unitQuantity)
       {<LoadingButton 
         
         onClick={()=>{ submitResponse(finalObject) }}
-        size="large" type="button" variant="contained" disabled={loading} sx={{marginRight:{xs:"0rem",sm:"0rem",md:"0rem"},color: 'white',backgroundColor: '#0A6054',width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},borderRadius:"0.5rem",fontWeight:"400"}}>
+        size="large" type="button" variant="contained" disabled={loading} sx={{
+          marginRight: {xs: "0rem", sm: "0rem", md: "0rem"},
+          color: 'white',
+          backgroundColor: '#0A6054',
+          width: {xs: "100%", sm: "auto"},
+          minWidth: {xs: "auto", sm: "12rem"},
+          borderRadius: "0.5rem",
+          fontWeight: "400"
+        }}>
        
        {loading ? "Loading..." : "Submit"}
       </LoadingButton>}
+      </Stack>
      
 
       </center>

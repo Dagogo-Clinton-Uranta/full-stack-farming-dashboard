@@ -430,362 +430,197 @@ if(productFound){
 
   return (
     <>
-   
-      <form >
+      <form>
+        <>
+          <Grid container spacing={2} sx={{width: {xs: "100%", sm: "1100px"}, display:"flex", alignItems:"center", justifyContent:"center", gap: {xs: "1rem", sm: "4rem"}}}>  
 
+            {
+              <>
+                <Grid item xs={12} sm={fields && fields.length < 2 ? 12 : 5}> 
+                  <Stack spacing={3} sx={{minHeight:"100%", paddingTop:"0rem", display:"flex", alignItems:"flex-start", justifyContent:"flex-start", width: "100%"}}>
 
-<>
- 
-     <Grid container xs={12} spacing={2} style={{width:"1100px",display:"flex", alignItems:"center",justifyContent:"center",gap:"4rem"}}>  
-    
-    
-    {/* <Grid item xs={10}style={{width:"900px",display:"flex",alignItems:"flex-end", justifyContent:"flex-start"}}>
-          <Typography color="textPrimary" variant="h4" component="p" style={{ color: '#0A6054',position:"relative" }}>
-            Form Fields
-          </Typography>
-      
-  </Grid> */}
-    
+                    {
+                      <Grid xs={12} item sx={{marginBottom: "0.8rem", marginRight:"1rem"}} onBlur={() => setTimeout(()=>{setIsDropdownOpen(false)},200)}>
+                        <Box sx={{ position: "relative", width: {xs: "100%", sm: "27.2rem"} }}>
+                          <TextField
+                            fullWidth
+                            key={"product Name"}
+                            label={"Product Name"}
+                            variant="outlined"
+                            value={productName}
+                            onChange={(e)=>{setProductName(e.target.value)}}
+                            placeholder=""
+                            sx={{ color: "black", width: "100%" }}
+                            InputLabelProps={{ shrink: true }}
+                            InputProps={{
+                              style: { height: "3rem", paddingLeft: "1rem", color: "black" },
+                            }}
+                          />
+                        </Box>
+                      </Grid>
+                    }
 
+                    {
+                      <>
+                        <TextField
+                          key={"price"}
+                          label={"Price"}
+                          value={price}
+                          onChange={(e)=>{setPrice(e.target.value)}}
+                          sx={{ color: 'black', width: "100%" }}
+                          InputLabelProps={{ shrink: true }}
+                          InputProps={{
+                            style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
+                          }}
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                        />
 
+                        <TextField
+                          key={"unit Quantity"}
+                          label={"Unit Quantity"}
+                          value={unitQuantity}
+                          onChange={(e)=>{setUnitQuantity(e.target.value)}}
+                          sx={{ color: 'black', width: "100%" }}
+                          InputLabelProps={{ shrink: true }}
+                          InputProps={{
+                            style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
+                          }}
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                        />
+                      </>
+                    }
+                  </Stack>
+                </Grid> 
+                
+                <Grid item xs={12} sm={5}> 
+                  <Stack spacing={3} sx={{minHeight:"100%", paddingTop:"0rem", display:"flex", alignItems:"flex-start", justifyContent:"flex-start", width: "100%"}}>
+                    {
+                      <>
+                        <TextField
+                          key={"next Harvest Date"}
+                          label={"Next Harvest Date"}
+                          value={nextHarvestDate}
+                          onChange={(e)=>{setNextHarvestDate(e.target.value);console.log("NEXT HARVEST DATE-->",e.target.value)}}
+                          sx={{ color: 'black', width: "100%" }}
+                          InputLabelProps={{ shrink: true }}
+                          InputProps={{
+                            style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
+                          }}
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                        />
 
-   {
-   
-   <>
+                        <TextField
+                          key={"next Harvest Quantity"}
+                          label={"Next Harvest Quantity"}
+                          value={nextHarvestQuantity}
+                          onChange={(e)=>{setNextHarvestQuantity(e.target.value);console.log("NEXT HARVEST QUANTITY-->",e.target.value)}}
+                          sx={{ color: 'black', width: "100%" }}
+                          InputLabelProps={{ shrink: true }}
+                          InputProps={{
+                            style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
+                          }}
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                        />
 
-     <Grid item sm={fields && fields.length < 2 ?12:5 }  xs={12}  > 
-       <Stack spacing={3}  sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start",marginLeft:{xs:"27.5rem",sm:"0rem"}}}  >
-   
+                        <Box sx={{position: "relative", width: "100%"}}>
+                          <TextField
+                            key={"product image"}
+                            label={"Product Image"}
+                            value={image.selectedFileName}
+                            placeholder={"click to select an image"}
+                            sx={{ color: 'black', width: "100%" }}
+                            InputLabelProps={{ shrink: true }}
+                            InputProps={{
+                              style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
+                            }}
+                            variant="outlined"
+                            fullWidth
+                            margin="normal"
+                          />
 
+                          <input 
+                            type="file" 
+                            style={{ 
+                              display: 'block',
+                              opacity: "0",
+                              position: "absolute",
+                              height: "3rem",
+                              width: "100%",
+                              top: "0.75rem",
+                              left: 0,
+                              cursor: "pointer"
+                            }} 
+                            onChange={handleImageUpload} 
+                          />
+                        </Box>
+                      </>
+                    }
+                  </Stack>
+                </Grid> 
+              </>   
+            }
+          </Grid> 
 
+          <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ my: 5 }}>
+          </Stack>
+        </>
 
-
-
-
-{
-  <Grid xs={2} item style={{marginBottom: "0rem",marginRight:"1rem",marginBottom:"0.8rem"}}  onBlur={() => setTimeout(()=>{setIsDropdownOpen(false)},200) }>
-     <Box sx={{ position: "relative", minWidth: "27.2rem" }} >
-     <TextField
-        fullWidth
-        key={"product Name"}
-        label={"Product Name"}
-        variant="outlined"
-        value={productName}
-        onChange={(e)=>{setProductName(e.target.value)}}
-        //onFocus={() => setIsDropdownOpen(true)}
-       
-        placeholder=""
-        sx={{ color: "black", maxWidth: { xs: "16rem", sm: "100%" } }}
-        InputLabelProps={{ shrink: true }}
-        InputProps={{
-          style: { height: "3rem", paddingLeft: "1rem", color: "black" },
-        }}
-        //inputRef={inputRef}
-      />
-      {/*isDropdownOpen  && (
-           <Paper
-          elevation={3}
-          sx={{
-            position: "absolute",
-            width: "100%",
-            maxHeight: 200,
-            overflowY: "auto",
-            mt: 1,
-            zIndex: 10,
-            background: "white",
-            borderRadius: "5px",
-          }}
-        >
-          {currentProductsToDisplay && currentProductsToDisplay.map((item) => (
-            <Box
-              key={item._id}
-              sx={{
-                padding: "10px",
-                cursor: "pointer",
-                "&:hover": { backgroundColor: "#f0f0f0" },
-              }}
-              onClick={() => handleItemClick(item)}
-              tabIndex={0} // Allows blur detection
-            >
-              {item.name
-                ? item.name
-                : item.firstName && item.lastName
-                ? `${item.firstName} ${item.lastName}`
-                : item.firstName || item.lastName || ""}
-            </Box>
-          ))}
-        </Paper>
-        )*/}
-     </Box>
-</Grid>
-}
-
-
-
-
-{
-      
-    
-<>
-
-<TextField
-          key={"price"}
-          label={"Price"}
-          value={price}
-          onChange={(e)=>{setPrice(e.target.value)} /*handleChange1(promptKey)*/}
-          sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
-          InputLabelProps={{ shrink: true }}
-          InputProps={{
-            style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
-          }}
-          variant="outlined"
-          fullWidth
-          margin="normal"
-        />
-
-
-<TextField
-          key={"unit Quantity"}
-          label={"Unit Quantity"}
-          value={unitQuantity}
-          onChange={(e)=>{setUnitQuantity(e.target.value)} /*handleChange1(promptKey)*/}
-          sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
-          InputLabelProps={{ shrink: true }}
-          InputProps={{
-            style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
-          }}
-          variant="outlined"
-          fullWidth
-          margin="normal"
-        />
-
-{/*
-<TextField
-          key={promptKey}
-          label={promptKey}
-          value={productInFocus && productInFocus.nextHarvestDate?nextHarvestDate:"formValues1[promptKey]"}
-          onChange={(e)=>{setNextHarvestDate(e.target.value)} }
-          sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
-          InputLabelProps={{ shrink: true }}
-          InputProps={{
-            style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
-          }}
-          variant="outlined"
-          fullWidth
-          margin="normal"
-        />
-
-  
-<TextField
-          key={promptKey}
-          label={promptKey}
-          value={productInFocus && productInFocus.nextHarvestQuantity?nextHarvestQuantity:"formValues1[promptKey]"}
-          onChange={(e)=>{setNextHarvestQuantity(e.target.value)} }
-          sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
-          InputLabelProps={{ shrink: true }}
-          InputProps={{
-            style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
-          }}
-          variant="outlined"
-          fullWidth
-          margin="normal"
-        />
-        */}
-
-
-</>
-
-      }
-
+        { 
+          <>
+            <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ my: 5 }}>
+            </Stack>
         
-  
-      </Stack>
-      </Grid> 
-      
-    
-      <Grid item xs={12} sm={5}> 
-       <Stack spacing={3}  sx={{position:"relative",top:"1.5rem",gap:"1.3rem",minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start",marginLeft:{xs:"27.5rem",sm:"0rem"}}}  >
-       
-      
+            <center sx={{display: "flex", flexDirection: {xs: "column", sm: "row"}, gap: "1rem", alignItems: "center", justifyContent: "center", width: "100%"}}>
+            
+              <LoadingButton 
+                onClick={()=>{navigate(-1)}}
+                size="large" 
+                type="button" 
+                variant="contained" 
+                disabled={loading} 
+                sx={{ 
+                  width: {xs: "100%", sm: "auto"},
+                  minWidth: {xs: "100%", sm: "20rem"},
+                  maxWidth: {xs: "100%", sm: "29rem"},
+                  color: '#21712E',
+                  border:"1px solid #21712E",
+                  backgroundColor: '#F2F4F7',
+                  borderRadius:"0.5rem",
+                  marginRight: {xs: "0", sm: "1rem"},
+                  marginBottom: {xs: "1rem", sm: "0"},
+                  fontWeight:"400"
+                }}>
+                { "Back"}
+              </LoadingButton>
 
-
-       {/*fields.slice(Math.floor(fields.length/2), fields.length   ).map((item) => (
-        <TextField 
-        style={{color:"black"}}
-        InputLabelProps={{ shrink: true }} 
-        InputProps={{ style:{height:"3rem",paddingLeft:"1rem",color:"black"}}}
-        onChange={(e) => handlePromptChange(item.id, e.target.value)}
-           key={item.prompt}
-          label={item.prompt}
-          value={item.name}
-          variant="outlined"
-        />
-      ))*/}
-
-
-
-       
-{
-      
-<>
-<TextField
-          key={"next Harvest Date"}
-          label={"Next Harvest Date"}
-          value={nextHarvestDate}
-          onChange={(e)=>{setNextHarvestDate(e.target.value);console.log("NEXT HARVEST DATE-->",e.target.value) } /*handleChange1(promptKey)*/}
-          sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
-          InputLabelProps={{ shrink: true }}
-          InputProps={{
-            style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
-          }}
-          variant="outlined"
-          fullWidth
-          margin="normal"
-        />
-
-<TextField
-          key={"next Harvest Quantity"}
-          label={"Next Harvest Quantity"}
-          value={nextHarvestQuantity}
-          onChange={(e)=>{setNextHarvestQuantity(e.target.value);console.log("NEXT HARVEST QUANTITY-->",e.target.value)} /*handleChange1(promptKey)*/}
-          sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
-          InputLabelProps={{ shrink: true }}
-          InputProps={{
-            style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
-          }}
-          variant="outlined"
-          fullWidth
-          margin="normal"
-        />
-
-
-
-<span style={{position:"relative",top:"-2.5rem"}}>
-<TextField
-          key={"product image"}
-          label={"Product Image"}
-          value={image.selectedFileName}
-          placeholder={"click to select an image"}
-         // onChange={(e)=>{setNextHarvestQuantity(e.target.value);console.log("NEXT HARVEST QUANTITY-->",e.target.value)} }
-         // sx={{ color: 'black',maxWidth:{xs:"30rem",sm:"100%"} }}
-          style={{minWidth:"100%"}}
-          InputLabelProps={{ shrink: true }}
-          InputProps={{
-            style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
-          }}
-          variant="outlined"
-          fullWidth
-          margin="normal"
-        />
-
-
-           
-              <input type="file" style={{ display: 'block',opacity:"0",position:"absolute",height:"3rem",width:"16rem",top:"0.75rem" }} onChange={handleImageUpload} />
-   </span>   
-       
-</>
-     }
-
-
-        
-  
-      </Stack>
-      </Grid> 
-
-   </>   
-   
-   
-  }
-     
-      </Grid> 
-
-
-      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ my: 5 }}>
-     
-      </Stack>
-     
-     {/*
-       <center>
-      <LoadingButton  size="large" type="button" 
-       onClick={()=>{setPart2(true);setPart1(false)}}
-      variant="contained" disabled={loading} style={{ width:"33rem",color: 'white',backgroundColor: '#21712E',borderRadius:"5rem",}}>
-        {loading ? "Loading..." : "Register"}
-      </LoadingButton>
-      </center>
-        */} 
- 
- </>
-
-   
-
-
-
-
-{ 
-<>
-   {/*
-
-     <Grid container xs={12} spacing={2} style={{width:"1100px",display:"flex", alignItems:"center",justifyContent:"center",gap:"4rem"}}>  
-      
-     <Grid item xs={12} > 
-       <Stack spacing={3} >
-       
-        
-
-       <label for="Produce" style={{marginBottom:"0.6rem",position:"relative",left:"5%"}}> Produce</label>
-       <textarea  name="Produce" rows={12} style={{width:"90%",margin:"0 auto",padding:"2rem",border:"1px solid lightgrey"}} value={additionalInfo}  onChange={(e) => setAdditionalInfo(e.target.value)} >
-
-       </textarea>
-
-      
-        
-      </Stack>
-      </Grid> 
-
-     
-     
-     
-     
-      </Grid> 
-  */}
-
-
-      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ my: 5 }}>
-     
-      </Stack>
-  
-     
-       <center>
-     
-      
-       <LoadingButton 
-        
-        onClick={()=>{navigate(-1)}}
-        size="large" type="button" variant="contained" disabled={loading} sx={{ width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},color: '#21712E', border:"1px solid #21712E",backgroundColor: '#F2F4F7',borderRadius:"0.5rem",marginRight:"1rem",fontWeight:"400"}}>
-       
-        
-       { "Back"}
-      </LoadingButton>
-
-
-
-      {<LoadingButton 
-        
-        onClick={()=>{ submitResponse(finalObject) }}
-        size="large" type="button" variant="contained" disabled={loading} sx={{marginRight:{xs:"0rem",sm:"0rem",md:"0rem"},color: 'white',backgroundColor: '#0A6054',width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},borderRadius:"0.5rem",fontWeight:"400"}}>
-       
-       {loading ? "Loading..." : "Submit"}
-      </LoadingButton>}
-     
-
-      </center>
-
-      
- </>
-
-  }  
-
-
+              <LoadingButton 
+                onClick={()=>{ submitResponse(finalObject) }}
+                size="large" 
+                type="button" 
+                variant="contained" 
+                disabled={loading} 
+                sx={{
+                  width: {xs: "100%", sm: "auto"},
+                  minWidth: {xs: "100%", sm: "20rem"},
+                  maxWidth: {xs: "100%", sm: "29rem"},
+                  color: 'white',
+                  backgroundColor: '#0A6054',
+                  borderRadius:"0.5rem",
+                  fontWeight:"400"
+                }}>
+                {loading ? "Loading..." : "Submit"}
+              </LoadingButton>
+            </center>
+          </>
+        }  
       </form>
     </>
   );
