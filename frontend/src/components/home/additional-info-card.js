@@ -668,7 +668,6 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
           }
         </Grid>
 
-<<<<<<< HEAD
        <Box 
         sx={{ display: "flex", justifyContent: "flex-end", width: "100%" }}
         onClick={ () => {
@@ -683,24 +682,9 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
        >
         <Box sx={{ justifySelf: "flex-end", marginRight: "10%", marginTop: "-5%", cursor: "pointer" }}>
           <CreateIcon />
-=======
-        <Box 
-          sx={{ display: "flex", justifyContent: "flex-end", width: "100%" }}
-          onClick={() => {
-            const username = data.name__first__last || data.name;
-            dispatch(fetchSpecificResponse(data._id))
-              .then((res) => { 
-                setTimeout(() => {
-                  navigate("/dashboard/view-response")
-                }, 2000);
-              })
-          }}
-        >
-          <Box sx={{ justifySelf: "flex-end", marginRight: "10%", marginTop: "-5%", cursor: "pointer" }}>
-            <CreateIcon />
-          </Box>
->>>>>>> b014123d5064c835b7b0fc31e4b237a29076c9b8
         </Box>
+    </Box>
+
       </Grid>
     </Grid>
 
