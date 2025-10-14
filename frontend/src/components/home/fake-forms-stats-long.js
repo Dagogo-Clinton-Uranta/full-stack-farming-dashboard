@@ -33,7 +33,7 @@ import { makeStyles } from '@mui/styles';
 import { fetchAllFarmerProduce, fetchFarmerById, fetchRetailerFarmerById } from 'src/redux/actions/group.action';
 
 const random = Math.random() * 11;
-console.log('Math random is-->', random);
+//console.log('Math random is-->', random);
 const noimage =
   Math.random() * 11 < 1
     ? farmer1
@@ -412,7 +412,7 @@ export default function FakeFormsStatsLong({ forms }) {
   const { isAgent, isAdmin, isSuperAdmin } = useSelector((state) => state.group);
   const { user } = useSelector((state) => state.auth);
 
-  console.log('WHAT IS ENTERING REQUESTS TABLE?--->', forms);
+  //console.log('WHAT IS ENTERING REQUESTS TABLE?--->', forms);
 
   const handleActionClick = (student) => {
     navigate('/dashboard/edit-student', { state: { student } });
@@ -420,7 +420,7 @@ export default function FakeFormsStatsLong({ forms }) {
 
   const handleCellClick = (param, event) => {
     event.defaultMuiPrevented = param.field !== 'actions';
-    console.log('STOPPING PROPAGATIONS!');
+    //console.log('STOPPING PROPAGATIONS!');
     event.stopPropagation();
   };
 
@@ -566,7 +566,7 @@ export default function FakeFormsStatsLong({ forms }) {
 
                       <span
                         onClick={() => {
-                          console.log('WHAT IS RETAILER FARMER ID-->', params.row.retailer_farmer_id);
+                          //console.log('WHAT IS RETAILER FARMER ID-->', params.row.retailer_farmer_id);
                           dispatch(saveRequestInFocus(params.row));
                           dispatch(fetchRetailerFarmerById(params.row.retailer_farmer_id)).then(() => {
                             setTimeout(() => {
@@ -583,7 +583,7 @@ export default function FakeFormsStatsLong({ forms }) {
                     {isAgent && (
                       <span
                         onClick={() => {
-                          console.log('PARAMS ROW (FOR FORM) IS -->', params.row);
+                          //console.log('PARAMS ROW (FOR FORM) IS -->', params.row);
                           setLoading(true);
                           if (params.row.fields) {
                             dispatch(saveFormInFocus(params.row));

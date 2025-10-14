@@ -99,11 +99,11 @@ export default function FarmersProduceForm() {
 
 
   const {user} =useSelector((state) => state.auth);
-  console.log("Form IN FOCUS WHILE FILLING------->",formInFocus)
+  //console.log("Form IN FOCUS WHILE FILLING------->",formInFocus)
  
-  console.log("logged in agent------->",loggedInAgent)
+  //console.log("logged in agent------->",loggedInAgent)
 
-  console.log("product in focus------->",productInFocus)
+  //console.log("product in focus------->",productInFocus)
 
   const [age, setAge] = useState('');
 
@@ -197,14 +197,14 @@ export default function FarmersProduceForm() {
   };
 
 
-  console.log("PRODUCT IN FOCUS--->",productInFocus)
+  //console.log("PRODUCT IN FOCUS--->",productInFocus)
   
-  console.log("CURRENT PRODUCE TO DISPLAY IS--->",currentProductsToDisplay)
+  //console.log("CURRENT PRODUCE TO DISPLAY IS--->",currentProductsToDisplay)
 
 
 
   const handleItemClick = (farmer) => {
-    console.log("ABOUT TO SAVE--->",productInFocus)
+    //console.log("ABOUT TO SAVE--->",productInFocus)
     
     setSelectedFarmer(farmer.name
       ? farmer.name
@@ -290,7 +290,7 @@ setUnitQuantity(productInFocus.unitQuantity)
 
  },[productInFocus])
 
- console.log("PRODUCT IS LOOK HERE --->",productInFocus)
+ //console.log("PRODUCT IS LOOK HERE --->",productInFocus)
 
 /**DONT DELETE THE USE EFFECT BELOW YOU NEED IT FOR FIRST ENTRY ONTO THIS PAGE */
  useEffect(()=>{
@@ -323,8 +323,8 @@ setUnitQuantity()
       [promptKey]: e.target.value,
     });
 
-   // console.log("INPUT OBJECT--->",inputObject)
-   console.log("FORM VALUES 1 --->",formValues1)
+   // //console.log("INPUT OBJECT--->",inputObject)
+   //console.log("FORM VALUES 1 --->",formValues1)
   };
 
   const handleChange2 = (promptKey) => (e) => {
@@ -333,9 +333,9 @@ setUnitQuantity()
       [promptKey]: e.target.value,
     });
 
-   // console.log("INPUT OBJECT--->",inputObject)
+   // //console.log("INPUT OBJECT--->",inputObject)
 
-   console.log("FORM VALUES 2 --->",formValues2)
+   //console.log("FORM VALUES 2 --->",formValues2)
   };
 
 
@@ -356,7 +356,7 @@ setUnitQuantity()
   };
 
   const submitResponse = (updatedFields) =>{
-    console.log("PROCESS BEGUN FOR UPDATING PRODUCE--->",updatedFields)
+    //console.log("PROCESS BEGUN FOR UPDATING PRODUCE--->",updatedFields)
     setLoading(true)
    
 
@@ -623,7 +623,7 @@ promptKey === "Next Harvest (Quantity)"?
           key={promptKey}
           label={promptKey}
           value={productInFocus && productInFocus.nextHarvestDate?nextHarvestDate:formValues1[promptKey]}
-          onChange={(e)=>{setNextHarvestDate(e.target.value);console.log("NEXT HARVEST DATE-->",e.target.value) } /*handleChange1(promptKey)*/}
+          onChange={(e)=>{setNextHarvestDate(e.target.value);} /*handleChange1(promptKey)*/}
           sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
@@ -641,7 +641,7 @@ promptKey === "Next Harvest (Quantity)"?
           key={promptKey}
           label={promptKey}
           value={productInFocus && productInFocus.nextHarvestQuantity?nextHarvestQuantity:formValues1[promptKey]}
-          onChange={(e)=>{setNextHarvestQuantity(e.target.value);console.log("NEXT HARVEST QUANTITY-->",e.target.value)} /*handleChange1(promptKey)*/}
+          onChange={(e)=>{setNextHarvestQuantity(e.target.value);/*console.log("NEXT HARVEST QUANTITY-->",e.target.value)*/} /*handleChange1(promptKey)*/}
           sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{

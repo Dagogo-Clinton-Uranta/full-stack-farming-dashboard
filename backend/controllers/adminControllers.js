@@ -618,6 +618,9 @@ const updateAdminNotes = asyncHandler(async (req, res) => {
 const getAdmins = asyncHandler(async (req, res) => {
   res.header("Access-Control-Allow-Origin","*")
   const admins = await Admin.find({isActive:true})
+// const admins = await User.find({
+//  role: { $in: ["Admin", "SuperAdmin"] }
+//});
   
   res.json(admins)
 })

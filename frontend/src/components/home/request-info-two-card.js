@@ -33,14 +33,14 @@ export default function RequestInfoTwoCard() {
   const [aiForm,setAiForm] = useState(false)
 
 
-  console.log("REQUEST IN FOCUS IS -->",requestInFocus)
+  //console.log("REQUEST IN FOCUS IS -->",requestInFocus)
 
   const [currentRequest,setCurrentRequest] = useState(requestInFocus && requestInFocus)
 
  
 
   const updateRequestStatus = (requestObject)=>{
-    console.log("UPDATING THE STATUS  OF THE REQUEST HAS BEGUN -->")
+    //console.log("UPDATING THE STATUS  OF THE REQUEST HAS BEGUN -->")
   dispatch(updateRequestDetails(requestObject))
 
   }

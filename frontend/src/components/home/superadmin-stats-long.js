@@ -27,7 +27,7 @@ import { useDispatch } from 'react-redux';
 import { makeStyles } from '@mui/styles';
 
 const random = Math.random()*11
-console.log("Math random is-->", random)
+//console.log("Math random is-->", random)
 const noimage = Math.random()*11 < 1 ? farmer1 : Math.random()*11 < 2 ? farmer2: Math.random()*11 < 3 ? farmer3: Math.random()*11 < 4 ?farmer4 : Math.random()*11 < 5 ?farmer5 : Math.random()*11 < 6 ?farmer6 : Math.random()*11 < 7 ?farmer7 : Math.random()*11 < 8 ? farmer8: Math.random()*11 < 9 ? farmer9: Math.random()*11 < 10 ?farmer10 :farmer10 
 
 
@@ -91,6 +91,10 @@ const columns = [
   /*{ field: 'cropType', headerName: 'Crop Type', width: 180,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.cropType}</div>;
   },  },*/
+
+  /*{ field: 'email', headerName: 'Email',  width: 180,height:450, renderCell: (params) => {
+    return <div style={{fontSize:"1rem"}}> {params.row.email && params.row.email}</div>;
+  }, },*/
   { field: 'location', headerName: 'Location',  width: 180,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}> {params.row.location && params.row.location/*.slice(0,35)+"..."*/}</div>;
   }, },

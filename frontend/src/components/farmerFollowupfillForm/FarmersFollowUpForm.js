@@ -96,11 +96,11 @@ export default function FarmersFollowUpForm() {
 
 
   const {user} =useSelector((state) => state.auth);
-  console.log("Form IN FOCUS WHILE FILLING------->",formInFocus)
+  //console.log("Form IN FOCUS WHILE FILLING------->",formInFocus)
  
-  console.log("logged in agent------->",loggedInAgent)
+  //console.log("logged in agent------->",loggedInAgent)
 
-  console.log("farmer in focus------->",farmerInFocus)
+  //console.log("farmer in focus------->",farmerInFocus)
 
   const [age, setAge] = useState('');
 
@@ -202,7 +202,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
   };
 
   const handleItemClick = (farmer) => {
-    console.log("ABOUT TO SAVE--->",farmerInFocus)
+    //console.log("ABOUT TO SAVE--->",farmerInFocus)
     
     setSelectedFarmer( farmer.name
       ? farmer.name
@@ -289,7 +289,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
   };
 
   const submitResponse = (updatedFields) =>{
-    console.log("PROCESS BEGUN--->")
+    //console.log("PROCESS BEGUN--->")
     setLoading(true)
    
 

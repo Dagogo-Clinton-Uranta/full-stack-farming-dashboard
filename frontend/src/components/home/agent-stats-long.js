@@ -75,7 +75,7 @@ export default function AgentStatsLong({ farmers }) {
 
   const handleCellClick = (param, event) => {
     event.defaultMuiPrevented = param.field !== "actions"
-    console.log("STOPPING PROPAGATIONS!")
+    //console.log("STOPPING PROPAGATIONS!")
     event.stopPropagation()
     
     };
@@ -145,7 +145,7 @@ export default function AgentStatsLong({ farmers }) {
                                       
                    setLoading(params.row.index)
                    dispatch(saveAgentInFocus(params.row))
-                   console.log("AGENT BEING PASSED IN -->,",params.row)
+                   //console.log("AGENT BEING PASSED IN -->,",params.row)
                    dispatch(fetchFarmersForOneAgent(params.row.user_id)).then(()=>{ 
                     //double nesting, refactor later
                    dispatch(fetchAllResponsesForOneAgentAdminModule(params.row.user_id)).then(()=>{ 

@@ -34,7 +34,7 @@ export default function AgentCard({params,headerOne, headerTwo, value, type,imag
   const dispatch = useDispatch()
 
   const [loading,setLoading] = useState(false)
-  console.log("farmer id is -->",farmerId)
+  //console.log("farmer id is -->",farmerId)
   return (
     <>
       <Grid container alignItems="center" style={{ padding: '10px',color:"#4B0082" }}>
@@ -189,7 +189,7 @@ export default function AgentCard({params,headerOne, headerTwo, value, type,imag
                                       
               setLoading(true)
               dispatch(saveAgentInFocus(params))
-              console.log("AGENT BEING PASSED IN -->,",params)
+              //console.log("AGENT BEING PASSED IN -->,",params)
               dispatch(fetchFarmersForOneAgent(params.user_id)).then(()=>{ 
                //double nesting, refactor later
               dispatch(fetchAllResponsesForOneAgentAdminModule(params.user_id)).then(()=>{ 

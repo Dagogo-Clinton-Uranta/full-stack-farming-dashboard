@@ -154,7 +154,7 @@ export default function FarmerStats({ farmers }) {
   const handleCellClick = (param, event) => {
     event.defaultMuiPrevented = param.field !== "actions"
  
-      console.log("STOPPING PROPAGATIONS!")
+      //console.log("STOPPING PROPAGATIONS!")
     event.stopPropagation()
 
   };

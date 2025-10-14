@@ -97,7 +97,7 @@ export default function FarmerIntakeForm() {
   const [imageUrl, setImageUrl] = useState('');
 
   const {formInFocus} =useSelector((state) => state.group);
-  console.log("Form IN FOCUS------->",formInFocus)
+  //console.log("Form IN FOCUS------->",formInFocus)
  
 
  
@@ -187,7 +187,7 @@ const [step3, setStep3] = useState(false);
  const [previousCost, setPreviousCost] = useState('');
  const [challenges, setChallenges] = useState([]);
 
- console.log("challenges is ---->",challenges)
+ //console.log("challenges is ---->",challenges)
 
 const getGeolocation = () =>{
 
@@ -204,12 +204,12 @@ const getGeolocation = () =>{
       }
     );
 
-    console.log("gps location gotten is-->",gpsLocation)
+    //console.log("gps location gotten is-->",gpsLocation)
   } else {
     notifyErrorFxn("cannot get location, please try again!")
     setError('Geolocation is not supported by this browser.');
 
-    console.log("error from gps location is-->",error)
+    //console.log("error from gps location is-->",error)
   }
 }
 
@@ -253,7 +253,7 @@ const getGeolocation = () =>{
   // State to manage form values
   const [formValues, setFormValues] = useState(initialFormObject);
 
-  console.log("FORM ID IS ===>",formInFocus &&formInFocus._id)
+  //console.log("FORM ID IS ===>",formInFocus &&formInFocus._id)
   const finalObject = 
     
    {
@@ -329,7 +329,7 @@ const getGeolocation = () =>{
 
 
   const submitResponse = (updatedFields,photo) =>{
-    console.log("PROCESS BEGUN--->",photo)
+    //console.log("PROCESS BEGUN--->",photo)
     setLoading(true)
    
 if(gpsLocation.longitude === null ||gpsLocation.latitude === null ){

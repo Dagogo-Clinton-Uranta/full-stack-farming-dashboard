@@ -79,7 +79,7 @@ export default function AddResponseForm() {
 
   const {responseInFocus,currentAgentsToDisplay} =useSelector((state) => state.group);
 const [selectedAgent, setSelectedAgent] = useState(responseInFocus.agent_user_id && responseInFocus.agent_user_id);
-  console.log("RESPONSE IN FOCUS---->",responseInFocus)
+  //console.log("RESPONSE IN FOCUS---->",responseInFocus)
 
   const [age, setAge] = useState('');
 
@@ -255,7 +255,7 @@ const handleChange = (e) => {
         style={{color:"black"}}
         InputLabelProps={{ shrink: true }} 
         InputProps={{ style:{height:"3rem",paddingLeft:"1rem",color:"black"}}}
-           onChange={(e)=>{console.log("CHANGING NOW!--->",`${responseInFocus.responseObject[key]}`);dispatch(saveResponseInFocus({...responseInFocus,responseObject:{...responseInFocus.responseObject,[key]:e.target.value  }} ))  }}
+           onChange={(e)=>{/*console.log("CHANGING NOW!--->",`${responseInFocus.responseObject[key]}`*/;dispatch(saveResponseInFocus({...responseInFocus,responseObject:{...responseInFocus.responseObject,[key]:e.target.value  }} ))  }}
           key={key}
           label={key}
           value={responseInFocus.responseObject[key]}

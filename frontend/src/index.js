@@ -16,6 +16,15 @@ const persistor = persistStore(store);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
+//COME ANd comment out this console method IF YOU WANT YOUR CONSOLE.LOGS TO SHOW AGAIN
+if(!window.console) window.console = {};
+var methods = ["log", "debug", "warn", "info"];
+for(var i=0;i<methods.length;i++){
+    console[methods[i]] = function(){};
+    console.error =  function(){};
+    console.log =  function(){};
+}
+
 root.render(
   <HelmetProvider>
     <Provider store={store}>

@@ -99,11 +99,11 @@ export default function EditProductForm() {
 
 
   const {user} =useSelector((state) => state.auth);
-  console.log("Form IN FOCUS WHILE FILLING------->",formInFocus)
+  //console.log("Form IN FOCUS WHILE FILLING------->",formInFocus)
  
-  console.log("logged in agent------->",loggedInAgent)
+  //console.log("logged in agent------->",loggedInAgent)
 
-  console.log("product in focus------->",productInFocus)
+  //console.log("product in focus------->",productInFocus)
 
   const [age, setAge] = useState('');
 
@@ -177,14 +177,14 @@ export default function EditProductForm() {
   };
 
 
-  console.log("PRODUCT IN FOCUS--->",productInFocus)
+  //console.log("PRODUCT IN FOCUS--->",productInFocus)
   
-  console.log("CURRENT PRODUCE TO DISPLAY IS--->",currentProductsToDisplay)
+  //console.log("CURRENT PRODUCE TO DISPLAY IS--->",currentProductsToDisplay)
 
 
 
   const handleItemClick = (farmer) => {
-    console.log("ABOUT TO SAVE--->",productInFocus)
+    //console.log("ABOUT TO SAVE--->",productInFocus)
     
     setSelectedFarmer(farmer.name
       ? farmer.name
@@ -280,7 +280,7 @@ setUnitQuantity(productInFocus.unitQuantity)
 
  },[productInFocus])
 
- console.log("PRODUCT IS LOOK HERE --->",productInFocus)
+ //console.log("PRODUCT IS LOOK HERE --->",productInFocus)
 
 /**DONT DELETE THE USE EFFECT BELOW YOU NEED IT FOR FIRST ENTRY ONTO THIS PAGE */
 // useEffect(()=>{
@@ -314,8 +314,8 @@ setUnitQuantity(productInFocus.unitQuantity)
       [promptKey]: e.target.value,
     });
 
-   // console.log("INPUT OBJECT--->",inputObject)
-   console.log("FORM VALUES 1 --->",formValues1)
+   // //console.log("INPUT OBJECT--->",inputObject)
+   //console.log("FORM VALUES 1 --->",formValues1)
   };
 
   const handleChange2 = (promptKey) => (e) => {
@@ -324,9 +324,9 @@ setUnitQuantity(productInFocus.unitQuantity)
       [promptKey]: e.target.value,
     });
 
-   // console.log("INPUT OBJECT--->",inputObject)
+   // //console.log("INPUT OBJECT--->",inputObject)
 
-   console.log("FORM VALUES 2 --->",formValues2)
+   //console.log("FORM VALUES 2 --->",formValues2)
   };
 
 
@@ -347,7 +347,7 @@ setUnitQuantity(productInFocus.unitQuantity)
   };
 
   const submitResponse = (updatedFields) =>{
-    console.log("PROCESS BEGUN FOR UPDATING PRODUCE--->",updatedFields)
+    //console.log("PROCESS BEGUN FOR UPDATING PRODUCE--->",updatedFields)
     setLoading(true)
    
 
@@ -581,7 +581,7 @@ setUnitQuantity(productInFocus.unitQuantity)
           key={"next Harvest Date"}
           label={"Next Harvest Date"}
           value={nextHarvestDate}
-          onChange={(e)=>{setNextHarvestDate(e.target.value);console.log("NEXT HARVEST DATE-->",e.target.value) } /*handleChange1(promptKey)*/}
+          onChange={(e)=>{setNextHarvestDate(e.target.value);/*console.log("NEXT HARVEST DATE-->",e.target.value)*/ } /*handleChange1(promptKey)*/}
           sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
@@ -596,7 +596,7 @@ setUnitQuantity(productInFocus.unitQuantity)
           key={"next Harvest Quantity"}
           label={"Next Harvest Quantity"}
           value={nextHarvestQuantity}
-          onChange={(e)=>{setNextHarvestQuantity(e.target.value);console.log("NEXT HARVEST QUANTITY-->",e.target.value)} /*handleChange1(promptKey)*/}
+          onChange={(e)=>{setNextHarvestQuantity(e.target.value);/*console.log("NEXT HARVEST QUANTITY-->",e.target.value)*/} /*handleChange1(promptKey)*/}
           sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
@@ -615,7 +615,7 @@ setUnitQuantity(productInFocus.unitQuantity)
           label={"Product Image"}
           value={teacherPassportFile.selectedFileName}
           placeholder={"click to select an image"}
-         // onChange={(e)=>{setNextHarvestQuantity(e.target.value);console.log("NEXT HARVEST QUANTITY-->",e.target.value)} }
+        // onChange={(e)=>{setNextHarvestQuantity(e.target.value);/*console.log("NEXT HARVEST QUANTITY-->",e.target.value)*/} }
          // sx={{ color: 'black',maxWidth:{xs:"30rem",sm:"100%"} }}
           style={{minWidth:"100%"}}
           InputLabelProps={{ shrink: true }}

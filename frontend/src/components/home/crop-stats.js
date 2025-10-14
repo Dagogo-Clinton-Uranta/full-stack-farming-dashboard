@@ -92,7 +92,7 @@ export default function CropStats({ crops }) {
 
   const handleCellClick = (param, event) => {
     event.defaultMuiPrevented = param.field !== "actions"
-    console.log("STOPPING PROPAGATIONS!")
+    //console.log("STOPPING PROPAGATIONS!")
     event.stopPropagation()
    
   

@@ -109,11 +109,11 @@ export default function FarmersCreditAnalysisForm() {
 
 
  
-  console.log("Form IN FOCUS WHILE FILLING------->",formInFocus)
+  //console.log("Form IN FOCUS WHILE FILLING------->",formInFocus)
  
-  console.log("logged in agent------->",loggedInAgent)
+  //console.log("logged in agent------->",loggedInAgent)
 
-  console.log("farmer in focus------->",farmerInFocus)
+  //console.log("farmer in focus------->",farmerInFocus)
 
   const [age, setAge] = useState('');
 
@@ -221,11 +221,11 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
   };
 
 
-  console.log("FARMER IN FOCUS--->",farmerInFocus)
+  //console.log("FARMER IN FOCUS--->",farmerInFocus)
   
 
   const handleItemClick = (farmer) => {
-    console.log("ABOUT TO SAVE--->",farmerInFocus)
+    //console.log("ABOUT TO SAVE--->",farmerInFocus)
     
     setSelectedFarmer( farmer.name
       ? farmer.name
@@ -293,7 +293,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
 
    }
 
-console.log("LOOK FOR INPUT OBJECT HERE --->",inputObject)
+//console.log("LOOK FOR INPUT OBJECT HERE --->",inputObject)
 
    const finalObject = 
     
@@ -313,8 +313,8 @@ console.log("LOOK FOR INPUT OBJECT HERE --->",inputObject)
       [promptKey]: e.target.value,
     });
 
-    console.log("INPUT OBJECT--->",inputObject)
-   console.log("FORM VALUES 1 --->",formValues1)
+    //console.log("INPUT OBJECT--->",inputObject)
+   //console.log("FORM VALUES 1 --->",formValues1)
   };
 
   const handleChange2 = (promptKey) => (e) => {
@@ -323,9 +323,9 @@ console.log("LOOK FOR INPUT OBJECT HERE --->",inputObject)
       [promptKey]: e.target.value,
     });
 
-    console.log("INPUT OBJECT--->",inputObject)
+    //console.log("INPUT OBJECT--->",inputObject)
 
-   console.log("FORM VALUES 2 --->",formValues2)
+   //console.log("FORM VALUES 2 --->",formValues2)
   };
 
 
@@ -346,7 +346,7 @@ console.log("LOOK FOR INPUT OBJECT HERE --->",inputObject)
   };
 
   const submitResponse = (updatedFields) =>{
-    console.log("PROCESS BEGUN--->")
+    //console.log("PROCESS BEGUN--->")
     setLoading(true)
    
 

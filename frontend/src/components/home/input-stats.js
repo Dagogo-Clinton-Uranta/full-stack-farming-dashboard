@@ -133,7 +133,7 @@ export default function InputStats({ inputs }) {
   const dispatch = useDispatch();
   const classes = useStyles();
   const {farmerInFocus} = useSelector(state=> state.group)
-console.log("FARMER IN FOCUS IN INPUT STATS-->",farmerInFocus)
+//console.log("FARMER IN FOCUS IN INPUT STATS-->",farmerInFocus)
 
 
   const handleActionClick = (student) => {
@@ -143,11 +143,11 @@ console.log("FARMER IN FOCUS IN INPUT STATS-->",farmerInFocus)
   const handleInputDelete = (indexId,inputsArray,farmerId) =>{
      
      let inputsArrayCopy = [...inputsArray]
-     console.log("INPUTS ARRAY COPY INDEX IS ___>",inputsArray)
+     //console.log("INPUTS ARRAY COPY INDEX IS ___>",inputsArray)
 
     const updatedInputsArray = inputsArrayCopy && inputsArrayCopy.filter((item)=>(item._id !== indexId))
 
-    console.log("UPDATED INPUTS ARRAY  IS ___>",updatedInputsArray)
+    //console.log("UPDATED INPUTS ARRAY  IS ___>",updatedInputsArray)
 
 
    const farmerObject = {
@@ -162,7 +162,7 @@ console.log("FARMER IN FOCUS IN INPUT STATS-->",farmerInFocus)
 
   const handleSetInputToUpdate = (index,input)=>{
       
-     console.log("INPUT BEING SAVED IS-->",input)
+     //console.log("INPUT BEING SAVED IS-->",input)
      dispatch(saveInputToUpdateInFocus({...input,index:index}))
 
      setTimeout((navigate('/dashboard/farmer-input-update')),1500)

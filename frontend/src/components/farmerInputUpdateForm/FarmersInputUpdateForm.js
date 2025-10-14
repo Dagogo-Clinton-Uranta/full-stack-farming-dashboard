@@ -112,11 +112,11 @@ export default function FarmersInputUpdateForm() {
 
 
 
-  console.log("INPUT TO UPDATE IN FOCUS IS------>",inputToUpdateInFocus)
+  //console.log("INPUT TO UPDATE IN FOCUS IS------>",inputToUpdateInFocus)
  
-  console.log("logged in agent------->",loggedInAgent)
+  //console.log("logged in agent------->",loggedInAgent)
 
-  console.log("farmer in focus------->",farmerInFocus)
+  //console.log("farmer in focus------->",farmerInFocus)
 
   
   const [picture, setPicture] = useState('');
@@ -145,11 +145,11 @@ export default function FarmersInputUpdateForm() {
   };
 
 
-  console.log("FARMER IN FOCUS--->",farmerInFocus)
+  //console.log("FARMER IN FOCUS--->",farmerInFocus)
   
 
   const handleItemClick = (farmer) => {
-    console.log("ABOUT TO SAVE--->",farmerInFocus)
+    //console.log("ABOUT TO SAVE--->",farmerInFocus)
     
     setSelectedFarmer( farmer.name
       ? farmer.name
@@ -212,7 +212,7 @@ export default function FarmersInputUpdateForm() {
 
    }
 
-console.log("OUR INITIAL INPUT OBJECT IS--->",inputObject)
+//console.log("OUR INITIAL INPUT OBJECT IS--->",inputObject)
 
    const finalObject = 
    farmerInFocus.inputs && farmerInFocus.inputs.length === 0 ?
@@ -239,8 +239,8 @@ console.log("OUR INITIAL INPUT OBJECT IS--->",inputObject)
  //     [promptKey]: e.target.value,
  //   });
 //
- //   console.log("INPUT OBJECT--->",inputObject)
- //  console.log("FORM VALUES 1 --->",formValues1)
+ //   //console.log("INPUT OBJECT--->",inputObject)
+ //  //console.log("FORM VALUES 1 --->",formValues1)
  // };
 
  // const handleChange2 = (promptKey) => (e) => {
@@ -249,9 +249,9 @@ console.log("OUR INITIAL INPUT OBJECT IS--->",inputObject)
  //     [promptKey]: e.target.value,
  //   });
 //
- //   console.log("INPUT OBJECT--->",inputObject)
+ //   //console.log("INPUT OBJECT--->",inputObject)
 
-  // console.log("FORM VALUES 2 --->",formValues2)
+  // //console.log("FORM VALUES 2 --->",formValues2)
   //};
 
 
@@ -272,7 +272,7 @@ console.log("OUR INITIAL INPUT OBJECT IS--->",inputObject)
  // };
 
   const submitResponse = (finalObject) =>{
-    console.log("PROCESS OF UPDATING ONE PARTICULAR RESPONSE HAS BEGUN--->",finalObject)
+    //console.log("PROCESS OF UPDATING ONE PARTICULAR RESPONSE HAS BEGUN--->",finalObject)
     setLoading(true)
    
 

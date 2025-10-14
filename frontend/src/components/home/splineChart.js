@@ -21,7 +21,7 @@ useEffect(()=>{
 
 
     let resultArray = [];
-   console.log("TYPE OF POINTS DATA IS--->",typeof(pointsData[0]))
+   //console.log("TYPE OF POINTS DATA IS--->",typeof(pointsData[0]))
    
     
     // Loop backwards for 8 months including the current month
@@ -30,7 +30,7 @@ useEffect(()=>{
       resultArray.push(months[monthIndex]);
     }
     
-    console.log(resultArray);
+    //console.log(resultArray);
    
     let resultFinalArray = resultArray.reverse()
 

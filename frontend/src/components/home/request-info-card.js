@@ -58,7 +58,7 @@ const style = {
 export default function RequestInfoCard({data,type,image,agentId,agentAddedId,farmerId,farmerName,farmName,phoneNumber,email,city,index,setAiForm,aiForm}) {
   const { user } = useSelector((state) => state.auth);
   const { requestInFocus } = useSelector((state) => state.group);
-  console.log("REQUEST IN FOCUS IS -->",requestInFocus)
+  //console.log("REQUEST IN FOCUS IS -->",requestInFocus)
 
   const [currentRequest,setCurrentRequest] = useState(requestInFocus && requestInFocus)
 
@@ -67,13 +67,13 @@ export default function RequestInfoCard({data,type,image,agentId,agentAddedId,fa
   const dispatch = useDispatch()
 
   const updateRequestStatus = (requestObject)=>{
-    console.log("UPDATING THE STATUS  OF THE REQUEST HAS BEGUN -->")
+    //console.log("UPDATING THE STATUS  OF THE REQUEST HAS BEGUN -->")
   dispatch(updateRequestDetails(requestObject))
 
   }
 
  
-console.log("IMAGE IN REQUEST CARD IS__>",image)
+//console.log("IMAGE IN REQUEST CARD IS__>",image)
 
 
   const [mapsLocation,setMapsLocation] = useState(' ')

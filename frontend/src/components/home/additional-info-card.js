@@ -56,13 +56,13 @@ const style = {
 
 export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId,farmerId,farmerName,farmName,phoneNumber,email,city,index,setAiForm,aiForm}) {
   const { user } = useSelector((state) => state.auth);
-  console.log("data in farmer-->",data)
+  //console.log("data in farmer-->",data)
   const navigate = useNavigate()
 
   const dispatch = useDispatch()
 
  
-console.log("IMAGE IN ADDITIONAL CARD IS__>",image)
+//console.log("IMAGE IN ADDITIONAL CARD IS__>",image)
 
 
   const [mapsLocation,setMapsLocation] = useState(' ')
@@ -80,7 +80,7 @@ console.log("IMAGE IN ADDITIONAL CARD IS__>",image)
  //       );
  //       const returnData = await response.data;
  //   
- //       console.log("data from nominatim is --> ",returnData)  
+ //       //console.log("data from nominatim is --> ",returnData)  
 //
  //   if (returnData && returnData.display_name) {
  //     
@@ -97,8 +97,8 @@ console.log("IMAGE IN ADDITIONAL CARD IS__>",image)
 //
  // fetchLocationData();
 
-   console.log("GPS 0-->",data.gps && data.gps.split(',')[0])
-   console.log("GPS 1-->",data.gps && data.gps.split(',')[1])
+   //console.log("GPS 0-->",data.gps && data.gps.split(',')[0])
+   //console.log("GPS 1-->",data.gps && data.gps.split(',')[1])
 
   }, []);
 
@@ -778,7 +778,7 @@ console.log("IMAGE IN ADDITIONAL CARD IS__>",image)
         sx={{ display: "flex", justifyContent: "flex-end", width: "100%" }}
         onClick={ () => {
           const username = data.name_first__last || data.name;
-          // console.log(username);
+          // //console.log(username);
           dispatch(fetchSpecificResponse(username));
           // dispatch(fetchSpecificResponse(username)) // Put username/Id
           setTimeout(() => {

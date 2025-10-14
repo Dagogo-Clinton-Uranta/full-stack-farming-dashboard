@@ -77,7 +77,7 @@ export default function AddFormForm() {
   const [loading, setLoading] = useState(false);
 
   const {formInFocus} =useSelector((state) => state.group);
-  console.log("Form IN FOCUS------->",formInFocus)
+ // console.log("Form IN FOCUS------->",formInFocus)
  
 
   const [age, setAge] = useState('');
@@ -151,7 +151,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
   };
 
   const updateForm = (formId, updatedFields) =>{
-    console.log("PROCESS BEGUN--->")
+   // console.log("PROCESS BEGUN--->")
     setLoading(true)
    
 

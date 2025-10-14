@@ -80,9 +80,9 @@ export default function FillFormForm() {
 
   const {formInFocus,loggedInAgent} =useSelector((state) => state.group);
   const {user} =useSelector((state) => state.auth);
-  console.log("Form IN FOCUS WHILE FILLING------->",formInFocus)
+  //console.log("Form IN FOCUS WHILE FILLING------->",formInFocus)
  
-  console.log("logged in agent------->",loggedInAgent)
+  //console.log("logged in agent------->",loggedInAgent)
 
   const [age, setAge] = useState('');
 
@@ -217,7 +217,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
   };
 
   const submitResponse = (updatedFields) =>{
-    console.log("PROCESS BEGUN--->")
+    //console.log("PROCESS BEGUN--->")
     setLoading(true)
    
 

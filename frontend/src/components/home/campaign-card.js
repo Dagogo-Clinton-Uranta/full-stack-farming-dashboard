@@ -29,7 +29,7 @@ function preventDefault(event) {
 export default function CampaignCard({ headerOne, headerTwo, value, type,image,agentId,agentAddedId,farmerId,farmerName,farmName,phoneNumber,email,city,index }) {
   const { user } = useSelector((state) => state.auth);
   const navigate = useNavigate()
-  console.log("farmer id is -->",farmerId)
+  //console.log("farmer id is -->",farmerId)
   return (
     <>
       <Grid container alignItems="center" style={{ padding: '10px' }}>

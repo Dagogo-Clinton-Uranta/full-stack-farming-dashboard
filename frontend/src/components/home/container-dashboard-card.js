@@ -23,7 +23,7 @@ export default function ContainerDashboardCard({ headerOne, headerTwo, value, ty
   const [progress, setProgress] = React.useState(0);
 
   const navigate = useNavigate()
-  console.log("farmer id is -->",farmerId)
+  //console.log("farmer id is -->",farmerId)
   return (
     <>
       <Grid container alignItems="center" style={{display:"flex",justifyContent:"flex-end",alignItems:"flex-end", paddingLeft: '10px' , paddingRight: '10px',position:"relative"}}>

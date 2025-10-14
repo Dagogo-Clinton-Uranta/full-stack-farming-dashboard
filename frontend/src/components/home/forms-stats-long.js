@@ -29,7 +29,7 @@ import { makeStyles } from '@mui/styles';
 import { fetchAllFarmerProduce } from 'src/redux/actions/group.action';
 
 const random = Math.random()*11
-console.log("Math random is-->", random)
+//console.log("Math random is-->", random)
 const noimage = Math.random()*11 < 1 ? farmer1 : Math.random()*11 < 2 ? farmer2: Math.random()*11 < 3 ? farmer3: Math.random()*11 < 4 ?farmer4 : Math.random()*11 < 5 ?farmer5 : Math.random()*11 < 6 ?farmer6 : Math.random()*11 < 7 ?farmer7 : Math.random()*11 < 8 ? farmer8: Math.random()*11 < 9 ? farmer9: Math.random()*11 < 10 ?farmer10 :farmer10 
 
 
@@ -165,10 +165,10 @@ export default function FormsStatsLong({ forms }) {
   const { isAgent,isAdmin,isSuperAdmin } = useSelector((state) => state.group);
   const { user } = useSelector((state) => state.auth);
 
-  console.log("WE ARE IN FORM STATS AND THE USER IS AN ADMIN?--->",isAdmin)
+  //console.log("WE ARE IN FORM STATS AND THE USER IS AN ADMIN?--->",isAdmin)
 
-console.log("WE ARE IN FORM STATS AND THE USER IS A SUPER ADMIN?--->",isSuperAdmin)
-console.log("WE ARE IN FORM STATS AND THE USER IS AN AGENT?--->",isAgent)
+//console.log("WE ARE IN FORM STATS AND THE USER IS A SUPER ADMIN?--->",isSuperAdmin)
+//console.log("WE ARE IN FORM STATS AND THE USER IS AN AGENT?--->",isAgent)
 
 
   const handleActionClick = (student) => {
@@ -177,7 +177,7 @@ console.log("WE ARE IN FORM STATS AND THE USER IS AN AGENT?--->",isAgent)
 
   const handleCellClick = (param, event) => {
     event.defaultMuiPrevented = param.field !== "actions"
-    console.log("STOPPING PROPAGATIONS!")
+    //console.log("STOPPING PROPAGATIONS!")
     event.stopPropagation()
     
     };
@@ -395,7 +395,7 @@ console.log("WE ARE IN FORM STATS AND THE USER IS AN AGENT?--->",isAgent)
 
 
                      onClick={() =>{ 
-                        console.log("PARAMS ROW (FOR FORM) IS -->",params.row)                   
+                        //console.log("PARAMS ROW (FOR FORM) IS -->",params.row)                   
                        setLoading(true)
                      if(params.row.fields){
                        dispatch(saveFormInFocus(params.row))

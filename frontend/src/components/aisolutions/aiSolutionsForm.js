@@ -168,9 +168,9 @@ export default function AiSolutionsForm({setAiForm}) {
                  defaultValue="Yes"
                  name="radio-buttons-group"
                >
-                 <FormControlLabel  onClick={(e)=>{console.log(e.target.value)}}  value="Yes" control={<Radio  style={{color:"grey"}} />} label={<Typography style={{fontFamily:"Public Sans, sans-serif",}}>Yes</Typography>} />
-                 <FormControlLabel onClick={(e)=>{console.log(e.target.value)}}  value="No" control={<Radio  style={{color:"grey"}}/>} label={<Typography style={{fontFamily:"Public Sans, sans-serif",}}>No</Typography>}/>
-                 <FormControlLabel onClick={(e)=>{console.log(e.target.value)}}  value="Maybe" control={<Radio   style={{color:"grey"}}/>} label={<Typography style={{fontFamily:"Public Sans, sans-serif",}}>Maybe</Typography>} />
+                 <FormControlLabel  onClick={(e)=>{/*console.log(e.target.value)*/}}  value="Yes" control={<Radio  style={{color:"grey"}} />} label={<Typography style={{fontFamily:"Public Sans, sans-serif",}}>Yes</Typography>} />
+                 <FormControlLabel onClick={(e)=>{/*console.log(e.target.value)*/}}  value="No" control={<Radio  style={{color:"grey"}}/>} label={<Typography style={{fontFamily:"Public Sans, sans-serif",}}>No</Typography>}/>
+                 <FormControlLabel onClick={(e)=>{/*console.log(e.target.value)*/}}  value="Maybe" control={<Radio   style={{color:"grey"}}/>} label={<Typography style={{fontFamily:"Public Sans, sans-serif",}}>Maybe</Typography>} />
                  
                 
                </RadioGroup>
