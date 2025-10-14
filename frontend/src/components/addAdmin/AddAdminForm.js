@@ -163,15 +163,31 @@ const generatedString =uuidv4()
 { 
 <>
 
-     <Grid container xs={12} spacing={2} style={{width:"1100px",display:"flex", alignItems:"center",justifyContent:"center",gap:"4rem"}}>  
+     <Grid container spacing={2} sx={{
+       width: {xs: "100%", sm: "1100px"},
+       display: "flex", 
+       alignItems: "center",
+       justifyContent: "center",
+       gap: {xs: "1rem", sm: "4rem"},
+       margin: "0 auto",
+       padding: {xs: "0 1rem", sm: "0"}
+     }}>  
       
-     <Grid item xs={5} > 
-       <Stack spacing={3} >
+     <Grid item xs={12} sm={5}> 
+       <Stack spacing={3}>
        
-       <TextField name="firstName" required label="First Name" value={firstName} onChange={(e) => setFirstName(e.target.value)} InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}/>
+       <TextField 
+         name="firstName" 
+         required 
+         label="First Name" 
+         value={firstName} 
+         onChange={(e) => setFirstName(e.target.value)} 
+         InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}
+         fullWidth
+       />
 
 
-       <FormControl sx={{ minWidth: 140, background: 'white' }}>
+       <FormControl sx={{ minWidth: {xs: "100%", sm: 140}, background: 'white' }}>
          <Select
            value={role}
            onChange={(e) => setRole(e.target.value)}
@@ -179,7 +195,7 @@ const generatedString =uuidv4()
            label=""
            sx={{
              height: 45,
-             minWidth: 140,
+             minWidth: {xs: "100%", sm: 140},
              p: 1,
            }}
          >
@@ -188,8 +204,6 @@ const generatedString =uuidv4()
            </MenuItem>
        <MenuItem value={'Admin'}>Admin</MenuItem>
        <MenuItem value={'SuperAdmin'}>SuperAdmin</MenuItem>
-      
-      
          </Select>
        </FormControl>
        {/* 
@@ -233,22 +247,15 @@ const generatedString =uuidv4()
             className={classes.searchInput}
             InputProps={{
               disableUnderline: true,
-
-                
               style:{
-               
                 width:"100%",
                 height:"3rem",
                 backgroundColor:"white",
                 border:"0px solid lightgrey",
-
                 paddingLeft:"20px"
               }
             }}
           />
-
-          
-        
         </div>
 
 
@@ -257,30 +264,45 @@ const generatedString =uuidv4()
       </Grid> 
 
      
-     <Grid item xs={5} style={{marginTop:"0rem"}}> 
-      <Stack spacing={3} >
+     <Grid item xs={12} sm={5} sx={{marginTop: {xs: "0rem", sm: "0rem"}}}> 
+      <Stack spacing={3}>
        
-      <TextField name="lname" required label="Last Name" value={lastName} onChange={(e) => setLastName(e.target.value)} InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}/>
+      <TextField 
+        name="lname" 
+        required 
+        label="Last Name" 
+        value={lastName} 
+        onChange={(e) => setLastName(e.target.value)} 
+        InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}
+        fullWidth
+      />
         {/*<TextField name="age" required label="Age" type="text"  value={age} placeholder='' onChange={(e) => setAge(e.target.value)} InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}/>*/}
         
       
 
-        <TextField name="phone" required label="Phone" value={phone} onChange={(e) => setPhone(e.target.value)} InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}/>
+        <TextField 
+          name="phone" 
+          required 
+          label="Phone" 
+          value={phone} 
+          onChange={(e) => setPhone(e.target.value)} 
+          InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}
+          fullWidth
+        />
        
         {/*<TextField name="familySize" required label="Family size"  value={familySize} onChange={(e) => setFamilySize(e.target.value)} InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}/>*/}
       
       
          
-        <FormControl style={{ minWidth: 140, background: 'white'}}> {/**this one does not show, it is for evening out the rows */}
+        <FormControl sx={{ minWidth: {xs: "100%", sm: 140}, background: 'white'}}> {/**this one does not show, it is for evening out the rows */}
          <Select
            value={country}
-           
            onChange={(e) => setCountry(e.target.value)}
            displayEmpty
            label=""
            sx={{
              height: 45,
-             minWidth: 140,
+             minWidth: {xs: "100%", sm: 140},
              p: 1,
            }}
          >
@@ -290,8 +312,6 @@ const generatedString =uuidv4()
        <MenuItem value={'Senegal'}>Senegal</MenuItem>
        <MenuItem value={'Nigeria'}>Nigeria</MenuItem>
        <MenuItem value={'Cameroon'}>Cameroon</MenuItem>
-      
-      
          </Select>
        </FormControl>
 
@@ -318,18 +338,24 @@ const generatedString =uuidv4()
 { 
 <>
 
-  
-
       <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ my: 5 }}>
      
       </Stack>
   
        <center>
-      <LoadingButton 
-        
-        
-        size="large" type="submit" variant="contained" disabled={false} style={{ width:"33rem",color: 'white',backgroundColor: '#21712E',borderRadius:"5rem",}}>
-       
+       <LoadingButton 
+         size="large" 
+         type="submit" 
+         variant="contained" 
+         disabled={false} 
+         sx={{ 
+           width: {xs: "90%", sm: "33rem"},
+           maxWidth: "33rem",
+           color: 'white',
+           backgroundColor: '#21712E',
+           borderRadius: "5rem",
+         }}
+       >
         {loading ? "Loading..." : "Submit"}
       </LoadingButton>
       </center>

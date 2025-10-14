@@ -13,6 +13,7 @@ import { MapContainer, TileLayer, Marker, Popup,Circle } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css'; // Import Leaflet CSS
 
 import tempImg from 'src/assets/images/temp-map.png'
+import { Box } from '@mui/material';
 
 
 const TableData = () => {
@@ -435,30 +436,31 @@ export default function MarketInsightsPage() {
   return (
     <>
 
-      <div style={{ background: "#F5F5F5",padding:"2rem",margin:"0 auto",display:"flex",flexDirection:"column",gap:"3rem",marginTop:"-1rem" }}>
-        <div style={{paddingLeft:"8rem",fontSize:"0.7rem",fontWeight:"400"}}> <h1>Crop Price Trends</h1> </div>
+      <div style={{ background: "#F5F5F5",padding:"1rem",margin:"0 auto",display:"flex",flexDirection:"column",gap:"2rem",marginTop:"-1rem", width: "100%" }}>
+        <div style={{paddingLeft:"2rem",fontSize:"0.7rem",fontWeight:"400", textAlign: { xs: "center", md: "left" }}}> <h1>Crop Price Trends</h1> </div>
 
-        <div style={{ display: "flex",justifyContent:"center"}}>
-          <div style={{ marginRight: "16px", flex: 1,backgroundColor:"#FFF",borderRadius:"0.5rem",display:"flex",flexDirection:"column",gap:"10px",paddingLeft:"2rem",paddingTop:"1rem",maxWidth:"30rem" }}>
-            <h2 style={{fontWeight:"400",fontSize:"0.7rem"}}>Crop Harvest (Tons)</h2>
+        <Box sx={{ display: "flex", flexDirection: { xs: 'column', md: "row" }, justifyContent:"center", gap: 2, width: "100%" }}>
+          <div style={{ flex: 1, backgroundColor:"#FFF", borderRadius:"0.5rem", display:"flex", flexDirection:"column", gap:"10px", padding:{ xs: "1rem", md: "2rem" }, paddingTop:"1rem", maxWidth:"100%" }}>
+            <h2 style={{fontWeight:"400",fontSize:"0.7rem", textAlign: { xs: "center", md: "left" }}}>Crop Harvest (Tons)</h2>
 
             <div>
               {/*<SelectOptions />
               <SelectOptions />*/}
             </div>
 
-            <div style={{display:"flex",justifyContent:"center",position:"relative",left:"-2rem"}}>
+            <div style={{display:"flex",justifyContent:"center", width: "100%", overflow: "auto" }}>
               <Chart
                 options={ options1 }
                 series={ series }
                 type="bar"
-                width="140%"
+                width="100%"
+                height={300}
               />
             </div>
           </div>
 
-          <div style={{ flex: 1,backgroundColor:"#FFF",borderRadius:"0.5rem",display:"flex",flexDirection:"column",gap:"10px",paddingLeft:"5rem",paddingTop:"1rem",maxWidth:"30rem",maxHeight:"30rem" }}>
-            <h2 style={{fontWeight:"400",position:"relative",left:"-1.5rem",fontSize:"0.7rem"}}>Crop Density</h2>
+          <div style={{ flex: 1, backgroundColor:"#FFF", borderRadius:"0.5rem", display:"flex", flexDirection:"column", gap:"10px", padding:{ xs: "1rem", md: "1rem 2rem 1rem 5rem" }, paddingTop:"1rem", maxWidth:"100%" }}>
+            <h2 style={{fontWeight:"400", fontSize:"0.7rem", textAlign: { xs: "center", md: "left" }}}>Crop Density</h2>
             <div>
 
 
@@ -522,14 +524,11 @@ export default function MarketInsightsPage() {
         </div>*/}
 
         { <div style={{
-          position:"relative",
-          left:"-2.5rem",
-          top:"-0.8rem",
-          scale:"0.95",
+          display: "flex",
+          justifyContent: "center",
           opacity:"0"
-
         }}>
-          <img src={tempImg} alt=""/>
+          <img src={tempImg} alt="" style={{ maxWidth: "100%", height: "auto" }}/>
       </div>}
 
 
@@ -537,7 +536,7 @@ export default function MarketInsightsPage() {
           <MapContainer
                center={center}
                zoom={12}
-               style={{ height: "24rem", width: "100%",position:"relative",top:"-23.5rem",left:"-2rem" }}
+               style={{ height: "300px", width: "100%", borderRadius: "0.5rem" }}
              >
                {/* TileLayer for map rendering */}
                <TileLayer
@@ -611,16 +610,16 @@ export default function MarketInsightsPage() {
 
             </div>
           </div>
-        </div>
+        </Box>
 
-        <div style={{ display: "flex",justifyContent:"center", gap:"1rem"}}>
+        <Box sx={{ display: "flex", flexDirection: { xs: 'column', md: "row" }, justifyContent:"center", gap: 2, width: "100%" }}>
 
-          <div style={{ flex: 1,display:"flex",flexDirection:"column",gap:"10px",paddingLeft:"2rem",paddingTop:"1rem",maxWidth:"30rem",backgroundColor:"#FFF",borderRadius:"0.5rem"}}>
-            <h2  style={{fontWeight:"700",fontSize:"1.2rem"}}>Price Change</h2>
+          <div style={{ flex: 1, display:"flex", flexDirection:"column", gap:"10px", padding:{ xs: "1rem", md: "2rem" }, paddingTop:"1rem", maxWidth:"100%", backgroundColor:"#FFF", borderRadius:"0.5rem" }}>
+            <h2  style={{fontWeight:"700", fontSize:"1.2rem", textAlign: { xs: "center", md: "left" }}}>Price Change</h2>
 
             {/*<Arrangement />*/}
 
-            <div style={{position:"relative",left:"-2rem",top:"-1.5rem"}}>
+            <div style={{ width: "100%", overflow: "auto" }}>
               <TableData />
             </div>
           </div>
@@ -631,22 +630,24 @@ export default function MarketInsightsPage() {
     display: "flex",
     flexDirection: "column",
     gap: "10px",
-    paddingLeft: "4rem",
+    padding: { xs: "1rem", md: "1rem 1rem 1rem 4rem" },
     paddingTop: "1rem",
-    maxWidth: "30rem",
+    maxWidth: "100%",
     backgroundColor: "#FFF",
     borderRadius: "0.5rem",
   }}
 >
-  <h2 style={{ fontWeight: 700 ,fontSize:"1.2rem"}}>Market Comparison & Trends</h2>
+  <h2 style={{ fontWeight: 700 ,fontSize:"1.2rem", textAlign: { xs: "center", md: "left" }}}>Market Comparison & Trends</h2>
 
-  <div style={{ marginBottom: "1rem" }}>
+  <div style={{ marginBottom: "1rem", display: "flex", justifyContent: { xs: "center", md: "flex-start" } }}>
     <select
       style={{
         padding: "8px",
         borderRadius: "0.25rem",
         border: "1px solid #ccc",
         fontSize: "1rem",
+        width: "100%",
+        maxWidth: "300px"
       }}
     >
       <option value="">Select Product</option>
@@ -658,12 +659,12 @@ export default function MarketInsightsPage() {
     </select>
   </div>
 
-  <div style={{ position: "relative", left: "-3rem", top: "1.5rem",paddingBottom:"10px" }}>
-    <Chart options={optionsMarket} series={seriesMarket} type="line" width="100%" />
+  <div style={{ width: "100%", overflow: "auto" }}>
+    <Chart options={optionsMarket} series={seriesMarket} type="line" width="100%" height={300} />
   </div>
 </div>
 
-        </div>
+        </Box>
 
         <div
   style={{
@@ -674,23 +675,23 @@ export default function MarketInsightsPage() {
     borderRadius: "0.5rem",
     flexDirection: "column",
     gap: "10px",
+    padding: "1rem",
     paddingTop: "1rem",
-    paddingLeft: "3rem",
-    maxWidth: "62rem",
-    width: "96%",
+    maxWidth: "100%",
+    width: "100%",
   }}
 >
-  <h2 style={{ fontWeight: "700",fontSize:"1.2rem" }}>Predictive Analytics</h2>
+  <h2 style={{ fontWeight: "700", fontSize:"1.2rem", textAlign: { xs: "center", md: "left" } }}>Predictive Analytics</h2>
 
-  <div style={{ marginBottom: "1rem", width: "90%" }}>
+  <div style={{ marginBottom: "1rem", width: "100%" }}>
   <label
     htmlFor="crop-select"
     style={{
-      display: "block", // Ensures the label is on top
+      display: "block",
       fontWeight: "500",
-      marginBottom: "0.5rem", // Adds spacing between the label and dropdown
+      marginBottom: "0.5rem",
       fontSize: "1rem",
-      color: "#4F4F4F", // Adjust the color to match your design
+      color: "#4F4F4F",
     }}
   >
     Select Crop
@@ -698,14 +699,14 @@ export default function MarketInsightsPage() {
   <select
     id="crop-select"
     style={{
-      width: "50%", // Dropdown stretches fully to its container
-      padding: "0.75rem", // Slightly increased padding for better appearance
+      width: { xs: "100%", md: "50%" },
+      padding: "0.75rem",
       border: "1px solid #ccc",
-      borderRadius: "0.375rem", // Rounded edges
+      borderRadius: "0.375rem",
       fontSize: "1rem",
-      backgroundColor: "#F9F9F9", // Matches background
-      color: "#4F4F4F", // Text color
-      boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)", // Adds subtle elevation
+      backgroundColor: "#F9F9F9",
+      color: "#4F4F4F",
+      boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)",
     }}
   >
     <option value="">Select</option>
@@ -722,11 +723,11 @@ export default function MarketInsightsPage() {
     series={seriesPredictive}
     type="line"
     width="100%"
-    height="450"
+    height={350}
   />
 </div>
 
-<div style={{ display: "flex", gap: "1rem", justifyContent: "center" }}>
+<Box sx={{ display: "flex", flexDirection: { xs: 'column', md: "row" }, gap: 2, justifyContent: "center", width: "100%" }}>
   <div
     style={{
       flex: 1,
@@ -735,24 +736,25 @@ export default function MarketInsightsPage() {
       display: "flex",
       flexDirection: "column",
       gap: "10px",
-      paddingLeft: "2rem",
+      padding: "1rem",
       paddingTop: "1rem",
-      maxWidth: "30rem",
+      maxWidth: "100%",
     }}
   >
-    <h2 style={{ fontWeight: "700",fontSize:"1.2rem" }}>Crop Price Comparison</h2>
+    <h2 style={{ fontWeight: "700", fontSize:"1.2rem", textAlign: { xs: "center", md: "left" } }}>Crop Price Comparison</h2>
 
     <div
       style={{
         display: "flex",
+        flexDirection: { xs: "column", md: "row" },
         justifyContent: "space-between",
         alignItems: "center",
         gap: "1rem",
-        marginTop: "2rem",
+        marginTop: "1rem",
       }}
     >    <select
       style={{
-        width:"50%",
+        width: "100%",
         padding: "10px",
         borderRadius: "0.375rem",
         border: "1px solid #E0E0E0",
@@ -775,7 +777,7 @@ export default function MarketInsightsPage() {
       {/* Second Dropdown */}
       <select
         style={{
-          width: "50%",
+          width: "100%",
           padding: "10px",
           borderRadius: "0.375rem",
           border: "1px solid #E0E0E0",
@@ -796,17 +798,16 @@ export default function MarketInsightsPage() {
       </select>
     </div>
 
-    <div>
+    <div style={{ width: "100%" }}>
       <Chart
         options={optionsCropPrice}
         series={seriesCropPrice}
         type="line"
         width="100%"
+        height={300}
       />
     </div>
   </div>
-
-
 
   <div
   style={{
@@ -817,15 +818,16 @@ export default function MarketInsightsPage() {
     flexDirection: "column",
     gap: "1rem",
     padding: "1.5rem",
-    maxWidth: "30rem",
+    maxWidth: "100%",
   }}
 >
-  <h2 style={{ fontWeight: 700, marginBottom: "1rem",fontSize:"1.2rem" }}>Region Comparison</h2>
+  <h2 style={{ fontWeight: 700, marginBottom: "1rem", fontSize:"1.2rem", textAlign: { xs: "center", md: "left" } }}>Region Comparison</h2>
 
   {/* Dropdowns Section */}
   <div
     style={{
       display: "flex",
+      flexDirection: { xs: "column", md: "row" },
       justifyContent: "space-between",
       alignItems: "center",
       gap: "1rem",
@@ -834,7 +836,7 @@ export default function MarketInsightsPage() {
   >
     <select
       style={{
-        flex: 1,
+        width: "100%",
         padding: "10px",
         borderRadius: "0.375rem",
         border: "1px solid #E0E0E0",
@@ -853,7 +855,7 @@ export default function MarketInsightsPage() {
 
     <select
       style={{
-        flex: 1,
+        width: "100%",
         padding: "10px",
         borderRadius: "0.375rem",
         border: "1px solid #E0E0E0",
@@ -872,14 +874,12 @@ export default function MarketInsightsPage() {
   </div>
 
   {/* Chart Section */}
-  <div>
-    <Chart options={optionsRegion} series={seriesRegion} type="line" width="100%" />
+  <div style={{ width: "100%" }}>
+    <Chart options={optionsRegion} series={seriesRegion} type="line" width="100%" height={300} />
   </div>
 </div>
 
-
-
-        </div>
+        </Box>
 
       </div>
 

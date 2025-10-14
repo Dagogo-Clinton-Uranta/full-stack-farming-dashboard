@@ -462,16 +462,22 @@ useEffect(()=>{
       <CircularProgress/>
      </center>
   :
-      <Container maxWidth="xl" style={{scale:"0.9",position:"relative",top:"-5rem",left:"-2rem"}} >
+      <Container maxWidth="xl" style={{scale:"0.9",position:"relative",top:"-2rem",left:"-2rem", 
+        "@media (max-width: 768px)": { scale: "1", position: "relative", top: "0", left: "0", padding: "0.5rem" }
+      }} >
       
    
      <Grid container spacing={2} alignItems="center" justifyContent="flex-start" style={{display:"flex",alignItems:"flex-start",justifyContent:"flex-start",marginTop:"0.3rem",paddingRight:"0rem"}}> 
        
-     <Grid item xs={12} style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+     <Grid item xs={12} style={{display:"flex",justifyContent:"space-between",alignItems:"center", 
+        "@media (max-width: 768px)": { flexDirection: "column", alignItems: "flex-start", gap: "1rem" }
+      }}>
 
 <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
 
-<h1 style={{fontWeight:"500",marginBottom:"0rem"}}>Products</h1>
+<h1 style={{fontWeight:"500",marginBottom:"0rem", 
+  "@media (max-width: 768px)": { fontSize: "1.5rem" }
+}}>Products</h1>
 <div>View all products</div>
 
 </div>
@@ -492,6 +498,7 @@ useEffect(()=>{
            fontSize:"1rem",
            borderRadius: '5px',
            marginRight: '12px',
+           "@media (max-width: 768px)": { minWidth: "100%", width: "100%", marginRight: "0" }
          }}
          
        >
@@ -555,9 +562,13 @@ useEffect(()=>{
         
           
 
-          <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{display:"flex",alignItems:"flex-end",justifyContent:"flex-end",paddingRight:"0rem",position:"relative",left:"0.6rem"}}> 
+          <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{display:"flex",alignItems:"flex-end",justifyContent:"flex-end",paddingRight:"0rem",position:"relative",left:"0.6rem", 
+            "@media (max-width: 768px)": { justifyContent: "flex-start", flexDirection: "column", alignItems: "flex-start", left: "0" }
+          }}> 
           
-          <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",borderRadius:"2rem",padding:"0.5rem" }}>
+          <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",borderRadius:"2rem",padding:"0.5rem", 
+            "@media (max-width: 768px)": { width: "100%", marginTop: "1rem", marginBottom: "1rem" }
+          }}>
          
               <Box sx={{ width: '100%', marginTop: '0%'}}>
                 <SmallCustomSearchBar   title={"Search Products"} />
@@ -565,7 +576,9 @@ useEffect(()=>{
            </Grid>
 
           
-             <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
+             <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem", 
+               "@media (max-width: 768px)": { width: "100%", marginTop: "0", marginBottom: "1rem" }
+             }}>
              
 
                <Box sx={{ width: '100%'}}>
@@ -584,6 +597,7 @@ useEffect(()=>{
                      fontSize:"1.3rem",
                      borderRadius: '5px',
                      marginRight: '4px',
+                     "@media (max-width: 768px)": { minWidth: "100%", width: "100%" }
                    }}
                    
                  >
@@ -604,20 +618,28 @@ useEffect(()=>{
 
 
           <Grid item xs={12} md={12} lg={12} >
-           <div style={{background: 'white', padding: '10px',paddingLeft:"0",paddingRight:"0",marginTop:"-2.5rem",width:"100%"}}>
+           <div style={{background: 'white', padding: '10px',paddingLeft:"0",paddingRight:"0",marginTop:"-2.5rem",width:"100%", 
+             "@media (max-width: 768px)": { marginTop: "0", padding: "0" }
+           }}>
 
            
               
                 {/**here 2 */}
-                  <Grid container spacing={2} sx={{ padding: '10px'}}>
+                  <Grid container spacing={2} sx={{ padding: '10px', 
+                    "@media (max-width: 768px)": { flexDirection: "column", gap: "1rem" }
+                  }}>
                   {/*<Grid item xs={3} sx={{mb: 0}}>
                 <p style={{fontSize:"24px",fontWeight:"600",position:"relative",top:"-1.2rem",left:"2rem"}}>Farmers</p>
                  </Grid>*/}
 
                {
                
-                 <Grid xs={2} item sx={{mb: 0}}>
-             <FormControl sx={{ minWidth: 140, background: 'white' }}>
+                 <Grid xs={12} sm={6} md={2} item sx={{mb: 0, 
+                   "@media (max-width: 768px)": { width: "100%" }
+                 }}>
+             <FormControl sx={{ minWidth: 140, background: 'white', 
+               "@media (max-width: 768px)": { minWidth: "100%", width: "100%" }
+             }}>
                   <Select
                     value={selectedLocation}
                     onChange={(e) => {setSelectedLocation(e.target.value); dispatch(filterFarmersByLocation(e.target.value,allFarmers,filteredFarmers,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter ))  }}
@@ -627,6 +649,7 @@ useEffect(()=>{
                       height: 45,
                       minWidth: 140,
                       p: 1,
+                      "@media (max-width: 768px)": { minWidth: "100%", width: "100%" }
                     }}
                   >
                     <MenuItem value="">
@@ -645,8 +668,12 @@ useEffect(()=>{
                
 
       {  
-                <Grid xs={2} item sx={{mb: 0}}>
-             <FormControl sx={{ minWidth: 140, background: 'white' }}>
+                <Grid xs={12} sm={6} md={2} item sx={{mb: 0, 
+                  "@media (max-width: 768px)": { width: "100%" }
+                }}>
+             <FormControl sx={{ minWidth: 140, background: 'white', 
+               "@media (max-width: 768px)": { minWidth: "100%", width: "100%" }
+             }}>
                   <Select
                     value={selectedClass}
                     onChange={(e) => {setSelectedClass(e.target.value);dispatch(filterFarmersByCropType(e.target.value,allFarmers,filteredFarmers,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter)) }  }
@@ -656,6 +683,7 @@ useEffect(()=>{
                       height: 45,
                       minWidth: 140,
                       p: 1,
+                      "@media (max-width: 768px)": { minWidth: "100%", width: "100%" }
                     }}
                   >
                     <MenuItem value="">
@@ -676,8 +704,12 @@ useEffect(()=>{
            
 
         {   
-            <Grid xs={2} item sx={{mb: 0}}>
-            <FormControl sx={{ minWidth: 140, background: 'white' }}>
+            <Grid xs={12} sm={6} md={2} item sx={{mb: 0, 
+              "@media (max-width: 768px)": { width: "100%" }
+            }}>
+            <FormControl sx={{ minWidth: 140, background: 'white', 
+              "@media (max-width: 768px)": { minWidth: "100%", width: "100%" }
+            }}>
                  <Select
                    value={selectedSection}
                    onChange={(e) => {setSelectedSection(e.target.value) ; dispatch(filterFarmersByCrop(e.target.value,allFarmers,filteredFarmers,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter))  } }
@@ -687,6 +719,7 @@ useEffect(()=>{
                      height: 45,
                      minWidth: 140,
                      p: 1,
+                     "@media (max-width: 768px)": { minWidth: "100%", width: "100%" }
                    }}
                  >
                    <MenuItem value="" disabled={true}>
@@ -717,10 +750,6 @@ useEffect(()=>{
                    <MenuItem value={"chiévres"}>Goat</MenuItem>
                    <MenuItem value={"cheavel"}>Horse</MenuItem>
         
-        
-        
-               
-                  
                  </Select>
                </FormControl>
              </Grid>

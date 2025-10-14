@@ -277,73 +277,104 @@ export default function DepositsPage() {
         <title> UfarmX </title>
       </Helmet>
 
-      <Container maxWidth="xl" style={{width:"91%",position:"relative",left:"-1.5rem"}} >
-      <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{display:"flex",alignItems:"flex-end",justifyContent:"flex-end",paddingRight:"0rem"}}> 
+      <Container maxWidth="xl" sx={{
+        width: {xs: "100%", sm: "91%"},
+        position: "relative",
+        left: {xs: "0rem", sm: "-1.5rem"},
+        padding: {xs: "0.5rem", sm: "1rem"}
+      }} >
+      <Grid container spacing={2} alignItems="center" justifyContent="flex-end" sx={{
+        display: "flex",
+        alignItems: {xs: "center", sm: "flex-end"},
+        justifyContent: {xs: "center", sm: "flex-end"},
+        paddingRight: {xs: "0.5rem", sm: "0rem"},
+        flexDirection: {xs: "column", sm: "row"},
+        gap: {xs: "1rem", sm: "0rem"}
+      }}> 
           
-          <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",borderRadius:"2rem",padding:"0.5rem" }}>
-         
-              <Box sx={{ width: '100%', marginTop: '0%'}}>
-                <SmallCustomSearchBar   title={"Search Farmers"} />
+          <Grid item sx={{
+            width: {xs: "100%", sm: "max-content"},
+            display: 'flex',
+            justifyContent: {xs: "center", sm: "flex-start"}, 
+            alignItems: 'center',
+            marginTop: {xs: "1rem", sm: "1.5rem"},
+            marginBottom: {xs: "1rem", sm: "2rem"},
+            borderRadius: "2rem",
+            padding: "0.5rem"
+          }}>
+              <Box sx={{ width: {xs: "100%", sm: "100%"}, marginTop: '0%'}}>
+                <SmallCustomSearchBar title={"Search Farmers"} />
               </Box>
            </Grid>
 
           
-             <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
-             
-
+             <Grid item sx={{
+               width: {xs: "100%", sm: "max-content"},
+               display: 'flex',
+               justifyContent: {xs: "center", sm: "flex-start"},
+               alignItems: 'center',
+               marginTop: {xs: "0rem", sm: "1.5rem"},
+               marginBottom: {xs: "1rem", sm: "2rem"},
+               backgroundColor: "#F9F9F9",
+               borderRadius: "2rem",
+               padding: "0.5rem"
+             }}>
                <Box sx={{ width: '100%'}}>
-            
                  <Button
                    variant={'contained'}
-                   style={{
-                     minHeight: '50px',
-                     minWidth: '140px',
-                    // backgroundColor: '#21712E',
-                      backgroundColor: '#FFFFFF',
-
+                   sx={{
+                     minHeight: {xs: '45px', sm: '50px'},
+                     minWidth: {xs: '100%', sm: '140px'},
+                     backgroundColor: '#FFFFFF',
                      color: 'black',
                      border: '1px solid black',
-                     fontWeight:"400",
-                     fontSize:"1.3rem",
+                     fontWeight: "400",
+                     fontSize: {xs: "1.1rem", sm: "1.3rem"},
                      borderRadius: '5px',
                      marginRight: '4px',
                    }}
-                   
                  >
-                  <CiFilter  style={{marginRight:"0.5rem"}}/>
+                  <CiFilter style={{marginRight:"0.5rem"}}/>
                   Filters
                  </Button>
-   
                </Box>
-   
-            
              </Grid>
-
-
-
           </Grid>
+          
           <br/>
           <br/>
           
         <Grid container spacing={2}>
-            <Grid item xs={8} md={12} lg={12}>
-              <div style={{background: 'white',  padding: '10px',display:"flex",flexDirection:"column",gap:"1rem"}}>
-               {/*activeButton === 'viewStudents' &&  <ViewStudents students={students}/>*/}  
+            <Grid item xs={12} md={12} lg={12}>
+              <div style={{
+                background: 'white',  
+                padding: {xs: '5px', sm: '10px'},
+                display: "flex",
+                flexDirection: "column",
+                gap: "1rem"
+              }}>
               
-               {/*activeButton === 'addStudents' && <AddStudent />*/}
-
-               <Grid container spacing={2} sx={{background: '#F8F8F8', padding: '10px',marginTop:"2.5rem"}}>
+               <Grid container spacing={2} sx={{
+                 background: '#F8F8F8', 
+                 padding: {xs: '5px', sm: '10px'},
+                 marginTop: {xs: "1rem", sm: "2.5rem"}
+               }}>
        
        {/**here 2 */}
-         <Grid container spacing={2} sx={{ padding: '10px'}}>
-         <Grid item xs={3} sx={{mb: 0}}>
-       <p style={{fontSize:"24px",fontWeight:"600",position:"relative",top:"-1.2rem",left:"2rem"}}>Crop Deposits</p>
+         <Grid container spacing={2} sx={{ padding: {xs: '5px', sm: '10px'}}}>
+         <Grid item xs={12} sm={3} sx={{mb: 0}}>
+       <p style={{
+         fontSize: {xs: "18px", sm: "24px"},
+         fontWeight: "600",
+         position: "relative",
+         top: {xs: "0rem", sm: "-1.2rem"},
+         left: {xs: "0rem", sm: "2rem"},
+         textAlign: {xs: "center", sm: "left"}
+       }}>Crop Deposits</p>
         </Grid>
       
-      
-      
-      <Grid xs={2} item sx={{mb: 0}}>
-    <FormControl sx={{ minWidth: 140, background: 'white',opacity:"0" }}>
+      <Grid item xs={6} sm={2} sx={{mb: 0, display: {xs: "none", sm: "block"}}}>
+    <FormControl sx={{ minWidth: 140, background: 'white', opacity: "0" }}>
          <Select
            value={selectedClass}
            disabled={true}
@@ -363,17 +394,12 @@ export default function DepositsPage() {
        <MenuItem value={'JSS 2'}>2</MenuItem>
        <MenuItem value={'JSS 3'}>3</MenuItem>
        <MenuItem value={'SS 1'}>4</MenuItem>
-      
          </Select>
        </FormControl>
      </Grid>
      
-  
-
-   
-    <Grid xs={2} item sx={{mb: 0}}>
-    
-    <FormControl sx={{ minWidth: 140, background: 'white',opacity:"0" }}>
+    <Grid item xs={6} sm={2} sx={{mb: 0, display: {xs: "none", sm: "block"}}}>
+    <FormControl sx={{ minWidth: 140, background: 'white', opacity: "0" }}>
          <Select
            value={selectedSection}
            disabled={true}
@@ -392,30 +418,40 @@ export default function DepositsPage() {
            <MenuItem value={1}>1</MenuItem>
            <MenuItem value={2}>2</MenuItem>
            <MenuItem value={3}>3</MenuItem>
-          
          </Select>
        </FormControl>
-       
      </Grid>
-     
 
-     &nbsp; &nbsp;
-
-     <Box sx={{ width: '20%', marginTop: '1.2%',}}>
-       <SmallCustomSearchBar   title={"Search Crop"} />
+     <Box sx={{ 
+       width: {xs: "100%", sm: "20%"}, 
+       marginTop: {xs: "0.5%", sm: "1.2%"}
+     }}>
+       <SmallCustomSearchBar title={"Search Crop"} />
      </Box>
      
-     <Box sx={{ flexGrow: 1}}>
+     <Box sx={{ flexGrow: 1, display: {xs: "none", sm: "block"}}}>
        <Button
          variant="contained"
-         style={{ height: '45px', minWidth: '45px', backgroundColor: '#000000',  marginTop: '9.5%' }}
+         sx={{ 
+           height: '45px', 
+           minWidth: '45px', 
+           backgroundColor: '#000000',  
+           marginTop: '9.5%' 
+         }}
        >
          <SearchIcon />
        </Button>
      </Box>
 
-     <Grid item sx={{mb: 0}}>
-    <FormControl sx={{ minWidth: 140, background: 'white' }}>
+     <Grid item sx={{
+       mb: 0, 
+       width: {xs: "100%", sm: "auto"},
+       marginTop: {xs: "1rem", sm: "0"}
+     }}>
+    <FormControl sx={{ 
+      minWidth: {xs: "100%", sm: 140}, 
+      background: 'white' 
+    }}>
          <Select
            value={selectedFilter}
            onChange={(e) => setSelectedFilter(e.target.value)}
@@ -423,7 +459,7 @@ export default function DepositsPage() {
            label=""
            sx={{
              height: 45,
-             minWidth: 120,
+             minWidth: {xs: "100%", sm: 120},
              p: 1,
            }}
          >
@@ -439,12 +475,19 @@ export default function DepositsPage() {
    </Grid>
    {/*here */}
 
-           <Grid item xs={12} md={12} lg={12} >
-           <div style={{background: '#F8F8F8',  padding: '10px',marginTop:"-2.5rem"}}>
-        { updatedCropDeposits && updatedCropDeposits.length ?  <CropDepositStatsLong cropDeposits={updatedCropDeposits}/>
+           <Grid item xs={12} md={12} lg={12}>
+           <div style={{
+             background: '#F8F8F8',  
+             padding: '10px',
+             marginTop: {xs: "0rem", sm: "-2.5rem"}
+           }}>
+        { updatedCropDeposits && updatedCropDeposits.length ?  
+          <CropDepositStatsLong cropDeposits={updatedCropDeposits}/>
           :
-          
-          <center style={{fontSize:"1.3rem",fontWeight:"800"}}>
+          <center style={{
+            fontSize: {xs: "1rem", sm: "1.3rem"},
+            fontWeight: "800"
+          }}>
             No Deposits for this farmer
           </center>
       }
@@ -556,10 +599,8 @@ export default function DepositsPage() {
    </>
 */}
 
-              
                 </div>
             </Grid>
-            
           </Grid>
       </Container>
     </>

@@ -153,12 +153,20 @@ const handleChange = (e) => {
 { 
 <>
 
-     <Grid container xs={12} spacing={2} style={{width:"1100px",display:"flex", alignItems:"center",justifyContent:"center",gap:"4rem"}}>  
+     <Grid container spacing={2} sx={{
+       width: {xs: "100%", sm: "1100px"},
+       display: "flex", 
+       alignItems: "center",
+       justifyContent: "center",
+       gap: {xs: "1rem", sm: "4rem"},
+       margin: "0 auto",
+       padding: {xs: "0 1rem", sm: "0"}
+     }}>  
       
-     <Grid item xs={5} > 
-       <Stack spacing={3} >
+     <Grid item xs={12} sm={5}> 
+       <Stack spacing={3}>
        
-       <FormControl sx={{ minWidth: 140, background: 'white' }}>
+       <FormControl sx={{ minWidth: {xs: "100%", sm: 140}, background: 'white' }}>
          <Select
            value={containerName}
            onChange={(e) => setContainerName(e.target.value)}
@@ -166,7 +174,7 @@ const handleChange = (e) => {
            label=""
            sx={{
              height: 45,
-             minWidth: 140,
+             minWidth: {xs: "100%", sm: 140},
              p: 1,
            }}
          >
@@ -182,9 +190,17 @@ const handleChange = (e) => {
        </FormControl>
 
 
-        <TextField name="farmerName" required label="Farmer Name" value={farmerName} onChange={(e) => setFarmerName(e.target.value)} InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}/>
+        <TextField 
+          name="farmerName" 
+          required 
+          label="Farmer Name" 
+          value={farmerName} 
+          onChange={(e) => setFarmerName(e.target.value)} 
+          InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}
+          fullWidth
+        />
         
-        <FormControl sx={{ minWidth: 140, background: 'white' }}>
+        <FormControl sx={{ minWidth: {xs: "100%", sm: 140}, background: 'white' }}>
          <Select
            value={product}
            onChange={(e) => setProduct(e.target.value)}
@@ -192,7 +208,7 @@ const handleChange = (e) => {
            label=""
            sx={{
              height: 45,
-             minWidth: 140,
+             minWidth: {xs: "100%", sm: 140},
              p: 1,
            }}
          >
@@ -208,7 +224,15 @@ const handleChange = (e) => {
        </FormControl>
 
 
-       <TextField name="quality" required label="Quality" value={quality} onChange={(e) => setQuality(e.target.value)} InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}/>
+       <TextField 
+         name="quality" 
+         required 
+         label="Quality" 
+         value={quality} 
+         onChange={(e) => setQuality(e.target.value)} 
+         InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}
+         fullWidth
+       />
         
         <div style={{position:"relative"}}>
         <TextField
@@ -221,37 +245,44 @@ const handleChange = (e) => {
             className={classes.searchInput}
             InputProps={{
               disableUnderline: true,
-
-                
               style:{
-               
                 width:"100%",
                 height:"3rem",
                 backgroundColor:"white",
                 border:"0px solid lightgrey",
-
-                paddingLeft:"120px"
+                paddingLeft:{xs: "1rem", sm: "120px"}
               }
             }}
           />
 
-          <div style={{backgroundColor:"white",height:"2.5rem",width:"6.3rem",position:"absolute",top:"0.3rem",left:"0.2rem",zIndex:"2"}}></div>
+          <div style={{
+            backgroundColor:"white",
+            height:"2.5rem",
+            width:{xs: "5rem", sm: "6.3rem"},
+            position:"absolute",
+            top:"0.3rem",
+            left:"0.2rem",
+            zIndex:"2"
+          }}></div>
            
                 <input
                   type="file"
-                  style={{ display: 'flex',width:"100%",position:"relative",top:"-2rem",left:"0.2rem",opacity:!selectedFile.selectedFileName?"0":"0",fontFamily:"Arial" }}
+                  style={{ 
+                    display: 'flex',
+                    width:"100%",
+                    position:"relative",
+                    top:"-2rem",
+                    left:"0.2rem",
+                    opacity:!selectedFile.selectedFileName?"0":"0",
+                    fontFamily:"Arial" 
+                  }}
                   onChange={handleselectedFile}
-
                   InputProps={{
                     disableUnderline: true,
-      
-                      
                     style:{
-                    
                       paddingLeft:"120px"
                     }
                   }}
-
                    />
         
         </div>
@@ -309,21 +340,61 @@ const handleChange = (e) => {
       </Grid> 
 
      
-     <Grid item xs={5} style={{marginTop:"-1.5rem"}}> 
-      <Stack spacing={3} >
+     <Grid item xs={12} sm={5} sx={{marginTop: {xs: "0rem", sm: "-1.5rem"}}}> 
+      <Stack spacing={3}>
        
-      <TextField name="lname" required label="Container Number" value={containerNumber} onChange={(e) => setContainerNumber(e.target.value)} InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}/>
-        <TextField name="dateOfArrival" required label="Date of Arrival" type="text"  value={dateOfArrival} placeholder='' onChange={(e) => setDateOfArrival(e.target.value)} InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}/>
+      <TextField 
+        name="lname" 
+        required 
+        label="Container Number" 
+        value={containerNumber} 
+        onChange={(e) => setContainerNumber(e.target.value)} 
+        InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}
+        fullWidth
+      />
+      
+        <TextField 
+          name="dateOfArrival" 
+          required 
+          label="Date of Arrival" 
+          type="text"  
+          value={dateOfArrival} 
+          placeholder='' 
+          onChange={(e) => setDateOfArrival(e.target.value)} 
+          InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}
+          fullWidth
+        />
         
       
 
-        <TextField name="quantity" required label="Quantity" value={quantity} onChange={(e) => setQuantity(e.target.value)} InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}/>
+        <TextField 
+          name="quantity" 
+          required 
+          label="Quantity" 
+          value={quantity} 
+          onChange={(e) => setQuantity(e.target.value)} 
+          InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}
+          fullWidth
+        />
        
-        <TextField name="cost" required label="Cost"  value={cost} onChange={(e) => setCost(e.target.value)} InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}/>
+        <TextField 
+          name="cost" 
+          required 
+          label="Cost"  
+          value={cost} 
+          onChange={(e) => setCost(e.target.value)} 
+          InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}
+          fullWidth
+        />
       
       
          
-        <FormControl style={{ minWidth: 140, background: 'white',opacity:"0"}}> {/**this one does not show, it is for evening out the rows */}
+        <FormControl sx={{ 
+          minWidth: {xs: "100%", sm: 140}, 
+          background: 'white',
+          opacity:"0",
+          display: {xs: "none", sm: "block"}
+        }}> {/**this one does not show, it is for evening out the rows */}
          <Select
            value={countryState}
            disabled={true}
@@ -332,7 +403,7 @@ const handleChange = (e) => {
            label=""
            sx={{
              height: 45,
-             minWidth: 140,
+             minWidth: {xs: "100%", sm: 140},
              p: 1,
            }}
          >
@@ -429,15 +500,39 @@ const handleChange = (e) => {
 { 
 <>
 
-     <Grid container xs={12} spacing={2} style={{width:"1100px",display:"flex", alignItems:"center",justifyContent:"center",gap:"4rem"}}>  
+     <Grid container spacing={2} sx={{
+       width: {xs: "100%", sm: "1100px"},
+       display: "flex", 
+       alignItems: "center",
+       justifyContent: "center",
+       gap: {xs: "1rem", sm: "4rem"},
+       margin: "0 auto",
+       padding: {xs: "0 1rem", sm: "0"}
+     }}>  
       
-     <Grid item xs={12} > 
-       <Stack spacing={3} >
+     <Grid item xs={12}> 
+       <Stack spacing={3}>
        
         
         { /*<TextField name="farmSize" multiline rows={12} required label="Size of Farm" value={farmSize}  InputProps={{ style:{height:"20rem",paddingLeft:"1rem"}}}/> */}
-       <label for="additional-comments" style={{marginBottom:"0.6rem",position:"relative",left:"5%"}}> Additional Comments</label>
-       <textarea  name="additional-comments" rows={12} style={{width:"90%",margin:"0 auto",padding:"2rem",border:"1px solid lightgrey"}} value={additionalInfo}  onChange={(e) => setAdditionalInfo(e.target.value)} >
+       <label htmlFor="additional-comments" style={{
+         marginBottom:"0.6rem",
+         position:"relative",
+         left: {xs: "0%", sm: "5%"},
+         textAlign: {xs: "center", sm: "left"}
+       }}> Additional Comments</label>
+       <textarea  
+         name="additional-comments" 
+         rows={12} 
+         style={{
+           width:{xs: "95%", sm: "90%"},
+           margin:"0 auto",
+           padding:"2rem",
+           border:"1px solid lightgrey"
+         }} 
+         value={additionalInfo}  
+         onChange={(e) => setAdditionalInfo(e.target.value)} 
+       >
 
        </textarea>
 
@@ -458,11 +553,19 @@ const handleChange = (e) => {
       </Stack>
   
        <center>
-      <LoadingButton 
-        
-        
-        size="large" type="submit" variant="contained" disabled={loading} style={{ width:"33rem",color: 'white',backgroundColor: '#21712E',borderRadius:"5rem",}}>
-       
+       <LoadingButton 
+         size="large" 
+         type="submit" 
+         variant="contained" 
+         disabled={loading} 
+         sx={{ 
+           width: {xs: "90%", sm: "33rem"},
+           maxWidth: "33rem",
+           color: 'white',
+           backgroundColor: '#21712E',
+           borderRadius: "5rem",
+         }}
+       >
         {loading ? "Loading..." : "Submit"}
       </LoadingButton>
       </center>

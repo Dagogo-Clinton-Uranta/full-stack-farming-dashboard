@@ -364,323 +364,255 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
 
   return (
     <>
-      <form >
+      <form>
+        <>
+          <Grid container spacing={2} sx={{width: {xs: "100%", sm: "1100px"}, display:"flex", alignItems:"center", justifyContent:"center", gap: {xs: "1rem", sm: "4rem"}}}>  
 
+            { formInFocus && formInFocus.fields ?
+              <>
+                <Grid item xs={12} sm={fields && fields.length < 2 ? 12 : 5}> 
+                  <Stack spacing={3} sx={{minHeight:"100%", paddingTop:"0rem", display:"flex", alignItems:"flex-start", justifyContent:"flex-start", width: "100%"}}>
 
-<>
- 
-     <Grid container xs={12} spacing={2} style={{width:"1100px",display:"flex", alignItems:"center",justifyContent:"center",gap:"4rem"}}>  
-    
+                    {
+                      <Grid xs={12} item sx={{marginBottom: "0rem", marginRight:"1rem"}}>
+                        <Box sx={{ position: "relative", width: {xs: "100%", sm: "27.2rem"} }}>
+                          <TextField
+                            fullWidth
+                            variant="outlined"
+                            value={searchValue}
+                            onChange={handleInputChange}
+                            onFocus={() => setIsDropdownOpen(true)}
+                            placeholder="Search Farmer"
+                            sx={{ color: "black", width: "100%" }}
+                            InputLabelProps={{ shrink: true }}
+                            InputProps={{
+                              style: { height: "3rem", paddingLeft: "1rem", color: "black", fontSize:"0.65rem", fontFamily:"Poppins" },
+                            }}
+                            inputRef={inputRef}
+                          />
+                          {isDropdownOpen  && (
+                            <Paper
+                              elevation={3}
+                              sx={{
+                                position: "absolute",
+                                width: "100%",
+                                maxHeight: 200,
+                                overflowY: "auto",
+                                mt: 1,
+                                zIndex: 10,
+                                background: "white",
+                                borderRadius: "5px",
+                              }}
+                            >
+                              {currentFarmersToDisplay.slice(0,10).map((item) => (
+                                <Box
+                                  key={item.user_id}
+                                  sx={{
+                                    padding: "10px",
+                                    cursor: "pointer",
+                                    "&:hover": { backgroundColor: "#f0f0f0" },
+                                  }}
+                                  onClick={() => handleItemClick(item)}
+                                  tabIndex={0}
+                                >
+                                  {item.name
+                                    ? item.name
+                                    : item.firstName && item.lastName
+                                    ? `${item.firstName} ${item.lastName}`
+                                    : item.firstName || item.lastName || ""}
+                                </Box>
+                              ))}
+                            </Paper>
+                          )}
+                        </Box>
+                      </Grid>
+                    }
 
-   { formInFocus && formInFocus.fields ?
-   
-   <>
+                    {
+                      <Grid xs={12} item sx={{marginBottom: "0rem", marginRight:"1rem"}}>
+                        <Box sx={{ position: "relative", width: {xs: "100%", sm: "27.2rem"} }}>
+                          <TextField
+                            fullWidth
+                            variant="outlined"
+                            value={farmerInFocus && farmerInFocus.farmerId}
+                            placeholder="Farmer ID"
+                            sx={{ color: "black", width: "100%" }}
+                            InputLabelProps={{ shrink: true }}
+                            InputProps={{
+                              style: { height: "3rem", paddingLeft: "1rem", color: "black", fontSize:"0.65rem", fontFamily:"Poppins" },
+                            }}
+                          />
 
-     <Grid item sm={fields && fields.length < 2 ?12:5 }  xs={12}  > 
-       <Stack spacing={3}  sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start",marginLeft:{xs:"27.5rem",sm:"0rem"}}}  >
+                          <TextField
+                            label={"Harvest Start"}
+                            type='date'
+                            sx={{ color: 'black', width: "100%", mt: 2 }}
+                            InputLabelProps={{ shrink: true }}
+                            InputProps={{
+                              style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
+                            }}
+                            variant="outlined"
+                            fullWidth
+                            margin="normal"
+                          />
 
+                          <TextField
+                            label={"Quantity"}
+                            type='text'
+                            sx={{ color: 'black', width: "100%", mt: 2 }}
+                            InputLabelProps={{ shrink: true }}
+                            InputProps={{
+                              style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
+                            }}
+                            variant="outlined"
+                            fullWidth
+                            margin="normal"
+                          />
+                        </Box>
+                      </Grid>
+                    }
 
-{
-  <Grid xs={2} item style={{marginBottom: "0rem",marginRight:"1rem",marginBottom:"0rem"}}>
-     <Box sx={{ position: "relative", minWidth: "27.2rem" }}>
-     <TextField
-        fullWidth
-        variant="outlined"
-        value={searchValue}
-        onChange={handleInputChange}
-        onFocus={() => setIsDropdownOpen(true)}
-        //onBlur={handleBlur}
-        placeholder="Search Farmer"
-        sx={{ color: "black", maxWidth: { xs: "16rem", sm: "100%" } }}
-        InputLabelProps={{ shrink: true }}
-        InputProps={{
-          style: { height: "3rem", paddingLeft: "1rem", color: "black",fontSize:"0.65rem",fontFamily:"Poppins" },
-        }}
-        inputRef={inputRef}
-      />
-      {isDropdownOpen  && (
-           <Paper
-          elevation={3}
-          sx={{
-            position: "absolute",
-            width: "100%",
-            maxHeight: 200,
-            overflowY: "auto",
-            mt: 1,
-            zIndex: 10,
-            background: "white",
-            borderRadius: "5px",
-          }}
-        >
-          {currentFarmersToDisplay.slice(0,10).map((item) => (
-            <Box
-              key={item.user_id}
-              sx={{
-                padding: "10px",
-                cursor: "pointer",
-                "&:hover": { backgroundColor: "#f0f0f0" },
-              }}
-              onClick={() => handleItemClick(item)}
-              tabIndex={0} // Allows blur detection
-            >
-              {item.name
-                ? item.name
-                : item.firstName && item.lastName
-                ? `${item.firstName} ${item.lastName}`
-                : item.firstName || item.lastName || ""}
-            </Box>
-          ))}
-        </Paper>
-        )}
-     </Box>
-</Grid>
-}
+                    {modifiedFirstHalf.map((promptKey) => (
+                      promptKey === "What is Your Phone Number?" ?
+                        <TextField
+                          key={promptKey}
+                          label={promptKey}
+                          value={farmerInFocus && farmerInFocus.phone?farmerInFocus.phone:farmerInFocus && farmerInFocus.phone_number?farmerInFocus.phone_number:farmerInFocus && farmerInFocus.phoneNumber?farmerInFocus.phoneNumber:formValues1[promptKey]}
+                          onChange={handleChange1(promptKey)}
+                          sx={{ color: 'black', width: "100%" }}
+                          InputLabelProps={{ shrink: true }}
+                          InputProps={{
+                            style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
+                          }}
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                        />
+                      :
+                        <>
+                          {/* <TextField
+                            key={promptKey}
+                            label={promptKey}
+                            value={formValues1[promptKey]}
+                            onChange={handleChange1(promptKey)}
+                            sx={{ color: 'black', width: "100%" }}
+                            InputLabelProps={{ shrink: true }}
+                            InputProps={{
+                              style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
+                            }}
+                            variant="outlined"
+                            fullWidth
+                            margin="normal"
+                          /> */}
+                        </>
+                    ))}
+                  </Stack>
+                </Grid> 
+                
+                <Grid item xs={12} sm={5}> 
+                  <Stack spacing={3} sx={{minHeight:"100%", paddingTop:"0rem", display:"flex", alignItems:"flex-start", justifyContent:"flex-start", width: "100%"}}>
 
+                    <TextField
+                      label={"Crop Name"}
+                      sx={{ color: 'black', width: "100%" }}
+                      InputLabelProps={{ shrink: true }}
+                      InputProps={{
+                        style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
+                      }}
+                      variant="outlined"
+                      fullWidth
+                      margin="normal"
+                    />
 
+                    <TextField
+                      label={"Crop Image"}
+                      type='file'
+                      sx={{ color: 'black', width: "100%" }}
+                      InputLabelProps={{ shrink: true }}
+                      InputProps={{
+                        style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
+                      }}
+                      variant="outlined"
+                      fullWidth
+                      margin="normal"
+                    />
 
-{
-  <Grid xs={2} item style={{marginBottom: "0rem",marginRight:"1rem",marginBottom:"0rem"}}>
-     <Box sx={{ position: "relative", minWidth: "27.2rem" }}>
-     <TextField
-        fullWidth
-        variant="outlined"
-        value={farmerInFocus && farmerInFocus.farmerId}
-      
-        placeholder="Farmer ID"
-        sx={{ color: "black", maxWidth: { xs: "16rem", sm: "100%" } }}
-        InputLabelProps={{ shrink: true }}
-        InputProps={{
-          style: { height: "3rem", paddingLeft: "1rem", color: "black",fontSize:"0.65rem",fontFamily:"Poppins" },
-        }}
+                    <TextField
+                      label={"Harvest End"}
+                      type='date'
+                      sx={{ color: 'black', width: "100%" }}
+                      InputLabelProps={{ shrink: true }}
+                      InputProps={{
+                        style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
+                      }}
+                      variant="outlined"
+                      fullWidth
+                      margin="normal"
+                    />
+                  </Stack>
+                </Grid> 
+              </>   
+              :
+              <Grid item xs={12}> 
+                <Stack spacing={3}>
+                  No form Fields.
+                </Stack>
+              </Grid> 
+            }
+          </Grid> 
+
+          <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ my: 5 }}>
+          </Stack>
+        </>
+
+        { 
+          <>
+            <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ my: 5 }}>
+            </Stack>
         
-      />
+            <center sx={{display: "flex", flexDirection: {xs: "column", sm: "row"}, gap: "1rem", alignItems: "center", justifyContent: "center", width: "100%"}}>
+            
+              <LoadingButton 
+                onClick={()=>{navigate(-1)}}
+                size="large" 
+                type="button" 
+                variant="contained" 
+                disabled={loading} 
+                sx={{ 
+                  width: {xs: "100%", sm: "auto"},
+                  minWidth: {xs: "100%", sm: "20rem"},
+                  maxWidth: {xs: "100%", sm: "29rem"},
+                  color: '#21712E',
+                  border:"1px solid #21712E",
+                  backgroundColor: '#F2F4F7',
+                  borderRadius:"0.5rem",
+                  marginRight: {xs: "0", sm: "1rem"},
+                  marginBottom: {xs: "1rem", sm: "0"},
+                  fontWeight:"400"
+                }}>
+                { "Back"}
+              </LoadingButton>
 
-    <TextField
-        label={"Harvest Start"}
-        type='date'
-    //   value={formValues2[promptKey]}
-    //   onChange={handleChange2(promptKey)}
-        sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
-        InputLabelProps={{ shrink: true }}
-        InputProps={{
-        style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
-        }}
-        variant="outlined"
-        fullWidth
-        margin="normal"
-    />
-
-    <TextField
-        label={"Quantity"}
-        type='text'
-    //   value={formValues2[promptKey]}
-    //   onChange={handleChange2(promptKey)}
-        sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
-        InputLabelProps={{ shrink: true }}
-        InputProps={{
-        style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
-        }}
-        variant="outlined"
-        fullWidth
-        margin="normal"
-    />
-     
-     </Box>
-</Grid>
-}
-
-
-
-
-{modifiedFirstHalf.map((promptKey) => (
-      
-    
-promptKey === "What is Your Phone Number?"?
-
-<>
-    <TextField
-        key={promptKey}
-        label={promptKey}
-        value={farmerInFocus && farmerInFocus.phone?farmerInFocus.phone:farmerInFocus && farmerInFocus.phone_number?farmerInFocus.phone_number:farmerInFocus && farmerInFocus.phoneNumber?farmerInFocus.phoneNumber:formValues1[promptKey]}
-        onChange={handleChange1(promptKey)}
-        sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
-        InputLabelProps={{ shrink: true }}
-        InputProps={{
-        style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
-        }}
-        variant="outlined"
-        fullWidth
-        margin="normal"
-    />
-</>
-
-:
-
-      <>
-        {/* <TextField
-          key={promptKey}
-          label={promptKey}
-          value={formValues1[promptKey]}
-          onChange={handleChange1(promptKey)}
-          sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
-          InputLabelProps={{ shrink: true }}
-          InputProps={{
-            style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
-          }}
-          variant="outlined"
-          fullWidth
-          margin="normal"
-        /> */}
-      </>
-
-      ))}
-
-        
-  
-      </Stack>
-      </Grid> 
-      
-    
-      <Grid item xs={12} sm={5}> 
-       <Stack spacing={3}  sx={{position:"relative",top:"-2.2rem",minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start",gap:"0.05rem",marginLeft:{xs:"27.5rem",sm:"0rem"}}}  >
-   
-  
-{/* {
-Object.keys(formValues2).map((promptKey) => (
-        <TextField
-          key={promptKey}
-          label={promptKey}
-          value={formValues2[promptKey]}
-          onChange={handleChange2(promptKey)}
-          sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
-          InputLabelProps={{ shrink: true }}
-          InputProps={{
-            style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
-          }}
-          variant="outlined"
-          fullWidth
-          margin="normal"
-        />
-      ))
-
-        } */}
-
-        <TextField
-          label={"Crop Name"}
-        //   value={formValues2[promptKey]}
-        //   onChange={handleChange2(promptKey)}
-          sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
-          InputLabelProps={{ shrink: true }}
-          InputProps={{
-            style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
-          }}
-          variant="outlined"
-          fullWidth
-          margin="normal"
-        />
-
-        <TextField
-          label={"Crop Image"}
-          type='file'
-        //   value={formValues2[promptKey]}
-        //   onChange={handleChange2(promptKey)}
-          sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
-          InputLabelProps={{ shrink: true }}
-          InputProps={{
-            style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
-          }}
-          variant="outlined"
-          fullWidth
-          margin="normal"
-        />
-
-
-        <TextField
-          label={"Harvest End"}
-          type='date'
-        //   value={formValues2[promptKey]}
-        //   onChange={handleChange2(promptKey)}
-          sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
-          InputLabelProps={{ shrink: true }}
-          InputProps={{
-            style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
-          }}
-          variant="outlined"
-          fullWidth
-          margin="normal"
-        />
-        
-  
-      </Stack>
-      </Grid> 
-
-   </>   
-   
-     :
-
-     <Grid item xs={12} > 
-       <Stack spacing={3} >
-       
-     No form Fields.
-  
-      </Stack>
-      </Grid> 
-  }
-     
-      </Grid> 
-
-
-      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ my: 5 }}>
-     
-      </Stack>
- 
- </>
-
-   
-
-
-
-
-{ 
-<>
-
-
-      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ my: 5 }}>
-     
-      </Stack>
-  
-     
-       <center>
-     
-      
-       <LoadingButton 
-        
-        onClick={()=>{navigate(-1)}}
-        size="large" type="button" variant="contained" disabled={loading} sx={{ width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},color: '#21712E', border:"1px solid #21712E",backgroundColor: '#F2F4F7',borderRadius:"0.5rem",marginRight:"1rem",fontWeight:"400"}}>
-       
-        
-       { "Back"}
-      </LoadingButton>
-
-
-
-      {<LoadingButton 
-        
-        onClick={()=>{ submitResponse(finalObject) }}
-        size="large" type="button" variant="contained" disabled={loading} sx={{marginRight:{xs:"0rem",sm:"0rem",md:"0rem"},color: 'white',backgroundColor: '#0A6054',width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},borderRadius:"0.5rem",fontWeight:"400"}}>
-       
-       {loading ? "Loading..." : "Submit"}
-      </LoadingButton>}
-     
-
-      </center>
-
-      
- </>
-
-  }  
-
-
+              <LoadingButton 
+                onClick={()=>{ submitResponse(finalObject) }}
+                size="large" 
+                type="button" 
+                variant="contained" 
+                disabled={loading} 
+                sx={{
+                  width: {xs: "100%", sm: "auto"},
+                  minWidth: {xs: "100%", sm: "20rem"},
+                  maxWidth: {xs: "100%", sm: "29rem"},
+                  color: 'white',
+                  backgroundColor: '#0A6054',
+                  borderRadius:"0.5rem",
+                  fontWeight:"400"
+                }}>
+                {loading ? "Loading..." : "Submit"}
+              </LoadingButton>
+            </center>
+          </>
+        }  
       </form>
     </>
   );

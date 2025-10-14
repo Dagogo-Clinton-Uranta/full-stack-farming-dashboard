@@ -179,23 +179,21 @@ const handleChange = (e) => {
 
 <>
     
-     <Grid container xs={12} spacing={2} style={{width:"1100px",display:"flex", alignItems:"center",justifyContent:"center",gap:"4rem"}}>  
+     <Grid container xs={12} spacing={2} sx={{width: {xs: "100%", sm: "1100px"}, display:"flex", alignItems:"center", justifyContent:"center", gap: {xs: "1rem", sm: "4rem"}}}>  
      
    { responseInFocus && responseInFocus.responseObject ?
    
    <>
 
-     <Grid item xs={5}    > 
-       <Stack spacing={3}  style={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:"flex-start",justifyContent:"flex-start"}}  >
+     <Grid item xs={12} sm={5}> 
+       <Stack spacing={3} sx={{minHeight:"100%", paddingTop:"0rem", display:"flex", alignItems:"flex-start", justifyContent:"flex-start"}}>
        
-      
-
-
        {Object.keys(responseInFocus.responseObject).slice(0,Math.floor(Object.keys(responseInFocus.responseObject).length/2)).map((key) => (
-        <TextField style={{minWidth:"100%",color:"black"}}
-        InputLabelProps={{ shrink: true }} 
-        InputProps={{ style:{height:"3rem",paddingLeft:"1rem",color:"black"}}}
-        onChange={(e)=>{dispatch(saveResponseInFocus({...responseInFocus,responseObject:{...responseInFocus.responseObject,[key]:e.target.value  }} ))  }}
+        <TextField 
+          sx={{minWidth: "100%", color:"black"}}
+          InputLabelProps={{ shrink: true }} 
+          InputProps={{ sx: {height:"3rem", paddingLeft:"1rem", color:"black"}}}
+          onChange={(e)=>{dispatch(saveResponseInFocus({...responseInFocus,responseObject:{...responseInFocus.responseObject,[key]:e.target.value  }} ))  }}
           key={key}
           label={key}
           value={responseInFocus.responseObject[key]}
@@ -203,12 +201,9 @@ const handleChange = (e) => {
         />
       ))}
 
-      
-
-
-{   /**JOSHUA DO NOT MAKE CHANGES */
-          <Grid xs={2} item style={{marginBottom: "0rem",marginRight:"1rem"}}>
-             <FormControl sx={{ minWidth: 440,width:"100%" ,background: 'white' }}>
+       {/**JOSHUA DO NOT MAKE CHANGES */}
+          <Grid xs={12} sm={12} item sx={{marginBottom: "0rem", marginRight:"1rem"}}>
+             <FormControl sx={{ minWidth: {xs: "100%", sm: 440}, width:"100%" , background: 'white' }}>
                   <Select
                     value={responseInFocus.agent_user_id}
                     onChange={(e)=>{ dispatch(saveResponseInFocus({...responseInFocus,agent_user_id:e.target.value,agentName:`${currentAgentsToDisplay.filter((item)=>(item.user_id === e.target.value))[0].firstName} ${currentAgentsToDisplay.filter((item)=>(item.user_id === e.target.value))[0].lastName}`  } ))  }}
@@ -216,7 +211,7 @@ const handleChange = (e) => {
                     label=""
                     sx={{
                       height: 45,
-                      minWidth: 440,
+                      minWidth: {xs: "100%", sm: 440},
                       p: 1,
                     }}
                   >
@@ -226,43 +221,33 @@ const handleChange = (e) => {
                   
                 {
                   currentAgentsToDisplay &&  currentAgentsToDisplay.map( (item,index)=>(  
-
                     <MenuItem value={item.user_id}>{item.firstName + " " + item.lastName }</MenuItem>
-                   
                   ))
                   }
-                   
-                   
                   </Select>
                 </FormControl>
               </Grid>
               /**JOSHUA DO NOT MAKE CHANGES  - END*/
-          }
         
-  
       </Stack>
       </Grid> 
       
     
-      <Grid item xs={5} > 
-       <Stack spacing={3} >
+      <Grid item xs={12} sm={5}> 
+       <Stack spacing={3}>
        
-      
-
-
        {Object.keys(responseInFocus.responseObject).slice(Math.floor(Object.keys(responseInFocus.responseObject).length/2), Object.keys(responseInFocus.responseObject).length ).map((key) => (
         <TextField 
-        style={{color:"black"}}
-        InputLabelProps={{ shrink: true }} 
-        InputProps={{ style:{height:"3rem",paddingLeft:"1rem",color:"black"}}}
-           onChange={(e)=>{/*console.log("CHANGING NOW!--->",`${responseInFocus.responseObject[key]}`*/;dispatch(saveResponseInFocus({...responseInFocus,responseObject:{...responseInFocus.responseObject,[key]:e.target.value  }} ))  }}
+          sx={{color:"black", width: "100%"}}
+          InputLabelProps={{ shrink: true }} 
+          InputProps={{ sx: {height:"3rem", paddingLeft:"1rem", color:"black"}}}
+          onChange={(e)=>{console.log("CHANGING NOW!--->",`${responseInFocus.responseObject[key]}`);dispatch(saveResponseInFocus({...responseInFocus,responseObject:{...responseInFocus.responseObject,[key]:e.target.value  }} ))  }}
           key={key}
           label={key}
           value={responseInFocus.responseObject[key]}
           variant="outlined"
         />
       ))}
-
    
       </Stack>
       </Grid> 
@@ -271,11 +256,9 @@ const handleChange = (e) => {
    
      :
 
-     <Grid item xs={12} > 
-       <Stack spacing={3} >
-       
-     No Response Recorded.
-  
+     <Grid item xs={12}> 
+       <Stack spacing={3}>
+         No Response Recorded.
       </Stack>
       </Grid> 
   }
@@ -284,7 +267,6 @@ const handleChange = (e) => {
 
 
       <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ my: 5 }}>
-     
       </Stack>
      
      {/*
@@ -298,11 +280,6 @@ const handleChange = (e) => {
         */} 
  
  </>
-
-   
-
-
-
 
 { 
 <>
@@ -334,34 +311,53 @@ const handleChange = (e) => {
 
 
       <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ my: 5 }}>
-     
       </Stack>
   
      
-       <center>
+       <center sx={{display: "flex", flexDirection: {xs: "column", sm: "row"}, gap: "1rem", alignItems: "center", justifyContent: "center"}}>
      
        <LoadingButton 
-        
         onClick={()=>{navigate(-1)}}
-        size="large" type="button" variant="contained" disabled={loading} sx={{ width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},color: '#0A6054',backgroundColor: '#F2F4F7', border:"1px solid #21712E",borderRadius:"0.5rem",marginRight:"1rem",fontWeight:"400"}}>
-       
-        
-       { "Back"}
+        size="large" 
+        type="button" 
+        variant="contained" 
+        disabled={loading} 
+        sx={{ 
+          width: {xs: "100%", sm: "auto"},
+          minWidth: {xs: "100%", sm: "20rem"},
+          maxWidth: {xs: "100%", sm: "29rem"},
+          color: '#0A6054',
+          backgroundColor: '#F2F4F7', 
+          border:"1px solid #21712E",
+          borderRadius:"0.5rem",
+          marginRight: {xs: "0", sm: "1rem"},
+          marginBottom: {xs: "1rem", sm: "0"},
+          fontWeight:"400"
+        }}>
+        { "Back"}
       </LoadingButton>
 
-
       <LoadingButton 
-        
         onClick={()=>{
           dispatch(updateResponse(responseInFocus));
           setTimeout( () => {
             navigate(-1);
           }, 2000 )
         }}
-        size="large" type="button" variant="contained" disabled={loading} sx={{ width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},color: 'white',backgroundColor:'#0A6054',borderRadius:"0.5rem",marginRight:"1rem",fontWeight:"400",}} >
-       
-        
-       { "Update"}
+        size="large" 
+        type="button" 
+        variant="contained" 
+        disabled={loading} 
+        sx={{ 
+          width: {xs: "100%", sm: "auto"},
+          minWidth: {xs: "100%", sm: "20rem"},
+          maxWidth: {xs: "100%", sm: "29rem"},
+          color: 'white',
+          backgroundColor:'#0A6054',
+          borderRadius:"0.5rem",
+          fontWeight:"400",
+        }}>
+        { "Update"}
       </LoadingButton>
 
       </center>

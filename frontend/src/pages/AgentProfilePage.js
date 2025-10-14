@@ -191,7 +191,7 @@ export default function AgentProfilePage() {
         <title> UfarmX </title>
       </Helmet>
 
-      <Container style={{scale:"0.9",position:"relative",top:"0rem"}} maxWidth="xl">
+      <Container sx={{ scale: {xs: "1", sm: "0.9"}, position: "relative", top: {md:"1rem", xs: '3rem'}, padding: {xs: "1rem", sm: "0rem"}}} maxWidth="xl">
         
        
   
@@ -199,17 +199,27 @@ export default function AgentProfilePage() {
         <Grid container spacing={3}>
 
 
-        <Grid container spacing={2} sx={{background:'white' /*'#F8F8F8'*/, padding: '10px'}}>
+        <Grid container spacing={2} sx={{
+          background: 'white' /*'#F8F8F8'*/, 
+          padding: {xs: '5px', sm: '10px'}
+        }}>
        
        {/**here 2 */}
-         <Grid container spacing={2} sx={{ padding: '10px'}}>
-         <Grid item xs={3} sx={{mb: 0}}>
-       <p style={{fontSize:"24px",fontWeight:"600",position:"relative",top:"-1.2rem",left:"2rem"}}>Responses</p>
+         <Grid container spacing={2} sx={{ padding: {xs: '5px', sm: '10px'}}}>
+         <Grid item xs={12} sm={3} sx={{mb: 0}}>
+       <p style={{
+         fontSize: {xs: "20px", sm: "24px"},
+         fontWeight: "600",
+         position: "relative",
+         top: {xs: "0rem", sm: "-1.2rem"},
+         left: {xs: "0rem", sm: "2rem"},
+         textAlign: {xs: "center", sm: "left"}
+       }}>Responses</p>
         </Grid>
       
       
       
-       <Grid xs={2} item sx={{mb: 0}}>
+       <Grid item xs={6} sm={2} sx={{mb: 0, display: {xs: "none", sm: "block"}}}>
     <FormControl sx={{ minWidth: 140, background: 'white' }}>
          <Select
            value={selectedClass}
@@ -234,7 +244,7 @@ export default function AgentProfilePage() {
        </FormControl>
      </Grid>
   
-    <Grid xs={2} item sx={{mb: 0}}>
+    <Grid item xs={6} sm={2} sx={{mb: 0, display: {xs: "none", sm: "block"}}}>
     <FormControl sx={{ minWidth: 140, background: 'white' }}>
          <Select
            value={selectedSection}
@@ -259,21 +269,36 @@ export default function AgentProfilePage() {
      </Grid>
      &nbsp; &nbsp;
 
-     <Box sx={{ width: '20%', marginTop: '1.2%',}}>
-       <SmallCustomSearchBar   title={"Search Crop"} />
+     <Box sx={{ 
+       width: {xs: "100%", sm: "20%"}, 
+       marginTop: {xs: "0.5%", sm: "1.2%"}
+     }}>
+       <SmallCustomSearchBar title={"Search Crop"} />
      </Box>
      
-     <Box sx={{ flexGrow: 1}}>
+     <Box sx={{ flexGrow: 1, display: {xs: "block", sm: "block"}}}>
        <Button
          variant="contained"
-         style={{ height: '45px', minWidth: '45px', backgroundColor: '#000000',  marginTop: '9.5%' }}
+         sx={{ 
+           height: '45px', 
+           minWidth: '45px', 
+           backgroundColor: '#000000',  
+           marginTop: {xs: '0.5%', sm: '9.5%'} 
+         }}
        >
          <SearchIcon />
        </Button>
      </Box>
 
-     <Grid item sx={{mb: 0}}>
-    <FormControl sx={{ minWidth: 140, background: 'white' }}>
+     <Grid item sx={{
+       mb: 0, 
+       width: {xs: "100%", sm: "auto"},
+       marginTop: {xs: "1rem", sm: "0"}
+     }}>
+    <FormControl sx={{ 
+      minWidth: {xs: "100%", sm: 140}, 
+      background: 'white' 
+    }}>
          <Select
            value={selectedFilter}
            onChange={(e) => setSelectedFilter(e.target.value)}
@@ -281,7 +306,7 @@ export default function AgentProfilePage() {
            label=""
            sx={{
              height: 45,
-             minWidth: 120,
+             minWidth: {xs: "100%", sm: 120},
              p: 1,
            }}
          >
@@ -297,8 +322,12 @@ export default function AgentProfilePage() {
    </Grid>
    {/*here */}
 
-           <Grid item xs={12} md={12} lg={12} >
-           <div style={{background:'white' /*'#F8F8F8'*/,  padding: '10px',marginTop:"-2.5rem"}}>
+           <Grid item xs={12} md={12} lg={12}>
+           <div style={{
+             background: 'white' /*'#F8F8F8'*/,  
+             padding: '10px',
+             marginTop: {xs: "0rem", sm: "-2.5rem"}
+           }}>
         { 
 
         responsesFromDB && responsesFromDB.length ?
@@ -307,7 +336,7 @@ export default function AgentProfilePage() {
 
           :
           
-          <center style={{marginTop:"6rem",marginTop:"2rem"}}>
+          <center style={{marginTop: {xs: "2rem", sm: "2rem"}}}>
        {
         loading?  
           <CircularProgress/>
@@ -328,17 +357,28 @@ export default function AgentProfilePage() {
         <br />
 
 
-          <Grid container spacing={2} sx={{background:'white' /*'#F8F8F8'*/, padding: '10px'}}>
+          <Grid container spacing={2} sx={{
+            background: 'white' /*'#F8F8F8'*/, 
+            padding: {xs: '5px', sm: '10px'},
+            marginTop: {xs: "1rem", sm: "0rem"}
+          }}>
        
        {/**here 2 */}
-         <Grid container spacing={2} sx={{ padding: '10px'}}>
-         <Grid item xs={3} sx={{mb: 0}}>
-       <p style={{fontSize:"24px",fontWeight:"600",position:"relative",top:"-1.2rem",left:"2rem"}}>Farmers</p>
+         <Grid container spacing={2} sx={{ padding: {xs: '5px', sm: '10px'}}}>
+         <Grid item xs={12} sm={3} sx={{mb: 0}}>
+       <p style={{
+         fontSize: {xs: "20px", sm: "24px"},
+         fontWeight: "600",
+         position: "relative",
+         top: {xs: "0rem", sm: "-1.2rem"},
+         left: {xs: "0rem", sm: "2rem"},
+         textAlign: {xs: "center", sm: "left"}
+       }}>Farmers</p>
         </Grid>
       
       
       
-       <Grid xs={2} item sx={{mb: 0}}>
+       <Grid item xs={6} sm={2} sx={{mb: 0, display: {xs: "none", sm: "block"}}}>
     <FormControl sx={{ minWidth: 140, background: 'white' }}>
          <Select
            value={selectedClass}
@@ -363,7 +403,7 @@ export default function AgentProfilePage() {
        </FormControl>
      </Grid>
   
-    <Grid xs={2} item sx={{mb: 0}}>
+    <Grid item xs={6} sm={2} sx={{mb: 0, display: {xs: "none", sm: "block"}}}>
     <FormControl sx={{ minWidth: 140, background: 'white' }}>
          <Select
            value={selectedSection}
@@ -388,21 +428,36 @@ export default function AgentProfilePage() {
      </Grid>
      &nbsp; &nbsp;
 
-     <Box sx={{ width: '20%', marginTop: '1.2%',}}>
-       <SmallCustomSearchBar   title={"Search Crop"} />
+     <Box sx={{ 
+       width: {xs: "100%", sm: "20%"}, 
+       marginTop: {xs: "0.5%", sm: "1.2%"}
+     }}>
+       <SmallCustomSearchBar title={"Search Crop"} />
      </Box>
      
-     <Box sx={{ flexGrow: 1}}>
+     <Box sx={{ flexGrow: 1, display: {xs: "block", sm: "block"}}}>
        <Button
          variant="contained"
-         style={{ height: '45px', minWidth: '45px', backgroundColor: '#000000',  marginTop: '9.5%' }}
+         sx={{ 
+           height: '45px', 
+           minWidth: '45px', 
+           backgroundColor: '#000000',  
+           marginTop: {xs: '0.5%', sm: '9.5%'} 
+         }}
        >
          <SearchIcon />
        </Button>
      </Box>
 
-     <Grid item sx={{mb: 0}}>
-    <FormControl sx={{ minWidth: 140, background: 'white' }}>
+     <Grid item sx={{
+       mb: 0, 
+       width: {xs: "100%", sm: "auto"},
+       marginTop: {xs: "1rem", sm: "0"}
+     }}>
+    <FormControl sx={{ 
+      minWidth: {xs: "100%", sm: 140}, 
+      background: 'white' 
+    }}>
          <Select
            value={selectedFilter}
            onChange={(e) => setSelectedFilter(e.target.value)}
@@ -410,7 +465,7 @@ export default function AgentProfilePage() {
            label=""
            sx={{
              height: 45,
-             minWidth: 120,
+             minWidth: {xs: "100%", sm: 120},
              p: 1,
            }}
          >
@@ -426,8 +481,12 @@ export default function AgentProfilePage() {
    </Grid>
    {/*here */}
 
-           <Grid item xs={12} md={12} lg={12} >
-           <div style={{background:'white' /*'#F8F8F8'*/,  padding: '10px',marginTop:"-2.5rem"}}>
+           <Grid item xs={12} md={12} lg={12}>
+           <div style={{
+             background: 'white' /*'#F8F8F8'*/,  
+             padding: '10px',
+             marginTop: {xs: "0rem", sm: "-2.5rem"}
+           }}>
         { 
 
         farmersFromDB && farmersFromDB.length ?
@@ -436,7 +495,7 @@ export default function AgentProfilePage() {
 
           :
           
-          <center style={{marginTop:"6rem",marginTop:"2rem"}}>
+          <center style={{marginTop: {xs: "2rem", sm: "2rem"}}}>
        {
         loading?  
           <CircularProgress/>

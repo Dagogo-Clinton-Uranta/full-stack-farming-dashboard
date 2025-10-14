@@ -115,7 +115,7 @@ export default function Router() {
         { path: 'farmer-request', element: <FarmerRequestPage/> },
         { path: 'retailers', element: <RetailersPage /> },
 
-        { path: 'market-insights', element: <MarketInsightsPage /> },
+        { path: 'market-insights', element: <MarketInsightsPage /> },  
         
         { path: 'containers', element: <ContainersPage /> },
         { path: 'containers-regmgr', element: <ContainersPageRegMgr /> },

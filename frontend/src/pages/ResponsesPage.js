@@ -242,17 +242,23 @@ useEffect(()=>{
       <CircularProgress/>
      </center>
   :
-      <Container style={{scale:"0.9",position:"relative",top:"-5rem",left:"-2rem"}} maxWidth="xl" >
-     <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{marginTop:"0.3rem",paddingRight:"0rem"}}> 
+      <Container sx={{scale:"0.9",position:"relative",top:"-5rem",left:"-2rem", 
+        '@media (max-width: 768px)': { scale: "1", position: "relative", top: "0", left: "0", padding: "0.5rem" }
+      }} maxWidth="xl" >
+     <Grid container spacing={2} alignItems="center" justifyContent="flex-end" sx={{marginTop:"0.3rem",paddingRight:"0rem"}}> 
      {/*<CustomToggleSwitch activeButton={activeButton} setActiveButton={setActiveButton} handleViewStudentsClick={handleViewStudentsClick} handleAddStudentsClick={handleAddStudentsClick}/>*/}
   
-     <Grid container spacing={2} alignItems="center" justifyContent="flex-start" style={{display:"flex",alignItems:"flex-start",justifyContent:"flex-start",marginTop:"0.3rem",paddingRight:"0rem"}}> 
+     <Grid container spacing={2} alignItems="center" justifyContent="flex-start" sx={{display:"flex",alignItems:"flex-start",justifyContent:"flex-start",marginTop:"0.3rem",paddingRight:"0rem"}}> 
        
-       <Grid item xs={12} style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginLeft:"1.2rem"}}>
+       <Grid item xs={12} sx={{display:"flex",justifyContent:"space-between",alignItems:"center",marginLeft:"1.2rem", 
+         '@media (max-width: 768px)': { flexDirection: "column", alignItems: "flex-start", gap: "1rem", marginLeft: "0" }
+       }}>
 
          <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
        
-         <h1 style={{fontWeight:"500",marginBottom:"0rem"}}>Responses</h1>
+         <h1 style={{fontWeight:"500",marginBottom:"0rem", 
+           '@media (max-width: 768px)': { fontSize: "1.5rem" }
+         }}>Responses</h1>
          <div>View and manage all responses</div>
          
          </div>
@@ -301,7 +307,7 @@ useEffect(()=>{
                 //border: '1px solid #F8F8F8',
                 backgroundColor:'inherit' /*'#F8F8F8'*/,
                 borderRadius: '10px',
-                
+                '@media (max-width: 768px)': { marginLeft: "0", width: "100%" }
               }}
             >
               <DashboardCard header={'Total Responses'} value={currentResponsesToDisplay ?currentResponsesToDisplay.length :'0'} img={TeacherImg} additions={farmersAddedPerMonth ?farmersAddedPerMonth[farmersAddedPerMonth.length-1]:'0'} />
@@ -314,9 +320,13 @@ useEffect(()=>{
         <br />
          
 
-         <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{display:"flex",alignItems:"flex-end",justifyContent:"flex-end",position:"relative",left:"0.6rem"}}> 
+         <Grid container spacing={2} alignItems="center" justifyContent="flex-end" sx={{display:"flex",alignItems:"flex-end",justifyContent:"flex-end",position:"relative",left:"0.6rem", 
+           '@media (max-width: 768px)': { justifyContent: "flex-start", flexDirection: "column", alignItems: "flex-start", left: "0" }
+         }}> 
          
-         <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",borderRadius:"2rem",padding:"0.5rem" }}>
+         <Grid item sx={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",borderRadius:"2rem",padding:"0.5rem", 
+           '@media (max-width: 768px)': { width: "100%", marginTop: "1rem", marginBottom: "1rem" }
+         }}>
         
              <Box sx={{ width: '100%', marginTop: '0%'}}>
                <SmallCustomSearchBar   title={"Search Agents"} />
@@ -324,14 +334,16 @@ useEffect(()=>{
           </Grid>
 
          
-            <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
+            <Grid item sx={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem", 
+              '@media (max-width: 768px)': { width: "100%", marginTop: "0", marginBottom: "1rem" }
+            }}>
             
 
               <Box sx={{ width: '100%'}}>
            
                 <Button
                   variant={'contained'}
-                  style={{
+                  sx={{
                     minHeight: '50px',
                     minWidth: '140px',
                    // backgroundColor: '#21712E',
@@ -343,6 +355,7 @@ useEffect(()=>{
                     fontSize:"1.3rem",
                     borderRadius: '5px',
                     marginRight: '4px',
+                    '@media (max-width: 768px)': { minWidth: "100%", width: "100%", marginRight: "0" }
                   }}
                   
                 >
@@ -361,7 +374,9 @@ useEffect(()=>{
          <br/>
     
 
-      <Grid item /*xs={6}*/ style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "0rem", marginBottom: "0rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
+      <Grid item /*xs={6}*/ sx={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "0rem", marginBottom: "0rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem", 
+        '@media (max-width: 768px)': { width: "100%" }
+      }}>
          {/*   <Box sx={{ width: '100%'}}>
        
          //     <Button
@@ -414,19 +429,27 @@ useEffect(()=>{
 
 
           <Grid item xs={12} md={12} lg={12} >
-           <div style={{background: 'white',  padding: '0px',marginTop:"-2.5rem"}}>
+           <div style={{background: 'white',  padding: '0px',marginTop:"-2.5rem", 
+             '@media (max-width: 768px)': { marginTop: "0", padding: "0" }
+           }}>
 
            
               
                 {/**here 2 */}
-                  <Grid container spacing={2} sx={{ padding: '10px'}}>
+                  <Grid container spacing={2} sx={{ padding: '10px', 
+                    '@media (max-width: 768px)': { flexDirection: "column", gap: "1rem" }
+                  }}>
                   {/*<Grid item xs={3} sx={{mb: 0}}>
                 <p style={{fontSize:"24px",fontWeight:"600",position:"relative",top:"-1.2rem",left:"2rem"}}>Farmers</p>
                  </Grid>*/}
 
 
-                 <Grid xs={2} item style={{marginBottom: "0rem",marginRight:"1rem"}}>
-             <FormControl sx={{ minWidth: 140,width:"80%" ,background: 'white' }}>
+                 <Grid xs={12} sm={6} md={2} item sx={{marginBottom: "0rem",marginRight:"1rem", 
+                   '@media (max-width: 768px)': { width: "100%", marginRight: "0" }
+                 }}>
+             <FormControl sx={{ minWidth: 140,width:"80%" ,background: 'white', 
+               '@media (max-width: 768px)': { minWidth: "100%", width: "100%" }
+             }}>
                   <Select
                     value={selectedForm}                                                           
                 onChange={(e) => {setSelectedForm(e.target.value); dispatch(filterResponsesByForm(e.target.value,allResponses,filteredResponses,page,selectedAgent/*,currentLocationFilter,currentCropFilter,currentCropTypeFilter*/ ))  }}
@@ -436,6 +459,7 @@ useEffect(()=>{
                       height: 45,
                       minWidth: 140,
                       p: 1,
+                      '@media (max-width: 768px)': { minWidth: "100%", width: "100%" }
                     }}
                   >
                     <MenuItem value={/.*/} disabled={true} >
@@ -461,8 +485,12 @@ useEffect(()=>{
               </Grid>
 
 
-              <Grid xs={2} item style={{marginBottom: "0rem",marginRight:"1rem"}}>
-             <FormControl sx={{ minWidth: 140,width:"80%" ,background: 'white' }}>
+              <Grid xs={12} sm={6} md={2} item sx={{marginBottom: "0rem",marginRight:"1rem", 
+                '@media (max-width: 768px)': { width: "100%", marginRight: "0" }
+              }}>
+             <FormControl sx={{ minWidth: 140,width:"80%" ,background: 'white', 
+               '@media (max-width: 768px)': { minWidth: "100%", width: "100%" }
+             }}>
                   <Select
                     value={selectedAgent}
                 onChange={(e) => {setSelectedAgent(e.target.value); dispatch(filterResponsesByAgent(e.target.value,page,allResponses,filteredResponses,selectedForm));}}
@@ -472,6 +500,7 @@ useEffect(()=>{
                       height: 45,
                       minWidth: 140,
                       p: 1,
+                      '@media (max-width: 768px)': { minWidth: "100%", width: "100%" }
                     }}
                   >
                     <MenuItem value="" disabled={true}>
@@ -593,8 +622,12 @@ useEffect(()=>{
               </div>
                 */}
          
-              <Grid item sx={{mb: 0}}>
-             <FormControl sx={{ minWidth: 140, background: 'white' }}>
+              <Grid xs={12} sm={6} md={2} item sx={{mb: 0, 
+                '@media (max-width: 768px)': { width: "100%" }
+              }}>
+             <FormControl sx={{ minWidth: 140, background: 'white', 
+               '@media (max-width: 768px)': { minWidth: "100%", width: "100%" }
+             }}>
                   <Select
                     value={selectedFilter}
                     onChange={(e) => {setSelectedFilter(e.target.value); dispatch(sortResponsesByDate(e.target.value,page,allResponses,filteredResponses)) }}
@@ -605,6 +638,7 @@ useEffect(()=>{
                       height: 45,
                       minWidth: 120,
                       p: 1,
+                      '@media (max-width: 768px)': { minWidth: "100%", width: "100%" }
                     }}
                   >
                     <MenuItem value="">
