@@ -23,7 +23,7 @@ for(var i=0;i<methods.length;i++){
     console[methods[i]] = function(){};
     console.error =  function(){};
     console.log =  function(){};
-}
+} 
 
 root.render(
   <HelmetProvider>
