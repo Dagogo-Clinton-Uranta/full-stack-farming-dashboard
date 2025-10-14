@@ -161,7 +161,7 @@ export default function RetailerStatsLong({ forms }) {
 
 
   return (
-    <div style={{ height: 950, width: '100%' }}>
+    <div style={{ height: 650, width: '100%' }}>
      { !classes.row?
        <CircularProgress/>
      :
@@ -202,7 +202,7 @@ export default function RetailerStatsLong({ forms }) {
       //getRowClassName={(params) =>(classes.row)}
       onCellClick={handleCellClick}
         rows={forms}
-        rowHeight={80}
+        rowHeight={60}
         disableSelectionOnClick
         columns={columns.map((col,index) => {
           if (col.field === 'actions') {

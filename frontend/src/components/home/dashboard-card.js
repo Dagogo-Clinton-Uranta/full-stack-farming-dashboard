@@ -46,8 +46,8 @@ export default function DashboardCard({header, value, img, type,additions}) {
       </Grid>
 
       <Grid item xs={12} >
-        <Typography color="textPrimary" variant="h4" component="p" style={{color: '#000000',fontWeight:"400",fontFamily:"Poppins",display:"inline-block"}}>
-          {value}{header=== 'Farm' && ' ha'}
+        <Typography color="textPrimary" variant="h6" component="p" style={{color: '#000000',fontWeight:"400",fontFamily:"Poppins",display:"inline-block"}}>
+          {header=== 'Farm'? value.substring(0,5) :value}{header=== 'Farm' && ' Kha'}
         </Typography>
        {header === 'Total Responses' &&
         <Typography color="textPrimary" variant="p" component="p" style={{color:'#000000',textAlign:"right",display:"inline-block",marginLeft:"1rem"}}>

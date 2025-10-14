@@ -26,10 +26,26 @@ const navConfig = [
     icon: /*icon('dashboard')*/<MdDashboard />,
   },
   {
+    title: 'Retailers',
+    path: '/dashboard/retailers',
+    icon: <CiShop /> /*icon('report')*/,
+  },
+  {
     title: 'Farmers',
     
     path: `/dashboard/farmers`,
     icon:<IoPerson />/*icon('teacher')*/,
+  },
+
+  {
+    title: 'Requests',
+    path: '/dashboard/requests',
+    icon: <FaHandHolding />/*icon('report')*/,
+  },
+  {
+    title: 'Admins',
+    path: '/dashboard/admins',
+    icon: <RiAdminFill /> ,
   },
   {
     title: 'Agents',
@@ -37,26 +53,13 @@ const navConfig = [
     icon: <FaPerson/> /*icon('student')*/,
   },
 
-  {
-    title: 'Admins',
-    path: '/dashboard/admins',
-    icon: <RiAdminFill /> ,
-  },
+ 
     {
-    title: 'Products',
+    title: 'Crop Prices',
     path: '/dashboard/products',
     icon: <GiCorn />,
   },
-  {
-    title: 'Retailers',
-    path: '/dashboard/retailers',
-    icon: <CiShop /> /*icon('report')*/,
-  },
-  {
-    title: 'Requests',
-    path: '/dashboard/requests',
-    icon: <FaHandHolding />/*icon('report')*/,
-  },
+
   {
     title: 'Responses',
     path: '/dashboard/responses',

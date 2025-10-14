@@ -161,13 +161,13 @@ export default function FarmerStats({ farmers }) {
 
 
   return (
-    <div style={{ height: 550, width: '100%' }}>
+    <div style={{ height: 450, width: '100%' }}>
        { !classes.row?
        <CircularProgress/>
      :
       <DataGrid
         rows={farmers}
-        rowHeight={80}
+        rowHeight={60}
         onCellClick={handleCellClick}
         sx={{
           '& .MuiDataGrid-row': {

@@ -259,7 +259,7 @@ setTimeout(()=>{
               
             >
              <FaPlus   style={{marginRight:"0.1rem"}}/>
-             New Request
+             New Retailer
          </Button>
      
      </Grid>

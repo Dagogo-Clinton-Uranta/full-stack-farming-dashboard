@@ -52,6 +52,7 @@ import ApexChart from 'src/components/home/splineChart';
 import ContainerCard from 'src/components/listcards/container-card-small';
 import cropcompany from 'src/assets/images/cropcompany.jpeg';
 import ContainerCardSmall from 'src/components/listcards/container-card-small';
+import RetailerStatsLong from 'src/components/home/retailers-stats-long';
 
 const CHART_HEIGHT = 392;
 const LEGEND_HEIGHT = 72;
@@ -79,8 +80,11 @@ export default function HomePage() {
   const[loading,setLoading] = useState([])
 
   const[updatedCropDeposits,setUpdatedCropDeposits] = useState([])
+  const[updatedRetailers,setUpdatedRetailers] = useState([])
   
   const[farmersAddedPerMonth,setFarmersAddedPerMonth] = useState([])
+  const[retailersAddedPerMonth,setRetailersAddedPerMonth] = useState([])
+
   const[allLandSize,setAllLandSize] = useState(0)
   const[totalLandForCurrentMonth,setTotalLandForCurrentMonth] = useState([])
   const[ loadedFarmersPerMonth,setLoadedFarmersPerMonth]= useState(false)
@@ -90,7 +94,7 @@ export default function HomePage() {
   const { myGroups, isLoading,
     currentFarmersToDisplay,currentAgentsToDisplay,
     totalPagesFarmers,allFarmers,filteredFarmers,
-    currentDepositsToDisplay,tablesSet
+    currentDepositsToDisplay,tablesSet,allRetailers,
    } = useSelector((state) => state.group);
   //const { students } = useSelector((state) => state.student);
 
@@ -109,6 +113,46 @@ export default function HomePage() {
     dispatch(fetchLastThreeDeposits())
     dispatch(saveTablesSet(true))
   }, [])
+
+
+
+  useEffect(()=>{
+
+
+    const data = allRetailers && allRetailers
+    
+    // Function to count createdAt dates per month
+    function countObjectsByMonth(data) {
+      const currentDate = new Date();
+      const results = new Array(8).fill(0); // Initialize an array with 8 zeros for 8 months
+    
+      data && data.forEach((item) => {
+        const createdAtDate = new Date(item.createdAt);
+        
+        // Loop over the last 8 months (including the current month)
+        for (let i = 0; i < 8; i++) {
+          let comparisonDate = new Date(currentDate.getFullYear(), currentDate.getMonth() - i, 1);
+          
+          if (
+            createdAtDate.getFullYear() === comparisonDate.getFullYear() &&
+            createdAtDate.getMonth() === comparisonDate.getMonth()
+          ) {
+            results[i]++;
+          }
+        }
+      });
+    
+      return results;
+    }
+    
+    const counts = countObjectsByMonth(data);
+    const countsReverse = counts.reverse()
+    
+    console.log("FARMERS ADDED PER MONTH IS --->",countsReverse)
+    setRetailersAddedPerMonth(countsReverse)
+ 
+
+  },[allRetailers])
 
 
   useEffect(()=>{
@@ -255,7 +299,7 @@ const totalLand = calculateTotalLandForCurrentMonth(allFarmers);
 
 
   useEffect(() => {
-/*CHANGING DEPOSITS TO SOMETHING THAT  CROP DEPOSIT COMPONENT CAN DEAL WITH */
+
   let newCropDeposits = []
 
   currentDepositsToDisplay && currentDepositsToDisplay.length &&  currentDepositsToDisplay.forEach((item,index)=>{
@@ -280,6 +324,39 @@ const totalLand = calculateTotalLandForCurrentMonth(allFarmers);
 
 
 }, [currentDepositsToDisplay])
+
+
+useEffect(() => {
+  /*THIS USE EFFECT IS IMPORTANT TO ASSGIN AN ID SO MUI DATA GRID WILL ACCEPT THE DATA */
+const forcedId =  []
+allRetailers &&  allRetailers.forEach((item,index)=>{
+ /*   console.log("Names are ", item);
+  if(item.title === "Farmer Credit Analysis") {
+    forcedId.push({
+      ...item,
+      title:"Kareem Balikis",
+      id:item.id ? item.id: item._id ? item._id: item.OriginalResponseId ? item.OriginalResponseId:item.name ? item.name: Math.random()
+    })
+
+
+    forcedId.push({
+      ...item,
+      title:"Sikir Adeta",
+      id: Math.random()
+
+  }*/
+  forcedId.push({
+    ...item,
+    id:item._id
+  })
+})
+
+setUpdatedRetailers(forcedId)
+
+console.log("WHAT WE ARE PRESENTING FOR RETAILERS-->",allRetailers);
+console.log("ALL Retailers-->",allRetailers);
+
+}, [allRetailers])
 
 
 
@@ -539,9 +616,10 @@ return (
             </div>
           </Grid>
             */}
- <Grid container spacing={2}>
-          {/* First Grid Item */}
-          <Grid item xs={12} sm={6} md={4} lg={4}>
+ <Grid container spacing={1}>
+
+             {/* Zeroeth Grid Item */}
+          <Grid item xs={12} sm={6} md={3} lg={3}>
             <Paper
               sx={{
                 p: 0,
@@ -553,12 +631,30 @@ return (
                 borderRadius: '10px',
               }}
             >
-              <DashboardCard header={'Farmer'} value={ currentFarmersToDisplay ?currentFarmersToDisplay.length :'0'} img={TeacherImg} additions={farmersAddedPerMonth ?farmersAddedPerMonth[farmersAddedPerMonth.length-1]:'0'} />
+              <DashboardCard header={'Retailers'} value={ allRetailers ?allRetailers.length :'0'} img={TeacherImg} additions={retailersAddedPerMonth ?farmersAddedPerMonth[farmersAddedPerMonth.length-1]:'0'} />
+            </Paper>
+          </Grid>
+
+
+          {/* First Grid Item */}
+          <Grid item xs={12} sm={6} md={3} lg={3}>
+            <Paper
+              sx={{
+                p: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                height: 'max-content',
+                border: '1px solid #F8F8F8',
+                backgroundColor: '#F8F8F8',
+                borderRadius: '10px',
+              }}
+            >
+              <DashboardCard header={'Farmers'} value={ currentFarmersToDisplay ?currentFarmersToDisplay.length :'0'} img={TeacherImg} additions={farmersAddedPerMonth ?farmersAddedPerMonth[farmersAddedPerMonth.length-1]:'0'} />
             </Paper>
           </Grid>
 
           {/* Second Grid Item */}
-          <Grid item xs={12} sm={6} md={4} lg={4}>
+          <Grid item xs={12} sm={6} md={3} lg={3}>
             <Paper
               sx={{
                 p: 0,
@@ -571,7 +667,7 @@ return (
               }}
             >
               <DashboardCard
-                header={'Agent'}
+                header={'Agents'}
                 value={ currentAgentsToDisplay ?currentAgentsToDisplay.length :'0'}
                 img={StudentImg}
                 additions={agentsAddedPerMonth ?agentsAddedPerMonth[0]:'0'} 
@@ -582,7 +678,7 @@ return (
         
 
           {/* Fourth Grid Item */}
-          <Grid item xs={12} sm={6} md={4} lg={4}>
+          <Grid item xs={12} sm={6} md={3} lg={3}>
             <Paper
               sx={{
                 p: 0,
@@ -798,7 +894,7 @@ return (
          top: {xs: "0rem", sm: "-1.2rem"},
          left: {xs: "0rem", sm: "2rem"},
          textAlign: {xs: "center", sm: "left"}
-       }}>Crop Deposits</p>
+       }}>Retailers</p>
         </Grid>
       
       
@@ -856,7 +952,7 @@ return (
      &nbsp; &nbsp;
 
      <Box sx={{ width: {xs: "100%", sm: "20%"}, marginTop: {xs: "0.5%", sm: "1.2%"}}}>
-       <SmallCustomSearchBar title={"Search Crop"} />
+       <SmallCustomSearchBar title={"Search Retailer"} />
      </Box>
      
      <Box sx={{ flexGrow: 1, display: {xs: "none", sm: "block"}}}>
@@ -905,11 +1001,14 @@ return (
              marginTop: {xs: "0rem", sm: "-2.5rem"},
              fontSize: "1rem !important"
            }}>
-        { updatedCropDeposits && <CropDepositStats cropDeposits={updatedCropDeposits}/> }
+        { updatedRetailers && <RetailerStatsLong  forms={updatedRetailers}/> }
            </div>
            </Grid>
            
          </Grid>
+
+
+
 
 
 
