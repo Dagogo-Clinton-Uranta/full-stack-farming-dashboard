@@ -78,15 +78,15 @@ const columns = [
   { field: 'quantity', headerName: 'Quantity (Tons)', width: 200,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.quantity && params.row.quantity}</div>;
   }, },
-  { field: 'price', headerName: 'Price (CFA)', width: 200,height:450, renderCell: (params) => {
+  { field: 'price', headerName: 'Price (NGN)', width: 200,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.price}</div>;
   },  },
-  { field: 'harvestDate', headerName: 'Next Harvest', width: 200,height:450, renderCell: (params) => {
+  /*{ field: 'harvestDate', headerName: 'Next Harvest', width: 200,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.harvestDate && params.row.harvestDate}</div>;
-  }, },
-  { field: 'harvestQuantity', headerName: 'Next Harvest', width: 200,height:450, renderCell: (params) => {
+  }, },*/
+  /*{ field: 'harvestQuantity', headerName: 'Next Harvest', width: 200,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.harvestQuantity && params.row.harvestQuantity}</div>;
-  }, },
+  }, },*/
  
   {
     field: 'actions',
@@ -117,7 +117,7 @@ export default function ProduceStatsDetailedLong({ farmers }) {
 
 
   return (
-    <div style={{ height: 930, width: '100%' }}>
+    <div style={{ height: 730, width: '100%' }}>
       { !classes.row?
        <CircularProgress/>
      :
@@ -156,7 +156,7 @@ export default function ProduceStatsDetailedLong({ farmers }) {
       //getRowClassName={(params) => (classes.row)}
       onCellClick={handleCellClick}
         rows={farmers}
-        rowHeight={80}
+        rowHeight={65}
         columns={columns.map((col,index) => {
           if (col.field === 'actions') {
             return {

@@ -218,7 +218,7 @@ useEffect(()=>{
         <title> UfarmX </title>
       </Helmet>
 
-{
+
       <Container maxWidth="xl" style={{scale:"0.9",position:"relative",top:"2rem",left:"-2rem"}} >
   
 
@@ -240,7 +240,7 @@ useEffect(()=>{
    
      <Grid container spacing={2} alignItems="center" justifyContent="flex-start" style={{display:"flex",alignItems:"flex-start",justifyContent:"flex-start",marginTop:"0.3rem",paddingRight:"0rem"}}> 
        
-  {
+  
   
 
   
@@ -279,7 +279,7 @@ useEffect(()=>{
        </Button>
     */}
 </Grid>
-        }
+        
 
        {/*
           <Button
@@ -569,7 +569,7 @@ useEffect(()=>{
 
 
 
-    }
+    
 
 
     </>

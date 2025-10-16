@@ -119,7 +119,7 @@ export default function HarvestStats({ crops }) {
       <DataGrid
       onCellClick={handleCellClick}
         rows={crops}
-        rowHeight={80}
+        rowHeight={65}
         sx={{
           '& .MuiDataGrid-row': {
            

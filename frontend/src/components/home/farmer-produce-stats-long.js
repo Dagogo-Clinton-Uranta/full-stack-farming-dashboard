@@ -180,7 +180,7 @@ export default function FarmerStatsLong({ farmers }) {
 
 
   return (
-    <div style={{ height: 930, width: '100%' }}>
+    <div style={{ height: 630, width: '100%' }}>
       { !classes.row?
        <CircularProgress/>
      :
@@ -219,7 +219,7 @@ export default function FarmerStatsLong({ farmers }) {
       //getRowClassName={(params) => (classes.row)}
       onCellClick={handleCellClick}
         rows={farmers}
-        rowHeight={80}
+        rowHeight={65}
         columns={columns.map((col,index) => {
           if (col.field === 'actions') {
             return {

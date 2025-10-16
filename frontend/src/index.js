@@ -20,9 +20,9 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 if(!window.console) window.console = {};
 var methods = ["log", "debug", "warn", "info"];
 for(var i=0;i<methods.length;i++){
-    console[methods[i]] = function(){};
-    console.error =  function(){};
-    console.log =  function(){};
+    //console[methods[i]] = function(){};
+    //console.error =  function(){};
+    //console.log =  function(){};
 } 
 
 root.render(

@@ -56,7 +56,7 @@ const style = {
 
 export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId,farmerId,farmerName,farmName,phoneNumber,email,city,index,setAiForm,aiForm}) {
   const { user } = useSelector((state) => state.auth);
-  //console.log("data in farmer-->",data)
+  console.log("data in farmer ADDITIONAL INFO-->",data)
   const navigate = useNavigate()
 
   const dispatch = useDispatch()
@@ -404,7 +404,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
         <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", width: "100%", flexDirection: "column" }}> 
           <Box sx={{ width: "80%", textAlign: "center", fontSize: { xs: "0.8rem", sm: "1.1rem", md: "1.1rem" } }}>Farm Size/ha </Box>
           <Box sx={{ width: "50%", textAlign: "center", fontSize: { xs: "0.8rem", sm: "1.1rem", md: "1.6rem" }, fontWeight: "1rem", color: "#000000" }}>
-            {data && data.farmSize ? data.farmSize.slice(0, 3) : 0}
+            {data && data.farmSize ? data.farmSize/*.slice(0, 3)*/ : 0}
           </Box>
         </Box>
 
@@ -547,7 +547,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
               <Box sx={{ width: "60%", textAlign: "left" }}>Farm Size </Box>
-              <Box sx={{ width: "40%", textAlign: "left" }}>{data.farmSize && data.farmSize}{data.farmSize && !data.farmSize.includes("hect") && " Hectares"} </Box>
+              <Box sx={{ width: "40%", textAlign: "left" }}>{data.farmSize && data.farmSize}{/*data.farmSize && !data.farmSize.includes("hect") &&*/ " Hectare(s)"} </Box>
             </Box>
 
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 

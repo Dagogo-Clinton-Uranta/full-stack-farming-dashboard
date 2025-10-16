@@ -169,7 +169,7 @@ export default function SuperAdminStatsLong({ farmers }) {
       //getRowClassName={(params) => (classes.row)}
       onCellClick={handleCellClick}
         rows={farmers}
-        rowHeight={80}
+        rowHeight={65}
         columns={columns.map((col,index) => {
           if (col.field === 'actions') {
             return {

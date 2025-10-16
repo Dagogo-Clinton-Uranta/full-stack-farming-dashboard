@@ -69,6 +69,7 @@ import RequestsPage from './pages/RequestsPage';
 import RetailersPage from './pages/RetailersPage';
 import FarmerRequestPage from './pages/FarmerRequestPage';
 import ViewRetailersPage from './pages/ViewRetailersPage';
+import AddRetailerPage from './pages/AddRetailerPage';
 
 
 export default function Router() {
@@ -90,6 +91,7 @@ export default function Router() {
         { path: 'add-deposit', element: <AddDepositPage /> },
         { path: 'add-farmer', element:  <FarmerIntakeFillFormsPage /> },
         { path: 'add-agent', element: <AddAgentPage /> },
+        { path: 'add-retailer', element: <AddRetailerPage /> },
         { path: 'add-admin', element: <AddAdminPage /> },
         { path: 'add-superadmin', element: <AddSuperAdminPage /> },
         

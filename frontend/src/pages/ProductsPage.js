@@ -55,6 +55,12 @@ import cabbage from 'src/assets/images/cabbage.jpeg'
 import tomato from 'src/assets/images/tomato.jpeg'
 import carrot from 'src/assets/images/carrot.jpg'
 
+import citron from 'src/assets/images/citron.jpeg'
+import chineseraddish from 'src/assets/images/chineseraddish.jpeg'
+import greenbeans from 'src/assets/images/greenbeans.jpeg'
+import cucumber from 'src/assets/images/cucumber.jpeg'
+import turnips from 'src/assets/images/turnips.jpeg'
+
 
 //animals/produce
 import chicken from 'src/assets/images/chicken.jpeg'
@@ -202,6 +208,12 @@ const imageArray = [
   {image:corn,imageName:"corn"},
   {image:carrot,imageName:"carrot"},
   {image:aubergine,imageName:"aubergine"},
+  {image:citron,imageName:"citron"},
+  {image:turnips,imageName:"turnips"},
+  {image:chineseraddish,imageName:"chinese raddish"},
+  {image:greenbeans,imageName:"green beans"},
+  
+  {image:cucumber,imageName:"cucumber"},
 
   ]
 
@@ -389,13 +401,22 @@ console.log("PRODUCE AND QUANTITY ARRAY IS HERE------>",produceAndQuantity);
 
 
   //setFarmersFromDB(produceAndQuantity.filter((item)=>(item.quantity > 0)))
+  //WE ARE NOT USING PRODUCE AND QUANTITY ARRAY ANYMORE
 
-setFarmersFromDB(allProducts.map((product)=>({...product,id:product._id,image:product.image?product.image:imageArray.filter((item)=>(item.imageName.includes(product.name.toLowerCase())))?imageArray.filter((item)=>(item.imageName.includes(product.name.toLowerCase())))[0] && imageArray.filter((item)=>(item.imageName.includes(product.name.toLowerCase() )))[0].image :corn    })))
-
+setFarmersFromDB(allProducts.map((product)=>({
+  ...product,
+  id:product._id,
+  image:
+  product.image && product.image !== '0'?product.image:imageArray.filter((item)=>(item.imageName.includes(product.name.toLowerCase())))?
+  imageArray.filter((item)=>(item.imageName && item.imageName.includes(product.name.toLowerCase())))[0] &&
+   imageArray.filter((item)=>(item.imageName &&  item.imageName.includes(product.name.toLowerCase() )))[0].image
+    :bergine  
+    })))
+ 
   }, [currentFarmersToDisplay,allProducts])
 
 
-
+console.log("OYA WHAT IS CITRON -->",farmersFromDB)
 
 
 

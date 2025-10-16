@@ -241,7 +241,7 @@ setTimeout(()=>{
      
      
         <Button
-        onClick={()=>{/*navigate('/dashboard/add-farmer')*/}}
+        onClick={()=>{navigate('/dashboard/add-retailer')}}
               variant={'contained'}
               style={{
                 minHeight: '50px',

@@ -71,7 +71,7 @@ const columns = [
   </div>
       
        <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",width:"40px",fontSize:"1rem",gap:"25px"}}>
-        <img src={params.row.image} style ={{height:"40px",width:"50px",borderRadius:"50%"}}/>
+        <img src={params.row.image && params.row.image} style ={{height:"40px",width:"50px",borderRadius:"50%"}}/>
        
         <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",width:"40px",fontSize:"1rem"}}>{params.row.name}</span>
        </span>
@@ -109,15 +109,15 @@ const columns = [
     return <div style={{fontSize:"1rem"}}>{params.row.unitQuantity && params.row.unitQuantity}</div>;
   }, },
 
-  { field: 'localPrice', headerName: 'Price (CFA)', width: 130,height:450, renderCell: (params) => {
+  { field: 'localPrice', headerName: 'Price (NGN)', width: 130,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.localPrice}</div>;
   },  },
-  { field: 'nextHarvestDate', headerName: 'Next Harvest', width: 130,height:450, renderCell: (params) => {
+  /*{ field: 'nextHarvestDate', headerName: 'Next Harvest', width: 130,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.nextHarvestDate?params.row.nextHarvestDate: "17/06/2025"}</div>;
-  }, },
-  { field: 'nextHarvestQuantity', headerName: 'Next Harvest', width: 130,height:450, renderCell: (params) => {
+  }, },*/
+  /*{ field: 'nextHarvestQuantity', headerName: 'Next Harvest', width: 130,height:450, renderCell: (params) => {
     return <div style={{fontSize:"1rem"}}>{params.row.nextHarvestQuantity?params.row.nextHarvestQuantity: "2.3"}</div>;
-  }, },
+  }, },*/
  
   {
     field: 'actions',
@@ -180,7 +180,7 @@ export default function ProduceStatsLong({ farmers }) {
 
 
   return (
-    <div style={{ height: 930, width: '100%' }}>
+    <div style={{ height: 730, width: '100%' }}>
       { !classes.row?
        <CircularProgress/>
      :
@@ -219,7 +219,7 @@ export default function ProduceStatsLong({ farmers }) {
       //getRowClassName={(params) => (classes.row)}
       onCellClick={handleCellClick}
         rows={farmers}
-        rowHeight={80}
+        rowHeight={65}
         columns={columns.map((col,index) => {
           if (col.field === 'actions') {
             return {

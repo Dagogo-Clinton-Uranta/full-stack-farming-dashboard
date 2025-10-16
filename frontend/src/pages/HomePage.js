@@ -616,7 +616,7 @@ return (
             </div>
           </Grid>
             */}
- <Grid container spacing={1}>
+ <Grid container spacing={0.5} sx={{marginLeft:"-0.1rem"}} >
 
              {/* Zeroeth Grid Item */}
           <Grid item xs={12} sm={6} md={3} lg={3}>
@@ -629,7 +629,9 @@ return (
                 border: '1px solid #F8F8F8',
                 backgroundColor: '#F8F8F8',
                 borderRadius: '10px',
+                cursor:"pointer"
               }}
+              onClick={()=>{navigate('/dashboard/retailers')}}
             >
               <DashboardCard header={'Retailers'} value={ allRetailers ?allRetailers.length :'0'} img={TeacherImg} additions={retailersAddedPerMonth ?farmersAddedPerMonth[farmersAddedPerMonth.length-1]:'0'} />
             </Paper>
@@ -647,7 +649,9 @@ return (
                 border: '1px solid #F8F8F8',
                 backgroundColor: '#F8F8F8',
                 borderRadius: '10px',
+                cursor:"pointer"
               }}
+              onClick={()=>{navigate('/dashboard/farmers')}}
             >
               <DashboardCard header={'Farmers'} value={ currentFarmersToDisplay ?currentFarmersToDisplay.length :'0'} img={TeacherImg} additions={farmersAddedPerMonth ?farmersAddedPerMonth[farmersAddedPerMonth.length-1]:'0'} />
             </Paper>
@@ -664,7 +668,9 @@ return (
                 border: '1px solid #F8F8F8',
                 backgroundColor: '#F8F8F8',
                 borderRadius: '10px',
+                cursor:"pointer"
               }}
+              onClick={()=>{navigate('/dashboard/deposits')}}
             >
               <DashboardCard
                 header={'Agents'}
@@ -701,7 +707,7 @@ return (
 
 
      {/* KEEPING CONTAINERS SECTION EXACTLY AS IT WAS WORKING */}
-     <Grid container spacing={0} style={{display:"flex",justifyContent:"space-between",gap:"0rem"}}>
+     <Grid container spacing={0} style={{display:"flex",justifyContent:"space-between",gap:"0rem",marginLeft:"-0.2rem"}}>
           <Grid item xs={12} md={8} style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"transparent",borderRadius:"2rem",padding:"0.5rem",position:"relative" }}>
             <Box sx={{ width: '100%' /*,position:"relative",top:"-1rem",left:"-1rem"*/}}>
              {loadedFarmersPerMonth &&farmersAddedPerMonth && farmersAddedPerMonth.length > 0 &&  <ApexChart pointsData={farmersAddedPerMonth && farmersAddedPerMonth}/>}
@@ -733,10 +739,150 @@ return (
      </Grid>
 
 
-          <Grid container spacing={2} sx={{
+        
+
+
+
+
+         <Grid container spacing={2} sx={{
+           background: 'white' /*'#F8F8F8'*/, 
+           padding: {xs: '5px', sm: '10px'},
+           marginTop: {xs: "1rem", sm: "2rem"},
+           marginLeft:"0.3rem"
+         }}>
+       
+       {/**here 2 */}
+         <Grid container spacing={2} sx={{ padding: {xs: '5px', sm: '10px'}}}>
+         <Grid item xs={12} sm={3} sx={{mb: 0}}>
+       <p style={{
+         fontSize: {xs: "20px", sm: "24px"},
+         fontWeight: "600",
+         position: "relative",
+         top: {xs: "0rem", sm: "-1.2rem"},
+         left: {xs: "0rem", sm: "2rem"},
+         textAlign: {xs: "center", sm: "left"}
+       }}>Retailers</p>
+        </Grid>
+      
+      
+      
+       <Grid item xs={6} sm={2} sx={{mb: 0, display: {xs: "none", sm: "block"}}}>
+    <FormControl sx={{ minWidth: 140, background: 'white', opacity: "0" }}>
+         <Select
+           value={selectedClass}
+           disabled={true}
+           onChange={(e) => setSelectedClass(e.target.value)}
+           displayEmpty
+           label=""
+           sx={{
+             height: 45,
+             minWidth: 140,
+             p: 1,
+           }}
+         >
+           <MenuItem value="">
+             Select Type
+           </MenuItem>
+       <MenuItem value={'JSS 1'}>1</MenuItem>
+       <MenuItem value={'JSS 2'}>2</MenuItem>
+       <MenuItem value={'JSS 3'}>3</MenuItem>
+       <MenuItem value={'SS 1'}>4</MenuItem>
+      
+         </Select>
+       </FormControl>
+     </Grid>
+  
+    <Grid item xs={6} sm={2} sx={{mb: 0, display: {xs: "none", sm: "block"}}}>
+    <FormControl sx={{ minWidth: 140, background: 'white', opacity: "0"  }}>
+         <Select
+           disabled={true}
+           value={selectedSection}
+           onChange={(e) => setSelectedSection(e.target.value)}
+           displayEmpty
+           label=""
+           sx={{
+             height: 45,
+             minWidth: 140,
+             p: 1,
+           }}
+         >
+           <MenuItem value="">
+             Select Class
+           </MenuItem>
+           <MenuItem value={1}>1</MenuItem>
+           <MenuItem value={2}>2</MenuItem>
+           <MenuItem value={3}>3</MenuItem>
+          
+         </Select>
+       </FormControl>
+     </Grid>
+     &nbsp; &nbsp;
+
+     <Box sx={{ width: {xs: "100%", sm: "20%"}, marginTop: {xs: "0.5%", sm: "1.2%"}}}>
+       <SmallCustomSearchBar title={"Search Retailer"} />
+     </Box>
+     
+     <Box sx={{ flexGrow: 1, display: {xs: "none", sm: "block"}}}>
+       <Button
+         variant="contained"
+         sx={{ 
+           height: '45px', 
+           minWidth: '45px', 
+           backgroundColor: '#000000',  
+           marginTop: '9.5%' 
+         }}
+       >
+         <SearchIcon />
+       </Button>
+     </Box>
+
+     <Grid item sx={{mb: 0, width: {xs: "100%", sm: "auto"}, marginTop: {xs: "1rem", sm: "0"}}}>
+    <FormControl sx={{ minWidth: {xs: "100%", sm: 140}, background: 'white' }}>
+         <Select
+           value={selectedFilter}
+           onChange={(e) => setSelectedFilter(e.target.value)}
+           displayEmpty
+           label=""
+           sx={{
+             height: 45,
+             minWidth: {xs: "100%", sm: 120},
+             p: 1,
+           }}
+         >
+           <MenuItem value="">
+             Filter By
+           </MenuItem>
+           <MenuItem value={1}>Option 1</MenuItem>
+           <MenuItem value={2}>Option 2</MenuItem>
+           <MenuItem value={3}>Option 3</MenuItem>
+         </Select>
+       </FormControl>
+     </Grid>
+   </Grid>
+   {/*here */}
+
+           <Grid item xs={12} md={12} lg={12}>
+           <div style={{
+             background: 'white' /*'#F8F8F8'*/,  
+             padding: '10px',
+             marginTop: {xs: "0rem", sm: "-2.5rem"},
+             fontSize: "1rem !important"
+           }}>
+        { updatedRetailers && <RetailerStatsLong  forms={updatedRetailers}/> }
+           </div>
+           </Grid>
+           
+         </Grid>
+
+
+
+
+
+         <Grid container spacing={2} sx={{
             background: 'white'/*'#F8F8F8'*/, 
             padding: {xs: '5px', sm: '10px'},
-            marginTop: {xs: '1rem', sm: '0rem'}
+            marginTop: {xs: '1rem', sm: '0rem'},
+            marginLeft:"0.3rem"
           }}>
        
        {/**here 2 */}
@@ -874,142 +1020,6 @@ return (
            </Grid>
            
          </Grid>
-
-
-
-
-         <Grid container spacing={2} sx={{
-           background: 'white' /*'#F8F8F8'*/, 
-           padding: {xs: '5px', sm: '10px'},
-           marginTop: {xs: "1rem", sm: "2rem"}
-         }}>
-       
-       {/**here 2 */}
-         <Grid container spacing={2} sx={{ padding: {xs: '5px', sm: '10px'}}}>
-         <Grid item xs={12} sm={3} sx={{mb: 0}}>
-       <p style={{
-         fontSize: {xs: "20px", sm: "24px"},
-         fontWeight: "600",
-         position: "relative",
-         top: {xs: "0rem", sm: "-1.2rem"},
-         left: {xs: "0rem", sm: "2rem"},
-         textAlign: {xs: "center", sm: "left"}
-       }}>Retailers</p>
-        </Grid>
-      
-      
-      
-       <Grid item xs={6} sm={2} sx={{mb: 0, display: {xs: "none", sm: "block"}}}>
-    <FormControl sx={{ minWidth: 140, background: 'white', opacity: "0" }}>
-         <Select
-           value={selectedClass}
-           disabled={true}
-           onChange={(e) => setSelectedClass(e.target.value)}
-           displayEmpty
-           label=""
-           sx={{
-             height: 45,
-             minWidth: 140,
-             p: 1,
-           }}
-         >
-           <MenuItem value="">
-             Select Type
-           </MenuItem>
-       <MenuItem value={'JSS 1'}>1</MenuItem>
-       <MenuItem value={'JSS 2'}>2</MenuItem>
-       <MenuItem value={'JSS 3'}>3</MenuItem>
-       <MenuItem value={'SS 1'}>4</MenuItem>
-      
-         </Select>
-       </FormControl>
-     </Grid>
-  
-    <Grid item xs={6} sm={2} sx={{mb: 0, display: {xs: "none", sm: "block"}}}>
-    <FormControl sx={{ minWidth: 140, background: 'white', opacity: "0"  }}>
-         <Select
-           disabled={true}
-           value={selectedSection}
-           onChange={(e) => setSelectedSection(e.target.value)}
-           displayEmpty
-           label=""
-           sx={{
-             height: 45,
-             minWidth: 140,
-             p: 1,
-           }}
-         >
-           <MenuItem value="">
-             Select Class
-           </MenuItem>
-           <MenuItem value={1}>1</MenuItem>
-           <MenuItem value={2}>2</MenuItem>
-           <MenuItem value={3}>3</MenuItem>
-          
-         </Select>
-       </FormControl>
-     </Grid>
-     &nbsp; &nbsp;
-
-     <Box sx={{ width: {xs: "100%", sm: "20%"}, marginTop: {xs: "0.5%", sm: "1.2%"}}}>
-       <SmallCustomSearchBar title={"Search Retailer"} />
-     </Box>
-     
-     <Box sx={{ flexGrow: 1, display: {xs: "none", sm: "block"}}}>
-       <Button
-         variant="contained"
-         sx={{ 
-           height: '45px', 
-           minWidth: '45px', 
-           backgroundColor: '#000000',  
-           marginTop: '9.5%' 
-         }}
-       >
-         <SearchIcon />
-       </Button>
-     </Box>
-
-     <Grid item sx={{mb: 0, width: {xs: "100%", sm: "auto"}, marginTop: {xs: "1rem", sm: "0"}}}>
-    <FormControl sx={{ minWidth: {xs: "100%", sm: 140}, background: 'white' }}>
-         <Select
-           value={selectedFilter}
-           onChange={(e) => setSelectedFilter(e.target.value)}
-           displayEmpty
-           label=""
-           sx={{
-             height: 45,
-             minWidth: {xs: "100%", sm: 120},
-             p: 1,
-           }}
-         >
-           <MenuItem value="">
-             Filter By
-           </MenuItem>
-           <MenuItem value={1}>Option 1</MenuItem>
-           <MenuItem value={2}>Option 2</MenuItem>
-           <MenuItem value={3}>Option 3</MenuItem>
-         </Select>
-       </FormControl>
-     </Grid>
-   </Grid>
-   {/*here */}
-
-           <Grid item xs={12} md={12} lg={12}>
-           <div style={{
-             background: 'white' /*'#F8F8F8'*/,  
-             padding: '10px',
-             marginTop: {xs: "0rem", sm: "-2.5rem"},
-             fontSize: "1rem !important"
-           }}>
-        { updatedRetailers && <RetailerStatsLong  forms={updatedRetailers}/> }
-           </div>
-           </Grid>
-           
-         </Grid>
-
-
-
-
 
 
 

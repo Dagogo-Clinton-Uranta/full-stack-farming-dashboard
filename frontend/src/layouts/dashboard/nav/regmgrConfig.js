@@ -2,13 +2,14 @@
 import { FaPerson } from 'react-icons/fa6';
 import { useSelector } from 'react-redux';
 import { PiShippingContainer } from "react-icons/pi";
-import { FaWpforms } from "react-icons/fa";
+import { FaHandHolding, FaWpforms } from "react-icons/fa";
 import { FaPowerOff } from "react-icons/fa6";
 import { MdDashboard } from "react-icons/md";
 import { IoPerson } from "react-icons/io5";
 import { MdLogout } from "react-icons/md";
 import { AiOutlineForm } from "react-icons/ai";
 import { GiCorn } from 'react-icons/gi';
+import { CiShop } from 'react-icons/ci';
 
 
 
@@ -24,6 +25,18 @@ const navConfig = [
     icon: /*icon('dashboard')*/<MdDashboard />,
   },
   {
+    title: 'Retailers',
+    path: '/dashboard/retailers',
+    icon: <CiShop /> /*icon('report')*/,
+    },
+
+    {
+      title: 'Requests',
+      path: '/dashboard/requests',
+      icon: <FaHandHolding />/*icon('report')*/,
+      },
+    
+  {
     title: 'Farmers',
     
     path: `/dashboard/products-regmgr`,
@@ -34,8 +47,9 @@ const navConfig = [
     path: '/dashboard/deposits-regmgr',
     icon: <FaPerson/> /*icon('student')*/,
   },
+
   {
-    title: 'Products',
+    title: 'Prices',
     path: '/dashboard/products',
     icon:  <GiCorn /> /*icon('student')*/,
   },
