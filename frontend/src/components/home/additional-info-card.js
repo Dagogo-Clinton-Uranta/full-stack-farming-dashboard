@@ -70,7 +70,34 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
  const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
-
+  
+  function normalizeAge(ageValue) {
+    // If it's null, undefined, or empty, return as is
+    if (!ageValue) return ageValue;
+  
+    // If it's already a number, assume it's an age in years
+    if (typeof ageValue === "number") return ageValue;
+  
+    // If it's a string that contains the word "year", just return it as is
+    if (typeof ageValue === "string" && ageValue.toLowerCase().includes("year")) {
+      return ageValue;
+    }
+  
+    // If it looks like a date string, try to parse it
+    const date = new Date(ageValue);
+    if (!isNaN(date.getTime())) {
+      const today = new Date();
+      let age = today.getFullYear() - date.getFullYear();
+      const m = today.getMonth() - date.getMonth();
+  
+      // Adjust if birthday hasn’t occurred yet this year
+      if (m < 0 || (m === 0 && today.getDate() < date.getDate())) {
+        age--;
+      }
+  
+      return age;
+    }
+  }
 
   useEffect(() => {
  //   const fetchLocationData = async () => {
@@ -458,7 +485,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
           <Box sx={{ scale: "1", display: "flex", width: "47%", flexDirection: "column", alignItems: "center", justifyContent: "flex-start", gap: "1.5rem" }}>
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
               <Box sx={{ width: "50%", textAlign: "left" }}>Age</Box>
-              <Box sx={{ width: "50%", textAlign: "left" }}>{data && data.age && data.age}</Box>
+              <Box sx={{ width: "50%", textAlign: "left" }}>{data && data.age && normalizeAge(data.age)}</Box>
             </Box>
 
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 

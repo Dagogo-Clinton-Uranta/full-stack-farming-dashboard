@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // @mui
-import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox, Grid, Button, Avatar, FormControl, MenuItem, Select, Typography, Divider, CardMedia, FormControlLabel, RadioGroup, Radio, Chip, Paper, Box } from '@mui/material';
+import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox, Grid, Button, Avatar, FormControl, MenuItem, Select, Typography, Divider, CardMedia, FormControlLabel, RadioGroup, Radio, Chip, Paper, Box, FormGroup } from '@mui/material';
 import { LoadingButton } from '@mui/lab';
 // components
 // /import Iconify from '../iconify';
@@ -88,6 +88,14 @@ export default function FarmerIntakeForm() {
     display: 'flex',
     flexDirection:'row',
     alignItems: 'center',
+    marginTop:"-0.2rem"
+  };
+
+  const inputContainer3 = {
+    display: 'flex',
+    flexDirection:'column',
+    justifyContent:'flex-start',
+    alignItems: 'flex-start',
     marginTop:"-0.2rem"
   };
 
@@ -186,6 +194,15 @@ const [step3, setStep3] = useState(false);
  const [input, setInput] = useState('');
  const [previousCost, setPreviousCost] = useState('');
  const [challenges, setChallenges] = useState([]);
+
+ const [educationLevel, setEducationLevel] = useState('');
+ const [offFarmIncome, setOffFarmIncome] = useState('');
+ const [offFarmIncomeDetails, setOffFarmIncomeDetails] = useState('');
+
+ const [landOwnership, setLandOwnership] = useState('');
+ const [farmerGroups, setFarmerGroups] = useState('');
+ const [farmerGroupMembershipDetails, setFarmerGroupMembershipDetails] = useState('');
+ const [salesChannel, setSalesChannel] = useState('');
 
  //console.log("challenges is ---->",challenges)
 
@@ -291,7 +308,15 @@ const getGeolocation = () =>{
      chemicals:previousChemicals,
      input,
      previousCost,
-     challenges
+     challenges,
+    educationLevel,
+     offFarmIncome,
+     offFarmIncomeDetails, 
+     
+     landOwnership,
+     farmerGroups, 
+     farmerGroupMembershipDetails, 
+     salesChannel, 
 
     }
    }
@@ -726,13 +751,16 @@ else{
           }}
         >
        
-  <MenuItem disabled value={""}>Classe et Option</MenuItem>   
+  <MenuItem disabled value={""}>ID Type</MenuItem>   
   <MenuItem  value={"Passport"}>Passport</MenuItem>
   <MenuItem   value={"National Identification"}>National Identification</MenuItem>
   <MenuItem   value={"Drivers License"}>Drivers License</MenuItem>
 
        
         </Select>}
+
+
+
 
 
         {
@@ -1337,6 +1365,291 @@ else{
               }
   </Grid>
 
+  {/**DAGOGO */}
+
+  <Grid container spacing={1} xs={12} sx={{display:"flex",alignItems:"center",flexDirection:{xs:"column",sm:"row"},justifyContent:"flex-start",gap:"0.3rem",marginTop:"0.5rem",position:"relative",left:"0.5rem"}} > 
+      <Grid item xs={12} sm={5} > 
+      <Stack spacing={3} sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:{xs:"center",sm:"flex-start"},justifyContent:"center"}} >
+      
+               <div style={{marginTop:"0.7rem"}}>
+                   Education / Training
+                   <p style={{display:"block",fontWeight:"400"}}>
+                    Select all applicable eduction and training
+                   </p>
+                  <div style={inputContainer3}>
+
+
+                 
+
+<FormControl
+  style={{
+    position: "relative",
+    left: "-0rem",
+    top: "-0rem",
+    scale: "0.9",
+  }}
+>
+  <FormGroup style={{ color: "grey", flexDirection: "column" }}>
+    <FormControlLabel
+      control={
+        <Checkbox
+          onChange={(event) => setEducationLevel((prev) => ({ ...prev, basicLiteracy: event.target.checked }))}
+          style={{ color: "grey" }}
+        />
+      }
+      label={
+        <Typography style={{ fontFamily: "Public Sans, sans-serif", position: "relative" }}>
+          Basic Literacy
+        </Typography>
+      }
+    />
+
+    <FormControlLabel
+      control={
+        <Checkbox
+          onChange={(event) => setEducationLevel((prev) => ({ ...prev, agriculturalTraining: event.target.checked }))}
+          style={{ color: "grey" }}
+        />
+      }
+      label={
+        <Typography style={{ fontFamily: "Public Sans, sans-serif", position: "relative" }}>
+          Agricultural Training
+        </Typography>
+      }
+    />
+  </FormGroup>
+</FormControl>
+
+
+
+
+
+       {/** PASTE HERE!! */}
+        </div>
+      </div>
+
+
+
+        <div style={{marginTop:"3rem"}}>
+
+          <p style={{fontWeight:"500"}}> 
+         Land Ownership
+         </p>
+
+        <div style={inputContainer3}>
+        <FormControl style={{position:"relative",left:"-0rem",top:"-0rem",scale:"0.9"}}>
+         {/*<FormLabel id="demo-radio-buttons-group-label">Gender</FormLabel>*/}
+         <RadioGroup  style={{color:"grey",flexDirection:"column"}}
+           aria-labelledby="demo-radio-buttons-group-label"
+           defaultValue="female"
+           name="radio-buttons-group"
+         >
+            <FormControlLabel value={"Owns"} control={<Radio onClick={(event) => {  setLandOwnership("Owns");}}   style={{color:"grey"}} />}  label={<Typography style={{fontFamily:"Public Sans, sans-serif",position:"relative"}}>Owns </Typography>} />
+           <FormControlLabel  value={"Long Term Lease"} control={<Radio  onClick={(event) => {  setLandOwnership("Long Term Lease");}}  style={{color:"grey"}} />} label={<Typography style={{fontFamily:"Public Sans, sans-serif",position:"relative",}}>Long Term Lease</Typography>}  />
+           <FormControlLabel  value={"Seasonal Lease"} control={<Radio  onClick={(event) => {  setLandOwnership("Seasonal Lease");}}  style={{color:"grey"}} />} label={<Typography style={{fontFamily:"Public Sans, sans-serif",position:"relative",}}>Seasonal Lease</Typography>}  />
+           
+         </RadioGroup>
+       </FormControl>
+       {/** PASTE HERE!! */}
+        </div>
+      </div>
+
+
+
+           
+
+
+
+
+              <Select
+          sx={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB",maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"}}}
+         inputProps={{
+          style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
+         
+      }}
+        
+          labelId="hi-label"
+          id="hi"
+          value={whereDoYouSell}
+          label="Sales Channel"
+          displayEmpty
+          renderValue={(selected) => {
+            if (selected.length === 0) {
+              return <em style={{color:"lightgray"}}>Sales Channel</em>;
+            }
+
+            return selected;
+          }}
+          onChange={(event) => {
+            setWhereDoYouSell(event.target.value);
+          }}
+        >
+       
+            <MenuItem disabled value={""}>select</MenuItem>   
+            <MenuItem  value={"Contract Buyer/Cooperative"}>Contract Buyer/Cooperative</MenuItem>
+            <MenuItem   value={"Open Market Regular Buyers"}>Open Market Regular Buyers</MenuItem>
+            <MenuItem   value={"Local/occasional marker only"}>Local/occasional marker only</MenuItem>
+  
+
+       
+        </Select>
+        <p style={{marginTop:"0.5rem"}}>
+         Select the primary sales channel for this farmer
+        </p>
+
+      </Stack>
+      </Grid>
+
+       <Grid item xs={12} sm={5}> 
+       <Stack spacing={3} sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:{xs:"center",sm:"flex-start"},justifyContent:"center"}} >
+        
+
+       <div style={{marginTop:"0.7rem",width:"100%"}}>
+                   
+                   <p style={{display:"block",fontWeight:"400",width:"80%"}}>
+                    Check if farmer has secondary trade or job
+                   </p>
+                  <div style={inputContainer3}>
+             
+             
+                              
+             
+             <FormControl
+               style={{
+                 position: "relative",
+                 left: "-0rem",
+                 top: "-0rem",
+                 scale: "0.9",
+                 width:"100%"
+               }}
+             >
+               <FormGroup style={{ color: "grey", flexDirection: "column" }}>
+                 <FormControlLabel
+                   control={
+                     <Checkbox
+                       onChange={(event) => setOffFarmIncome(event.target.checked)}
+                       style={{ color: "grey" }}
+                     />
+                   }
+                   label={
+                     <Typography style={{ fontFamily: "Public Sans, sans-serif", position: "relative", }}>
+                       Off-farm Income
+                     </Typography>
+                   }
+                 />
+             
+                 {/**DAGOGO - ADD TEXTFIELD SECONDARY TRADE OR JOB */}
+                     <p style={{marginBottom:"0.3rem",fontWeight:"500",color:"black"}}>
+                     Off-Farm Income Details
+                     </p>
+             
+                 <TextField
+                       key={"promptKey"}
+                       label={'Describe secondary trade or job'}
+                       value={offFarmIncomeDetails}
+                       onChange={(e)=>{setOffFarmIncomeDetails(e.target.value)}}
+                         sx={{ color:'black' ,width:"28rem",maxWidth:{xs:"28rem",sm:"70%",md:"80%",lg:"100%"}}}
+                       InputLabelProps={{ shrink: true }}
+                       InputProps={{
+                         style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
+                       }}
+                       variant="outlined"
+                       fullWidth
+                       margin="normal"
+                     />
+             
+                 
+               </FormGroup>
+             </FormControl>
+             
+             
+             
+             
+             
+                    {/** PASTE HERE!! */}
+                     </div>
+      </div>
+
+
+
+
+      <div style={{marginTop:"0rem",width:"100%"}}>
+                   
+                   <p style={{display:"block",fontWeight:"400",width:"80%"}}>
+                    Check if farmer is a member of any groups or cooperatives
+                   </p>
+                  <div style={inputContainer3}>
+             
+             
+                              
+             
+             <FormControl
+               style={{
+                 position: "relative",
+                 left: "-0rem",
+                 top: "-0rem",
+                 scale: "1",
+                 width:"100%"
+               }}
+             >
+               <FormGroup style={{ color: "grey", flexDirection: "column",width:"100%" }}>
+                 <FormControlLabel
+                   control={
+                     <Checkbox
+                       onChange={(event) => setFarmerGroups(event.target.checked  )}
+                       style={{ color: "grey" }}
+                     />
+                   }
+                   label={
+                     <Typography style={{ position: "relative",fontSize:"0.9rem",color:"black" }}>
+                       Membership in Farmer Groups / Coops
+                     </Typography>
+                   }
+                 />
+             
+                 {/**DAGOGO - ADD TEXTFIELD SECONDARY TRADE OR JOB */}
+                     <p style={{marginBottom:"0.3rem",color:"black",fontWeight:"500"}}>
+                     Membership Details
+                     </p>
+             
+                 <TextField
+                       key={"promptKey"}
+                       label={'Name of groups or cooperatives'}
+                       value={farmerGroups}
+                       onChange={(e)=>{setFarmerGroupMembershipDetails(e.target.value)}}
+                         sx={{ width:"30rem",color:'black' ,maxWidth:{xs:"28rem",sm:"70%",md:"80%",lg:"100%"}}}
+                         
+                       InputLabelProps={{ shrink: true }}
+                       InputProps={{
+                         style: { height: '3.1rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB",width:"100%"},
+                       }}
+                       variant="outlined"
+                       fullWidth
+                       margin="normal"
+                     />
+             
+                 
+               </FormGroup>
+             </FormControl>
+             
+             
+             
+             
+             
+                    {/** PASTE HERE!! */}
+                     </div>
+      </div>
+
+
+
+
+
+       </Stack>
+       </Grid>
+
+</Grid>
+
+
 
 
 </Grid>
@@ -1550,6 +1863,12 @@ else{
 
          <div style={{display:"inline-flex"}}>Previous Cost:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{`${previousCost} CFA`}</span></div>
 
+         <div style={{display:"inline-flex"}}>Land Ownership:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{landOwnership}</span></div>
+
+         <div style={{display:"inline-flex"}}>Off Farm Income:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{offFarmIncome}</span></div>
+
+         <div style={{display:"inline-flex"}}>Farm Group Membership:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{farmerGroups}</span></div>
+
 
 
   
@@ -1594,6 +1913,13 @@ else{
   <div style={{display:"inline-flex"}}>Challenges:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{challenges.map((item)=>(`${item},`))}</span></div>
 
 
+  <div style={{display:"inline-flex"}}>Education / Training:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{educationLevel}</span></div>
+
+  <div style={{display:"inline-flex"}}>Sales Channel:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{salesChannel}</span></div>
+
+  <div style={{display:"inline-flex"}}>Off farm Income Details:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{offFarmIncomeDetails}</span></div>
+
+  <div style={{display:"inline-flex"}}>Farm Group Membership Details:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{farmerGroupMembershipDetails}</span></div>
   
 
 </Stack>
