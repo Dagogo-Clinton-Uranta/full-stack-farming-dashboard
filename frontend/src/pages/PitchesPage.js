@@ -85,7 +85,7 @@ export default function PitchesPage() {
      currentAgentsToDisplay,
     totalPagesFarmers,
     allFarmers,
-    filteredFarmers,
+    filteredFarmers, 
     currentLocationFilter,
     currentCropFilter,
     currentCropTypeFilter 
