@@ -70,6 +70,7 @@ import RetailersPage from './pages/RetailersPage';
 import FarmerRequestPage from './pages/FarmerRequestPage';
 import ViewRetailersPage from './pages/ViewRetailersPage';
 import AddRetailerPage from './pages/AddRetailerPage';
+import ViewRetailersPage2 from './pages/ViewRetailersPage2';
 
 
 export default function Router() {
@@ -166,6 +167,7 @@ export default function Router() {
    { path: 'responses-regmgr',element: <ResponsesPageRegMgr /> },
    { path: 'view-response', element: <ViewResponsePage /> },
    { path: 'view-retailer', element: <ViewRetailersPage /> },
+   { path: 'view-retailer-2', element: <ViewRetailersPage2 /> },
    { path: 'view-form', element: <ViewFormsPage /> },
    { path: 'fill-form', element: <FillFormsPage /> },
    { path: 'farmer-follow-up-fill-form', element: <FarmerFollowUpFillFormsPage /> },
