@@ -240,10 +240,10 @@ export default function FarmerProfilePage() {
 
   let updatedCropDeposits = []
   console.log("crop deposits --->",currentDepositsToDisplay)
-  console.log("FARMER IN FOCUS FIRST NAME --->",farmerInFocus.firstName)
+  //console.log("FARMER IN FOCUS FIRST NAME --->",farmerInFocus.firstName)
   console.log("CURRENT DEPOSITS TO DISPLAY--->",currentDepositsToDisplay.map((item)=>(item.nom_de_lagriculteur)))
 
-  currentDepositsToDisplay.filter((item)=>( item.nom_de_lagriculteur.includes(farmerInFocus.firstName?farmerInFocus.firstName:farmerInFocus.name &&farmerInFocus.name ))).forEach((item,index)=>{
+  currentDepositsToDisplay.filter((item)=>( item.nom_de_lagriculteur.includes(farmerInFocus && farmerInFocus.firstName?farmerInFocus.firstName:farmerInFocus.name &&farmerInFocus.name ))).forEach((item,index)=>{
 
     updatedCropDeposits.push({
       ...item,

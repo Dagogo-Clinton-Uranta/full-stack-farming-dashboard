@@ -188,7 +188,7 @@ const [step3, setStep3] = useState(false);
  const [irrigation, setIrrigation] = useState(false);
  const [insurance, setInsurance] = useState(false);
  const [organicFarming, setOrganicFarming] = useState(false);
- const [farmingExperience, setfarmingExperience] = useState('');
+ const [farmingExperience, setFarmingExperience] = useState('');
  const [previousProduction, setPreviousProduction] = useState('');
  const [previousChemicals, setPreviousChemicals] = useState('');
  const [input, setInput] = useState('');
@@ -1057,7 +1057,7 @@ else{
             return selected;
           }}
           onChange={(event) => {
-            farmingExperience(event.target.value);
+            setFarmingExperience(event.target.value);
           }}
         >
        
@@ -1913,7 +1913,9 @@ else{
   <div style={{display:"inline-flex"}}>Challenges:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{challenges.map((item)=>(`${item},`))}</span></div>
 
 
-  <div style={{display:"inline-flex"}}>Education / Training:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{educationLevel}</span></div>
+  <div style={{display:"inline-flex"}}>Education / Training(Basic Literacy):&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{educationLevel.basicLiteracy && educationLevel.basicLiteracy?"true":"false"}</span></div>
+
+  <div style={{display:"inline-flex"}}>Education / Training(Agricultural Training):&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{educationLevel.agriculturalTraining && educationLevel.agriculturalTraining?"true":"false"}</span></div>
 
   <div style={{display:"inline-flex"}}>Sales Channel:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{salesChannel}</span></div>
 
@@ -1922,7 +1924,7 @@ else{
   <div style={{display:"inline-flex"}}>Farm Group Membership Details:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{farmerGroupMembershipDetails}</span></div>
   
 
-</Stack>
+</Stack> 
 
  </Grid> 
 </Grid> 

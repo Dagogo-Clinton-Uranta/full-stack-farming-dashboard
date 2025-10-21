@@ -17,9 +17,9 @@ const RetailerSchema =  mongoose.Schema({
       
      
         companyName:{type:String ,required:false },
-        companyEmail:{type:String,required:false ,default:"0kg"},
-        phoneNumber:{type:String,required:false ,default:"0kg"},
-        companyAddress:{type:String,required:false ,default:"0kg"},
+        companyEmail:{type:String,required:false ,default:"default@gmail.com"},
+        phoneNumber:{type:String,required:false ,default:"023456789"},
+        companyAddress:{type:String,required:false ,default:"sample address"},
       retailer_user_id:{type:mongoose.Schema.Types.ObjectId,required:false, ref:'User'},
 
         //price:{type:String ,required:false ,default:"0"},

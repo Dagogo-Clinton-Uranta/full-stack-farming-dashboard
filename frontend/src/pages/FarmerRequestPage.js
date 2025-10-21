@@ -451,9 +451,9 @@ function formatMongoDate(mongoDateStr) {
 
         <Typography variant="" sx={{color: 'lightgrey', fontSize: '14px' }}>
           
-           <div style={{display:"flex",justifyContent:"center",flexDirection:"column",gap:"0.3rem"}}>    
+           <div style={{display:"flex",justifyContent:"center",flexDirection:"column",gap:"0.3rem",marginTop:"1rem"}}>    
 
-         <span style={{color:"grey"}}>{farmerInFocus && farmerInFocus.farmer_id?`#${farmerInFocus.farmer_id}`:farmerInFocus && farmerInFocus._id?`#${farmerInFocus._id.slice(0,5)}`:" #685ab"}  </span>
+         {/*<span style={{color:"grey"}}>{farmerInFocus && farmerInFocus.farmer_id?`#${farmerInFocus.farmer_id}`:farmerInFocus && farmerInFocus._id?`#${farmerInFocus._id.slice(0,5)}`:" #685ab"}  </span>*/}
       
          <span>
          {  farmerInFocus.createdAt && farmerInFocus.createdAt?formatMongoDate(farmerInFocus.createdAt  && farmerInFocus.createdAt):"Jun 24 2025 at 3:26pm"}

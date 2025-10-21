@@ -196,7 +196,7 @@ const handleChange = (e) => {
           onChange={(e)=>{dispatch(saveResponseInFocus({...responseInFocus,responseObject:{...responseInFocus.responseObject,[key]:e.target.value  }} ))  }}
           key={key}
           label={key}
-          value={responseInFocus.responseObject[key]}
+          value={responseInFocus && responseInFocus.responseObject[key]}
           variant="outlined"
         />
       ))}
@@ -205,7 +205,7 @@ const handleChange = (e) => {
           <Grid xs={12} sm={12} item sx={{marginBottom: "0rem", marginRight:"1rem"}}>
              <FormControl sx={{ minWidth: {xs: "100%", sm: 440}, width:"100%" , background: 'white' }}>
                   <Select
-                    value={responseInFocus.agent_user_id}
+                    value={responseInFocus && responseInFocus.agent_user_id}
                     onChange={(e)=>{ dispatch(saveResponseInFocus({...responseInFocus,agent_user_id:e.target.value,agentName:`${currentAgentsToDisplay.filter((item)=>(item.user_id === e.target.value))[0].firstName} ${currentAgentsToDisplay.filter((item)=>(item.user_id === e.target.value))[0].lastName}`  } ))  }}
                     displayEmpty
                     label=""
@@ -236,7 +236,7 @@ const handleChange = (e) => {
       <Grid item xs={12} sm={5}> 
        <Stack spacing={3}>
        
-       {Object.keys(responseInFocus.responseObject).slice(Math.floor(Object.keys(responseInFocus.responseObject).length/2), Object.keys(responseInFocus.responseObject).length ).map((key) => (
+       {Object.keys(responseInFocus && responseInFocus.responseObject).slice(Math.floor(Object.keys(responseInFocus &&responseInFocus.responseObject).length/2), Object.keys(responseInFocus.responseObject).length ).map((key) => (
         <TextField 
           sx={{color:"black", width: "100%"}}
           InputLabelProps={{ shrink: true }} 
@@ -244,7 +244,7 @@ const handleChange = (e) => {
           onChange={(e)=>{console.log("CHANGING NOW!--->",`${responseInFocus.responseObject[key]}`);dispatch(saveResponseInFocus({...responseInFocus,responseObject:{...responseInFocus.responseObject,[key]:e.target.value  }} ))  }}
           key={key}
           label={key}
-          value={responseInFocus.responseObject[key]}
+          value={responseInFocus && responseInFocus.responseObject[key]}
           variant="outlined"
         />
       ))}
