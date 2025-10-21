@@ -143,8 +143,9 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
     <Grid xs={12} sm={12} container alignItems="center" sx={{
       borderRadius: "1rem",
       display: "flex",
-      gap: { xs: "1.5rem", sm: "1rem" },
-      width: "100%",
+      gap: { xs: "1.5rem", sm: "5rem" },
+      width: "105%",
+      
       alignItems: "center",
       flexDirection: { xs: "column", sm: "row" }
     }}>
@@ -224,7 +225,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
                 color: "black",
                 fontSize: { xs: "1.8rem", sm: "2rem" }
               }}> 
-                {data.name}
+                {data && data.name?data.name:"Sample"}
               </Typography>
 
               <div style={{ 
@@ -234,7 +235,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
                 top: "-0.2rem", 
                 marginBottom: "0.5rem" 
               }}>
-                Onboard Date: <b>{data.createdAt && !isNaN(new Date(data.createdAt).getTime()) ? new Date(data.createdAt).toDateString() : data.createdAt && !isNaN(new Date(data.createdAt).getTime()) ? new Date(data.createdAt).toDateString() : "Sept 23rd, 2024"}</b> 7:16PM
+                Onboard Date: <b>{data && data.createdAt && !isNaN(new Date(data.createdAt).getTime()) ? new Date(data.createdAt).toDateString() : data.createdAt && !isNaN(new Date(data.createdAt).getTime()) ? new Date(data.createdAt).toDateString() : "Sept 23rd, 2025"}</b> 7:16PM
               </div>
 
               {agentAddedId &&
@@ -245,13 +246,13 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
       
               {type === "one" &&
                 <div>
-                  {data.companyName && data.companyName}
+                  {data && data.companyName? data.companyName:"Sample Retailers"}
                 </div>
               }
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                 <FaIdCard style={{ fontSize: "1.1rem", cursor: "pointer" }}/>
                 <span style={{ wordBreak: "break-all" }}>
-                  {agentId}&nbsp;&nbsp;{data._id && data._id.slice(0,7)}
+                  {agentId}&nbsp;&nbsp;{data && data._id ? data._id.slice(0,7):"654321a5"}
                 </span>
               </div>
 
@@ -266,14 +267,14 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
                   <FaMapMarker style={{ fontSize: "1.1rem", position: "relative", top: "0.3rem", cursor: "pointer" }}/>
                   &nbsp;&nbsp;
                   <div style={{ maxWidth: "16rem", wordBreak: "break-word" }}>
-                    {data.address ? data.address : "N/A"}
+                    {data && data.address ? data.address : "79 BarrackRoad, Orile Iganmu, lagos"}
                   </div>
                 </div>
               }
 
               <div>
                 <FaEnvelope className="iconHover" style={{ fontSize: "1.1rem", cursor: "pointer" }} />
-                &nbsp;&nbsp;- {data.email && data.email}
+                &nbsp;&nbsp;- {data && data.email? data.email:"sample@retailers.com"}
               </div>
             </div>
 

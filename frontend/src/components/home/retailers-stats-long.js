@@ -315,7 +315,7 @@ export default function RetailerStatsLong({ forms }) {
                           }
 
                           setTimeout(() => {
-                            navigate('/dashboard/view-retailer-2');
+                            navigate('/dashboard/view-retailer');
                           }, 1200);
 
                           setTimeout(() => {
