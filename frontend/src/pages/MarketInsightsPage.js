@@ -441,7 +441,7 @@ export default function MarketInsightsPage() {
 
         <Box sx={{ display: "flex", flexDirection: { xs: 'column', md: "row" }, justifyContent:"center", gap: 2, width: "100%" }}>
           <div style={{ flex: 1, backgroundColor:"#FFF", borderRadius:"0.5rem", display:"flex", flexDirection:"column", gap:"10px", padding:{ xs: "1rem", md: "2rem" }, paddingTop:"1rem", maxWidth:"100%" }}>
-            <h2 style={{fontWeight:"400",fontSize:"0.7rem", textAlign: { xs: "center", md: "left" }}}>Crop Harvest (Tons)</h2>
+            <h2 style={{fontSize:"19px",fontWeight:"600", textAlign: { xs: "center", md: "center",}, marginLeft: '4rem', width: '100%'}}>Crop Harvest (Tons)</h2>
 
             <div>
               {/*<SelectOptions />
@@ -460,7 +460,7 @@ export default function MarketInsightsPage() {
           </div>
 
           <div style={{ flex: 1, backgroundColor:"#FFF", borderRadius:"0.5rem", display:"flex", flexDirection:"column", gap:"10px", padding:{ xs: "1rem", md: "1rem 2rem 1rem 5rem" }, paddingTop:"1rem", maxWidth:"100%" }}>
-            <h2 style={{fontWeight:"400", fontSize:"0.7rem", textAlign: { xs: "center", md: "left" }}}>Crop Density</h2>
+            <h2 style={{fontSize:"19px",fontWeight:"600",marginLeft: '4rem', textAlign: { xs: "center", md: "left" }}}>Crop Density</h2>
             <div>
 
 
@@ -523,13 +523,13 @@ export default function MarketInsightsPage() {
       </div>
         </div>*/}
 
-        { <div style={{
+        {/* { <div style={{
           display: "flex",
           justifyContent: "center",
           opacity:"0"
         }}>
           <img src={tempImg} alt="" style={{ maxWidth: "100%", height: "auto" }}/>
-      </div>}
+      </div>} */}
 
 
 
@@ -615,7 +615,7 @@ export default function MarketInsightsPage() {
         <Box sx={{ display: "flex", flexDirection: { xs: 'column', md: "row" }, justifyContent:"center", gap: 2, width: "100%" }}>
 
           <div style={{ flex: 1, display:"flex", flexDirection:"column", gap:"10px", padding:{ xs: "1rem", md: "2rem" }, paddingTop:"1rem", maxWidth:"100%", backgroundColor:"#FFF", borderRadius:"0.5rem" }}>
-            <h2  style={{fontWeight:"700", fontSize:"1.2rem", textAlign: { xs: "center", md: "left" }}}>Price Change</h2>
+            <h2  style={{fontWeight:"700", fontSize:"1.2rem", marginLeft: '2rem', textAlign: { xs: "center", md: "left" }}}>Price Change</h2>
 
             {/*<Arrangement />*/}
 
@@ -637,7 +637,7 @@ export default function MarketInsightsPage() {
     borderRadius: "0.5rem",
   }}
 >
-  <h2 style={{ fontWeight: 700 ,fontSize:"1.2rem", textAlign: { xs: "center", md: "left" }}}>Market Comparison & Trends</h2>
+  <h2 style={{ fontWeight: 700 ,fontSize:"1.2rem", marginLeft: '3rem', textAlign: { xs: "center", md: "left" }}}>Market Comparison & Trends</h2>
 
   <div style={{ marginBottom: "1rem", display: "flex", justifyContent: { xs: "center", md: "flex-start" } }}>
     <select
