@@ -234,7 +234,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
                 top: "-0.2rem", 
                 marginBottom: "0.5rem" 
               }}>
-                Onboard Date: <b>{data.onboardDate && !isNaN(new Date(data.onboardDate).getTime()) ? new Date(data.onboardDate).toDateString() : data.createdAt && !isNaN(new Date(data.createdAt).getTime()) ? new Date(data.createdAt).toDateString() : "Sept 23rd, 2024"}</b> 7:16PM
+                Onboard Date: <b>{data.createdAt && !isNaN(new Date(data.createdAt).getTime()) ? new Date(data.createdAt).toDateString() : data.createdAt && !isNaN(new Date(data.createdAt).getTime()) ? new Date(data.createdAt).toDateString() : "Sept 23rd, 2024"}</b> 7:16PM
               </div>
 
               {agentAddedId &&
@@ -245,13 +245,13 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
       
               {type === "one" &&
                 <div>
-                  {farmName}
+                  {data.companyName && data.companyName}
                 </div>
               }
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                 <FaIdCard style={{ fontSize: "1.1rem", cursor: "pointer" }}/>
                 <span style={{ wordBreak: "break-all" }}>
-                  {agentId}&nbsp;&nbsp;{farmerId}
+                  {agentId}&nbsp;&nbsp;{data._id && data._id.slice(0,7)}
                 </span>
               </div>
 
@@ -266,14 +266,14 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
                   <FaMapMarker style={{ fontSize: "1.1rem", position: "relative", top: "0.3rem", cursor: "pointer" }}/>
                   &nbsp;&nbsp;
                   <div style={{ maxWidth: "16rem", wordBreak: "break-word" }}>
-                    {data.locationName ? data.locationName : "N/A"}
+                    {data.address ? data.address : "N/A"}
                   </div>
                 </div>
               }
 
               <div>
                 <FaEnvelope className="iconHover" style={{ fontSize: "1.1rem", cursor: "pointer" }} />
-                &nbsp;&nbsp;-
+                &nbsp;&nbsp;- {data.email && data.email}
               </div>
             </div>
 

@@ -67,6 +67,8 @@ setTimeout(()=>{
   console.log('FORCED ID IS-->',forcedId)*/
 
   const[responsesFromDB,setResponsesFromDB] = useState([])
+  const[retailerProductsFromDB,setRetailerProductsFromDB] = useState([])
+  const[retailerRequestsFromDB,setRetailerRequestsFromDB] = useState([])
 
   const farmer1 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724863974/farmer8_l3ewpm.png"
   const farmer2 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724863990/farmer2_icjojq.png"

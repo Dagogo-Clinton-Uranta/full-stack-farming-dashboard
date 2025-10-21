@@ -78,7 +78,7 @@ export default function AddResponseForm() {
   const [loading, setLoading] = useState(false);
 
   const {responseInFocus,currentAgentsToDisplay} =useSelector((state) => state.group);
-const [selectedAgent, setSelectedAgent] = useState(responseInFocus.agent_user_id && responseInFocus.agent_user_id);
+const [selectedAgent, setSelectedAgent] = useState(responseInFocus && responseInFocus.agent_user_id ? responseInFocus.agent_user_id:"");
   //console.log("RESPONSE IN FOCUS---->",responseInFocus)
 
   const [age, setAge] = useState('');

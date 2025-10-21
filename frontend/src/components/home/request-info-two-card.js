@@ -131,6 +131,7 @@ export default function RequestInfoTwoCard() {
           justifyContent:"space-evenly",
           alignItems: { xs: "center", sm: "flex-start" },
           backgroundColor: "white",
+          
           borderRadius: "1rem",
           width: "100%",
           height: "100%",
@@ -141,14 +142,14 @@ export default function RequestInfoTwoCard() {
         }}>
           
           <Typography variant="h6" fontWeight="bold" sx={{ 
-            // position: { xs: "static", sm: "absolute" },
-            top: { xs: "auto", sm: "1.4rem" },
-            left: { xs: "auto", sm: "1.5rem" },
+             position: { xs: "static", sm: "relative" },
+            top: { xs: "auto", sm: "0.9rem" },
+            left: { xs: "auto", sm: "-32%" },
             marginBottom: { xs: "1rem", sm: "0rem" }
           }}>
             Authorization
           </Typography>
-          <Box sx={{display: {md:'flex', xs: 'block'}}}>
+          <Box sx={{display: {md:'flex', xs: 'block'},top:"0.7rem",position:"relative"}}>
 
           <Box sx={{
             display: "flex",
@@ -201,7 +202,7 @@ export default function RequestInfoTwoCard() {
             display: "flex",
             justifyContent: "center",
             alignItems: { xs: "center", sm: "flex-start" },
-            width: { xs: "100%", sm: "100%" },
+            width: { xs: "100%", sm: "110%" },
             flexDirection: "column",
             scale: { xs: "1", sm: "0.8" }
           }}> 
@@ -286,7 +287,7 @@ export default function RequestInfoTwoCard() {
               backgroundColor: '#0A6054',
               position: { xs: "static", sm: "absolute" },
               width: { xs: "100%", sm: "6rem" },
-              top: { xs: "auto", sm: "8.5rem" },
+              top: { xs: "auto", sm: "5.5rem" },
               left: { xs: "auto", sm: "1rem" },
               borderRadius: "0.5rem",
               color: 'white',

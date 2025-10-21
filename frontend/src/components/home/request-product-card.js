@@ -68,7 +68,7 @@ const RequestProductCard = () => {
                     {item.title}
                   </Typography>
                   <Box display="flex" alignItems="center">
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body2" color="text.secondary" sx={{maxWidth:"70%"}}>
                       {item.description}
                     </Typography>
 

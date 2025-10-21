@@ -463,7 +463,7 @@ twoMonthsFromNow.setMonth(twoMonthsFromNow.getMonth() + 5);
 
        <Grid item xs={12} sm={12} style={{ textAlign: 'center',height:"16rem",display:"flex" ,justifyContent:"space-evenly",backgroundColor:"white",borderRadius:"1rem",width:"max-content",paddingLeft:"0.5rem",paddingRight:"2rem",position:"relative",top:0,left:0,paddingBottom:"2rem"}}>
           
-              <Typography variant="h6" fontWeight="bold" style={{position:"absolute",top:"0.8rem",left:"1.5rem"}}>
+              <Typography variant="h6" fontWeight="bold" style={{position:"relative",top:"0.8rem",left:"1.5rem"}}>
                     Authorization
                   </Typography>
 
