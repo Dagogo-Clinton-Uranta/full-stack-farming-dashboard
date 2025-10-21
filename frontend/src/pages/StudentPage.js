@@ -198,7 +198,7 @@ export default function StudentPage() {
                   variant={'contained'}
                   style={{
                     minHeight: '50px',
-                    maxWidth: '150px',
+                    maxWidth: '250px',
                     backgroundColor: '#0A6054',
                     // backgroundColor: '#FFFFFF',
 
@@ -242,7 +242,7 @@ export default function StudentPage() {
                   variant={'contained'}
                   style={{
                     minHeight: '50px',
-                    minWidth: '140px',
+                    minWidth: '180px',
                    // backgroundColor: '#21712E',
                      backgroundColor: '#FFFFFF',
 
