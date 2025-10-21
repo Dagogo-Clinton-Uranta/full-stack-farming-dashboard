@@ -225,7 +225,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
                 color: "black",
                 fontSize: { xs: "1.8rem", sm: "2rem" }
               }}> 
-                {data && data.name?data.name:"Sample"}
+                {data && data.name?data.name:""}
               </Typography>
 
               <div style={{ 
