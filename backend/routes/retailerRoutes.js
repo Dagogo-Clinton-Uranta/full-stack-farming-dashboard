@@ -1,7 +1,7 @@
 import express from 'express'
 //const express= require('express')
 
-import {getProducts, getProductById,deleteProduct, updateProduct,updateRetailer,getTopProducts,getAllRetailerProducts,createProductReview, updateProductStockCount,updateProduce,addProduce,getRetailers} from '../controllers/retailerControllers.js'
+import {getProducts, getProductById,deleteProduct, updateProduct,updateRetailer,getTopProducts,getAllRetailerProducts,createProductReview, updateProductStockCount,updateProduce,addProduce,getRetailers, createRetailerByAdmin} from '../controllers/retailerControllers.js'
 //const {getProducts, getProductById,deleteProduct,createProduct, updateProduct,getTopProducts,createProductReview, updateProductStockCount}= require('../controllers/productControllers.js')
 
 import {protect,admin} from '../Middleware/authMiddleware.js'
@@ -17,6 +17,7 @@ const router = express.Router()
 //router.route('/add').post(addNewRetailer)
 router.route('/ordermade').put(protect/*,admin*/,updateProductStockCount)
 router.route('/').get(getRetailers).post(/*protect,*/addNewRetailer)
+router.route('/admincreateretailer').post(/*protect,*/createRetailerByAdmin)
 router.route('/:id/reviews').post(protect,createProductReview)
 router.get('/top',getTopProducts)
 

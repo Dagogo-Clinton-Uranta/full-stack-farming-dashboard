@@ -165,6 +165,69 @@ console.log("AGENTS RES IS --->",res)
 }
 
 
+
+
+
+export const addNewRetailer = (farmerInfo) => async (dispatch) => {
+  
+
+  const uploadToS3 = async (file) => {
+
+    console.log("PABOUT TO SEND TO S3 FOR A NEW RETAILER--->",file)
+
+
+    const params = {
+      Body: file, // Blob
+      Bucket:process.env.REACT_APP_S3_BUCKET,
+      Key: file.name, // Unique filename
+      ContentType: 'image/png', // Ensure correct MIME type
+    };
+
+
+
+     
+    
+    const data = await s3.upload( {
+      Body: file, // Blob
+      Bucket:process.env.REACT_APP_S3_BUCKET,
+      Key: file.name, // Unique filename
+      ContentType: 'image/png', // Ensure correct MIME type
+    }).promise();
+    return data.Location; // S3 file URL 
+  };
+
+
+
+  uploadToS3(farmerInfo.image && farmerInfo.image)
+  .then( async(res) => { 
+
+console.log("RETAILERS RES IS --->",res)
+
+  console.log("ADDING NEW Retailer")
+  axios.post(`${baseUrl}/api/retailers/admincreateretailer`,{...farmerInfo,photoUrl:res})
+  .then((res)=>{
+    console.log("we have refetched all retailers")
+   dispatch(fetchAllRetailers())
+
+ 
+  }).then(()=>{
+    notifySuccessFxn('Retailer Successfully Added!')
+  })
+  .catch((error) => {
+    console.error("Error adding retailer:", error);
+    notifyErrorFxn('Could not add retailer, please make sure you have not registered with this email before');
+  });
+
+
+}).catch((error) => {
+  console.log("General Error adding new retailer:", error);
+  
+  dispatch(isItLoading(false));
+});
+
+}
+
+
 export const addNewAdmin = (adminInfo) => async (dispatch) => {
   
   console.log("ADDING NEW Admin")

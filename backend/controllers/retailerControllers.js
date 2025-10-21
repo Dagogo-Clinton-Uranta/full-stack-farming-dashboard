@@ -50,6 +50,70 @@ products = await Product.find({...keyword, countInStock:{$gt:0}}).limit(pageSize
 })
 
 
+//@desc  Create a retailer (admins only)
+//@route POST /api/retailer/adminsonly
+//@access Public
+const createRetailerByAdmin = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+  
+  try{
+    console.log("WE HAVE REACHED CREATE NEW RETAILER BY ADMIN!--->",req.body)
+  const user = new User({
+    firstName:req.body.firstName,
+    lastName:req.body.lastName,
+   // agentId:req.body.agentId,
+   companyName:req.body.companyName,
+    photoUrl:req.body.photoUrl,
+    is_active:true,
+    email:req.body.email,
+   // photo:,
+    phone:req.body.phone,
+    role:"Retailer",
+    password:"123456",
+    location:req.body.country,
+    country:req.body.country,
+    address:req.body.address,
+    
+   })
+
+  
+
+   const createdUser =  await user.save()
+  
+  
+  
+  const retailer = new Retailer({
+      firstName:req.body.firstName,
+    lastName:req.body.lastName,
+   
+   companyName:req.body.companyName,
+    photoUrl:req.body.photoUrl,
+    is_active:true,
+    email:req.body.email,
+  
+    phone:req.body.phone,
+ 
+    location:req.body.country,
+    country:req.body.country,
+    address:req.body.address,
+    retailer_user_id:createdUser._id
+   
+   })
+
+   console.log("WE HAVE ADDED A NEW RETAILER BY ADMIN!--->")
+
+   const createdRetailer = await retailer.save()
+    res.status(201).json(createdRetailer)
+
+
+}
+  catch(error){
+    res.status(400).json({ message: "Failed to add create retailer", error: error.message });
+}
+})
+
+
+
 //@desc  Create a retailerProduct
 //@route POST /api/retailer-product/add
 //@access Public
@@ -580,7 +644,7 @@ const getAllRetailerProducts = asyncHandler(async (req,res)=>{
 
 
 
-export {getRetailers,addNewRetailer,getProducts,updateRetailer, getProductById,deleteProduct, createProduct,addProduce,updateProduce, updateProduct, updateProductStockCount, createProductReview ,getTopProducts,getAllRetailerProducts}
+export {getRetailers,createRetailerByAdmin,addNewRetailer,getProducts,updateRetailer, getProductById,deleteProduct, createProduct,addProduce,updateProduce, updateProduct, updateProductStockCount, createProductReview ,getTopProducts,getAllRetailerProducts}
 //exports.getProducts = getProducts
 //exports.getProductById = getProductById
 //exports.deleteProduct = deleteProduct

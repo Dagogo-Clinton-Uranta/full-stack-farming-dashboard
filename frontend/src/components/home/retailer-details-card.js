@@ -134,7 +134,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
 
   return (
 <>
-  <Grid container alignItems="center" style={{ padding: '10px', backgroundColor: "transparent" }} onClick={() => { setAiForm(false) }}>
+  <Grid container alignItems="center" style={{ padding: '10px', backgroundColor: "transparent" }} /*onClick={() => { setAiForm(false) } }*/ >
 
     {aiForm &&
       <AiSolutionsForm setAiForm={setAiForm} />

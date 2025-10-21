@@ -9,7 +9,7 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { useDispatch, useSelector } from 'react-redux';
 import { signup, uploadImage } from 'src/redux/actions/auth.action';
-import { addNewAgent, addNewDeposit,addNewFarmer } from 'src/redux/actions/group.action';
+import { addNewAgent, addNewDeposit,addNewFarmer, addNewRetailer } from 'src/redux/actions/group.action';
 import { notifySuccessFxn } from 'src/utils/toast-fxn';
 import { makeStyles } from '@mui/styles/node';
 import { v4 as uuidv4 } from 'uuid';
@@ -84,6 +84,8 @@ export default function AddRetailerForm() {
   const [phone,setPhone]=  useState('');
   const [lastName,setLastName]=  useState('');
   const [containerName,setContainerName]=  useState('');
+  const [companyName,setCompanyName]=  useState('');
+  const [address,setAddress]=  useState('');
   const [firstName,setFirstName]=  useState('');
   const [produce,setProduce]=  useState('');
   const [market,setMarket]=  useState('');
@@ -129,13 +131,16 @@ const handleChange = (e) => {
   
 const generatedString =uuidv4()
 
-  const addAgent = (e) => {
+  const addRetailer = (e) => {
     e.preventDefault();
     setLoading(true);
     const agentInfo = {
      
-     gender,
+     
      country,
+     location:country,
+     companyName,
+     address,
      firstName,
       lastName,
       email,
@@ -144,7 +149,7 @@ const generatedString =uuidv4()
 
       phone,
          };
-    dispatch(addNewAgent(agentInfo, navigate, setLoading)); 
+    dispatch(addNewRetailer(agentInfo, navigate, setLoading)); 
 
     setTimeout(()=>{setLoading(false)},4000)
   }
@@ -159,7 +164,7 @@ const generatedString =uuidv4()
 
   return (
     <>
-      <form onSubmit={addAgent}>
+      <form onSubmit={addRetailer}>
 
 { 
 <>
@@ -176,6 +181,17 @@ const generatedString =uuidv4()
       
      <Grid item xs={12} sm={5}> 
        <Stack spacing={3}>
+
+
+       <TextField 
+         name="companyName" 
+         required 
+         label="Company Name" 
+         value={companyName} 
+         onChange={(e) => setCompanyName(e.target.value)} 
+         InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}
+         fullWidth
+       />
        
        <TextField 
          name="firstName" 
@@ -187,7 +203,7 @@ const generatedString =uuidv4()
          fullWidth
        />
 
-
+       {/*
        <FormControl sx={{ minWidth: {xs: "100%", sm: 140}, background: 'white' }}>
          <Select
            value={gender}
@@ -207,6 +223,7 @@ const generatedString =uuidv4()
        <MenuItem value={'female'}>Female</MenuItem>
          </Select>
        </FormControl>
+          */}
        {/* 
         <FormControl sx={{ minWidth: 140, background: 'white' }}>
          <Select
@@ -239,7 +256,7 @@ const generatedString =uuidv4()
         
         <div style={{position:"relative"}}>
         <TextField
-            name="lname"
+            name="photo"
             placeholder="Photo"
             component="label"
             fullWidth
@@ -289,6 +306,17 @@ const generatedString =uuidv4()
                    />
         
         </div>
+
+
+        <TextField 
+         name="address" 
+         required 
+         label="Address" 
+         value={address} 
+         onChange={(e) => setAddress(e.target.value)} 
+         InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}
+         fullWidth
+       />
 
 
           
