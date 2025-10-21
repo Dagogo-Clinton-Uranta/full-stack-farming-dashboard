@@ -248,7 +248,7 @@ useEffect(()=>{
          variant={'contained'}
          style={{
            minHeight: '50px',
-           maxWidth: '150px',
+           maxWidth: '250px',
            backgroundColor: '#0A6054',
            // backgroundColor: '#FFFFFF',
 

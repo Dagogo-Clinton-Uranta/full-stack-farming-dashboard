@@ -881,7 +881,7 @@ return (
          <Grid container spacing={2} sx={{
             background: 'white'/*'#F8F8F8'*/, 
             padding: {xs: '5px', sm: '10px'},
-            marginTop: {xs: '1rem', sm: '0rem'},
+            marginTop: {xs: '1rem', md: '3rem'},
             marginLeft:"0.3rem"
           }}>
        
@@ -892,7 +892,7 @@ return (
          fontSize: {xs: "20px", sm: "24px"},
          fontWeight: "600",
          position: "relative",
-         top: {xs: "0rem", sm: "-1.2rem"},
+         top: {xs: "0rem", sm: "-2.2rem"},
          left: {xs: "0rem", sm: "2rem"},
          textAlign: {xs: "center", sm: "left"}
        }}>Farmers</p>

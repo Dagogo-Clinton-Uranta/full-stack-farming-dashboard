@@ -224,7 +224,7 @@ setTimeout(()=>{
       <CircularProgress/>
      </center>
   :
-      <Container style={{scale:"0.9",position:"relative",top:"-5rem",left:"-2rem"}} maxWidth="xl" >
+      <Container style={{scale:"0.9",position:"relative",top:"-3rem",left:"-2rem"}} maxWidth="xl" >
      <Grid container spacing={2} alignItems="center" justifyContent="flex-end" style={{marginTop:"0.3rem",paddingRight:"0rem"}}> 
      {/*<CustomToggleSwitch activeButton={activeButton} setActiveButton={setActiveButton} handleViewStudentsClick={handleViewStudentsClick} handleAddStudentsClick={handleAddStudentsClick}/>*/}
   
