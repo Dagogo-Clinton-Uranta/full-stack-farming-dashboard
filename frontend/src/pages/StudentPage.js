@@ -101,6 +101,7 @@ export default function StudentPage() {
         email:"default@ufarmx.com",
         phone:item.phoneNumber?item.phoneNumber:"+2348160005203",
         location:index%2==0?"Oyo Nigeria":"Dakar Sénégal",
+        createdAt:item.createdAt,
         user_id:item.user_id,
         agentId:item.agentId,
         index:index,

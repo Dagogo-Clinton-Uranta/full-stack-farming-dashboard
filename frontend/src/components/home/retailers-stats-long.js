@@ -65,13 +65,13 @@ const columns = !isMobile
   ? [
       {
         field: 'id',
-        headerName: 'Request',
-        width: 70,
+        headerName: 'Id',
+        width: 210,
         renderCell: (params) => {
           return (
-            <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column', marginRight: '1rem' }}>
               <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
-                {params.row.id && `#${params.row.id.slice(0, 5)}`}
+                {params.row.id && `${params.row.id}`}
               </div>
             </div>
           );
@@ -102,7 +102,7 @@ const columns = !isMobile
       {
         field: 'email',
         headerName: 'Email',
-        width: 250,
+        width: 150,
         height: 250,
         renderCell: (params) => {
           return (
@@ -123,24 +123,6 @@ const columns = !isMobile
               >
                 {params.row.email || params.row.companyEmail}
               </span>
-              <div
-                style={{
-                  backgroundColor: '#FFE6BD',
-                  borderRadius: '20px',
-                  color: '#B36034',
-                  padding: '1px',
-                  paddingLeft: '12px',
-                  paddingRight: '12px',
-                  width: '110px',
-                  textAlign: 'center',
-                  border: '1px solid #DEDEDE',
-                  position: 'relative',
-                  left: '3rem',
-                  fontSize: '0.7rem',
-                }}
-              >
-                {'Retailer'}
-              </div>
             </div>
           );
         },
@@ -148,7 +130,7 @@ const columns = !isMobile
       {
         field: 'companyName',
         headerName: 'Company',
-        width: 190,
+        width: 120,
         height: 450,
         renderCell: (params) => {
           return <div style={{ fontSize: '0.7rem' }}>{params.row.companyName}</div>;
@@ -181,7 +163,7 @@ const columns = !isMobile
       {
         field: 'actions',
         headerName: 'Action',
-        width: 110,
+        width: 70,
         height: 250,
       },
     ]

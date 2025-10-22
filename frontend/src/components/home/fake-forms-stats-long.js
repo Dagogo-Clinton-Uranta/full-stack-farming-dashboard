@@ -70,12 +70,12 @@ const columns = !isMobile
       {
         field: 'id',
         headerName: 'Request',
-        width: 70,
+        width: 250,
         renderCell: (params) => {
           return (
             <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
               <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
-                {params.row.id && `#${params.row.id.slice(0, 5)}`}
+                {params.row.id && `${params.row.id}`}
               </div>
             </div>
           );
