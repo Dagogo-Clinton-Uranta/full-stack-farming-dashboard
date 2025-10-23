@@ -951,12 +951,12 @@ let farmersFromDBArray = []
 
 // Fetch a specific response
 export const fetchSpecificResponse = (username) => async (dispatch) => {
-
+  //USERNAME IS AN ID HERE !! TAKE NOTE - CHANGE IT IF U WANT, BUT BE CONSISTENT!
   // console.log("This should show propely", baseUrl, username);
 
   await axios.post(`${baseUrl}/api/responses/specific`, { username })
     .then( result => {
-      // console.log("Here is the get Specific input respinse: ", result.data.data);
+       console.log("Here is the get Specific input respinse: ", result.data.data);
       // dispatch(saveSpecificResponseToDisplay(result.data.data))
       dispatch(saveResponseInFocus(result.data.data));
       console.log("Data sent successfully!");

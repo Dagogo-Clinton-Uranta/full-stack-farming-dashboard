@@ -56,7 +56,7 @@ const useStyles = makeStyles({
 
 const columns = !isMobile
   ? [
-      {
+     /* {
         field: 'id',
         headerName: 'Id',
         width: 250,
@@ -69,29 +69,8 @@ const columns = !isMobile
             </div>
           );
         },
-      },
-      {
-        field: 'onboardDate',
-        headerName: 'Date',
-        width: 140,
-        height: 450,
-        renderCell: (params) => {
-          return (
-            <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
-              {params.row.onboardDate && new Date(params.row.onboardDate).toDateString()}
-
-              <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
-                {params.row.onboardDate &&
-                  new Date(params.row.onboardDate).toLocaleTimeString('en-US', {
-                    hour: 'numeric',
-                    minute: '2-digit',
-                    hour12: true,
-                  })}
-              </div>
-            </div>
-          );
-        },
-      },
+      },*/
+      
       {
         field: 'farmerName',
         headerName: 'Farmer',
@@ -180,6 +159,36 @@ const columns = !isMobile
           return (
             <div style={{ fontSize: '0.7rem' }}>
               {params.row.locationName && params.row.locationName.slice(0, 35) + '...'}
+            </div>
+          );
+        },
+      },
+      {
+        field: 'onboardDate',
+        headerName: 'Date',
+        width: 140,
+        height: 450,
+        renderCell: (params) => {
+          return (
+            <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
+              {params.row.onboardDate? new Date(params.row.onboardDate).toDateString():params.row.createdAt && new Date(params.row.createdAt).toDateString() }
+
+              <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
+                {params.row.onboardDate ?
+                  new Date(params.row.onboardDate).toLocaleTimeString('en-US', {
+                    hour: 'numeric',
+                    minute: '2-digit',
+                    hour12: true,
+                  })
+                  :
+                params.row.createdAt &&
+                new Date(params.row.createdAt).toLocaleTimeString('en-US', {
+                    hour: 'numeric',
+                    minute: '2-digit',
+                    hour12: true,
+                  })
+                }
+              </div>
             </div>
           );
         },

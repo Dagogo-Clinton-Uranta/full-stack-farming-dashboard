@@ -76,17 +76,28 @@ console.log("count of response docs is --->",count)
 const getSpecificResponse = asyncHandler(async (req, res) => {
   // res.header("Access-Control-Allow-Origin","*")
   const username = req.body.username;
-
+//username is a mongodb id here, not an actual name - oct 23 2025 dagogo
   console.log(username);
 
   try{
-    const responses = await Response.findOne({
-      $or: [
-        { "responseObject.name": username },
-        { "responseObject.name_first__last": username }
-      ]
-    });
+ //   const responses = await Response.findOne({
+ //     $or: [
+ //       { "responseObject.name": username },
+ //       { "responseObject.name_first__last": username }
+ //     ]
+  //  });
 
+
+
+
+    let responses = null;
+
+if (mongoose.Types.ObjectId.isValid(username)) {
+  responses = await Farmer.findById(mongoose.Types.ObjectId(username)); // shorthand for findOne({ _id: id })
+} else {
+  console.error("Invalid MongoDB ObjectId:", username);
+}
+console.log("IN THE BACKEND - THE USER WE FOUND IS --->",responses);
     res.json({ msg: "Responses successfully fetched!", data: responses });
   } catch(err) {
     res.json({ msg: "No data to be fetched!", data: null });
