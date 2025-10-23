@@ -93,6 +93,7 @@ const columns = !isMobile
                   {params.row.cropName}
                 </span>
               </div>
+             {/*
               <div
                 style={{
                   backgroundColor: '#FFE6BD',
@@ -111,13 +112,14 @@ const columns = !isMobile
               >
                 {'Crop'}
               </div>
+            */}
             </div>
           );
         },
       },
       {
         field: 'riskScore',
-        headerName: '',
+        headerName: 'Condition',
         width: 120,
         height: 450,
         renderCell: (params) => {
@@ -143,7 +145,7 @@ const columns = !isMobile
                 {params.row.riskScore && params.row.riskScore.toFixed(1)}
               </div>
 
-              {/**the corresponding button  -START*/}
+             
 
               <Button
                 variant="contained"
@@ -253,7 +255,7 @@ const columns = !isMobile
                 )}
               </Button>
 
-              {/**the corresponding risk score button - END */}
+             
             </div>
           );
         },

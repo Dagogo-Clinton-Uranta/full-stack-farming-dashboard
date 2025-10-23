@@ -55,7 +55,7 @@ const useStyles = makeStyles({
 
 const columns = !isMobile
   ? [
-      {
+      /*{
         field: 'id',
         headerName: 'Id',
         width: 250,
@@ -68,29 +68,8 @@ const columns = !isMobile
             </div>
           );
         },
-      },
-      {
-        field: 'createdAt',
-        headerName: 'Onboard Date',
-        width: 120,
-        height: 450,
-        renderCell: (params) => {
-          return (
-            <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
-              {params.row.createdAt && new Date(params.row.createdAt).toDateString()}
-
-              <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
-                {params.row.createdAt &&
-                  new Date(params.row.createdAt).toLocaleTimeString('en-US', {
-                    hour: 'numeric',
-                    minute: '2-digit',
-                    hour12: true,
-                  })}
-              </div>
-            </div>
-          );
-        },
-      },
+      },*/
+      
       {
         field: 'firstName',
         headerName: 'Admin',
@@ -144,6 +123,28 @@ const columns = !isMobile
         height: 450,
         renderCell: (params) => {
           return <div style={{ fontSize: '0.7rem' }}>{params.row.location && params.row.location}</div>;
+        },
+      },
+      {
+        field: 'createdAt',
+        headerName: 'Onboard Date',
+        width: 180,
+        height: 450,
+        renderCell: (params) => {
+          return (
+            <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
+              {params.row.createdAt && new Date(params.row.createdAt).toDateString()}
+
+              <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
+                {params.row.createdAt &&
+                  new Date(params.row.createdAt).toLocaleTimeString('en-US', {
+                    hour: 'numeric',
+                    minute: '2-digit',
+                    hour12: true,
+                  })}
+              </div>
+            </div>
+          );
         },
       },
       {
@@ -217,7 +218,7 @@ export default function AdminStatsLong({ farmers }) {
   const [loading, setLoading] = React.useState(false);
 
   return (
-    <div style={{ height: 650, width: '100%' }}>
+    <div style={{ height: 350, width: '100%' }}>
       {!classes.row ? (
         <CircularProgress />
       ) : (

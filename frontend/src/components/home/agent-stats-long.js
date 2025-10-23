@@ -20,6 +20,56 @@ const useStyles = makeStyles({
 
 const columns = !isMobile
   ? [
+    {
+      field: 'fullName',
+      headerName: 'Agent Name',
+      width: 250,
+      height: 250,
+      renderCell: (params) => {
+        const fullName = `${params.row.fName} ${params.row.lName}`;
+        return (
+          <div
+            style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: '2.5rem', width: 280 }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: '1rem' }}>
+              <img src={params.row.image} style={{ height: '40px', width: '40px', borderRadius: '50%' }} />
+              <span
+                style={{
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  justifyContent: 'flex-start',
+                  textAlign: 'left',
+                  width: '40px',
+                  fontSize: '0.7rem',
+                  position: 'relative',
+                  left: '-0rem',
+                }}
+              >
+                {params.row.fullName}
+              </span>
+            </div>
+            <div
+              style={{
+                backgroundColor: '#FFE6BD',
+                borderRadius: '20px',
+                color: '#B36034',
+                padding: '1px',
+                paddingLeft: '12px',
+                paddingRight: '12px',
+                width: '110px',
+                textAlign: 'center',
+                border: '1px solid #DEDEDE',
+                position: 'relative',
+                left: '2rem',
+                fontSize: '0.7rem',
+              }}
+            >
+              {'Agent'}
+            </div>
+          </div>
+        );
+      },
+    },
       {
         field: 'id',
         headerName: 'Id',
@@ -56,56 +106,7 @@ const columns = !isMobile
           );
         },
       },
-      {
-        field: 'fullName',
-        headerName: 'Agent',
-        width: 250,
-        height: 250,
-        renderCell: (params) => {
-          const fullName = `${params.row.fName} ${params.row.lName}`;
-          return (
-            <div
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: '2.5rem', width: 280 }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: '1rem' }}>
-                <img src={params.row.image} style={{ height: '40px', width: '40px', borderRadius: '50%' }} />
-                <span
-                  style={{
-                    display: 'flex',
-                    alignItems: 'flex-start',
-                    justifyContent: 'flex-start',
-                    textAlign: 'left',
-                    width: '40px',
-                    fontSize: '0.7rem',
-                    position: 'relative',
-                    left: '-0rem',
-                  }}
-                >
-                  {params.row.fullName}
-                </span>
-              </div>
-              <div
-                style={{
-                  backgroundColor: '#FFE6BD',
-                  borderRadius: '20px',
-                  color: '#B36034',
-                  padding: '1px',
-                  paddingLeft: '12px',
-                  paddingRight: '12px',
-                  width: '110px',
-                  textAlign: 'center',
-                  border: '1px solid #DEDEDE',
-                  position: 'relative',
-                  left: '2rem',
-                  fontSize: '0.7rem',
-                }}
-              >
-                {'Agent'}
-              </div>
-            </div>
-          );
-        },
-      },
+     
       {
         field: 'phone',
         headerName: 'Phone',

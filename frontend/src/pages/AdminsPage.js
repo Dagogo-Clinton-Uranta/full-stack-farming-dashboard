@@ -256,14 +256,16 @@ useEffect(()=>{
          variant={'contained'}
          style={{
            minHeight: '50px',
-           maxWidth: '150px',
+           maxWidth: '200px',
+           scale:"0.9",
            backgroundColor: '#0A6054',
            // backgroundColor: '#FFFFFF',
-
+           position:"relative",
+           left:"1.2rem",
            color: 'white',
            border: '1px solid black',
            fontWeight:"400",
-           fontSize:"0.8rem",
+           fontSize:"1rem",
            borderRadius: '5px',
            marginRight: '12px',
          }}
@@ -384,14 +386,14 @@ useEffect(()=>{
           variant={'contained'}
           style={{
             minHeight: '50px',
-            maxWidth: '150px',
+            maxWidth: '180px',
             backgroundColor: '#0A6054',
             // backgroundColor: '#FFFFFF',
  
             color: 'white',
             border: '1px solid black',
             fontWeight:"400",
-            fontSize:"1.1rem",
+            fontSize:"1rem",
             borderRadius: '5px',
             marginRight: '12px',
           }}

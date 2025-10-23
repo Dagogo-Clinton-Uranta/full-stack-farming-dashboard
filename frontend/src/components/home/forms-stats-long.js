@@ -327,7 +327,7 @@ export default function FormsStatsLong({ forms }) {
                               setLoading(false);
                             }, 1000);
                           }}
-                          style={{ cursor: 'pointer', color: '#90C434', marginRight: '0.5rem' }}
+                          style={{ cursor: 'pointer', color: '#90C434', marginRight: '0.5rem',fontSize: '0.7rem'  }}
                         >
                           Edit
                         </span>

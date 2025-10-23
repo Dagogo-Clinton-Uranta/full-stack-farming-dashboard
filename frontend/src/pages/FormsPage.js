@@ -183,7 +183,7 @@ setTimeout(()=>{
      <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
      
      <h1 style={{fontWeight:"500",marginBottom:"0rem"}}>Forms</h1>
-     <div>Create,edit and manage forms</div>
+     <div>Create, edit and manage forms</div>
      
      </div>
      

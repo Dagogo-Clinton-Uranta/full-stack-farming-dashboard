@@ -441,14 +441,14 @@ export default function MarketInsightsPage() {
 
         <Box sx={{ display: "flex", flexDirection: { xs: 'column', md: "row" }, justifyContent:"center", gap: 2, width: "100%" }}>
           <div style={{ flex: 1, backgroundColor:"#FFF", borderRadius:"0.5rem", display:"flex", flexDirection:"column", gap:"10px", padding:{ xs: "1rem", md: "2rem" }, paddingTop:"1rem", maxWidth:"100%" }}>
-            <h2 style={{fontSize:"19px",fontWeight:"600", textAlign: { xs: "center", md: "center",}, marginLeft: '4rem', width: '100%'}}>Crop Harvest (Tons)</h2>
+          <h2  style={{fontWeight:"700", fontSize:"1.2rem", marginLeft: '2rem', textAlign: { xs: "center", md: "left" }}}>Crop Harvest (Tons)</h2>
 
             <div>
               {/*<SelectOptions />
               <SelectOptions />*/}
             </div>
 
-            <div style={{display:"flex",justifyContent:"center", width: "100%", overflow: "auto" }}>
+            <div style={{display:"flex",justifyContent:"center", width: "100%", overflow: "auto",position:"relative",left:"-1rem",top:"-2rem",overflowY:"hidden" }}>
               <Chart
                 options={ options1 }
                 series={ series }
@@ -460,8 +460,8 @@ export default function MarketInsightsPage() {
           </div>
 
           <div style={{ flex: 1, backgroundColor:"#FFF", borderRadius:"0.5rem", display:"flex", flexDirection:"column", gap:"10px", padding:{ xs: "1rem", md: "1rem 2rem 1rem 5rem" }, paddingTop:"1rem", maxWidth:"100%" }}>
-            <h2 style={{fontSize:"19px",fontWeight:"600",marginLeft: '4rem', textAlign: { xs: "center", md: "left" }}}>Crop Density</h2>
-            <div>
+          <h2  style={{fontWeight:"700", fontSize:"1.2rem", marginLeft: '2rem', textAlign: { xs: "center", md: "left" }}}>Crop Density</h2>
+            <div style={{scale:"0.9"}}>
 
 
 
