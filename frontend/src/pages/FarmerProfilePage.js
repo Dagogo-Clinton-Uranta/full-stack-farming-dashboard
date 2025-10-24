@@ -491,7 +491,7 @@ export default function FarmerProfilePage() {
 
         <Grid item xs={12} sx={{mb: 0}}>
         
-        <Box display="flex" position="relative" style={{position:"relative",top:"-4.2rem",left:"-1.4rem",backgroundColor:"#F5F5F5",width:"105%" }} mb={3}>
+        <Box  sx={{scale:{sm:"1",xs:"0.75"},display:"flex",position:"relative",top:"-4.2rem",left:{sm:"-1.4rem",xs:"-5rem"},backgroundColor:"#F5F5F5",width:{sm:"105%",xs:"150%"} }} mb={3}>
         
         <Box
           onClick={() => handleToggle("Crops")}
@@ -549,7 +549,7 @@ export default function FarmerProfilePage() {
             fontSize: '19.23px',
             cursor: 'pointer',
             position:"relative",
-            left:"2rem",
+            left:{sm:"2rem",xs:"1rem"},
             color: cropDisplay === "Inputs" ? 'green' : 'grey',
             fontWeight: cropDisplay === "Inputs" ? 'bold' : 'normal',
             transition: 'color 0.3s ease',
@@ -566,10 +566,12 @@ export default function FarmerProfilePage() {
             left:"2rem",
             height: '4px',
             backgroundColor: 'green',
-            width: '7rem',
+            width: {sm:'7rem',xs:"6.8rem"},
             
             transition: 'transform 0.3s ease',
-            transform: cropDisplay ==="Crops" ? 'translateX(0)' :( cropDisplay ==="Harvests"? 'translateX(100%)':  cropDisplay ==="Crop Deposits"?'translateX(240%)':'translateX(360%)' ) ,
+            transform:{sm: cropDisplay ==="Crops" ? 'translateX(0)' :( cropDisplay ==="Harvests"? 'translateX(100%)':  cropDisplay ==="Crop Deposits"?'translateX(240%)':'translateX(360%)' ),
+                    xs: cropDisplay ==="Crops" ? 'translateX(0)' :( cropDisplay ==="Harvests"? 'translateX(100%)':  cropDisplay ==="Crop Deposits"?'translateX(200%)':'translateX(300%)' ),
+            } ,
           }}
         >
 

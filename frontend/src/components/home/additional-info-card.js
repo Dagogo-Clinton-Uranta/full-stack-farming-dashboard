@@ -479,10 +479,11 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
      
       <br />
 
-      <Grid container sx={{ display: "flex", alignItems: "flex-start", justifyContent: "flex-start", flexDirection: "row" }}>
+      <Grid container sx={{ display: "flex", alignItems: "flex-start", justifyContent: "flex-start", flexDirection: {xs:"column",sm:"row"},position:"relative" }}>
         
-        <Grid item xs={12} sm={7.5} sx={{ textAlign: 'center', height: "36rem", display: "flex", justifyContent: "center", alignItems: "center", gap: "1.5rem", width: "100%", fontSize: "1rem", paddingLeft: "1rem" }}>
-          <Box sx={{ scale: "1", display: "flex", width: "47%", flexDirection: "column", alignItems: "center", justifyContent: "flex-start", gap: "1.5rem" }}>
+        <Grid item xs={12} sm={7.5} sx={{ textAlign: 'center', height: "36rem", display: "flex", justifyContent: "center", alignItems: "center", gap: "1.5rem", width: "100%", fontSize: "1rem", paddingLeft: "1rem",flexDirection: {xs:"column",sm:"row"}  }}>
+          {/**1ST COLUMN  */}
+          <Box sx={{ scale: "1", display: "flex", width: {sm:"47%",xs:"90%"}, flexDirection: "column", alignItems: "center", justifyContent: "flex-start", gap: "1.5rem" }}>
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
               <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" } }}>Age</Box>
               <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" } }}>{data && data.age && normalizeAge(data.age)}</Box>
@@ -551,10 +552,11 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
             </Box>
           </Box>
       
-          <Box sx={{ display: "flex", width: "1%", height: "32rem", borderLeft: "1px solid lightgrey", position: "relative" }}>
+          {/**2ND COLUMN  */}
+          <Box sx={{ display: {xs:"none",sm:"flex"}, width: "1%", height: "32rem", borderLeft: "1px solid lightgrey", position: "relative" }}>
           </Box>
 
-          <Box sx={{ scale: {xs:"1",sm:"1"}, display: "flex", width: "49%", flexDirection: "column", alignItems: "center", justifyContent: "flex-start", gap: "1.5rem" }}>
+          <Box sx={{ scale: {xs:"1",sm:"1"}, display: "flex",width: {sm:"49%",xs:"90%"}, flexDirection: "column", alignItems: "center", justifyContent: "flex-start", gap: "1.5rem" }}>
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
               <Box sx={{ width: "60%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" },whiteSpace: { xs: "normal", sm: "nowrap" },wordBreak: { xs: "break-word", sm: "normal" } }}>Insurance</Box>
               <Box sx={{ width: "40%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" },whiteSpace: { xs: "normal", sm: "nowrap" },wordBreak: { xs: "break-word", sm: "normal" }   }}>{data && data.insurance ? data.insurance : "none"}</Box>
@@ -607,9 +609,10 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
               <Box sx={{ width: "40%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" },whiteSpace: { xs: "normal", sm: "nowrap" },wordBreak: { xs: "break-word", sm: "normal" }   }}>{data && data.challenges ? data.challenges : data && data.problem ? data.problem : "none for now"} </Box>
             </Box>
           </Box>
-        </Grid>
 
-        <Grid item xs={12} sm={4} sx={{ textAlign: 'center', height: "10rem", display: "flex", justifyContent: "center", alignItems: "flex-start", gap: "1rem", flexDirection: "row", fontSize: "1rem", paddingLeft: "3rem" }}>
+
+
+          <Grid item xs={12} sm={4} sx={{ textAlign: 'center', height: "10rem", display: "flex", justifyContent: "center", alignItems: "flex-start", gap: "1rem", flexDirection: "row", fontSize: "1rem", paddingLeft: "3rem",position:{xs:"relative",sm:"absolute"},top:{sm:"15rem",xs:"0rem"},left:{sm:"41rem",xs:"-2rem"} }}>
           {!data.gps ?
             <div
               style={{
@@ -694,9 +697,12 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
             </div>
           }
         </Grid>
+        </Grid>
+
+        
 
        <Box 
-        sx={{ display: "flex", justifyContent: "flex-end", width: "100%" }}
+        sx={{ display: "flex", justifyContent: "flex-end", width: "100%",position:{xs:"absolute",sm:"relative"},top:{xs:"-1.2rem",sm:"0rem"},left:{xs:"1.5rem",sm:"0rem"} }}
         onClick={ () => {
           console.log("WHAT IS THIS GUYS NAME-->",data)
           const username =/* data.name_first__last || data.name;*/ data && data._id //using id now cuz mane is inconsistent
