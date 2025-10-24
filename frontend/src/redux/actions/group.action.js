@@ -500,8 +500,18 @@ export const sectionResponsesFromPage = (pageNumber,allResponses,filteredRespons
  }
 
 
-export const fetchAllFarmers = () => async (dispatch) => {
+export const fetchAllFarmers = () => async (dispatch,getState) => {
  
+//preparing the function for eventual use of tokens
+  const {auth:{user}} = getState()
+
+  ////console.log("WE ARE FETCHING ALL FARMERS, DO WE HAVE A TOKEN?-->",user)
+  const config = {
+    headers:{
+      'Content-type':"application/json",
+      Authorization:`Bearer ${user.token}`
+    }
+   }
 
   const farmer1 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724863974/farmer8_l3ewpm.png"
   const farmer2 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724863990/farmer2_icjojq.png"
@@ -523,7 +533,7 @@ export const fetchAllFarmers = () => async (dispatch) => {
 
 
 
- axios.get(`${baseUrl}/api/farmers/all`)
+ axios.get(`${baseUrl}/api/farmers/all`/*,config*/)
    .then((results) => {
      const pageFarmers = results.data
   
@@ -993,8 +1003,14 @@ export const fetchChatGptAnswer = (question, location,product) => async (dispatc
 }
 
 
-export const fetchAllResponses = () => async (dispatch) => {
+export const fetchAllResponses = (/**token */) => async (dispatch) => {
  
+ // const config = {
+ //   headers:{
+ //     'Content-type':"application/json",
+ //     Authorization:`Bearer ${token}`
+ //   }
+ //  }
 
 
   dispatch(saveCurrentResponsesToDisplay([]));
@@ -1663,9 +1679,14 @@ export const submitNewResponseIntake = (response,photo,setStep1,setStep2,setStep
 }
 
 
-export const fetchAllFarmerProduce = () => async (dispatch) => {
+export const fetchAllFarmerProduce = (/**token */) => async (dispatch) => {
  
-
+//  const config = {
+//    headers:{
+//      'Content-type':"application/json",
+//      Authorization:`Bearer ${token}`
+//    }
+//   }
 
   dispatch(saveAllProducts([]));
  
@@ -1695,10 +1716,17 @@ export const fetchAllFarmerProduce = () => async (dispatch) => {
 }
 
 
-export const fetchAllRequests = () => async (dispatch) => {
+export const fetchAllRequests = (/*token*/) => async (dispatch,getState) => {
  
 
 
+// //console.log("WE ARE FETCHING ALL FARMERS FOR ONE RETAILER, DO WE HAVE A TOKEN?-->",token)
+//const config = {
+//  headers:{
+//    'Content-type':"application/json",
+//    Authorization:`Bearer ${token}`
+//  }
+// }
 
 
 
@@ -1857,8 +1885,15 @@ let requestsFromDBArray = [...pageRequests.requests]
 
 
 
-export const fetchAllForms = () => async (dispatch) => {
- 
+export const fetchAllForms = (/*token*/) => async (dispatch) => {
+  
+
+ // const config = {
+ //   headers:{
+ //     'Content-type':"application/json",
+ //     Authorization:`Bearer ${token}`
+ //   }
+ //  }
 
 
   dispatch(saveCurrentFormsToDisplay([]));

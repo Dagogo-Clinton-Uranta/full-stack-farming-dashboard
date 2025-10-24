@@ -21,7 +21,19 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
    axios.post(`${baseUrl}/api/users/login`,farmerInfo)
    .then((res)=>{
 
+
+     //UNCOMMENT OUT THIS WHEN IT'S TIME TO INTEGRATE LOGIN, perhaps consider wrapping the rest of the code in an else block
+   // if(res.data.message){
+//
+   //   setLoading(false)
+   //   notifyErrorFxn("Invalid username/password,please try again")
+   //   return
+   // }
+
     console.log('res.data is-->',res.data)
+
+    //UNCOMMENT OUT THIS WHEN IT'S TIME TO INTEGRATE LOGIN
+   // localStorage.setItem('userInfo',JSON.stringify({...res.data.user._doc,token:res.data.user.token}))
       
     if(res.data && res.data.user && res.data.user.role &&  res.data.user.role.includes("SuperAdmin") ){
        dispatch(fetchAdminById(res.data.user && res.data.user._id))

@@ -67,6 +67,33 @@ if( isValidEmail(email)){
   }
 
 
+//COMMENT OUT THE FIND EMAIL ABOVE AND REPLACE WITH THIS ONE WHEN IT IS TIME
+//  user.matchPassword(password).then(async(passwordsMatched)=>{  
+//
+//    console.log("DID THE PASSWORDS MATCH??",passwordsMatched)
+//   
+//if(user && passwordsMatched===true ){ //this is how you match the password
+//    
+//  console.log({...user,token:generateToken(user._id)})
+//    res.json({
+//      user:{...user,token: generateToken(user._id),}
+//    })
+// 
+//  }else{
+//
+//   // res.status(401) 
+//   // throw new Error('invalid email or password')
+//
+//   res.json({
+//    message:'invalid email or password'
+//
+//})
+//
+//  }
+//  
+//})
+
+
 }
 else if(isValidPhoneNumber(email)){
   const user = await User.findOne({ phone: email })
