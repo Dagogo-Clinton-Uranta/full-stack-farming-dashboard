@@ -164,18 +164,18 @@ const columns = !isMobile
         },
       },
       {
-        field: 'onboardDate',
+        field: 'onboardDate', //params.row.onBOardDate is giving issues, so use createdAT
         headerName: 'Date',
         width: 140,
         height: 450,
         renderCell: (params) => {
           return (
             <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
-              {params.row.onboardDate? new Date(params.row.onboardDate).toDateString():params.row.createdAt && new Date(params.row.createdAt).toDateString() }
+              {params.row.createdAt? new Date(params.row.createdAt).toDateString():params.row.createdAt && new Date(params.row.createdAt).toDateString() }
 
               <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
-                {params.row.onboardDate ?
-                  new Date(params.row.onboardDate).toLocaleTimeString('en-US', {
+                {params.row.createdAt ?
+                  new Date(params.row.createdAt).toLocaleTimeString('en-US', {
                     hour: 'numeric',
                     minute: '2-digit',
                     hour12: true,
