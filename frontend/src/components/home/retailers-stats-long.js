@@ -236,7 +236,7 @@ export default function RetailerStatsLong({ forms }) {
   const [loading, setLoading] = React.useState(false);
 
   return (
-    <div style={{ height: 450, width: '100%' }}>
+    <div style={{ height: 920, width: '100%' }}>
       {!classes.row ? (
         <CircularProgress />
       ) : (

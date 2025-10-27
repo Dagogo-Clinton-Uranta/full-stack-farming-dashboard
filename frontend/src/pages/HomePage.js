@@ -36,6 +36,7 @@ import ContainerCard from 'src/components/listcards/container-card-small';
 import cropcompany from 'src/assets/images/cropcompany.jpeg';
 import ContainerCardSmall from 'src/components/listcards/container-card-small';
 import RetailerStatsLong from 'src/components/home/retailers-stats-long';
+import RetailerStats from 'src/components/home/retailers-stats';
 
 const CHART_HEIGHT = 392;
 const LEGEND_HEIGHT = 72;
@@ -851,7 +852,7 @@ return (
              marginTop: {xs: "0rem", sm: "-2.5rem"},
              fontSize: "1rem !important"
            }}>
-        { updatedRetailers && <RetailerStatsLong  forms={updatedRetailers}/> }
+        { updatedRetailers && <RetailerStats  forms={updatedRetailers}/> }
            </div>
            </Grid>
            
