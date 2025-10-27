@@ -10,11 +10,11 @@ import HomePage from './pages/HomePage';
 
 import RegisterPage from './pages/RegisterPage';
 
-import StudentPage from './pages/StudentPage';
 
-import PitchesPage from './pages/PitchesPage';
 
-import ProfilePage from './pages/ProfilePage';
+import FarmersPage from './pages/FarmersPage';
+
+
 
 
 import LogoutPage from './pages/LogoutPage';
@@ -38,15 +38,15 @@ import AllFarmersOneAgentPage from './pages/AllFarmersOneAgentPage';
 import LoginPageFarmer from './pages/LoginPageFarmer';
 import HomePageFarmer from './pages/HomePageFarmer';
 import FarmerProductsPage from './pages/FarmerProductsPage';
-import DepositsPage from './pages/DepositsPage';
+import DepositsPage from './pages/DepositFarmerPage';
 import SettingsPage from './pages/SettingsPage';
 import ViewFormsPage from './pages/ViewFormsPage';
 import FormsPage from './pages/FormsPage';
 import ResponsesPageRegMgr from './pages/ResponsesPageRegMgr';
 import ContainersPageRegMgr from './pages/ContainersPageRegMgr';
 import HomePageRegMgr from './pages/HomePageRegMgr';
-import PitchesPageRegMgr from './pages/PitchesPageRegMgr';
-import StudentPageRegMgr from './pages/StudentPageRegMgr';
+import FarmersPageRegMgr from './pages/FarmersPageRegMgr';
+
 import FormsPageRegMgr from './pages/FormsPageRegMgr';
 import FillFormsPage from './pages/FillFormsPage';
 import FarmerIntakeFillFormsPage from './pages/FarmerIntakeFillFormsPage';
@@ -72,6 +72,9 @@ import ViewRetailersPage from './pages/ViewRetailersPage';
 import AddRetailerPage from './pages/AddRetailerPage';
 import ViewRetailersPage2 from './pages/ViewRetailersPage2';
 import EditFarmerPage from './pages/EditFarmerPage';
+import DepositPageRegMgr from './pages/DepositPageRegMgr';
+import DepositFarmerPage from './pages/DepositFarmerPage';
+import DepositPage from './pages/DepositPage';
 
 
 export default function Router() {
@@ -87,9 +90,9 @@ export default function Router() {
         { path: 'home-farmer', element: <HomePageFarmer /> },
        
         { path: 'credit-score', element: <CreditScorePage /> },
-        { path: 'deposits', element: <StudentPage /> },
-        { path: 'deposits-regmgr', element: <StudentPageRegMgr /> },
-        { path: 'deposits-farmer', element: <DepositsPage /> },
+        { path: 'deposits', element: <DepositPage /> },
+        { path: 'deposits-regmgr', element: <DepositPageRegMgr /> },
+        { path: 'deposits-farmer', element: <DepositFarmerPage /> },
         { path: 'add-deposit', element: <AddDepositPage /> },
         { path: 'add-farmer', element:  <FarmerIntakeFillFormsPage /> },
         { path: 'add-agent', element: <AddAgentPage /> },
@@ -113,7 +116,7 @@ export default function Router() {
   { path: 'farmer-settings', element: <SettingsPage /> },
   { path: 'farmers-products', element: <FarmersProductsPage /> },
 
-        { path: 'profile', element: <ProfilePage /> },
+       
 
         { path: 'requests', element: <RequestsPage /> },
         { path: 'farmer-request', element: <FarmerRequestPage/> },
@@ -131,17 +134,17 @@ export default function Router() {
         { path: 'products',element: <ProductsPage />} ,
 
 
-        { path: 'farmers',element: <PitchesPage /> ,
+        { path: 'farmers',element: <FarmersPage /> ,
 
         
 
 
             children: [
-              {path: ':page',  element: <PitchesPage /> }
+              {path: ':page',  element: <FarmersPage /> }
             ]
       },
 
-      { path: 'products-regmgr',element: <PitchesPageRegMgr /> },
+      { path: 'products-regmgr',element: <FarmersPageRegMgr /> },
 
 
 

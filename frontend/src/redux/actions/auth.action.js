@@ -3,7 +3,7 @@ import { clearUser, loginFailed, loginSuccess, logoutFxn, signupFailed, storeUse
 import { v4 as uuidv4 } from 'uuid';
 import { notifyErrorFxn, notifySuccessFxn } from 'src/utils/toast-fxn';
 import { clearGroup, saveIsAgent, saveIsFarmer, saveIsAdmin,saveIsSuperAdmin } from '../reducers/group.slice';
-import { clearPitch } from '../reducers/pitch.slice';
+//import { clearPitch } from '../reducers/pitch.slice';
 import baseUrl from './baseUrl';
 import { fetchAllFarmers, fetchAllResponses,fetchAgentByPhone,
   fetchFarmerByPhone, fetchAllForms, fetchAllAdmins, 
@@ -175,7 +175,7 @@ export const fetchAdminById = (id) => async (dispatch) => {
 
 export const signinAthlete = (user, navigate, setLoading) => async (dispatch) => {
    
-  dispatch(clearPitch())
+  //dispatch(clearPitch())
 
   fb.auth().signInWithEmailAndPassword(user.email, user.password)
   .then((userCredential) => {
@@ -201,7 +201,7 @@ export const signup = (user, navigate, setLoading) => async (dispatch) => {
 var options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
 var today  = new Date();
 
-    dispatch(clearPitch())
+   // dispatch(clearPitch())
 
   fb.auth().createUserWithEmailAndPassword(
     user.email,

@@ -9,38 +9,8 @@ import SearchIcon from '@mui/icons-material/Search';
 import { fetchUserData } from 'src/redux/actions/auth.action';
 // @mui
 import { useTheme, styled } from '@mui/material/styles';
-import { fetchMyTransactions } from 'src/redux/actions/transaction.action';
-import HomeCoolersCard from 'src/components/home/home-coolers-card';
-import CustomSearchBar from 'src/components/global/CustomSearchBar';
-import DashboardCard from 'src/components/home/dashboard-card';
-
-import TeacherImg from '../assets/images/dashboard/teacher.png';
-import StudentImg from '../assets/images/dashboard/student.png';
-import PieChartCard from 'src/components/home/pie-chart-card';
-import CampaignCard from 'src/components/home/campaign-card';
-import CustomChart from 'src/components/home/custom-chart';
-import { getStudents } from 'src/redux/actions/student.action';
-import StudentFinanceStats from 'src/components/home/student-finance-stats';
-import redboy from 'src/assets/images/redboy.jpeg'
-import jeansfarmer from 'src/assets/images/jeansfarmer.jpeg'
-import blank from 'src/assets/images/rec.png'
-import noimage from 'src/assets/images/no-image.jpg'
 
 
-
-import farmer1 from 'src/assets/images/jeansfarmer.jpeg';
-import farmer2 from 'src/assets/images/farmer2.jpeg';
-import farmer3 from 'src/assets/images/farmer3.jpeg';
-import farmer4 from 'src/assets/images/farmer4.jpeg';
-import farmer5 from 'src/assets/images/farmer5.jpeg';
-import farmer6 from 'src/assets/images/farmer6.jpeg';
-import farmer7 from 'src/assets/images/farmer7.jpeg';
-import farmer8 from 'src/assets/images/farmer8.jpeg';
-import farmer9 from 'src/assets/images/farmer9.jpeg';
-import farmer10 from 'src/assets/images/farmer10.jpeg';
-
-import SmallCustomSearchBar from 'src/components/global/SmalllCustomSearchBar';
-import AdditionalInfoCard from 'src/components/home/additional-info-card';
 import CropDepositStats from 'src/components/home/crop-deposit-stats';
 import CropStats from 'src/components/home/crop-stats';
 import ScrollingCampaignCard from 'src/components/home/scrolling-campaign-card';

@@ -14,27 +14,7 @@ import { CiFilter } from "react-icons/ci";
 import merge from 'lodash/merge';
 // @mui
 import { useTheme, styled } from '@mui/material/styles';
-import { fetchMyTransactions } from 'src/redux/actions/transaction.action';
-import CustomToggleSwitch from 'src/components/buttons/CustomToogleSwitch';
-import CustomSearchBar from 'src/components/global/CustomSearchBar';
-import SearchIcon from '@mui/icons-material/Search';
-import ViewStudents from 'src/components/students/ViewStudents';
-import AddStudent from 'src/components/students/AddStudent';
-import { getStudents } from 'src/redux/actions/student.action';
 
-import CampaignCard from 'src/components/listcards/campaign-card';
-
-import redboy from 'src/assets/images/jeansfarmer.jpeg';
-import greenboy from 'src/assets/images/farmer2.jpeg';
-import athlete from 'src/assets/images/farmer3.jpeg';
-
-import amfootball from 'src/assets/images/farmer4.jpeg'
-
-import PitchCard from 'src/components/listcards/pitch-card';
-import Paginate from 'src/components/buttons/Paginate';
-
-import Pagination from '@mui/material/Pagination';
-import Stack from '@mui/material/Stack';
 
 
 import corn from 'src/assets/images/corn.jpeg';

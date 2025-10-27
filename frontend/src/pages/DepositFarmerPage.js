@@ -9,7 +9,7 @@ import { fetchUserData } from 'src/redux/actions/auth.action';
 import merge from 'lodash/merge';
 // @mui
 import { useTheme, styled } from '@mui/material/styles';
-import { fetchMyTransactions } from 'src/redux/actions/transaction.action';
+
 import CustomToggleSwitch from 'src/components/buttons/CustomToogleSwitch';
 import CustomSearchBar from 'src/components/global/CustomSearchBar';
 import SearchIcon from '@mui/icons-material/Search';
@@ -53,7 +53,7 @@ import { FaFilter } from "react-icons/fa";
 import { CiFilter } from "react-icons/ci";
 
 
-export default function DepositsPage() {
+export default function DepositFarmerPage() {
   const theme = useTheme();
     
   const navigate = useNavigate();

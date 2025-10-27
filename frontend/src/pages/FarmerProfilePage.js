@@ -9,7 +9,7 @@ import SearchIcon from '@mui/icons-material/Search';
 import { fetchUserData } from 'src/redux/actions/auth.action';
 // @mui
 import { useTheme, styled } from '@mui/material/styles';
-import { fetchMyTransactions } from 'src/redux/actions/transaction.action';
+
 import HomeCoolersCard from 'src/components/home/home-coolers-card';
 import CustomSearchBar from 'src/components/global/CustomSearchBar';
 import DashboardCard from 'src/components/home/dashboard-card';

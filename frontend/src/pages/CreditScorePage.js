@@ -27,19 +27,7 @@ import SearchIcon from '@mui/icons-material/Search';
 import { fetchUserData } from 'src/redux/actions/auth.action';
 // @mui
 import { useTheme, styled } from '@mui/material/styles';
-import { fetchMyTransactions } from 'src/redux/actions/transaction.action';
-import HomeCoolersCard from 'src/components/home/home-coolers-card';
-import CustomSearchBar from 'src/components/global/CustomSearchBar';
-import DashboardCard from 'src/components/home/dashboard-card';
 
-import TeacherImg from '../assets/images/dashboard/teacher.png';
-import StudentImg from '../assets/images/dashboard/student.png';
-
-
-import { FaArrowDown, FaArrowDownLong, FaArrowUp, FaArrowUpLong, FaCartShopping } from 'react-icons/fa6';
-import { GoPlusCircle } from 'react-icons/go';
-
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 
 
 

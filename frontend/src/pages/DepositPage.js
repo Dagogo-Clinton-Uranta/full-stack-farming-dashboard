@@ -28,7 +28,7 @@ import { FaPlus } from "react-icons/fa";
 
 
 
-export default function StudentPage() {
+export default function DepositPage() {
   const theme = useTheme();
 
   const { page } = useParams();
