@@ -61,8 +61,8 @@ const columns = !isMobile
         width: 250,
         renderCell: (params) => {
           return (
-            <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
-              <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
+              <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
                 {params.row.id && `${params.row.id}`}
               </div>
             </div>
@@ -87,7 +87,7 @@ const columns = !isMobile
                   justifyContent: 'flex-start',
                   // textAlign: 'left',
                   width: '40px',
-                  fontSize: '0.7rem',
+                  fontsize: '1rem',
                   position: 'relative',
                   left: '-0rem',
                 }}
@@ -107,7 +107,7 @@ const columns = !isMobile
                   border: '1px solid #DEDEDE',
                   position: 'relative',
                   left: '2rem',
-                  fontSize: '0.7rem',
+                  fontsize: '1rem',
                 }}
               >
                 {'Super Admin'}
@@ -152,7 +152,7 @@ const columns = !isMobile
         width: 170,
         height: 450,
         renderCell: (params) => {
-          return <div style={{ fontSize: '0.7rem' }}>{params.row.location && params.row.location}</div>;
+          return <div style={{ fontsize: '1rem' }}>{params.row.location && params.row.location}</div>;
         },
       },
       {
@@ -162,7 +162,7 @@ const columns = !isMobile
         height: 450,
         renderCell: (params) => {
           return (
-            <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
               {params.row.createdAt && new Date(params.row.createdAt).toDateString()}
 
               <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
@@ -283,7 +283,7 @@ export default function SuperAdminStatsLong({ farmers }) {
                             setLoading(false);
                           }, 1000);
                         }}
-                        style={{ cursor: 'pointer', color: '#0A6054', fontSize: '0.7rem' }}
+                        style={{ cursor: 'pointer', color: '#0A6054', fontsize: '1rem' }}
                       >
                         View
                       </span>
@@ -315,7 +315,7 @@ export default function SuperAdminStatsLong({ farmers }) {
                         justifyContent: 'flex-start',
                         textAlign: 'left',
                         width: '40px',
-                        fontSize: '0.7rem',
+                        fontsize: '1rem',
                       }}
                     >
                       {params.row.firstName + ' ' + params.row.lastName}

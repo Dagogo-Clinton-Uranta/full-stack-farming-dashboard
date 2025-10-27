@@ -67,8 +67,8 @@ const columns = !isMobile
       //   width: 70,
       //   renderCell: (params) => {
       //     return (
-      //       <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
-      //         <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
+      //       <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
+      //         <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
       //           {params.row.id && `#${params.row.id.slice(0, 5)}`}
       //         </div>
       //       </div>
@@ -82,7 +82,7 @@ const columns = !isMobile
         height: 450,
         renderCell: (params) => {
           return (
-            <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
               {params.row.createdAt && new Date(params.row.createdAt).toDateString()}
 
               <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
@@ -100,7 +100,7 @@ const columns = !isMobile
       {
         field: 'title',
         headerName: 'Name',
-        width: 300,
+        width: 400,
         height: 250,
         renderCell: (params) => {
           return (
@@ -114,7 +114,7 @@ const columns = !isMobile
                   justifyContent: 'flex-start',
                   textAlign: 'left',
                   width: '40px',
-                  fontSize: '0.7rem',
+                  fontsize: '1rem',
                   position: 'relative',
                   left: '-0rem',
                 }}
@@ -134,7 +134,7 @@ const columns = !isMobile
                   border: '1px solid #DEDEDE',
                   position: 'relative',
                   left: '2rem',
-                  fontSize: '0.7rem',
+                  fontsize: '1rem',
                 }}
               >
                 {'Form'}
@@ -143,47 +143,7 @@ const columns = !isMobile
           );
         },
       },
-      // {
-      //   field: 'isPublic',
-      //   headerName: 'Status',
-      //   width: 110,
-      //   height: 450,
-      //   renderCell: (params) => {
-      //     return (
-      //       <div
-      //         style={{
-      //           backgroundColor:
-      //             params.row.status === 'Approved'
-      //               ? '#B4DAC5'
-      //               : params.row.status === 'Rejected'
-      //               ? '#F9B8C5'
-      //               : '#E4E7EC',
-      //           borderRadius: '20px',
-      //           color:
-      //             params.row.status === 'Approved' ? '#0B7D3E' : params.row.status === 'Rejected' ? '#D8173D' : 'black',
-      //           padding: '1px',
-      //           paddingLeft: '4px',
-      //           paddingRight: '4px',
-      //           width: '90px',
-      //           textAlign: 'center',
-      //           border: '1px solid #DEDEDE',
-      //           fontSize: '0.7rem',
-      //         }}
-      //       >
-      //         {params.row.status || 'Active'}
-      //       </div>
-      //     );
-      //   },
-      // },
-      // {
-      //   field: 'total',
-      //   headerName: 'Total',
-      //   width: 90,
-      //   height: 450,
-      //   renderCell: (params) => {
-      //     return <div style={{ fontSize: '0.7rem' }}>₦{params.row.total || '48,602'}</div>;
-      //   },
-      // },
+    
       {
         field: 'actions',
         headerName: 'Action',
@@ -201,7 +161,7 @@ const columns = !isMobile
       {
         field: 'title',
         headerName: 'Name',
-        width: 120,
+        width: 180,
         height: 250,
         renderCell: (params) => {
           return (
@@ -232,7 +192,7 @@ const columns = !isMobile
       {
         field: 'actions',
         headerName: '',
-        width: 150,
+        width: 180,
         height: 250,
       },
     ];
@@ -327,7 +287,7 @@ export default function FormsStatsLong({ forms }) {
                               setLoading(false);
                             }, 1000);
                           }}
-                          style={{ cursor: 'pointer', color: '#90C434', marginRight: '0.5rem',fontSize: '0.7rem'  }}
+                          style={{ cursor: 'pointer', color: '#90C434', marginRight: '0.5rem',fontsize: '1rem'  }}
                         >
                           Edit
                         </span>
@@ -357,7 +317,7 @@ export default function FormsStatsLong({ forms }) {
                             setLoading(false);
                           }, 1000);
                         }}
-                        style={{ cursor: 'pointer', color: '#0A6054', fontSize: '0.7rem' }}
+                        style={{ cursor: 'pointer', color: '#0A6054', fontsize: '1rem' }}
                       >
                         View
                       </span>
@@ -421,7 +381,7 @@ export default function FormsStatsLong({ forms }) {
                         justifyContent: 'flex-start',
                         textAlign: 'left',
                         width: '40px',
-                        fontSize: '0.7rem',
+                        fontsize: '1rem',
                       }}
                     >
                       {params.row.title}

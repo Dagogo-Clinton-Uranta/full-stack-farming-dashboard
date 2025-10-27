@@ -63,8 +63,8 @@ const columns = !isMobile
       //   width: 250,
       //   renderCell: (params) => {
       //     return (
-      //       <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
-      //         <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
+      //       <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
+      //         <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
       //           {params.row.id && `${params.row.id}`}
       //         </div>
       //       </div>
@@ -78,12 +78,12 @@ const columns = !isMobile
         height: 450,
         renderCell: (params) => {
           return (
-            <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
-              {params.row.createdAt && new Date(params.row.createdAt).toDateString()}
+            <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
+              {params.row.updatedAt && new Date(params.row.updatedAt).toDateString()}
 
               <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
-                {params.row.createdAt &&
-                  new Date(params.row.createdAt).toLocaleTimeString('en-US', {
+                {params.row.updatedAt &&
+                  new Date(params.row.updatedAt).toLocaleTimeString('en-US', {
                     hour: 'numeric',
                     minute: '2-digit',
                     hour12: true,
@@ -112,7 +112,7 @@ const columns = !isMobile
                     justifyContent: 'flex-start',
                     textAlign: 'left',
                     width: '40px',
-                    fontSize: '0.7rem',
+                    fontsize: '1rem',
                     position: 'relative',
                     left: '-0rem',
                   }}
@@ -130,7 +130,7 @@ const columns = !isMobile
         width: 130,
         height: 450,
         renderCell: (params) => {
-          return <div style={{ fontSize: '0.7rem' }}>{params.row.unitQuantity && params.row.unitQuantity}</div>;
+          return <div style={{ fontsize: '1rem' }}>{params.row.unitQuantity && params.row.unitQuantity}</div>;
         },
       },
       {
@@ -139,7 +139,7 @@ const columns = !isMobile
         width: 130,
         height: 450,
         renderCell: (params) => {
-          return <div style={{ fontSize: '0.7rem' }}>₦{params.row.localPrice}</div>;
+          return <div style={{ fontsize: '1rem' }}>₦{params.row.localPrice}</div>;
         },
       },
       {
@@ -290,7 +290,7 @@ export default function ProduceStatsLong({ farmers }) {
                             setLoading(false);
                           }, 1200);
                         }}
-                        style={{ cursor: 'pointer', color: '#0A6054', fontSize: '0.7rem' }}
+                        style={{ cursor: 'pointer', color: '#0A6054', fontsize: '1rem' }}
                       >
                         View
                       </span>
@@ -322,7 +322,7 @@ export default function ProduceStatsLong({ farmers }) {
                         justifyContent: 'flex-start',
                         textAlign: 'left',
                         width: '40px',
-                        fontSize: '0.7rem',
+                        fontsize: '1rem',
                       }}
                     >
                       {params.row.name}

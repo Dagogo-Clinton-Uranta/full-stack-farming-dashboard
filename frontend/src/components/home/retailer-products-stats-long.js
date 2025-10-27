@@ -73,8 +73,8 @@ const columns = !isMobile
         width: 130,
         renderCell: (params) => {
           return (
-            <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
-              <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
+              <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
                 {params.row.id && `#${params.row.id.slice(0, 5)}`}
               </div>
             </div>
@@ -88,7 +88,7 @@ const columns = !isMobile
         height: 450,
         renderCell: (params) => {
           return (
-            <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
               {params.row.approvedDate && new Date(params.row.approvedDate).toDateString()}
 
               <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
@@ -121,7 +121,7 @@ const columns = !isMobile
                   justifyContent: 'flex-start',
                   textAlign: 'left',
                   width: '40px',
-                  fontSize: '0.7rem',
+                  fontsize: '1rem',
                   position: 'relative',
                   left: '-0rem',
                 }}
@@ -142,7 +142,7 @@ const columns = !isMobile
                   border: '1px solid #DEDEDE',
                   position: 'relative',
                   left: '2rem',
-                  fontSize: '0.7rem',
+                  fontsize: '1rem',
                 }}
               >
                 {'My Farmer'}
@@ -328,7 +328,7 @@ const columns = !isMobile
                 width: '90px',
                 textAlign: 'center',
                 border: '1px solid #DEDEDE',
-                fontSize: '0.7rem',
+                fontsize: '1rem',
               }}
             >
               {params.row.status}
@@ -342,7 +342,7 @@ const columns = !isMobile
         width: 90,
         height: 450,
         renderCell: (params) => {
-          return <div style={{ fontSize: '0.7rem' }}>₦{params.row.total || '48,602'}</div>;
+          return <div style={{ fontsize: '1rem' }}>₦{params.row.total || '48,602'}</div>;
         },
       },
       // { field: 'invoice', headerName: ' Invoice', width: 170,height:450, renderCell: (params) => {
@@ -576,7 +576,7 @@ export default function RetailerProductsStatsLong({ forms }) {
                             }, 600);
                           });
                         }}
-                        style={{ cursor: 'pointer', color: '#0A6054', fontSize: '0.7rem' }}
+                        style={{ cursor: 'pointer', color: '#0A6054', fontsize: '1rem' }}
                       >
                         View
                       </span>
@@ -656,7 +656,7 @@ export default function RetailerProductsStatsLong({ forms }) {
                         justifyContent: 'flex-start',
                         textAlign: 'left',
                         width: '40px',
-                        fontSize: '0.7rem',
+                        fontsize: '1rem',
                       }}
                     >
                       {params.row.title}

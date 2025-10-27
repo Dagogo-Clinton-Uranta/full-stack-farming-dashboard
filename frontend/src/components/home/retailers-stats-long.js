@@ -63,28 +63,28 @@ const useStyles = makeStyles({
 
 const columns = !isMobile
   ? [
-      {
+      /*{
         field: 'id',
         headerName: 'Id',
         width: 210,
         renderCell: (params) => {
           return (
-            <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column', marginRight: '1rem' }}>
-              <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column', marginRight: '1rem' }}>
+              <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
                 {params.row.id && `${params.row.id}`}
               </div>
             </div>
           );
         },
-      },
+      },*/
       {
         field: 'createdAt',
         headerName: 'Date',
-        width: 120,
+        width: 160,
         height: 450,
         renderCell: (params) => {
           return (
-            <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
               {params.row.createdAt && new Date(params.row.createdAt).toDateString()}
 
               <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
@@ -102,7 +102,7 @@ const columns = !isMobile
       {
         field: 'email',
         headerName: 'Email',
-        width: 150,
+        width: 180,
         height: 250,
         renderCell: (params) => {
           return (
@@ -116,7 +116,7 @@ const columns = !isMobile
                   justifyContent: 'flex-start',
                   textAlign: 'left',
                   width: '40px',
-                  fontSize: '0.7rem',
+                  fontsize: '1rem',
                   position: 'relative',
                   left: '-0rem',
                 }}
@@ -130,10 +130,10 @@ const columns = !isMobile
       {
         field: 'companyName',
         headerName: 'Company',
-        width: 120,
+        width: 160,
         height: 450,
         renderCell: (params) => {
-          return <div style={{ fontSize: '0.7rem' }}>{params.row.companyName}</div>;
+          return <div style={{ fontsize: '1rem' }}>{params.row.companyName}</div>;
         },
       },
       {
@@ -145,7 +145,7 @@ const columns = !isMobile
           return (
             <div
               style={{
-                fontSize: '0.7rem',
+                fontsize: '1rem',
                 whiteSpace: 'normal',
                 wordBreak: 'break-word',
                 lineHeight: '1.4',
@@ -304,7 +304,7 @@ export default function RetailerStatsLong({ forms }) {
                             setLoading(false);
                           }, 1000);
                         }}
-                        style={{ cursor: 'pointer', color: '#0A6054', fontSize: '0.7rem' }}
+                        style={{ cursor: 'pointer', color: '#0A6054', fontsize: '1rem' }}
                       >
                         View
                       </span>
@@ -382,7 +382,7 @@ export default function RetailerStatsLong({ forms }) {
                         justifyContent: 'flex-start',
                         textAlign: 'left',
                         width: '40px',
-                        fontSize: '0.7rem',
+                        fontsize: '1rem',
                       }}
                     >
                       {params.row.title}

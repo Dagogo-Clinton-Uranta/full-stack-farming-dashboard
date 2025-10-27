@@ -40,7 +40,7 @@ const columns = !isMobile
                   justifyContent: 'flex-start',
                   textAlign: 'left',
                   width: '40px',
-                  fontSize: '0.7rem',
+                  fontsize: '1rem',
                   position: 'relative',
                   left: '-0rem',
                 }}
@@ -61,7 +61,7 @@ const columns = !isMobile
                 border: '1px solid #DEDEDE',
                 position: 'relative',
                 left: '2rem',
-                fontSize: '0.7rem',
+                fontsize: '1rem',
               }}
             >
               {'Agent'}
@@ -73,12 +73,12 @@ const columns = !isMobile
       {
         field: 'id',
         headerName: 'Id',
-        width: 250,
+        width: 150,
         renderCell: (params) => {
           return (
-            <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
-              <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
-                {params.row.id && `${params.row.id}`}
+            <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
+              <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
+                {params.row.id && `${params.row.agentId  }`}
               </div>
             </div>
           );
@@ -87,11 +87,11 @@ const columns = !isMobile
       {
         field: 'createdAt',
         headerName: 'Onboard Date',
-        width: 140,
+        width: 190,
         height: 450,
         renderCell: (params) => {
           return (
-            <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
               {params.row.createdAt && new Date(params.row.createdAt).toDateString()}
 
               <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
@@ -113,13 +113,13 @@ const columns = !isMobile
         width: 150,
         height: 450,
         renderCell: (params) => {
-          return <div style={{ fontSize: '0.7rem' }}>{params.row.phone && params.row.phone}</div>;
+          return <div style={{ fontsize: '1rem' }}>{params.row.phone && params.row.phone}</div>;
         },
       },
       {
         field: 'actions',
         headerName: 'Action',
-        width: 110,
+        width: 140,
         height: 250,
       },
     ]
@@ -255,7 +255,7 @@ export default function AgentStatsLong({ farmers }) {
                             setLoading(false);
                           }, 6000);
                         }}
-                        style={{ cursor: 'pointer', color: '#0A6054', fontSize: '0.7rem' }}
+                        style={{ cursor: 'pointer', color: '#0A6054', fontsize: '1rem' }}
                       >
                         View
                       </span>
@@ -288,7 +288,7 @@ export default function AgentStatsLong({ farmers }) {
                         justifyContent: 'flex-start',
                         textAlign: 'left',
                         width: '40px',
-                        fontSize: '0.7rem',
+                        fontsize: '1rem',
                       }}
                     >
                       {params.row.fullName}
