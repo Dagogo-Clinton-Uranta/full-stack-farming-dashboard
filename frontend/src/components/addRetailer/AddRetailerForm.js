@@ -169,230 +169,166 @@ const generatedString =uuidv4()
 { 
 <>
 
-     <Grid container spacing={2} sx={{
-       width: {xs: "100%", sm: "1100px"},
-       display: "flex", 
-       alignItems: "center",
-       justifyContent: "center",
-       gap: {xs: "1rem", sm: "4rem"},
-       margin: "0 auto",
-       padding: {xs: "0 1rem", sm: "0"}
-     }}>  
-      
-     <Grid item xs={12} sm={5}> 
-       <Stack spacing={3}>
+<Grid container spacing={2} sx={{
+  width: { xs: "100%", sm: "1100px" },
+  display: "flex",
+  alignItems: "stretch",  // Ensures both grid items stretch to same height
+  justifyContent: "center",
+  gap: { xs: "1rem", sm: "4rem" },
+  margin: "0 auto",
+  padding: { xs: "0 1rem", sm: "0" }
+}}>
 
-
-       <TextField 
-         name="companyName" 
-         required 
-         label="Company Name" 
-         value={companyName} 
-         onChange={(e) => setCompanyName(e.target.value)} 
-         InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}
-         fullWidth
-       />
-       
-       <TextField 
-         name="firstName" 
-         required 
-         label="First Name" 
-         value={firstName} 
-         onChange={(e) => setFirstName(e.target.value)} 
-         InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}
-         fullWidth
-       />
-
-       {/*
-       <FormControl sx={{ minWidth: {xs: "100%", sm: 140}, background: 'white' }}>
-         <Select
-           value={gender}
-           onChange={(e) => setGender(e.target.value)}
-           displayEmpty
-           label=""
-           sx={{
-             height: 45,
-             minWidth: {xs: "100%", sm: 140},
-             p: 1,
-           }}
-         >
-           <MenuItem disabled={true} value="">
-             Gender
-           </MenuItem>
-       <MenuItem value={'male'}>Male</MenuItem>
-       <MenuItem value={'female'}>Female</MenuItem>
-         </Select>
-       </FormControl>
-          */}
-       {/* 
-        <FormControl sx={{ minWidth: 140, background: 'white' }}>
-         <Select
-           value={produce}
-           onChange={(e) => setProduce(e.target.value)}
-           displayEmpty
-           label=""
-           sx={{
-             height: 45,
-             minWidth: 140,
-             p: 1,
-           }}
-         >
-           <MenuItem value="">
-             Produce
-           </MenuItem>
-       <MenuItem value={'okra'}>okra</MenuItem>
-       <MenuItem value={'potato'}>potato</MenuItem>
-       <MenuItem value={'tomato'}>tomato</MenuItem>
-       <MenuItem value={'onion'}>onion</MenuItem>
-      
-         </Select>
-       </FormControl>
-          */}
-
-       {/*<TextField name="location" required label="Location" value={location} onChange={(e) => setLocation(e.target.value)} InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}/>*/}
-
-
-       {/*<TextField name="farmSize" required label="Farm size" value={farmSize} onChange={(e) => setFarmSize(e.target.value)} InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}/>*/}
-        
-        <div style={{position:"relative"}}>
-        <TextField
-            name="photo"
-            placeholder="Photo"
-            component="label"
-            fullWidth
-            value={picture}
-            onChange={handleChange}
-            className={classes.searchInput}
-            InputProps={{
-              disableUnderline: true,
-              style:{
-                width:"100%",
-                height:"3rem",
-                backgroundColor:"white",
-                border:"0px solid lightgrey",
-                paddingLeft: {xs: "1rem", sm: "120px"}
-              }
-            }}
-          />
-
-          <div style={{
-            backgroundColor:"white",
-            height:"2.5rem",
-            width: {xs: "5rem", sm: "6.3rem"},
-            position:"absolute",
-            top:"0.3rem",
-            left:"0.2rem",
-            zIndex:"2"
-          }}></div>
-           
-                <input
-                  type="file"
-                  style={{ 
-                    display: 'flex',
-                    width:"100%",
-                    position:"relative",
-                    top:"-2rem",
-                    left:"0.2rem",
-                    opacity:!selectedFile.selectedFileName?"0":"0",
-                    fontFamily:"Arial" 
-                  }}
-                  onChange={handleselectedFile}
-                  InputProps={{
-                    disableUnderline: true,
-                    style:{
-                      paddingLeft:"120px"
-                    }
-                  }}
-                   />
-        
-        </div>
-
-
-        <TextField 
-         name="address" 
-         required 
-         label="Address" 
-         value={address} 
-         onChange={(e) => setAddress(e.target.value)} 
-         InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}
-         fullWidth
-       />
-
-
-          
-      </Stack>
-      </Grid> 
-
-     
-     <Grid item xs={12} sm={5} sx={{marginTop: {xs: "0rem", sm: "2.5rem"}}}> 
-      <Stack spacing={3}>
-       
-      <TextField 
-        name="lname" 
-        required 
-        label="Last Name" 
-        value={lastName} 
-        onChange={(e) => setLastName(e.target.value)} 
-        InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}
+  {/* Left Grid Item */}
+  <Grid item xs={12} sm={5} sx={{ marginTop: "0rem" }}>
+    <Stack spacing={3}>
+      <TextField
+        name="companyName"
+        required
+        label="Company Name"
+        value={companyName}
+        onChange={(e) => setCompanyName(e.target.value)}
+        InputProps={{ style: { height: "3rem", paddingLeft: "1rem" } }}
         fullWidth
       />
-        {/*<TextField name="age" required label="Age" type="text"  value={age} placeholder='' onChange={(e) => setAge(e.target.value)} InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}/>*/}
-        
-      
 
-        <TextField 
-          name="phone" 
-          required 
-          label="Phone" 
-          value={phone} 
-          onChange={(e) => setPhone(e.target.value)} 
-          InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}
+      <TextField
+        name="firstName"
+        required
+        label="First Name"
+        value={firstName}
+        onChange={(e) => setFirstName(e.target.value)}
+        InputProps={{ style: { height: "3rem", paddingLeft: "1rem" } }}
+        fullWidth
+      />
+
+      <TextField
+        name="address"
+        required
+        label="Address"
+        value={address}
+        onChange={(e) => setAddress(e.target.value)}
+        InputProps={{ style: { height: "3rem", paddingLeft: "1rem" } }}
+        fullWidth
+      />
+
+      {/* Photo Input */}
+      <div style={{ position: "relative" }}>
+        <TextField
+          name="photo"
+          placeholder="Photo"
+          component="label"
           fullWidth
+          value={picture}
+          onChange={handleChange}
+          className={classes.searchInput}
+          InputProps={{
+            disableUnderline: true,
+            style: {
+              width: "100%",
+              height: "3rem",
+              backgroundColor: "white",
+              border: "0px solid lightgrey",
+              paddingLeft: { xs: "1rem", sm: "120px" }
+            }
+          }}
         />
 
-        <TextField 
-          name="email" 
-          required 
-          label="Email" 
-          value={email} 
-          onChange={(e) => setEmail(e.target.value)} 
-          InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}
-          fullWidth
+        <div
+          style={{
+            backgroundColor: "white",
+            height: "2.5rem",
+            width: { xs: "5rem", sm: "6.3rem" },
+            position: "absolute",
+            top: "0.3rem",
+            left: "0.2rem",
+            zIndex: "2"
+          }}
+        ></div>
+
+        <input
+          type="file"
+          style={{
+            display: "flex",
+            width: "100%",
+            position: "relative",
+            top: "-2rem",
+            left: "0.2rem",
+            opacity: !selectedFile.selectedFileName ? "0" : "0",
+            fontFamily: "Arial"
+          }}
+          onChange={handleselectedFile}
+          InputProps={{
+            disableUnderline: true,
+            style: {
+              paddingLeft: "120px"
+            }
+          }}
         />
-       
-        {/*<TextField name="familySize" required label="Family size"  value={familySize} onChange={(e) => setFamilySize(e.target.value)} InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}/>*/}
-      
-      
-         
-        <FormControl sx={{ minWidth: {xs: "100%", sm: 140}, background: 'white'}}> {/**this one does not show, it is for evening out the rows */}
-         <Select
-           value={country}
-           onChange={(e) => setCountry(e.target.value)}
-           displayEmpty
-           label=""
-           sx={{
-             height: 45,
-             minWidth: {xs: "100%", sm: 140},
-             p: 1,
-           }}
-         >
-           <MenuItem value="">
-             Select Location
-           </MenuItem>
-       <MenuItem value={'Senegal'}>Senegal</MenuItem>
-       <MenuItem value={'Nigeria'}>Nigeria</MenuItem>
-       <MenuItem value={'Cameroon'}>Cameroon</MenuItem>
-         </Select>
-       </FormControl>
+      </div>
+    </Stack>
+  </Grid>
 
-      </Stack>
-      </Grid> 
-     
-     
-      </Grid> 
+  {/* Right Grid Item */}
+  <Grid item xs={12} sm={5} sx={{ marginTop: "0rem" }}>
+    <Stack spacing={3}>
+      <TextField
+        name="lname"
+        required
+        label="Last Name"
+        value={lastName}
+        onChange={(e) => setLastName(e.target.value)}
+        InputProps={{ style: { height: "3rem", paddingLeft: "1rem" } }}
+        fullWidth
+      />
+
+      <TextField
+        name="phone"
+        required
+        label="Phone"
+        value={phone}
+        onChange={(e) => setPhone(e.target.value)}
+        InputProps={{ style: { height: "3rem", paddingLeft: "1rem" } }}
+        fullWidth
+      />
+
+      <TextField
+        name="email"
+        required
+        label="Email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        InputProps={{ style: { height: "3rem", paddingLeft: "1rem" } }}
+        fullWidth
+      />
+
+      {/* Select Location */}
+      <FormControl sx={{ minWidth: { xs: "100%", sm: 140 }, background: 'white' }}>
+        <Select
+          value={country}
+          onChange={(e) => setCountry(e.target.value)}
+          displayEmpty
+          label=""
+          sx={{
+            height: 45,
+            minWidth: { xs: "100%", sm: 140 },
+            p: 1,
+          }}
+        >
+          <MenuItem value="">Select Location</MenuItem>
+          <MenuItem value={'Senegal'}>Senegal</MenuItem>
+          <MenuItem value={'Nigeria'}>Nigeria</MenuItem>
+          <MenuItem value={'Cameroon'}>Cameroon</MenuItem>
+        </Select>
+      </FormControl>
+    </Stack>
+  </Grid>
+
+</Grid>
 
 
-      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ my: 5 }}>
+
+      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ my: 0 }}>
      
       </Stack>
      
