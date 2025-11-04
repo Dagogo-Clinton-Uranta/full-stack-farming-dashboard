@@ -73,8 +73,8 @@ const columns = !isMobile
         width: 130,
         renderCell: (params) => {
           return (
-            <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
-              <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ fontSize: '1rem', display: 'flex', flexDirection: 'column' }}>
+              <div style={{ fontSize: '1rem', display: 'flex', flexDirection: 'column' }}>
                 {params.row.id && `#${params.row.id.slice(0, 5)}`}
               </div>
             </div>
@@ -84,11 +84,11 @@ const columns = !isMobile
       {
         field: 'approvedDate',
         headerName: 'Date',
-        width: 120,
+        width: 160,
         height: 450,
         renderCell: (params) => {
           return (
-            <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ fontSize: '1rem', display: 'flex', flexDirection: 'column' }}>
               {params.row.approvedDate && new Date(params.row.approvedDate).toDateString()}
 
               <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
@@ -106,7 +106,7 @@ const columns = !isMobile
       {
         field: 'farmerName',
         headerName: 'Farmer Name',
-        width: 160,
+        width: 190,
         height: 200,
         renderCell: (params) => {
           //const fullName = `${params.row.fName} ${params.row.lName}`;
@@ -121,7 +121,7 @@ const columns = !isMobile
                   justifyContent: 'flex-start',
                   textAlign: 'left',
                   width: '40px',
-                  fontSize: '0.7rem',
+                  fontSize: '1rem',
                   position: 'relative',
                   left: '-0rem',
                 }}
@@ -141,7 +141,7 @@ const columns = !isMobile
                   border: '1px solid #DEDEDE',
                   position: 'relative',
                   left: '2rem',
-                  fontSize: '0.7rem',
+                  fontSize: '1rem',
                 }}
               >
                 {'My Farmer'}
@@ -155,7 +155,7 @@ const columns = !isMobile
       {
         field: 'riskScore',
         headerName: 'Credit Score',
-        width: 120,
+        width: 155,
         height: 450,
         renderCell: (params) => {
           return (
@@ -177,7 +177,7 @@ const columns = !isMobile
                   textAlign: 'center',
                 }}
               >
-                {params.row.riskScore && params.row.riskScore.toFixed(1)}
+                {params.row.riskScore && params.row.riskScore}
               </div>
 
               {/**the corresponding button  -START*/}
@@ -328,7 +328,7 @@ const columns = !isMobile
                 width: '90px',
                 textAlign: 'center',
                 border: '1px solid #DEDEDE',
-                fontSize: '0.7rem',
+                fontSize: '1rem',
               }}
             >
               {params.row.status}
@@ -342,7 +342,7 @@ const columns = !isMobile
         width: 90,
         height: 450,
         renderCell: (params) => {
-          return <div style={{ fontSize: '0.7rem' }}>₦{params.row.total || '48,602'}</div>;
+          return <div style={{ fontSize: '1rem' }}>₦{params.row.total || '48,602'}</div>;
         },
       },
       // { field: 'invoice', headerName: ' Invoice', width: 170,height:450, renderCell: (params) => {
@@ -576,7 +576,7 @@ export default function RetailerRequestsStatsLong({ forms }) {
                             }, 600);
                           });
                         }}
-                        style={{ cursor: 'pointer', color: '#0A6054', fontSize: '0.7rem' }}
+                        style={{ cursor: 'pointer', color: '#0A6054', fontSize: '1rem' }}
                       >
                         View
                       </span>
@@ -656,7 +656,7 @@ export default function RetailerRequestsStatsLong({ forms }) {
                         justifyContent: 'flex-start',
                         textAlign: 'left',
                         width: '40px',
-                        fontSize: '0.7rem',
+                        fontSize: '1rem',
                       }}
                     >
                       {params.row.title}

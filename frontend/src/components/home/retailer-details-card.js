@@ -157,7 +157,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
         alignItems: "center",
         justifyContent: "flex-start",
         backgroundColor: "#FFF",
-       
+        height:"24.5rem",
         gap:"0rem",
         
         borderRadius: "1rem",
@@ -183,8 +183,8 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
               top: { xs: "0", sm: "1.3rem" },
               marginLeft: { xs: "0", sm: "2rem" },
               marginBottom: { xs: "1.5rem", sm: "1rem" },
-              height: "8rem",
-              width: "8rem",
+              height: "12rem",
+              width: "12rem",
               borderRadius: "50%" 
             }} alt="farmer image"
           />
@@ -217,6 +217,9 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
               justifyContent: "flex-start",
               textAlign: "left",
               color: "lightgray",
+              
+              gap:"1rem",
+              fontSize:"1.1rem",
               width: "100%"
             }}>
               <Typography variant="h4" sx={{ 
@@ -235,7 +238,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
                 top: "-0.2rem", 
                 marginBottom: "0.5rem" 
               }}>
-                Onboard Date: <b>{data && data.createdAt && !isNaN(new Date(data.createdAt).getTime()) ? new Date(data.createdAt).toDateString() : data.createdAt && !isNaN(new Date(data.createdAt).getTime()) ? new Date(data.createdAt).toDateString() : "Sept 23rd, 2025"}</b> 7:16PM
+                Onboard Date: <b>{data && data.createdAt && !isNaN(new Date(data.createdAt).getTime()) ? new Date(data.createdAt).toDateString() : data && data.createdAt && !isNaN(new Date(data.createdAt).getTime()) ? new Date(data.createdAt).toDateString() : "Sept 23rd, 2025"}</b> 7:16PM
               </div>
 
               {agentAddedId &&
@@ -252,7 +255,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                 <FaIdCard style={{ fontSize: "1.1rem", cursor: "pointer" }}/>
                 <span style={{ wordBreak: "break-all" }}>
-                  {agentId}&nbsp;&nbsp;{data && data._id ? data._id.slice(0,7):"654321a5"}
+                  {agentId}&nbsp;&nbsp;{data && data.gps ? data.gps:"14.4831° , 20.9592°"}
                 </span>
               </div>
 
@@ -301,11 +304,12 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
         
       </Grid>
 
-      <Grid item xs={12} sm={5} style={{ textAlign: 'center', height: "10.5rem", display: "flex", justifyContent: "center", background: "white", borderRadius: "1rem", marginTop: { xs: "1rem", sm: "0" } }}>
+      <Grid item xs={12} sm={5} style={{ textAlign: 'center', height: "24.5rem", display: "flex", justifyContent: "center", background: "white", borderRadius: "1rem", marginTop: { xs: "1rem", sm: "0" } }}>
+       {/*
         <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", width: "100%", flexDirection: "column" }}> 
           <Box sx={{ width: "80%", textAlign: "center", fontSize: { xs: "0.8rem", sm: "1.1rem", md: "1.1rem" } }}>Products </Box>
           <Box sx={{ width: "50%", textAlign: "center", fontSize: { xs: "0.8rem", sm: "1.1rem", md: "1.6rem" }, fontWeight: "1rem", color: "#000000" }}>
-            {data && data.farmSize ? data.farmSize/*.slice(0, 3)*/ : 0}
+            {data && data.farmSize ? data.farmSize : 0}
           </Box>
         </Box>
 
@@ -320,6 +324,98 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
             {data && data.lastHarvest ? data.lastHarvest : 2}
           </Box>
         </Box>
+        */}
+
+
+<Grid item xs={12} sm={12} sx={{textAlign: 'center', height: "10rem", display: "flex", justifyContent: "center", alignItems: "flex-start", gap: "1rem", flexDirection: "row", fontSize: "1rem", paddingLeft: "3rem",position:{xs:"relative",sm:"relative"},top:{sm:"1rem",xs:"0rem"},left:{sm:"-1.5rem",xs:"0rem"} }}>
+          {data && !data.gps ?
+            <div
+              style={{
+                textDecoration: 'none',
+                overflow: 'hidden',
+                minWidth: '100%',
+                width: '800px',
+                height: '500px',
+                borderRadius: "1.3rem",
+                borderBottomRadius: "1.3rem"
+              }}
+            >
+              <div
+                style={{
+                  height: '70%',
+                  width: '100%',
+                  maxWidth: '100%',
+                }}
+              >
+                <iframe
+                  style={{
+                    height: '100%',
+                    width: '100%',
+                    border: 0,
+                  }}
+                  frameBorder="0"
+                  src={`https://www.google.com/maps/embed/v1/place?q=+13.1383064,-14.1242743&zoom=11&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
+                  allowFullScreen
+                ></iframe>
+              </div>
+            </div>
+            :
+            <div
+              style={{
+                textDecoration: 'none',
+                overflow: 'hidden',
+                minWidth: '100%',
+                width: '800px',
+                height: '500px',
+                borderRadius: "1.3rem",
+                borderBottomRadius: "1.3rem"
+              }}
+            >
+              <div
+                style={{
+                  height: '70%',
+                  width: '100%',
+                  maxWidth: '100%',
+                }}
+              >
+                <iframe
+                  style={{
+                    height: '100%',
+                    width: '100%',
+                    border: 0,
+                  }}
+                  frameBorder="0"
+                  src={`https://www.google.com/maps/embed/v1/place?q=${data && data.gps.split(',')[0]},${data && data.gps.split(',')[1]}&zoom=11&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
+                  allowFullScreen
+                ></iframe>
+              </div>
+
+              <Modal
+                open={open}
+                onClose={handleClose}
+                aria-labelledby="modal-modal-title"
+                aria-describedby="modal-modal-description"
+              >
+                <Box sx={style}>
+                  <iframe
+                    style={{
+                      height: '100%',
+                      width: '100%',
+                      border: 0,
+                    }}
+                    frameBorder="0"
+                    src={`https://www.google.com/maps/embed/v1/streetview?location=${data && data.gps.split(',')[0]},${data && data.gps.split(',')[1]}&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
+                    allowFullScreen
+                  ></iframe>
+                </Box>
+              </Modal>
+            </div>
+          }
+        </Grid>
+
+
+
+
       </Grid>
     </Grid>
 

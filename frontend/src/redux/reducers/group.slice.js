@@ -16,6 +16,7 @@ const initialState = {
        allRetailers: [],
        filteredForms:[],
        allResponses: [],
+       allRetailerProducts: [],
        specificResponse: [],
        allResponsesAdmin: [], 
        specificResponseToDisplay: {},
@@ -247,6 +248,10 @@ saveFilteredFarmersForThisAgent: (state, action) => {
 saveAllResponses: (state, action) => {
   state.allResponses = action.payload;
 },
+saveAllRetailerProducts: (state, action) => {
+  state.allRetailerProducts = action.payload;
+},
+
 saveAllResponsesAdmin: (state, action) => {
   state.allResponsesAdmin = action.payload;
 },
@@ -387,6 +392,7 @@ export const {
  clearFilteredFarmers,
  saveFilteredFarmersForThisAgent,
  saveAllResponses,
+ saveAllRetailerProducts,
  saveAllResponsesAdmin,
  saveAllForms,
  saveAllRequests,

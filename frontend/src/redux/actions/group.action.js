@@ -68,6 +68,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveChatGptAnswer,
   saveAllRequests,
   saveAllRetailers,
+  saveAllRetailerProducts,
 
 
 } from '../reducers/group.slice';
@@ -1877,6 +1878,39 @@ let requestsFromDBArray = [...pageRequests.requests]
    notifyErrorFxn("Error updating request,please try again");
   
  });
+
+
+}
+
+
+
+export const fetchAllRetailerProducts = (id) => async (dispatch,getState) => {
+ 
+
+
+  dispatch(saveAllRetailerProducts([]));
+ 
+
+  let allProductsFromDB ;
+  
+
+     //come and implement that server on here too
+   await  axios.get(`https://ufarmx-business-server.vercel.app/api/retailer-products/all/${id}`).then((results)=>{
+
+   allProductsFromDB  = results.data
+   
+
+   if ( allProductsFromDB.length > 0) {
+    dispatch(isItLoading(false));
+    //console.log("All  RETAILER PRODUCTS FROM DB ARE--> :",  allProductsFromDB);
+ 
+    dispatch(saveAllRetailerProducts(allProductsFromDB));
+   
+   
+  } 
+
+  })
+
 
 
 }

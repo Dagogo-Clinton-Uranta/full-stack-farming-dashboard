@@ -28,10 +28,11 @@ export default function ViewRetailersPage2() {
   const { user } = useSelector((state) => state.auth);
   const { 
      allRequests,
+     allFarmers,
      retailerInFocus,
     totalPagesForms,
     currentAgentsToDisplay,
-    
+     allRetailerProducts
   } = useSelector((state) => state.group);
   console.log("All agents-->", currentAgentsToDisplay)
   
@@ -54,6 +55,7 @@ setTimeout(()=>{
   },[])
 
   console.log("SELECTED AGENT IS NOW==>",selectedAgent) 
+  console.log("wWHAT IS RETAILER PRODUCTS ANYWAY==>",allRetailerProducts) 
 
  /* const forcedId =  []
   currentResponsesToDisplay.forEach((item,index)=>{
@@ -82,7 +84,7 @@ setTimeout(()=>{
   const farmer10 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724866573/farmer6_fnwxhj.png"
 
 
-
+  console.log("WHAT'S OUR RETAILER IN FOCUS --->",retailerInFocus)
  
   useEffect(()=>{
 
@@ -118,16 +120,51 @@ setTimeout(()=>{
     }*/
     forcedId.push({
       ...item,
-      id:item._id
+      id:item._id,
+      riskScore:allFarmers.filter((farmer)=>(farmer.farmerId === item.farmerId)) && allFarmers.filter((farmer)=>(farmer.farmerId === item.farmerId))[0]?allFarmers.filter((farmer)=>(farmer.farmerId === item.farmerId))[0].riskScore:"7.5"
     })
   })
 
   setResponsesFromDB(forcedId)
 
-  console.log("WHAT WE ARE PRESENTING FOR REQUESTS-->",allRequests);
-  console.log("ALL REQUESTS-->",allRequests);
+
+
 
   }, [allRequests])
+
+console.log("WHAT IS RESPONSES FROM DB--->",allRequests)
+
+  useEffect(() => {
+    /*THIS USE EFFECT IS IMPORTANT TO ASSGIN AN ID SO MUI DATA GRID WILL ACCEPT THE DATA */
+  const forcedId =  []
+  allRetailerProducts &&  allRetailerProducts.forEach((item,index)=>{
+   /*   console.log("Names are ", item);
+    if(item.title === "Farmer Credit Analysis") {
+      forcedId.push({
+        ...item,
+        title:"Kareem Balikis",
+        id:item.id ? item.id: item._id ? item._id: item.OriginalResponseId ? item.OriginalResponseId:item.name ? item.name: Math.random()
+      })
+
+
+      forcedId.push({
+        ...item,
+        title:"Sikir Adeta",
+        id: Math.random()
+
+    }*/
+    forcedId.push({
+      ...item,
+      id:item._id
+    })
+  })
+
+  setRetailerProductsFromDB(forcedId)
+
+  
+
+
+  }, [allRetailerProducts])
 
 
 //useEffect(()=>{
@@ -198,7 +235,7 @@ setTimeout(()=>{
       alignItems="center"
       style={{
         height: '3.3rem',
-        display: 'flex',
+        display: 'none'/*'flex'*/,
         padding: '0 1rem',
         marginBottom:"3rem",
         marginTop:"2rem",
@@ -270,7 +307,17 @@ setTimeout(()=>{
 
 
           <Grid item xs={12} md={12} lg={12} >
-           <div style={{background: 'white',  padding: '0px',marginTop:"-2.5rem"}}>
+
+
+<div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
+
+<h2 style={{fontWeight:"500",marginBottom:"0rem",position:"relative",left:"0.6rem"}}>Requests</h2>
+{/*<div>List of Super Admins</div>*/}
+
+</div>
+
+
+           <div style={{background: 'white',  padding: '0px',marginTop:"2rem"}}>
 
 
 
@@ -291,11 +338,17 @@ setTimeout(()=>{
           <Grid item xs={12} md={12} lg={12} sx={{marginTop:"2rem"}} >
            <div style={{background: 'white',  padding: '0px'}}>
 
+       <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start",position:"relative",left:"0.6rem"}}>
+           <h2 style={{fontWeight:"500",marginBottom:"0rem"}}>Products</h2>
+         {/*<div>List of Super Admins</div>*/}
+
+      </div>
+
 
 
         { 
         
-       responsesFromDB.length > 0 ?  <RetailerProductsStatsLong  forms={responsesFromDB}/> 
+       retailerProductsFromDB.length > 0 ?  <RetailerProductsStatsLong  forms={retailerProductsFromDB}/> 
        :
        <center style={{marginTop:"2rem",marginBottom:"2rem"}}>
           No products produced by this retailer.

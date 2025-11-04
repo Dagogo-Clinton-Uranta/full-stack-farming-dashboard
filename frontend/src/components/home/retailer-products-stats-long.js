@@ -69,8 +69,8 @@ const columns = !isMobile
   ? [
       {
         field: 'id',
-        headerName: 'Product',
-        width: 130,
+        headerName: 'SKU',
+        width: 190,
         renderCell: (params) => {
           return (
             <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
@@ -82,18 +82,18 @@ const columns = !isMobile
         },
       },
       {
-        field: 'approvedDate',
+        field: 'quantity',
         headerName: 'Quantity',
-        width: 120,
+        width: 190,
         height: 450,
         renderCell: (params) => {
           return (
             <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
-              {params.row.approvedDate && new Date(params.row.approvedDate).toDateString()}
+              {params.row.quantity && params.row.quantity}
 
               <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
-                {params.row.approvedDate &&
-                  new Date(params.row.approvedDate).toLocaleTimeString('en-US', {
+                {params.row.quantity &&
+                  new Date(params.row.quantity).toLocaleTimeString('en-US', {
                     hour: 'numeric',
                     minute: '2-digit',
                     hour12: true,
@@ -104,9 +104,9 @@ const columns = !isMobile
         },
       },
       {
-        field: 'farmerName',
+        field: 'category',
         headerName: 'Category',
-        width: 150,
+        width: 190,
         height: 150,
         renderCell: (params) => {
           //const fullName = `${params.row.fName} ${params.row.lName}`;
@@ -126,7 +126,7 @@ const columns = !isMobile
                   left: '-0rem',
                 }}
               >
-                {params.row.farmerName}
+                {params.row.category && params.row.category}
               </span>
               {/*
               <div
@@ -153,9 +153,9 @@ const columns = !isMobile
         },
       },
       {
-        field: 'riskScore',
+        field: 'unit',
         headerName: 'UoM',
-        width: 120,
+        width: 160,
         height: 450,
         renderCell: (params) => {
           return (
@@ -163,13 +163,7 @@ const columns = !isMobile
               <div
                 style={{
                   borderRadius: '20px',
-                  color: params.row.riskScore
-                    ? params.row.riskScore < 4
-                      ? '#DF2007'
-                      : params.row.riskScore >= 4 && params.row.riskScore < 7
-                      ? '#ED9E0B'
-                      : '#0A9C36'
-                    : '#0A9C36',
+                 
                   padding: '1px',
                   paddingLeft: '1px',
                   paddingRight: '1px',
@@ -177,172 +171,24 @@ const columns = !isMobile
                   textAlign: 'center',
                 }}
               >
-                {params.row.riskScore && params.row.riskScore.toFixed(1)}
+                {params.row.unit && params.row.unit}
               </div>
 
-              {/**the corresponding button  -START*/}
+             
 
-              <Button
-                variant="contained"
-                sx={{
-                  scale: '0.9',
-                  position: 'relative',
-                  left: '0.5rem',
-                  fontFamily: 'Poppins',
-                  boxShadow: 'none', // prevent elevation
-                  paddingX: 0.3,
-                  paddingY: 0.3,
-
-                  backgroundColor:
-                    params.row && params.row.riskScore
-                      ? params.row.riskScore < 4
-                        ? '#DF200733'
-                        : params.row.riskScore >= 4 && params.row.riskScore < 7
-                        ? '#ED9E0B33'
-                        : '#0A9C3633'
-                      : '#0A9C3633',
-                  borderRadius: '2rem',
-                  color: 'white',
-                  textTransform: 'none',
-
-                  fontWeight: 400,
-                  fontSize: '0.85rem',
-                  '&:hover': {
-                    backgroundColor:
-                      params.row && params.row.riskScore
-                        ? params.row.riskScore < 4
-                          ? '#DF200733'
-                          : params.row.riskScore >= 4 && params.row.riskScore < 7
-                          ? '#ED9E0B33'
-                          : '#0A9C3633'
-                        : '#0A9C3633', // prevent background color change
-                    color: 'inherit', // prevent text color change
-                    cursor: 'default', // optional: don't show pointer cursor
-                  },
-                }}
-              >
-                {params.row && params.row.riskScore ? (
-                  params.row.riskScore < 4 ? (
-                    <span
-                      style={{
-                        opacity: 1,
-                        color:
-                          params.row && params.row.riskScore
-                            ? params.row.riskScore < 4
-                              ? '#DF2007'
-                              : params.row.riskScore >= 4 && params.row.riskScore < 7
-                              ? '#ED9E0B'
-                              : '#0A9C36'
-                            : '#0A9C36',
-                      }}
-                    >
-                      Poor
-                    </span>
-                  ) : params.row.riskScore >= 4 && params.row.riskScore < 7 ? (
-                    <span
-                      style={{
-                        opacity: 1,
-                        color:
-                          params.row && params.row.riskScore
-                            ? params.row.riskScore < 4
-                              ? '#DF2007'
-                              : params.row.riskScore >= 4 && params.row.riskScore < 7
-                              ? '#ED9E0B'
-                              : '#0A9C36'
-                            : '#0A9C36',
-                      }}
-                    >
-                      Good
-                    </span>
-                  ) : (
-                    <span
-                      style={{
-                        opacity: 1,
-                        color:
-                          params.row && params.row.riskScore
-                            ? params.row.riskScore < 4
-                              ? '#DF2007'
-                              : params.row.riskScore >= 4 && params.row.riskScore < 7
-                              ? '#ED9E0B'
-                              : '#0A9C36'
-                            : '#0A9C36',
-                      }}
-                    >
-                      Excellent
-                    </span>
-                  )
-                ) : (
-                  <span
-                    style={{
-                      opacity: 1,
-                      color:
-                        params.row && params.row.riskScore
-                          ? params.row.riskScore < 4
-                            ? '#DF2007'
-                            : params.row.riskScore >= 4 && params.row.riskScore < 7
-                            ? '#ED9E0B'
-                            : '#0A9C36'
-                          : '#0A9C36',
-                    }}
-                  >
-                    Good
-                  </span>
-                )}
-              </Button>
-
-              {/**the corresponding risk score button - END */}
+             
             </div>
           );
         },
       },
-      /*{
-        field: 'items',
-        headerName: 'Items',
-        width: 50,
-        height: 450,
-        renderCell: (params) => {
-          return <div>{params.row.items || '3'}</div>;
-        },
-      },*/
-      /*{
-        field: 'status',
-        headerName: 'Status',
-        width: 110,
-        height: 450,
-        renderCell: (params) => {
-          return (
-            <div
-              style={{
-                backgroundColor:
-                  params.row.status === 'Approved'
-                    ? '#B4DAC5'
-                    : params.row.status === 'Rejected'
-                    ? '#F9B8C5'
-                    : '#E4E7EC',
-                borderRadius: '20px',
-                color:
-                  params.row.status === 'Approved' ? '#0B7D3E' : params.row.status === 'Rejected' ? '#D8173D' : 'black',
-                padding: '1px',
-                paddingLeft: '4px',
-                paddingRight: '4px',
-                width: '90px',
-                textAlign: 'center',
-                border: '1px solid #DEDEDE',
-                fontsize: '1rem',
-              }}
-            >
-              {params.row.status}
-            </div>
-          );
-        },
-      },*/
+   
       {
-        field: 'total',
+        field: 'price',
         headerName: 'Price',
-        width: 90,
+        width: 120,
         height: 450,
         renderCell: (params) => {
-          return <div style={{ fontsize: '1rem' }}>₦{params.row.total || '48,602'}</div>;
+          return <div style={{ fontsize: '1rem' }}>₦{params.row.price || '48,602'}</div>;
         },
       },
       // { field: 'invoice', headerName: ' Invoice', width: 170,height:450, renderCell: (params) => {
@@ -368,7 +214,7 @@ const columns = !isMobile
       },
       {
         field: 'name',
-        headerName: 'Product',
+        headerName: 'SKU',
         width: 120,
         height: 250,
         renderCell: (params) => {
