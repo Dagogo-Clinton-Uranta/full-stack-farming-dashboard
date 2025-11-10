@@ -427,7 +427,7 @@ export default function FakeFormsStatsLong({ forms }) {
   const [loading, setLoading] = React.useState(false);
 
   return (
-    <div style={{ height: 650, width: '100%' }}>
+    <div style={{ height: 350, width: '100%' }}>
       {!classes.row ? (
         <CircularProgress />
       ) : (

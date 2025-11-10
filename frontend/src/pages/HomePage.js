@@ -884,7 +884,7 @@ return (
       
       
       
-       <Grid item xs={6} sm={2} sx={{mb: 0, display: {xs: "none", sm: "block"}}}>
+       <Grid item xs={6} sm={2} sx={{mb: 0, display: {xs: "none", sm: "block"}}} style={{width:"80%"}}>
     <FormControl sx={{ minWidth: 140, background: 'white', opacity: "0"  }}>
          <Select
            value={selectedClass}
@@ -979,10 +979,11 @@ return (
    </Grid>
    {/*here */}
 
-           <Grid item xs={12} md={12} lg={12}>
+           <Grid item xs={12} md={12} lg={12} style={{width:"80%"}}>
            <div style={{
              background: 'white' /*'#F8F8F8'*/,  
              padding: '10px',
+            
              marginTop: {xs: "0rem", sm: "-2.5rem"}
            }}>
         { 
