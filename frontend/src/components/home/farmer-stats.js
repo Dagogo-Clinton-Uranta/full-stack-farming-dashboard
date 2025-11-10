@@ -83,7 +83,7 @@ const columns = !isMobile?[
   },
  
   { field: 'location', headerName: 'Location',  width: 380,height:450, renderCell: (params) => {
-    return <div sx={{fontSize:"1rem",display:"none"}}> {params.row.locationName ? params.row.locationName.slice(0,35)+"...":"n/a"}</div>;
+    return <div sx={{fontSize:"1.2rem",display:"none"}}> {params.row.locationName ? params.row.locationName.slice(0,35)+"...":"n/a"}</div>;
   }, },
 
   
@@ -161,175 +161,151 @@ export default function FarmerStats({ farmers }) {
 
 
   return (
-    <div style={{ height: 450, width: '100%' }}>
-       { !classes.row?
-       <CircularProgress/>
-     :
+    <div style={{ height: 650, width: '100%' }}>
+    {!classes.row ? (
+      <CircularProgress />
+    ) : (
       <DataGrid
-        rows={farmers}
-        rowHeight={60}
-        onCellClick={handleCellClick}
         sx={{
           '& .MuiDataGrid-row': {
-           
-           // marginTop:"3px",
-           // marginBottom:"3px",
-           
-           
-            color:"black",
-            borderColor:"transparent"
-           
+            // marginTop:"3px",
+            // marginBottom:"3px",
+
+            color: 'black',
+            borderColor: 'transparent',
           },
-  
-          '& .MuiDataGrid-row:nth-child(even)': {
-            backgroundColor: '#ffffff', // White background for even rows
+          '& .MuiDataGrid-cell:focus': {
+            outline: 'none', // Removes the blue focus outline
           },
-  
-          '& .MuiDataGrid-row:nth-child(odd)': {
-            backgroundColor: '#f4f4f4', // Light background for odd rows
+          '& .MuiDataGrid-columnHeaders': {
+            backgroundColor: '#F5F5F5', // 👈 header background
+            fontSize: '0.9rem',
           },
-  
-  
+
           '& .MuiDataGrid-virtualScroller': {
-            overflow: 'hidden', // Hides both scrollbars
+            overflowY: 'hidden',
           },
           '& .MuiDataGrid-root': {
-            scrollbarWidth: 'none', // For Firefox
+            scrollbarWidth: 'none',
           },
           '& .MuiDataGrid-root::-webkit-scrollbar': {
-            display: 'none', // For Chrome, Safari, and Edge
+            display: 'none',
+          },
+          '& .MuiDataGrid-columnHeaderCheckbox, & .MuiDataGrid-cellCheckbox': {
+            width: '40px', // reduce default space (default ~56px)
+            maxWidth: '40px',
+            minWidth: '40px',
           },
         }}
-        //getRowClassName={(params) => (classes.row)}
-        columns={columns.map((col,index) => {
+        //getRowClassName={(params) =>(classes.row)}
+        onCellClick={handleCellClick}
+        rows={farmers}
+        rowHeight={80}
+        disableSelectionOnClick
+        columns={columns.map((col, index) => {
           if (col.field === 'actions') {
             return {
               ...col,
               renderCell: (params) => (
-                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  {/*<Button
-                    
-                      onClick={() =>{ 
-                     
-                        
-                        dispatch(saveFarmerInFocus(params.row))
-            
-                        setTimeout(()=>{
-                     
-                        navigate('/dashboard/farmer-profile')
-                       
-                      },
-                        600)
-            
-            
-                        setTimeout(()=>{
-                     
-                         
-                         
-                        },
-                          1000)
-  
-                      }
-                      }
-
-
-
-                   
-
-
-                    variant="contained"
-                    style={{ minWidth: '130px', backgroundColor: "#2DA840", marginRight: '20px' }}
-                  >
-                   View
-                    </Button>*/}
-
-
-                  <span 
-                  style={{cursor:"pointer",color:"green",textDecoration:"underline"}}
-                  
-                  onClick={() =>{ 
-                     
-                    //dispatch(saveFarmerInFocus(params.row))
-                    dispatch(fetchFarmerById(params.row))    
-                    .then(()=>{ 
-        
-                    setTimeout(()=>{
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '5rem' }}>
                  
-                    navigate('/dashboard/farmer-profile')
-                   
-                  },
-                    600)
+                  <div sx={{ display: 'flex', gap: '0.5rem' }}>
+                  
 
-                  
-                   })
-
-                  }
-                  }
-                  
-                  
-                  
-                  >
-                    View
+                    <span
+                      onClick={() => {
+                        //dispatch(saveFarmerInFocus(params.row))
+                        dispatch(fetchFarmerById(params.row)).then(() => {
+                          setTimeout(() => {
+                            navigate('/dashboard/farmer-profile');
+                          }, 600);
+                        });
+                      }}
+                      style={{ cursor: 'pointer', color: '#0A6054', fontSize: '1rem' }}
+                    >
+                      View
                     </span>
-                  
+                  </div>
                 </div>
               ),
             };
-          }else if(col.field === 'farmerName'){
-            
+          } else if (col.field === 'farmerName') {
             return {
               ...col,
               renderCell: (params) => (
-               
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'flex-start',
+                    gap: '2.5rem',
+                    width: 450,
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start' }}>
+                    <div>{/*THE NUMBERS SHOULD GO HERE */}</div>
+                    {/*<img src={params.row.photo} style ={{height:"50px",width:"60px",borderRadius:"16px"}}/>*/}
 
+                    <img
+                      src={params.row.photo}
+                      alt="farmer photo"
+                      loading="lazy"
+                      onError={({ currentTarget }) => {
+                        currentTarget.onerror = null;
+                        currentTarget.src =
+                          params.row.index === 0
+                            ? farmer1
+                            : params.row.index === 1
+                            ? farmer2
+                            : params.row.index === 2
+                            ? farmer3
+                            : params.row.index === 3
+                            ? farmer4
+                            : params.row.index === 4
+                            ? farmer5
+                            : params.row.index === 5
+                            ? farmer6
+                            : params.row.index === 6
+                            ? farmer7
+                            : params.row.index === 7
+                            ? farmer8
+                            : params.row.index === 8
+                            ? farmer9
+                            : params.row.index === 9
+                            ? farmer10
+                            : farmer10;
+                      }}
+                      style={{ height: '50px', width: '50px', borderRadius: '50%' }}
+                    />
+                  </div>
 
-              
-                <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"2.5rem",width:450}}>
-        
-                 <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start"}}><div>{/*THE NUMBERS SHOULD GO HERE */}</div>
-
-                  {/*<img src={params.row.image} style ={{height:"50px",width:"60px",borderRadius:"16px"}}/>*/}
-                  
-
-        <img src={params.row.photo?params.row.photo:params.row.image} 
-        alt='farmer photo'
-       loading='lazy'
-     
-      
-       onError={({ currentTarget }) => {
-        currentTarget.onerror = null; 
-        currentTarget.src=params.row.index === 0 ? farmer1 : params.row.index === 1 ? farmer2: params.row.index === 2 ? farmer3: params.row.index === 3 ?farmer4 : params.row.index === 4 ?farmer5 : params.row.index === 5 ?farmer6 : params.row.index === 6 ?farmer7 : params.row.index === 7 ? farmer8: params.row.index === 8 ? farmer9: params.row.index === 9 ?farmer10 :farmer10 ;
-     }} 
-
-      style ={{height:"50px",width:"50px",borderRadius:"50%"}}
-      />
-
-                 
-                 </div>
-               
-                <span style={{display:"flex",alignItems:"center",justifyContent:"flex-start",textAlign:"left",width:"40px",fontSize:"1rem"}}>{params.row.farmerName}</span>
-         
-               </div>
-            
-            ),
-
-
-
+                  <span
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'flex-start',
+                      textAlign: 'left',
+                      width: '40px',
+                      fontSize: '1rem',
+                    }}
+                  >
+                    {params.row.farmerName}
+                  </span>
+                </div>
+              ),
             };
-
-
           }
           return col;
         })}
         initialState={{
           pagination: {
-            paginationModel: { page: 0, pageSize: 5 },
+            paginationModel: { page: 0, pageSize: 10 },
           },
         }}
-        pageSizeOptions={[5, 10]}
-        
+        pageSizeOptions={[10]}
+        checkboxSelection={true}
       />
-   }
-    </div>
+    )}
+  </div>
   );
 }

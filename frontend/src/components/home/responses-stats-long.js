@@ -58,7 +58,7 @@ const columns = !isMobile
       {
         field: 'createdAt',
         headerName: 'Date',
-        width: 150,
+        width: 190,
         height: 450,
         renderCell: (params) => {
           return (
@@ -80,7 +80,7 @@ const columns = !isMobile
       {
         field: 'formName',
         headerName: 'Name',
-        width: 280,
+        width: 320,
         height: 250,
         renderCell: (params) => {
           return (
@@ -126,7 +126,7 @@ const columns = !isMobile
       {
         field: 'agentName',
         headerName: 'Agent',
-        width: 180,
+        width: 260,
         height: 450,
         renderCell: (params) => {
           return <div style={{ fontsize: '1rem' }}>{params.row.agentName}</div>;

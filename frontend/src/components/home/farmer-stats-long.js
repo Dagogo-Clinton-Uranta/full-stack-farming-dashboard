@@ -62,8 +62,8 @@ const columns = !isMobile
         width: 250,
         renderCell: (params) => {
           return (
-            <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
-              <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ fontSize: '1rem', display: 'flex', flexDirection: 'column' }}>
+              <div style={{ fontSize: '1rem', display: 'flex', flexDirection: 'column' }}>
                 {params.row.id && `${params.row.id}`}
               </div>
             </div>
@@ -74,7 +74,7 @@ const columns = !isMobile
       {
         field: 'farmerName',
         headerName: 'Farmer',
-        width: 250,
+        width: 300,
         height: 250,
         renderCell: (params) => {
           return (
@@ -120,7 +120,7 @@ const columns = !isMobile
                     justifyContent: 'flex-start',
                     textAlign: 'left',
                     width: '40px',
-                    fontSize: '0.7rem',
+                    fontSize: '1rem',
                     position: 'relative',
                     left: '-0rem',
                   }}
@@ -141,7 +141,7 @@ const columns = !isMobile
                   border: '1px solid #DEDEDE',
                   position: 'relative',
                   left: '2rem',
-                  fontSize: '0.7rem',
+                  fontSize: '1rem',
                 }}
               >
                 {'My Farmer'}
@@ -153,11 +153,11 @@ const columns = !isMobile
       {
         field: 'locationName',
         headerName: 'Location',
-        width: 180,
+        width: 220,
         height: 450,
         renderCell: (params) => {
           return (
-            <div style={{ fontSize: '0.7rem' }}>
+            <div style={{ fontSize: '1rem' }}>
               {params.row.locationName && params.row.locationName.slice(0, 35) + '...'}
             </div>
           );
@@ -166,11 +166,11 @@ const columns = !isMobile
       {
         field: 'onboardDate', //params.row.onBOardDate is giving issues, so use createdAT
         headerName: 'Date',
-        width: 140,
+        width: 240,
         height: 450,
         renderCell: (params) => {
           return (
-            <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ fontSize: '1rem', display: 'flex', flexDirection: 'column' }}>
               {params.row.createdAt? new Date(params.row.createdAt).toDateString():params.row.createdAt && new Date(params.row.createdAt).toDateString() }
 
               <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
@@ -264,7 +264,7 @@ export default function FarmerStatsLong({ farmers }) {
   const [loading, setLoading] = React.useState(false);
 
   return (
-    <div style={{ height: 650, width: '100%' }}>
+    <div style={{ height: 700, width: '100%' }}>
       {!classes.row ? (
         <CircularProgress />
       ) : (
@@ -324,7 +324,7 @@ export default function FarmerStatsLong({ farmers }) {
                             }, 600);
                           });
                         }}
-                        style={{ cursor: 'pointer', color: '#0A6054', fontSize: '0.7rem' }}
+                        style={{ cursor: 'pointer', color: '#0A6054', fontSize: '1rem' }}
                       >
                         View
                       </span>
@@ -389,7 +389,7 @@ export default function FarmerStatsLong({ farmers }) {
                         justifyContent: 'flex-start',
                         textAlign: 'left',
                         width: '40px',
-                        fontSize: '0.7rem',
+                        fontSize: '1rem',
                       }}
                     >
                       {params.row.farmerName}

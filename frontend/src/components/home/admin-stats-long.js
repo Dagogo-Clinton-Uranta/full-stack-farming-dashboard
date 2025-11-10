@@ -73,7 +73,7 @@ const columns = !isMobile
       {
         field: 'firstName',
         headerName: 'Admin',
-        width: 250,
+        width: 300,
         height: 250,
         renderCell: (params) => {
           return (
@@ -119,7 +119,7 @@ const columns = !isMobile
       {
         field: 'location',
         headerName: 'Location',
-        width: 150,
+        width: 220,
         height: 450,
         renderCell: (params) => {
           return <div style={{ fontsize: '1rem' }}>{params.row.location && params.row.location}</div>;
@@ -128,7 +128,7 @@ const columns = !isMobile
       {
         field: 'createdAt',
         headerName: 'Onboard Date',
-        width: 180,
+        width: 220,
         height: 450,
         renderCell: (params) => {
           return (
@@ -150,7 +150,7 @@ const columns = !isMobile
       {
         field: 'actions',
         headerName: 'Action',
-        width: 110,
+        width: 140,
         height: 250,
       },
     ]

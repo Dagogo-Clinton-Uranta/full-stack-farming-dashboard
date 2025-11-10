@@ -266,7 +266,7 @@ useEffect(()=>{
           <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",borderRadius:"2rem",padding:"0.5rem" }}>
          
               <Box sx={{ width: '100%', marginTop: '0%'}}>
-                <SmallCustomSearchBar   title={"Search Farmers"} />
+                <SmallCustomSearchBar   title={"Search Admins"} />
               </Box>
            </Grid>
 

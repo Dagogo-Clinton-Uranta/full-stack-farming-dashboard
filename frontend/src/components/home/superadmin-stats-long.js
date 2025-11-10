@@ -73,7 +73,7 @@ const columns = !isMobile
       {
         field: 'firstName',
         headerName: 'Super Admin',
-        width: 150,
+        width: 300,
         height: 250,
         renderCell: (params) => {
           return (
@@ -85,7 +85,7 @@ const columns = !isMobile
                   display: 'flex',
                   alignItems: 'flex-start',
                   justifyContent: 'flex-start',
-                  // textAlign: 'left',
+                   textAlign: 'left',
                   width: '40px',
                   fontsize: '1rem',
                   position: 'relative',
@@ -94,62 +94,16 @@ const columns = !isMobile
               >
                 {params.row.firstName + ' ' + params.row.lastName}
               </span>
-              <div
-                style={{
-                  backgroundColor: '#FFE6BD',
-                  borderRadius: '20px',
-                  color: '#B36034',
-                  padding: '1px',
-                  paddingLeft: '12px',
-                  paddingRight: '12px',
-                  width: '110px',
-                  textAlign: 'center',
-                  border: '1px solid #DEDEDE',
-                  position: 'relative',
-                  left: '2rem',
-                  fontsize: '1rem',
-                }}
-              >
-                {'Super Admin'}
-              </div>
+             
             </div>
           );
         },
       },
-           {
-        // field: 'name',
-        // headerName: 'Name',
-        width: 120,
-        height: 250,
-        renderCell: (params) => {
-          return (
-            <div
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: '2.5rem', width: 450 }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start' }}>
-                <div>{/*THE NUMBERS SHOULD GO HERE */}</div>
-              </div>
-
-              <span
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'flex-start',
-                  textAlign: 'left',
-                  width: '40px',
-                  fontSize: '0.5rem',
-                }}
-              >
-                {params.row.name}
-              </span>
-            </div>
-          );
-        },
-      },
+           
       {
         field: 'location',
         headerName: 'Location',
-        width: 170,
+        width: 220,
         height: 450,
         renderCell: (params) => {
           return <div style={{ fontsize: '1rem' }}>{params.row.location && params.row.location}</div>;
@@ -158,7 +112,7 @@ const columns = !isMobile
       {
         field: 'createdAt',
         headerName: 'Onboard Date',
-        width: 180,
+        width: 220,
         height: 450,
         renderCell: (params) => {
           return (

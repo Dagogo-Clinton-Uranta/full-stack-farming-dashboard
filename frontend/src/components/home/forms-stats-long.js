@@ -78,14 +78,14 @@ const columns = !isMobile
       {
         field: 'createdAt',
         headerName: 'Date',
-        width: 200,
+        width: 250,
         height: 450,
         renderCell: (params) => {
           return (
             <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
               {params.row.createdAt && new Date(params.row.createdAt).toDateString()}
 
-              <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
+              <div style={{ fontSize: '1rem', display: 'flex', flexDirection: 'column' }}>
                 {params.row.createdAt &&
                   new Date(params.row.createdAt).toLocaleTimeString('en-US', {
                     hour: 'numeric',
@@ -100,7 +100,7 @@ const columns = !isMobile
       {
         field: 'title',
         headerName: 'Name',
-        width: 400,
+        width: 480,
         height: 250,
         renderCell: (params) => {
           return (
@@ -113,7 +113,7 @@ const columns = !isMobile
                   alignItems: 'flex-start',
                   justifyContent: 'flex-start',
                   textAlign: 'left',
-                  width: '40px',
+                  
                   fontsize: '1rem',
                   position: 'relative',
                   left: '-0rem',
@@ -147,7 +147,7 @@ const columns = !isMobile
       {
         field: 'actions',
         headerName: 'Action',
-        width: 160,
+        width: 190,
         height: 250,
       },
     ]
@@ -179,7 +179,7 @@ const columns = !isMobile
                   justifyContent: 'flex-start',
                   textAlign: 'left',
                   width: '40px',
-                  fontSize: '0.5rem',
+                  fontSize: '1rem',
                 }}
               >
                 {params.row.title}
@@ -218,7 +218,7 @@ export default function FormsStatsLong({ forms }) {
   const [loading, setLoading] = React.useState(false);
 
   return (
-    <div style={{ height: 650, width: '100%' }}>
+    <div style={{ height: 950, width:'100%' }}>
       {!classes.row ? (
         <CircularProgress />
       ) : (

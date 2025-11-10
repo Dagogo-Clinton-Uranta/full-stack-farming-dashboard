@@ -507,12 +507,12 @@ export const fetchAllFarmers = () => async (dispatch,getState) => {
   const {auth:{user}} = getState()
 
   ////console.log("WE ARE FETCHING ALL FARMERS, DO WE HAVE A TOKEN?-->",user)
-  const config = {
-    headers:{
-      'Content-type':"application/json",
-      Authorization:`Bearer ${user.token}`
-    }
-   }
+  //const config = {
+  //  headers:{
+  //    'Content-type':"application/json",
+  //    Authorization:`Bearer ${user.token}`
+  //  }
+  // }
 
   const farmer1 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724863974/farmer8_l3ewpm.png"
   const farmer2 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724863990/farmer2_icjojq.png"

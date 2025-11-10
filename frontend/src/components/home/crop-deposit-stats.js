@@ -30,11 +30,11 @@ const columns = !isMobile
       {
         field: 'id',
         headerName: 'Crop',
-        width: 70,
+        width: 100,
         renderCell: (params) => {
           return (
-            <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
-              <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ fontSize: '1rem', display: 'flex', flexDirection: 'column' }}>
+              <div style={{ fontSize: '1rem', display: 'flex', flexDirection: 'column' }}>
                 {params.row.id && `#${params.row.id.slice(0, 5)}`}
               </div>
             </div>
@@ -44,11 +44,11 @@ const columns = !isMobile
       {
         field: 'depositDate',
         headerName: 'Date',
-        width: 120,
+        width: 150,
         height: 450,
         renderCell: (params) => {
           return (
-            <div style={{ fontSize: '0.7rem', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ fontSize: '1rem', display: 'flex', flexDirection: 'column' }}>
               {params.row.depositDate && new Date(params.row.depositDate).toDateString()}
 
               <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
@@ -66,7 +66,7 @@ const columns = !isMobile
       {
         field: 'cropName',
         headerName: 'Name',
-        width: 250,
+        width: 160,
         height: 250,
         renderCell: (params) => {
           return (
@@ -85,7 +85,7 @@ const columns = !isMobile
                     justifyContent: 'flex-start',
                     textAlign: 'left',
                     width: '40px',
-                    fontSize: '0.7rem',
+                    fontSize: '1rem',
                     position: 'relative',
                     left: '-0rem',
                   }}
@@ -107,7 +107,7 @@ const columns = !isMobile
                   border: '1px solid #DEDEDE',
                   position: 'relative',
                   left: '2rem',
-                  fontSize: '0.7rem',
+                  fontSize: '1rem',
                 }}
               >
                 {'Crop'}
@@ -263,10 +263,10 @@ const columns = !isMobile
       {
         field: 'earnings',
         headerName: 'Quantity',
-        width: 110,
+        width: 70,
         height: 450,
         renderCell: (params) => {
-          return <div style={{ fontSize: '0.7rem' }}>{params.row.earnings}</div>;
+          return <div style={{ fontSize: '1rem' }}>{params.row.earnings}</div>;
         },
       },
       {
@@ -293,7 +293,7 @@ const columns = !isMobile
                 width: '90px',
                 textAlign: 'center',
                 border: '1px solid #DEDEDE',
-                fontSize: '0.7rem',
+                fontSize: '1rem',
               }}
             >
               {params.row.status || 'Deposited'}
@@ -307,7 +307,7 @@ const columns = !isMobile
         width: 90,
         height: 450,
         renderCell: (params) => {
-          return <div style={{ fontSize: '0.7rem' }}>₦{params.row.total || '48,602'}</div>;
+          return <div style={{ fontSize: '1rem' }}>₦{params.row.total || '48,602'}</div>;
         },
       },
       {
@@ -417,7 +417,7 @@ export default function CropDepositStats({ cropDeposits }) {
                     <div sx={{ display: 'flex', gap: '0.5rem' }}>
                     
 
-                      <span style={{ cursor: 'pointer', color: '#0A6054', fontSize: '0.7rem' }}>
+                      <span style={{ cursor: 'pointer', color: '#0A6054', fontSize: '1rem' }}>
                         View
                       </span>
                     </div>
