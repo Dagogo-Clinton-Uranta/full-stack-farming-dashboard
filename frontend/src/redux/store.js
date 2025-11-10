@@ -27,6 +27,8 @@ const persistConfig = {
   key: 'root',
   storage,
   // blacklist: ['auth']
+  whitelist: [], // No reducers will be persisted
+  blacklist: [], // No reducers are blacklisted, as we are not persisting anything
 };
 
 const persistedReducer = persistReducer(persistConfig, reducers);
