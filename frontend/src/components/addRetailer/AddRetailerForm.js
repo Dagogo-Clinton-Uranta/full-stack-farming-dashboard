@@ -9,7 +9,7 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { useDispatch, useSelector } from 'react-redux';
 import { signup, uploadImage } from 'src/redux/actions/auth.action';
-import { addNewAgent, addNewDeposit,addNewFarmer, addNewRetailer } from 'src/redux/actions/group.action';
+import { addNewAgent, addNewDeposit,addNewFarmer, addNewRetailer,addNewRetailerWithImage } from 'src/redux/actions/group.action';
 import { notifySuccessFxn } from 'src/utils/toast-fxn';
 import { makeStyles } from '@mui/styles/node';
 import { v4 as uuidv4 } from 'uuid';
@@ -109,18 +109,40 @@ export default function AddRetailerForm() {
 
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [selectedFile, setSelectedFile] = useState({selectedFile: [], selectedFileName: []});
+  const [selectedFile, setSelectedFile] = useState({selectedFile: null, selectedFileName: null});
   const [file, setFile] = useState();
 
-  const handleselectedFile = event => {
+  const handleselectedFile = (event) => {
+    const file = event.target.files[0];
+    if (!file) return; // no file selected
+  
+    // Allowed file types
+    const allowedTypes = [
+      "image/png",   // PNG
+      "image/jpeg",  // JPEG
+      "image/jpg",   // JPG
+      "image/webp",  // WebP
+      "image/gif",   // GIF (optional)
+      "image/tiff",  // TIFF (optional)
+      "image/bmp",   // BMP (optional)
+      "image/svg+xml" // SVG (optional)
+    ];
+  
+    // Check file type
+    if (!allowedTypes.includes(file.type)) {
+      alert("Please upload a valid image file (PNG, JPG, or JPEG).");
+      event.target.value = ""; // clear the input
+      return;
+    }
+  
+    // If valid, update state
     setSelectedFile({
-        selectedFile: event.target.files[0],
-        selectedFileName: event.target.files[0].name
+      selectedFile: file,
+      selectedFileName: file.name,
     });
-    setFile(URL.createObjectURL(event.target.files[0]));
-    setPicture(event.target.files[0].name);
-};
-
+    setFile(URL.createObjectURL(file));
+    setPicture(file.name);
+  };
 
 const handleChange = (e) => {
   
@@ -149,8 +171,36 @@ const generatedString =uuidv4()
 
       phone,
          };
-    dispatch(addNewRetailer(agentInfo, navigate, setLoading)); 
 
+         if(selectedFile.selectedFile){
+          dispatch(addNewRetailerWithImage(agentInfo, navigate, setLoading,
+            setCountry,
+            setPhone,
+            setCompanyName,
+            setAddress,
+            setFirstName,
+            setLastName,
+            setEmail,
+            setSelectedFile,
+            setFile,
+            setPicture
+          ));
+         
+         }
+         else{
+         dispatch(addNewRetailer(agentInfo, navigate, setLoading,
+          setCountry,
+          setPhone,
+          setCompanyName,
+          setAddress,
+          setFirstName,
+          setLastName,
+          setEmail,
+          setSelectedFile,
+          setFile,
+          setPicture
+         )); 
+         }
     setTimeout(()=>{setLoading(false)},4000)
   }
 
@@ -254,7 +304,7 @@ const generatedString =uuidv4()
             position: "relative",
             top: "-2rem",
             left: "0.2rem",
-            opacity: !selectedFile.selectedFileName ? "0" : "0",
+            opacity:selectedFile &&  !selectedFile.selectedFileName ? "0" : "0",
             fontFamily: "Arial"
           }}
           onChange={handleselectedFile}
@@ -272,6 +322,18 @@ const generatedString =uuidv4()
   {/* Right Grid Item */}
   <Grid item xs={12} sm={5} sx={{ marginTop: "0rem" }}>
     <Stack spacing={3}>
+
+    <TextField
+        name="phone"
+        required
+        label="Phone"
+        value={phone}
+        onChange={(e) => setPhone(e.target.value)}
+        InputProps={{ style: { height: "3rem", paddingLeft: "1rem" } }}
+        fullWidth
+      />
+
+      
       <TextField
         name="lname"
         required
@@ -282,15 +344,7 @@ const generatedString =uuidv4()
         fullWidth
       />
 
-      <TextField
-        name="phone"
-        required
-        label="Phone"
-        value={phone}
-        onChange={(e) => setPhone(e.target.value)}
-        InputProps={{ style: { height: "3rem", paddingLeft: "1rem" } }}
-        fullWidth
-      />
+     
 
       <TextField
         name="email"
@@ -306,6 +360,7 @@ const generatedString =uuidv4()
       <FormControl sx={{ minWidth: { xs: "100%", sm: 140 }, background: 'white' }}>
         <Select
           value={country}
+          required
           onChange={(e) => setCountry(e.target.value)}
           displayEmpty
           label=""

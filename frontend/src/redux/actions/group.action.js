@@ -167,9 +167,17 @@ console.log("AGENTS RES IS --->",res)
 
 
 
-
-
-export const addNewRetailer = (farmerInfo) => async (dispatch) => {
+export const addNewRetailerWithImage = (farmerInfo,
+  setCountry,
+setPhone,
+setCompanyName,
+setAddress,
+setFirstName,
+setLastName,
+setEmail,
+setSelectedFile,
+setFile,
+setPicture) => async (dispatch) => {
   
 
   const uploadToS3 = async (file) => {
@@ -213,6 +221,16 @@ console.log("RETAILERS RES IS --->",res)
  
   }).then(()=>{
     notifySuccessFxn('Retailer Successfully Added!')
+    setCountry('')
+    setPhone('')
+    setCompanyName('')
+    setAddress('')
+    setFirstName('')
+    setLastName('')
+    setEmail('')
+    setSelectedFile({selectedFile: null, selectedFileName: null})
+    setFile(null)
+    setPicture(null)
   })
   .catch((error) => {
     console.error("Error adding retailer:", error);
@@ -222,9 +240,54 @@ console.log("RETAILERS RES IS --->",res)
 
 }).catch((error) => {
   console.log("General Error adding new retailer:", error);
-  
+  notifyErrorFxn('Could not add retailer, please make sure you have filled in all fields');
   dispatch(isItLoading(false));
 });
+
+}
+
+
+
+
+export const addNewRetailer = (farmerInfo,
+  setCountry,
+setPhone,
+setCompanyName,
+setAddress,
+setFirstName,
+setLastName,
+setEmail,
+setSelectedFile,
+setFile,
+setPicture
+) => async (dispatch) => {
+  
+
+
+  console.log("ADDING NEW Retailer WITHOUT IMAGE")
+  axios.post(`${baseUrl}/api/retailers/admincreateretailer`,{...farmerInfo,photoUrl:""})
+  .then((res)=>{
+    console.log("we have refetched all retailers")
+   dispatch(fetchAllRetailers())
+
+ 
+  }).then(()=>{
+    notifySuccessFxn('Retailer Successfully Added!')
+    setCountry('')
+    setPhone('')
+    setCompanyName('')
+    setAddress('')
+    setFirstName('')
+    setLastName('')
+    setEmail('')
+    setSelectedFile({selectedFile: null, selectedFileName: null})
+    setFile(null)
+    setPicture(null)
+  })
+  .catch((error) => {
+    console.error("Error adding retailer:", error);
+    notifyErrorFxn('Could not add retailer, please make sure you have not registered with this email before');
+  });
 
 }
 
