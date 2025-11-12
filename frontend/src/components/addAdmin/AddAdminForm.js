@@ -70,54 +70,27 @@ export default function AddAdminForm() {
   const classes = useStyles();
   
   const [loading, setLoading] = useState(false);
-  const [sname, setSName] = useState('');
-  const [fname, setFName] = useState('');
-  const [lname, setLName] = useState('');
   const [email, setEmail] = useState('');
-  const [sport, setSport] = useState('');
-
-  const [phoneNumber, setPhoneNumber] = useState('');
   const [country, setCountry] = useState('');
-  const [countryState, setCountryState] = useState('');
-
-  const [farmSize,setFarmSize]=  useState('');
   const [phone,setPhone]=  useState('');
   const [lastName,setLastName]=  useState('');
-  const [containerName,setContainerName]=  useState('');
   const [firstName,setFirstName]=  useState('');
-  const [produce,setProduce]=  useState('');
-  const [market,setMarket]=  useState('');
-  const [chemicals,setChemicals]=  useState('');
-  const [organicFarmingInterest,setOrganicFarmingInterest]=  useState('');
-  const [insurance,setInsurance]=  useState('');
   const [role,setRole]=  useState('');
 
-  const [familySize,setFamilySize]=  useState('');
-  const [age,setAge]=  useState('');
-  const [additionalInfo,setAdditionalInfo]=  useState('');
-  
-
-  
-  const [picture, setPicture] = useState('');
-
- const [part1, setPart1] = useState(true);
- const [part2, setPart2] = useState(false);
+ 
 
 
+  const stateSetters = {
+    setPhone,
+    setFirstName,
+    setLastName,
+    setCountry,
+    setRole,
+    setLoading,
+    setEmail
+   
+  };
 
-  const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
-  const [selectedFile, setSelectedFile] = useState({selectedFile: [], selectedFileName: []});
-  const [file, setFile] = useState();
-
-  const handleselectedFile = event => {
-    setSelectedFile({
-        selectedFile: event.target.files[0],
-        selectedFileName: event.target.files[0].name
-    });
-    setFile(URL.createObjectURL(event.target.files[0]));
-    setPicture(event.target.files[0].name);
-};
 
 
 const handleChange = (e) => {
@@ -129,7 +102,7 @@ const handleChange = (e) => {
   
 const generatedString =uuidv4()
 
-  const userSignup = (e) => {
+  const addAdmin = (e) => {
     e.preventDefault();
     setLoading(true);
     const adminInfo = {
@@ -143,13 +116,13 @@ const generatedString =uuidv4()
      is_active:true,
       phone,
          };
-    dispatch(addNewAdmin(adminInfo, navigate, setLoading)); 
+    dispatch(addNewAdmin(adminInfo, navigate, setLoading,stateSetters)); 
 
     setTimeout(()=>{setLoading(false)},4000)
   }
 
 
-  // const userSignup = (e) => {
+  // const addAdmin = (e) => {
   //   e.preventDefault();
   //   setLoading(true);
   //   const user = {fname, lname, email, password};
@@ -158,7 +131,7 @@ const generatedString =uuidv4()
 
   return (
     <>
-      <form onSubmit={userSignup}>
+      <form onSubmit={addAdmin}>
 
 { 
 <>

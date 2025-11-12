@@ -284,6 +284,17 @@ export default function AddNewProductForm() {
 })
 
 
+
+const stateSetters = {
+  setProductName,
+  setPrice,
+  setNextHarvestDate,
+  setNextHarvestQuantity,
+  setUnitQuantity,
+  setImage
+  };
+
+
    const handleImageUpload = (event) => {
     setImage({
       selectedFile: event.target.files[0],
@@ -404,7 +415,7 @@ if(productFound){
   return
 }
    else{
-   dispatch(addProduceCrop(updatedFields))
+   dispatch(addProduceCrop(updatedFields,stateSetters))
    }
   setTimeout( ()=>{setLoading(false) },2500)
  

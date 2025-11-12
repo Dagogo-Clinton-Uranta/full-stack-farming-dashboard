@@ -114,7 +114,7 @@ export const addNewFarmer = (farmerInfo) => async (dispatch) => {
 }
 
 
-export const addNewAgent = (farmerInfo) => async (dispatch) => {
+export const addNewAgent = (farmerInfo,navigate,setLoading,stateSetters) => async (dispatch) => {
   
 
   const uploadToS3 = async (file) => {
@@ -155,12 +155,36 @@ console.log("AGENTS RES IS --->",res)
     console.log("we have refetched all agents")
    dispatch(fetchAgentsFromPage())
   }).then(()=>{
+
+
+  
+
+  
+    const resetValues = {
+     gender:'',
+      country:'',
+      firstName:'',
+      lastName:'',
+      email:'',
+      selectedFile:{selectedFile: null, selectedFileName: null},
+      loading:false,
+      
+      };
+      // Reset all states to default
+      for (const [key, setFunction] of Object.entries(stateSetters)) {
+      setFunction(resetValues[key]);
+      }
+      
+
+
+
     notifySuccessFxn('Agent Successfully Added!')
   })
 
 }).catch((error) => {
   console.log("General Error adding new agent:", error);
   dispatch(isItLoading(false));
+  notifyErrorFxn('Error Adding Agent, please check your values and try again!')
 });
 
 }
@@ -292,7 +316,7 @@ setPicture
 }
 
 
-export const addNewAdmin = (adminInfo) => async (dispatch) => {
+export const addNewAdmin = (adminInfo,navigate,setLaoding,stateSetters) => async (dispatch) => {
   
   console.log("ADDING NEW Admin")
   axios.post(`${baseUrl}/api/admins`,adminInfo)
@@ -300,7 +324,30 @@ export const addNewAdmin = (adminInfo) => async (dispatch) => {
     console.log("we have refetched all admins")
    dispatch(fetchAllAdmins())
   }).then(()=>{
+
+
+
+    const resetValues = {
+      phone:'',
+      firstName:'',
+      lastName:'',
+      country:'',
+      role:'',
+      loading:false,
+      email:''
+     
+    };
+  
+    // Reset all states to default
+    for (const [key, setFunction] of Object.entries(stateSetters)) {
+      setFunction(resetValues[key]);
+    }
+
+    dispatch(fetchAllAdmins())
+  
     notifySuccessFxn('Admin Successfully Added!')
+
+
   })
 
 }
@@ -1548,7 +1595,7 @@ export const updateProduceCrop = (produceObject) => async (dispatch) => {
 }
 
 
-export const addProduceCrop = (produceObject) => async (dispatch) => {
+export const addProduceCrop = (produceObject,stateSetters) => async (dispatch) => {
   const uploadToS3 = async (file) => {
 
     console.log("PABOUT TO SEND TO S3--->",file)
@@ -1587,6 +1634,20 @@ export const addProduceCrop = (produceObject) => async (dispatch) => {
     notifySuccessFxn("Produce Successfully Added!")
     //dispatch(saveProductInFocus(results.data.productInfo))
     dispatch(fetchAllFarmerProduce())
+
+    const resetValues = {
+      productName:'',
+      price:'',
+      nextHarvestDate:'',
+      nextHarvestQuantity:'',
+      unitQuantity:'',
+      setImage:{selectedFile: null, selectedFileName: null}
+      };
+      // Reset all states to default
+      for (const [key, setFunction] of Object.entries(stateSetters)) {
+      setFunction(resetValues[key]);
+      }
+      
    }
    else{
 
@@ -1686,7 +1747,7 @@ export const updateFarmerSingleInput = (farmerObject) => async (dispatch) => {
 
 
 
-export const submitNewResponseIntake = (response,photo,setStep1,setStep2,setStep3) => async (dispatch) => {
+export const submitNewResponseIntake = (response,photo,setStep1,setStep2,setStep3,stateSetters) => async (dispatch) => {
   const uploadToS3 = async (file) => {
 
     console.log("PABOUT TO SEND TO S3--->",file)
@@ -1725,6 +1786,55 @@ export const submitNewResponseIntake = (response,photo,setStep1,setStep2,setStep
     setStep1(false)
     setStep2(false)
     setStep3(true)
+
+      // Reset all states to their default values:
+  const resetValues = {
+    phone: '',
+    firstName: '',
+    lastName: '',
+    otherNames: '',
+    gender: '',
+    age: '',
+    maritalStatus: '',
+    noOfSpouse: '',
+    noOfChildren: '',
+    hasID: false,
+    idTpye: '',
+    hasSmartphone: false,
+    farmingType: '',
+    cropsLivestock: [],
+    currentCrops: '',
+    farmSize: '',
+    farmSizeUnit: '',
+    farmLocation: '',
+    gpsLocation: { latitude: null, longitude: null },
+    whereDoYouSell: '',
+    irrigation: false,
+    insurance: false,
+    organicFarming: false,
+    farmingExperience: '',
+    previousProduction: '',
+    previousChemicals: '',
+    input: '',
+    previousCost: '',
+    challenges: [],
+    educationLevel: '',
+    offFarmIncome: '',
+    offFarmIncomeDetails: '',
+    landOwnership: '',
+    farmerGroups: '',
+    farmerGroupMembershipDetails: '',
+    salesChannel: ''
+  };
+
+  // Reset all states to default
+  for (const [key, setFunction] of Object.entries(stateSetters)) {
+    setFunction(resetValues[key]);
+  }
+
+
+    dispatch(fetchAllFarmers())
+    dispatch(fetchAllResponses())
    }
    else{
 

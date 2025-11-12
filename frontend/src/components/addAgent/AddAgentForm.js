@@ -10,7 +10,7 @@ import * as Yup from 'yup';
 import { useDispatch, useSelector } from 'react-redux';
 import { signup, uploadImage } from 'src/redux/actions/auth.action';
 import { addNewAgent, addNewDeposit,addNewFarmer } from 'src/redux/actions/group.action';
-import { notifySuccessFxn } from 'src/utils/toast-fxn';
+import { notifyErrorFxn, notifySuccessFxn } from 'src/utils/toast-fxn';
 import { makeStyles } from '@mui/styles/node';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -129,6 +129,18 @@ const handleChange = (e) => {
   
 const generatedString =uuidv4()
 
+const stateSetters = {
+  setGender,
+  setCountry,
+  setFirstName,
+  setLastName,
+  setEmail,
+  setSelectedFile,
+  setLoading,
+  
+  };
+  
+
   const addAgent = (e) => {
     e.preventDefault();
     setLoading(true);
@@ -144,7 +156,17 @@ const generatedString =uuidv4()
 
       phone,
          };
-    dispatch(addNewAgent(agentInfo, navigate, setLoading)); 
+
+    
+    if(selectedFile && !selectedFile.selectedFile){
+      notifyErrorFxn("Please upload an image before submitting!")
+      return
+    }
+    else{
+   
+      dispatch(addNewAgent(agentInfo, navigate, setLoading,stateSetters)); 
+         }
+
 
     setTimeout(()=>{setLoading(false)},4000)
   }
@@ -276,7 +298,7 @@ const generatedString =uuidv4()
                     position:"relative",
                     top:"-2rem",
                     left:"0.2rem",
-                    opacity:!selectedFile.selectedFileName?"0":"0",
+                    opacity:"0",
                     fontFamily:"Arial" 
                   }}
                   onChange={handleselectedFile}

@@ -182,7 +182,7 @@ const [step3, setStep3] = useState(false);
 
  const [farmLocation, setFarmLocation] = useState('');
  const [gpsLocation, setGpsLocation] = useState({ latitude: null, longitude: null });
- const [error, setError] = useState(null);
+ 
 
  const [whereDoYouSell, setWhereDoYouSell] = useState('');
  const [irrigation, setIrrigation] = useState(false);
@@ -203,6 +203,50 @@ const [step3, setStep3] = useState(false);
  const [farmerGroups, setFarmerGroups] = useState('');
  const [farmerGroupMembershipDetails, setFarmerGroupMembershipDetails] = useState('');
  const [salesChannel, setSalesChannel] = useState('');
+
+//to reset state of everything once the form is submitted
+ const stateSetters = {
+  setPhone,
+  setFirstName,
+  setLastName,
+  setOtherNames,
+  setGender,
+  setAge,
+  setMaritalStatus,
+  setNoOfSpouse,
+  setNoOfChildren,
+  setHasID,
+  setIdTpye,
+  setHasSmartphone,
+  setFarmingType,
+  setCropsLivestock,
+  setCurrentCrops,
+  setFarmSize,
+  setFarmSizeUnit,
+  setFarmLocation,
+  setGpsLocation,
+  setWhereDoYouSell,
+  setIrrigation,
+  setInsurance,
+  setOrganicFarming,
+  setFarmingExperience,
+  setPreviousProduction,
+  setPreviousChemicals,
+  setInput,
+  setPreviousCost,
+  setChallenges,
+  setEducationLevel,
+  setOffFarmIncome,
+  setOffFarmIncomeDetails,
+  setLandOwnership,
+  setFarmerGroups,
+  setFarmerGroupMembershipDetails,
+  setSalesChannel
+};
+
+
+
+ const [error, setError] = useState(null);
 
  //console.log("challenges is ---->",challenges)
 
@@ -296,7 +340,7 @@ const getGeolocation = () =>{
      farmSize,
      farmSizeUnit,
      farmLocation,
-     location:`${gpsLocation.latitude},${gpsLocation.longitude}`,
+     location:gpsLocation && `${gpsLocation.latitude},${gpsLocation.longitude}`,
      whereDoYouSell,
      market:whereDoYouSell,
      irrigation,
@@ -364,7 +408,7 @@ else if(!photo){
   notifyErrorFxn("Please Upload a photo before submitting!")
 }
 else{
-   dispatch(submitNewResponseIntake(updatedFields,photo,setStep1,setStep2,setStep3))
+   dispatch(submitNewResponseIntake(updatedFields,photo,setStep1,setStep2,setStep3,stateSetters))
 }
   setTimeout( ()=>{setLoading(false) },2500)
  
@@ -1615,7 +1659,7 @@ else{
                  <TextField
                        key={"promptKey"}
                        label={'Name of groups or cooperatives'}
-                       value={farmerGroups}
+                       value={farmerGroupMembershipDetails}
                        onChange={(e)=>{setFarmerGroupMembershipDetails(e.target.value)}}
                          sx={{ width:"30rem",color:'black' ,maxWidth:{xs:"28rem",sm:"70%",md:"80%",lg:"100%"}}}
                          
