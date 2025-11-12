@@ -18,6 +18,8 @@ import SearchIcon from '@mui/icons-material/Search';
 import RetailerDetailsCard from 'src/components/home/retailer-details-card';
 import RetailerRequestsStatsLong from 'src/components/home/retailer-requests-stats-long';
 import RetailerProductsStatsLong from 'src/components/home/retailer-products-stats-long';
+import { fetchAllRequests, fetchRequestsForOneRetailer, fetchRetailerProductsForOneRetailer } from 'src/redux/actions/group.action';
+import { saveAllRequestsForOneRetailer } from 'src/redux/reducers/group.slice';
 
 export default function ViewRetailersPage2() {
   const theme = useTheme();
@@ -32,7 +34,9 @@ export default function ViewRetailersPage2() {
      retailerInFocus,
     totalPagesForms,
     currentAgentsToDisplay,
-     allRetailerProducts
+     allRetailerProducts,
+     allRequestsForOneRetailer,
+     allProductsForOneRetailer,
   } = useSelector((state) => state.group);
   console.log("All agents-->", currentAgentsToDisplay)
   
@@ -55,7 +59,7 @@ setTimeout(()=>{
   },[])
 
   console.log("SELECTED AGENT IS NOW==>",selectedAgent) 
-  console.log("wWHAT IS RETAILER PRODUCTS ANYWAY==>",allRetailerProducts) 
+  console.log("wWHAT IS RETAILER PRODUCTS ANYWAY==>",allProductsForOneRetailer) 
 
  /* const forcedId =  []
   currentResponsesToDisplay.forEach((item,index)=>{
@@ -97,12 +101,21 @@ setTimeout(()=>{
   },[user])
 
 
+  useEffect(()=>{
+
+    
+
+   dispatch(fetchRequestsForOneRetailer(retailerInFocus && retailerInFocus._id))
+
+   dispatch(fetchRetailerProductsForOneRetailer(retailerInFocus && retailerInFocus._id))
+
+  },[retailerInFocus])
 
 
   useEffect(() => {
     /*THIS USE EFFECT IS IMPORTANT TO ASSGIN AN ID SO MUI DATA GRID WILL ACCEPT THE DATA */
   const forcedId =  []
-  allRequests &&  allRequests.forEach((item,index)=>{
+  allRequestsForOneRetailer &&  allRequestsForOneRetailer.forEach((item,index)=>{
    /*   console.log("Names are ", item);
     if(item.title === "Farmer Credit Analysis") {
       forcedId.push({
@@ -130,14 +143,14 @@ setTimeout(()=>{
 
 
 
-  }, [allRequests])
+  }, [allRequestsForOneRetailer])
 
-console.log("WHAT IS RESPONSES FROM DB--->",allRequests)
+console.log("ALL REQUESTS FOR ONE RETAILER--->",allRequestsForOneRetailer)
 
   useEffect(() => {
     /*THIS USE EFFECT IS IMPORTANT TO ASSGIN AN ID SO MUI DATA GRID WILL ACCEPT THE DATA */
   const forcedId =  []
-  allRetailerProducts &&  allRetailerProducts.forEach((item,index)=>{
+  allProductsForOneRetailer &&  allProductsForOneRetailer.forEach((item,index)=>{
    /*   console.log("Names are ", item);
     if(item.title === "Farmer Credit Analysis") {
       forcedId.push({
@@ -161,7 +174,7 @@ console.log("WHAT IS RESPONSES FROM DB--->",allRequests)
 
   setRetailerProductsFromDB(forcedId)
 
-  
+  console.log("RETAILER PRODUCTS FOR ONE RETAILER--->", forcedId)
 
 
   }, [allRetailerProducts])

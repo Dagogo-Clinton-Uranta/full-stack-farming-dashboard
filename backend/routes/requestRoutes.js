@@ -1,7 +1,7 @@
 import express from 'express'
 //const express= require('express')
 
-import {getRequests,getAllRequests,getAllRequestsForOneAgent, /*getDepositById,*/ createRequest,updateRequest, getLastThreeRequests, /*deleteRequests,updateRequests,getTopRequests,createRequestsReview, updateRequeststockCount, getRequestsByPhone,*/} from '../controllers/requestControllers.js'
+import {getRequests,getAllRequests,getAllRequestsForOneAgent,getAllRequestsForOneRetailer ,/*getDepositById,*/ createRequest,updateRequest, getLastThreeRequests, /*deleteRequests,updateRequests,getTopRequests,createRequestsReview, updateRequeststockCount, getRequestsByPhone,*/} from '../controllers/requestControllers.js'
 //const {getRequests, getRequestsById,deleteRequests,createRequests, updateRequests,getTopRequests,createRequestsReview, updateRequeststockCount}= require('../controllers/productControllers.js')
 
 import {protect,admin} from '../Middleware/authMiddleware.js'
@@ -19,6 +19,7 @@ router.route('/').get(getRequests).post(/*protect,*/createRequest)
 router.route('/update').post(/*protect,*/updateRequest)
 
 router.route('/all').get(getAllRequests)
+router.route('/oneretailer').get(getAllRequestsForOneRetailer)
 router.route('/oneagent').get(getAllRequestsForOneAgent)
 router.route('/lastthree').get(getLastThreeRequests)
 

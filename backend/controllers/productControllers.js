@@ -346,8 +346,36 @@ const getAllProducts = asyncHandler(async (req,res)=>{
 })
 
 
+//@desc  Fetch all products in one go
+//@route GET /api/products/oneretailer
+//@access Public
 
-export {getProducts, getProductById,deleteProduct, createProduct,addProduce,updateProduce, updateProduct, updateProductStockCount, createProductReview ,getTopProducts,getAllProducts}
+const getAllProductsForOneRetailer = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+ 
+
+let products;
+
+ 
+ 
+ // I am instructing my getProducts controller to tune it's search, based on if there's a vendor name or not 
+
+ console.log("on the backend, retailer id gotten is --->",req.query.retailerId)
+
+products = await Product.find({retailer_id:new mongoose.Types.ObjectId(req.query.retailerId)})
+
+
+
+console.log("Product doc 1 for thiis agent is  is --->",products)
+
+
+
+  res.json({products})
+})
+
+
+
+export {getProducts, getProductById,deleteProduct, createProduct,addProduce,updateProduce, updateProduct, updateProductStockCount, createProductReview ,getTopProducts,getAllProducts,getAllProductsForOneRetailer}
 //exports.getProducts = getProducts
 //exports.getProductById = getProductById
 //exports.deleteProduct = deleteProduct

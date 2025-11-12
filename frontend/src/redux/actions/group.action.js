@@ -69,6 +69,8 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveAllRequests,
   saveAllRetailers,
   saveAllRetailerProducts,
+  saveAllRequestsForOneRetailer,
+  saveAllProductsForOneRetailer,
 
 
 } from '../reducers/group.slice';
@@ -1933,6 +1935,100 @@ export const fetchAllRequests = (/*token*/) => async (dispatch,getState) => {
  
  
  }
+
+
+ export const fetchRetailerProductsForOneRetailer = (/*token*/retailerId) => async (dispatch,getState) => {
+ 
+
+
+  // //console.log("WE ARE FETCHING ALL FARMERS FOR ONE RETAILER, DO WE HAVE A TOKEN?-->",token)
+  //const config = {
+  //  headers:{
+  //    'Content-type':"application/json",
+  //    Authorization:`Bearer ${token}`
+  //  }
+  // }
+  
+  
+  
+    axios.get(`${baseUrl}/api/retailer-products/oneretailer?retailerId=${retailerId}`)
+      .then((results) => {
+        const pageProducts = results.data
+     
+         console.log("results from ALLLLLLLLLL of retailer products for one retailer-->",pageProducts)
+   
+   let productsFromDBArray = [...pageProducts.products]
+   
+   
+   
+      if (productsFromDBArray.length > 0) {
+       
+        console.log("All products Data FOR ONE RETAILER:", productsFromDBArray);
+     
+        dispatch(saveAllProductsForOneRetailer(productsFromDBArray));
+     
+      } else {
+         
+          dispatch(saveAllProductsForOneRetailer(productsFromDBArray ));
+        
+         
+      }
+    }).catch((error) => {
+      console.log("Error getting document:", error);
+     
+    });
+   
+   
+   }
+
+
+
+   export const fetchRequestsForOneRetailer = (/*token*/retailerId) => async (dispatch,getState) => {
+ 
+
+
+    // //console.log("WE ARE FETCHING ALL FARMERS FOR ONE RETAILER, DO WE HAVE A TOKEN?-->",token)
+    //const config = {
+    //  headers:{
+    //    'Content-type':"application/json",
+    //    Authorization:`Bearer ${token}`
+    //  }
+    // }
+    
+    
+    
+      axios.get(`${baseUrl}/api/requests/oneretailer?retailerId=${retailerId}`)
+        .then((results) => {
+          const pageRequests = results.data
+       
+           console.log("results from ALLLLLLLLLL of requests for one retailer-->",pageRequests)
+     
+     let requestsFromDBArray = [...pageRequests.requests]
+     
+     
+     
+        if (requestsFromDBArray.length > 0) {
+         
+          console.log("All requests Data FOR ONE RETAILER:", requestsFromDBArray);
+       
+          dispatch(saveAllRequestsForOneRetailer(requestsFromDBArray));
+       
+        } else {
+           
+            dispatch(saveAllRequestsForOneRetailer(requestsFromDBArray ));
+          
+           
+        }
+      }).catch((error) => {
+        console.log("Error getting document:", error);
+       
+      });
+     
+     
+     }
+
+
+
 
 
  export const fetchAllRetailers = () => async (dispatch) => {

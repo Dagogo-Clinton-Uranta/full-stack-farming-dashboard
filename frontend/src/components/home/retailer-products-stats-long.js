@@ -75,7 +75,7 @@ const columns = !isMobile
           return (
             <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
               <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
-                {params.row.id && `#${params.row.id.slice(0, 5)}`}
+                {params.row.id && `#${params.row.id.slice(params.row.id.length-5,params.row.id.length )}`}
               </div>
             </div>
           );
@@ -91,14 +91,7 @@ const columns = !isMobile
             <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
               {params.row.quantity && params.row.quantity}
 
-              <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
-                {params.row.quantity &&
-                  new Date(params.row.quantity).toLocaleTimeString('en-US', {
-                    hour: 'numeric',
-                    minute: '2-digit',
-                    hour12: true,
-                  })}
-              </div>
+             
             </div>
           );
         },
@@ -275,7 +268,7 @@ export default function RetailerProductsStatsLong({ forms }) {
   const [loading, setLoading] = React.useState(false);
 
   return (
-    <div style={{ height: 350, width: '100%' }}>
+    <div style={{ height: 750, width: '100%' }}>
       {!classes.row ? (
         <CircularProgress />
       ) : (

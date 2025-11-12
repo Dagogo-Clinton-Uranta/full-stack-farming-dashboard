@@ -78,6 +78,36 @@ console.log("count of request docs is --->",count)
 //@route GET /api/requests/all
 //@access Public
 
+const getAllRequestsForOneRetailer = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+ 
+
+let requests;
+
+ 
+ 
+ // I am instructing my getRequests controller to tune it's search, based on if there's a vendor name or not 
+
+ console.log("on the backend, retailer id gotten is --->",req.query.retailerId)
+
+requests = await Request.find({retailer_id:new mongoose.Types.ObjectId(req.query.retailerId)})
+
+
+
+console.log("request doc 1 for thiis agent is  is --->",requests)
+
+
+
+  res.json({requests})
+})
+
+
+
+//@desc  Fetch all requests in one go
+//@route GET /api/requests/all
+//@access Public
+//THIS FUNCTION IS CARRY OVER, IT DOESNT ACTUALLY WORK
+
 const getAllRequestsForOneAgent = asyncHandler(async (req,res)=>{
   res.header("Access-Control-Allow-Origin","*")
   const pageSize = 10 //i recommend 4 per page,cuz of whats in the frontend
@@ -451,7 +481,7 @@ const getTopRequests = asyncHandler(async (req,res)=>{
 })
 
 
-export {getRequests,getAllRequests,getAllRequestsForOneAgent,getRequestByPhone, getRequestById,deleteRequest, createRequest, updateRequest, updateRequestStockCount, createRequestReview ,getTopRequests}
+export {getRequests,getAllRequests,getAllRequestsForOneAgent,getAllRequestsForOneRetailer,getRequestByPhone, getRequestById,deleteRequest, createRequest, updateRequest, updateRequestStockCount, createRequestReview ,getTopRequests}
 //exports.getRequests = getRequests
 //exports.getRequestById = getRequestById
 //exports.deleteRequest = deleteRequest
