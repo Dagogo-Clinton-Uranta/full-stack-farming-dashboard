@@ -134,6 +134,15 @@ const columns = !isMobile
         },
       },
       {
+        field: 'lifecycle',
+        headerName: 'Life Cycle',
+        width: 130,
+        height: 450,
+        renderCell: (params) => {
+          return <div style={{ fontsize: '1rem' }}>{params.row.lifecycle && params.row.lifecycle}</div>;
+        },
+      },
+      {
         field: 'localPrice',
         headerName: 'Price',
         width: 130,

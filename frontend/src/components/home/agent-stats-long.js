@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { DataGrid } from '@mui/x-data-grid';
-import { Button, CircularProgress, Divider, Grid } from '@mui/material';
+import { Avatar, Button, CircularProgress, Divider, Grid } from '@mui/material';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { isMobile } from 'react-device-detect';
@@ -23,7 +23,7 @@ const columns = !isMobile
     {
       field: 'fullName',
       headerName: 'Agent Name',
-      width: 250,
+      width: 280,
       height: 250,
       renderCell: (params) => {
         const fullName = `${params.row.fName} ${params.row.lName}`;
@@ -31,8 +31,8 @@ const columns = !isMobile
           <div
             style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: '2.5rem', width: 280 }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: '1rem' }}>
-              <img src={params.row.image} style={{ height: '40px', width: '40px', borderRadius: '50%' }} />
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: '1rem'}}>
+              <img src={params.row.image} style={{display:"none", height: '60px !important', width: '40px !important ', borderRadius: '0% !important'}} />
               <span
                 style={{
                   display: 'flex',
@@ -124,12 +124,7 @@ const columns = !isMobile
       },
     ]
   : [
-      {
-        field: 'id',
-        headerName: '#',
-        width: 250,
-        renderCell: (params) => {},
-      },
+    
       {
         field: 'fullName',
         headerName: 'Name',

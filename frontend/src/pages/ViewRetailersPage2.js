@@ -20,6 +20,7 @@ import RetailerRequestsStatsLong from 'src/components/home/retailer-requests-sta
 import RetailerProductsStatsLong from 'src/components/home/retailer-products-stats-long';
 import { fetchAllRequests, fetchRequestsForOneRetailer, fetchRetailerProductsForOneRetailer } from 'src/redux/actions/group.action';
 import { saveAllRequestsForOneRetailer } from 'src/redux/reducers/group.slice';
+import RetailerAdditionalInfoCard from 'src/components/home/retailer-additional-info-card';
 
 export default function ViewRetailersPage2() {
   const theme = useTheme();
@@ -237,6 +238,15 @@ console.log("ALL REQUESTS FOR ONE RETAILER--->",allRequestsForOneRetailer)
             </div>
            </Grid>
         <br />
+
+        
+        <Grid container spacing={2} style={{position:"relative",left:"1rem", marginTop:'2rem'}}>
+          
+          <div style={{ background: 'transparent ', padding: '10px',width:"100%" }}>
+             
+             <RetailerAdditionalInfoCard data={retailerInFocus && retailerInFocus} headerOne={'Statistics'} headerTwo={'Profile'} value={''} type={'one'} image={retailerInFocus && retailerInFocus.photo?retailerInFocus.photo:retailerInFocus &&retailerInFocus.take_a_picture ?retailerInFocus.take_a_picture:retailerInFocus.image && retailerInFocus.image} index={retailerInFocus && retailerInFocus.index} farmName={''/*'Jenkins Farm'*/} farmerName={retailerInFocus && retailerInFocus.farmerName?retailerInFocus.farmerName:retailerInFocus && retailerInFocus.firstName && retailerInFocus.lastName?retailerInFocus.firstName + " " + retailerInFocus.lastName:"Joe Thomas"} city={retailerInFocus && retailerInFocus.location?retailerInFocus.location:"Dakar, Senegal"} email={"default@gmail.com"} agentId={retailerInFocus && retailerInFocus.agentAddedId} farmerId={retailerInFocus && retailerInFocus.farmerId} phoneNumber={retailerInFocus && retailerInFocus.phone_number?retailerInFocus.phone_number:"+221 555-380-1000"} />
+           </div>
+          </Grid>
 
         <br />
          <br />

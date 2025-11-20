@@ -143,7 +143,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
     <Grid xs={12} sm={12} container alignItems="center" sx={{
       borderRadius: "1rem",
       display: "flex",
-      gap: { xs: "1.5rem", sm: "5rem" },
+      gap: { xs: "1.5rem", sm: "1rem" },
       width: "105%",
       
       alignItems: "center",
@@ -157,7 +157,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
         alignItems: "center",
         justifyContent: "flex-start",
         backgroundColor: "#FFF",
-        height:"24.5rem",
+        height:"10.5rem",
         gap:"0rem",
         
         borderRadius: "1rem",
@@ -183,8 +183,8 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
               top: { xs: "0", sm: "1.3rem" },
               marginLeft: { xs: "0", sm: "2rem" },
               marginBottom: { xs: "1.5rem", sm: "1rem" },
-              height: "12rem",
-              width: "12rem",
+              height: "8rem",
+              width: "8rem",
               borderRadius: "50%" 
             }} alt="farmer image"
           />
@@ -208,7 +208,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
             width: "100%",
             alignItems: "flex-start",
             justifyContent: "center",
-            gap: "1rem",
+            gap: "0rem",
             position: "relative"
           }}>
             <div style={{
@@ -218,11 +218,12 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
               textAlign: "left",
               color: "lightgray",
               
-              gap:"1rem",
+              gap:"0rem",
               fontSize:"1.1rem",
               width: "100%"
             }}>
-              <Typography variant="h4" sx={{ 
+              {/*
+                <Typography variant="h4" sx={{ 
                 fontFamily: "Poppins", 
                 fontWeight: "500", 
                 color: "black",
@@ -230,6 +231,18 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
               }}> 
                 {data && data.name?data.name:""}
               </Typography>
+              */}
+
+
+              {type === "one" &&
+                <div style={{
+                  fontFamily: "Poppins", 
+                
+                   color: "black !important",
+                }}>
+                  {data && data.companyName? data.companyName:"Sample Retailers"}
+                </div>
+              }
 
               <div style={{ 
                 fontSize: "0.8rem", 
@@ -247,14 +260,10 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
                 </div>
               }
       
-              {type === "one" &&
-                <div>
-                  {data && data.companyName? data.companyName:"Sample Retailers"}
-                </div>
-              }
+             
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                <FaIdCard style={{ fontSize: "1.1rem", cursor: "pointer" }}/>
-                <span style={{ wordBreak: "break-all" }}>
+                <FaIdCard style={{ fontSize: "0.9rem", cursor: "pointer" }}/>
+                <span style={{ wordBreak: "break-all",fontSize: "0.9rem" }}>
                   {agentId}&nbsp;&nbsp;{data && data.gps ? data.gps:"14.4831° , 20.9592°"}
                 </span>
               </div>
@@ -265,18 +274,19 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
                   gap: "0rem", 
                   marginTop: "0rem", 
                   marginBottom: "0rem", 
+                 fontSize: "0.9rem",
                   justifyContent: "flex-start"
                 }}>
-                  <FaMapMarker style={{ fontSize: "1.1rem", position: "relative", top: "0.3rem", cursor: "pointer" }}/>
+                  <FaMapMarker style={{ fontSize: "0.9rem", position: "relative", top: "0.3rem", cursor: "pointer" }}/>
                   &nbsp;&nbsp;
                   <div style={{ maxWidth: "16rem", wordBreak: "break-word" }}>
-                    {data && data.address ? data.address : "79 BarrackRoad, Orile Iganmu, lagos"}
+                    {data && data.address ? (data.address.length > 25 ? `${data.address.slice(0,25)}...`:data.address ) : "79 BarrackRoad, Orile Iganmu..."}
                   </div>
                 </div>
               }
 
-              <div>
-                <FaEnvelope className="iconHover" style={{ fontSize: "1.1rem", cursor: "pointer" }} />
+              <div style={{ fontSize: "0.9rem"}}>
+                <FaEnvelope className="iconHover" style={{ fontSize: "0.9rem", cursor: "pointer" }} />
                 &nbsp;&nbsp;- {data && data.email? data.email:"sample@retailers.com"}
               </div>
             </div>
@@ -304,119 +314,123 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
         
       </Grid>
 
-      <Grid item xs={12} sm={5} style={{ textAlign: 'center', height: "24.5rem", display: "flex", justifyContent: "center", background: "white", borderRadius: "1rem", marginTop: { xs: "1rem", sm: "0" } }}>
-       {/*
-        <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", width: "100%", flexDirection: "column" }}> 
-          <Box sx={{ width: "80%", textAlign: "center", fontSize: { xs: "0.8rem", sm: "1.1rem", md: "1.1rem" } }}>Products </Box>
-          <Box sx={{ width: "50%", textAlign: "center", fontSize: { xs: "0.8rem", sm: "1.1rem", md: "1.6rem" }, fontWeight: "1rem", color: "#000000" }}>
-            {data && data.farmSize ? data.farmSize : 0}
-          </Box>
-        </Box>
+      <Grid 
+  item 
+  xs={4} 
+  sm={1.8} 
+  style={{ 
+    textAlign: 'center',
+    height: "10.5rem",
+    width: "7.5rem",
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "space-between",
+    background: "white",
+    borderRadius: "1rem",
+    padding: "1rem",
+    position: "relative",
+    marginTop: { xs: "1rem", sm: "0" }
+  }}
+>
+  {/* Top-left text */}
+  <p style={{ 
+    textAlign: "left",
+    alignSelf: "flex-start",
+    margin: 0
+  }}>
+    Active Credits
+  </p>
 
-        <Box sx={{ display: "flex", justifyContent: "center", alignItems: "flex-start", width: "100%", flexDirection: "column" }}> 
-          <Box sx={{ width: "30%", textAlign: "center", fontSize: { xs: "0.8rem", sm: "1.1rem", md: "1.1rem" } }}>Requests</Box>
-          <Box sx={{ width: "50%", textAlign: "center", fontSize: { xs: "0.8rem", sm: "1.1rem", md: "1.6rem" }, fontWeight: "1rem", color: "#000000" }}> 1 </Box>
-        </Box>
+  {/* Centered number */}
+  <div style={{ 
+    flex: 1,
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center"
+  }}>
+    <p style={{ margin: 0,fontSize:"2.5rem" }}>10</p>
+  </div>
+</Grid>
 
-        <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", width: "100%", flexDirection: "column" }}> 
-          <Box sx={{ width: "50%", textAlign: "center", fontSize: { xs: "0.8rem", sm: "1.1rem", md: "1.1rem" } }}>Defaults </Box>
-          <Box sx={{ width: "50%", textAlign: "center", fontSize: { xs: "0.8rem", sm: "1.1rem", md: "1.6rem" }, fontWeight: "1rem", color: "#000000" }}>
-            {data && data.lastHarvest ? data.lastHarvest : 2}
-          </Box>
-        </Box>
-        */}
+<Grid 
+  item 
+  xs={4} 
+  sm={1.8} 
+  style={{ 
+    textAlign: 'center',
+    height: "10.5rem",
+    width: "7.5rem",
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "space-between",
+    background: "white",
+    borderRadius: "1rem",
+    padding: "1rem",
+    position: "relative",
+    marginTop: { xs: "1rem", sm: "0" }
+  }}
+>
+  {/* Top-left text */}
+  <p style={{ 
+    textAlign: "left",
+    alignSelf: "flex-start",
+    margin: 0
+  }}>
+    Products
+  </p>
 
-
-<Grid item xs={12} sm={12} sx={{textAlign: 'center', height: "10rem", display: "flex", justifyContent: "center", alignItems: "flex-start", gap: "1rem", flexDirection: "row", fontSize: "1rem", paddingLeft: "3rem",position:{xs:"relative",sm:"relative"},top:{sm:"1rem",xs:"0rem"},left:{sm:"-1.5rem",xs:"0rem"} }}>
-          {data && !data.gps ?
-            <div
-              style={{
-                textDecoration: 'none',
-                overflow: 'hidden',
-                minWidth: '100%',
-                width: '800px',
-                height: '500px',
-                borderRadius: "1.3rem",
-                borderBottomRadius: "1.3rem"
-              }}
-            >
-              <div
-                style={{
-                  height: '70%',
-                  width: '100%',
-                  maxWidth: '100%',
-                }}
-              >
-                <iframe
-                  style={{
-                    height: '100%',
-                    width: '100%',
-                    border: 0,
-                  }}
-                  frameBorder="0"
-                  src={`https://www.google.com/maps/embed/v1/place?q=+13.1383064,-14.1242743&zoom=11&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
-                  allowFullScreen
-                ></iframe>
-              </div>
-            </div>
-            :
-            <div
-              style={{
-                textDecoration: 'none',
-                overflow: 'hidden',
-                minWidth: '100%',
-                width: '800px',
-                height: '500px',
-                borderRadius: "1.3rem",
-                borderBottomRadius: "1.3rem"
-              }}
-            >
-              <div
-                style={{
-                  height: '70%',
-                  width: '100%',
-                  maxWidth: '100%',
-                }}
-              >
-                <iframe
-                  style={{
-                    height: '100%',
-                    width: '100%',
-                    border: 0,
-                  }}
-                  frameBorder="0"
-                  src={`https://www.google.com/maps/embed/v1/place?q=${data && data.gps.split(',')[0]},${data && data.gps.split(',')[1]}&zoom=11&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
-                  allowFullScreen
-                ></iframe>
-              </div>
-
-              <Modal
-                open={open}
-                onClose={handleClose}
-                aria-labelledby="modal-modal-title"
-                aria-describedby="modal-modal-description"
-              >
-                <Box sx={style}>
-                  <iframe
-                    style={{
-                      height: '100%',
-                      width: '100%',
-                      border: 0,
-                    }}
-                    frameBorder="0"
-                    src={`https://www.google.com/maps/embed/v1/streetview?location=${data && data.gps.split(',')[0]},${data && data.gps.split(',')[1]}&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
-                    allowFullScreen
-                  ></iframe>
-                </Box>
-              </Modal>
-            </div>
-          }
-        </Grid>
+  {/* Centered number */}
+  <div style={{ 
+    flex: 1,
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center"
+  }}>
+    <p style={{ margin: 0,fontSize:"2.5rem" }}>54</p>
+  </div>
+</Grid>
 
 
+<Grid 
+  item 
+  xs={4} 
+  sm={1.8} 
+  style={{ 
+    textAlign: 'center',
+    height: "10.5rem",
+    width: "7.5rem",
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "space-between",
+    background: "white",
+    borderRadius: "1rem",
+    padding: "1rem",
+    position: "relative",
+    marginTop: { xs: "1rem", sm: "0" }
+  }}
+>
+  {/* Top-left text */}
+  <p style={{ 
+    textAlign: "left",
+    alignSelf: "flex-start",
+    margin: 0
+  }}>
+    Products
+  </p>
+
+  {/* Centered number */}
+  <div style={{ 
+    flex: 1,
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center"
+  }}>
+    <p style={{ margin: 0,fontSize:"2.5rem" }}>300</p>
+  </div>
+</Grid>
 
 
-      </Grid>
+
     </Grid>
 
     <br/>
