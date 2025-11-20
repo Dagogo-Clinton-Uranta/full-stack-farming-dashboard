@@ -248,7 +248,7 @@ console.log("ALL REQUESTS FOR ONE RETAILER--->",allRequestsForOneRetailer)
            </div>
           </Grid>
 
-        <br />
+        <br /> 
          <br />
          
           {/*SEARCH BAR AND CATEGORY FILTER COMBINATION */}
