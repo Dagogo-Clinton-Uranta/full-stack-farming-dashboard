@@ -138,242 +138,236 @@ export default function RetailerAdditionalInfoCard({data,type,image,agentId,agen
 
  
     {/* INFORMATION SECTION - KEEP EXACTLY AS ORIGINAL */}
-    <Grid container sx={{ borderRadius: "1rem", background: "#FFF", color: "black", marginTop: "2rem", padding: "20px" }}>
-      <Grid item xs={6}>
+<Grid container sx={{ borderRadius: "1rem", background: "#FFF", color: "black", marginTop: "2rem", padding: "20px" }}>    
+    <Grid item xs={6}>
         <Typography color="textPrimary" variant="h6" component="p" style={{ color: '#000000', fontSize: '22.23px', fontWeight: "300" }}>
-          Information
+            Information
         </Typography>
         <Typography color="textPrimary" variant="h6" component="p" style={{ color: '#000000', fontSize: '24.33px' }}>
-          <b></b>
+            <b></b>
         </Typography>
-      </Grid>
-      <Grid
+    </Grid>
+    <Grid
         item
         xs={6}
         sx={{
-          display: 'flex',
-          justifyContent: 'flex-end',
-          border: '0px solid red',
-          minHeight: '25px',
-          minWidth: '100px',
+            display: 'flex',
+            justifyContent: 'flex-end',
+            border: '0px solid red',
+            minHeight: '25px',
+            minWidth: '100px',
         }}
-      >
+    >
         <Grid item xs={6} sx={{ textAlign: 'right' }}>
         </Grid>
-      </Grid>
-     
-      <br />
-
-      <Grid container sx={{ display: "flex", alignItems: "flex-start", justifyContent: "flex-start", flexDirection: {xs:"column",sm:"row"},position:"relative" }}>
+    </Grid>
+   <Grid container sx={{ display: "flex", alignItems: "flex-start", justifyContent: "flex-start", flexDirection: {sm:"column",md:"row"}, position:"relative", marginTop: "10px" }}>
         
-        <Grid item xs={12} sm={7.5} sx={{ textAlign: 'center', height: "36rem", display: "flex", justifyContent: "center", alignItems: "center", gap: "1.5rem", width: "100%", fontSize: "1rem", paddingLeft: "1rem",flexDirection: {xs:"column",sm:"row"}  }}>
-          {/**1ST COLUMN  */}
-          <Box sx={{ scale: "1", display: "flex", width: {sm:"47%",xs:"90%"}, flexDirection: "column", alignItems: "center", justifyContent: "flex-start", gap: "1.5rem" }}>
-            <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
-              <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" } }}>Age</Box>
-              <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" } }}>{data && data.age && normalizeAge(data.age)}</Box>
-            </Box>
+        <Grid item xs={12} md={7.5} sx={{  textAlign: 'left', height: "auto", display: "flex", justifyContent: "flex-start", alignItems: "flex-start",  gap: "1.5rem",  width: "100%",  fontSize: "1rem", paddingLeft: "0",flexDirection: {xs:"column",md:"row"}}}>           
+<Box sx={{ scale: "1", display: "flex", width: {md:"60%",xs:"90%"}, flexDirection: "column", alignItems: "flex-start", justifyContent: "flex-start", gap: "10px" }}>
+                <Typography variant="subtitle1" sx={{ fontSize: '1rem', fontWeight: 'bold', color: '#101828', marginBottom: "5px" }}>
+                    Personal Details
+                </Typography>
 
-            <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
-              <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" }  }}>Gender</Box>
-              <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" }  }}>{data && data.gender ? data.gender : "Male"}</Box>
-            </Box>
-
-            <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
-              <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" }  }}>Phone</Box>  
-              <Box sx={{ width: "50%", maxWidth: "50%", textAlign: "left", wordBreak: "break-all",fontSize: { xs: "0.7rem", sm: "1rem" }  }}>
-                {data && data.phone && !data.phone.includes('/') ?
-                  data && data.phone
-                  :
-                  data.phone && data.phone.includes('/') ? data.phone.split('/').map((item, index) => (
-                    <span key={index} style={{ marginRight: "0rem" }}> {item}{index !== data.phone.split('/').length ? ',' : '.'} </span>
-                  ))
-                  :
-                  data && data.phoneNumber ?
-                    data.phoneNumber
-                    :
-                    "+221772109382"
-                }
-              </Box>
-            </Box>
-
-            <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
-              <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" }  }}>Wife </Box>
-              <Box sx={{ width: "50%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" } }}>2</Box>
-            </Box>
-
-            <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
-              <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" }  }}>Children </Box>
-              <Box sx={{ width: "50%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" } }}>{5} </Box>
-            </Box>
-
-            <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
-              <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" }  }}> GPS Stamp:&nbsp;&nbsp;&nbsp;  </Box>
-              <Box sx={{ width: "50%", textAlign: "left", wordBreak: "break-all",fontSize: { xs: "0.7rem", sm: "1rem" }  }}>
-                {data && data.gps && data.gps.split(',').map((item, index) => (
-                  <span key={index} style={{ marginRight: "0rem" }}> {item}{index !== data.gps.split(',').length ? ',' : '.'} </span>
-                ))}
-              </Box>
-            </Box>
-
-            <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" ,gap:"1rem"}}> 
-              <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" }  }}>FarmingType </Box>
-              <Box sx={{ width: "50%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" } }}>  {data.organicFarmingInterest ? "Organic" : "Non-Organic"} </Box>
-            </Box>
-
-            <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%",gap:"1rem" }}> 
-              <Box sx={{ width: "50%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" } }}>Distribution Method </Box>
-              <Box sx={{ width: "50%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" } }}>{data.productSoldTo ? data.productSoldTo : "Reseller"}</Box>
-            </Box>
-
-            <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
-              <Box sx={{ width: "30%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" } }}>Pre. Retailer </Box>
-              <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" }  }}>{data.pre_retailer ? data.pre_retailer : "Fertilizer Seller"}</Box>
-            </Box>
-
-            <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
-              <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" }  }}>ID Type </Box>
-              <Box sx={{ width: "50%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" } }}>-</Box>
-            </Box>
-          </Box>
-      
-          {/**2ND COLUMN  */}
-          <Box sx={{ display: {xs:"none",sm:"flex"}, width: "1%", height: "32rem", borderLeft: "1px solid lightgrey", position: "relative" }}>
-          </Box>
-
-          <Box sx={{ scale: {xs:"1",sm:"1"}, display: "flex",width: {sm:"49%",xs:"90%"}, flexDirection: "column", alignItems: "row", justifyContent: "flex-start", gap: "1.5rem" }}>
-             
-          <Box sx={{ border: "1px solid black", px: "10px", py: "10px" }}>
-            Fertilizers
-          </Box>
-
-           <Box sx={{ border: "1px solid black", px: "10px", py: "10px" }}>
-             Seeds
-           </Box>
-
-           <Box sx={{ border: "1px solid black", px: "10px", py: "10px" }}>
-             Pesticides
-           </Box>
-
-           <Box sx={{ border: "1px solid black", px: "10px", py: "10px" }}>
-             Tools
-           </Box>
-
-
-
-          </Box>
-
-
-
-          <Grid item xs={12} sm={4} sx={{ textAlign: 'center', height: "10rem", display: "flex", justifyContent: "center", alignItems: "flex-start", gap: "1rem", flexDirection: "row", fontSize: "1rem", paddingLeft: "3rem",position:{xs:"relative",sm:"absolute"},top:{sm:"15rem",xs:"0rem"},left:{sm:"41rem",xs:"-2rem"} }}>
-          {!data.gps ?
-            <div
-              style={{
-                textDecoration: 'none',
-                overflow: 'hidden',
-                maxWidth: '100%',
-                width: '400px',
-                height: '500px',
-                borderRadius: "1.3rem",
-                borderBottomRadius: "1.3rem"
-              }}
-            >
-              <div
-                style={{
-                  height: '70%',
-                  width: '100%',
-                  maxWidth: '100%',
-                }}
-              >
-                <iframe
-                  style={{
-                    height: '100%',
-                    width: '100%',
-                    border: 0,
-                  }}
-                  frameBorder="0"
-                  src={`https://www.google.com/maps/embed/v1/place?q=+13.1383064,-14.1242743&zoom=11&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
-                  allowFullScreen
-                ></iframe>
-              </div>
-            </div>
-            :
-            <div
-              style={{
-                textDecoration: 'none',
-                overflow: 'hidden',
-                maxWidth: '100%',
-                width: '400px',
-                height: '500px',
-                borderRadius: "1.3rem",
-                borderBottomRadius: "1.3rem"
-              }}
-            >
-              <div
-                style={{
-                  height: '70%',
-                  width: '100%',
-                  maxWidth: '100%',
-                }}
-              >
-                <iframe
-                  style={{
-                    height: '100%',
-                    width: '100%',
-                    border: 0,
-                  }}
-                  frameBorder="0"
-                  src={`https://www.google.com/maps/embed/v1/place?q=${data.gps.split(',')[0]},${data.gps.split(',')[1]}&zoom=11&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
-                  allowFullScreen
-                ></iframe>
-              </div>
-
-              <Modal
-                open={open}
-                onClose={handleClose}
-                aria-labelledby="modal-modal-title"
-                aria-describedby="modal-modal-description"
-              >
-                <Box sx={style}>
-                  <iframe
-                    style={{
-                      height: '100%',
-                      width: '100%',
-                      border: 0,
-                    }}
-                    frameBorder="0"
-                    src={`https://www.google.com/maps/embed/v1/streetview?location=${data.gps.split(',')[0]},${data.gps.split(',')[1]}&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
-                    allowFullScreen
-                  ></iframe>
+                <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
+                    <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.8rem", sm: "1rem" }, fontWeight: 500,color: '#101828' }}>Age</Box>
+                    <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.8rem", sm: "1rem" },  color: '#101828' }}>{data && data.age && normalizeAge(data.age)}</Box>
                 </Box>
-              </Modal>
-            </div>
-          }
+
+                <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
+                    <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.7rem", sm: "1rem" }, fontWeight: 500, color: '#101828' }}>Gender</Box>
+                    <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.7rem", sm: "1rem" }, color: '#101828' }}>{data && data.gender ? data.gender : "Male"}</Box>
+                </Box>
+                
+                <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
+                    <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.7rem", sm: "1rem" }, fontWeight: 500, color: '#101828' }}>Marital Status</Box>
+                    <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.7rem", sm: "1rem" },  color: '#101828' }}>{data?.maritalStatus || "Married"}</Box>
+                </Box>
+
+                <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
+                    <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.8rem", sm: "1rem" }, fontWeight: 500, color: '#101828' }}>Phone Number</Box>  
+                    <Box sx={{ width: "50%", maxWidth: "50%", textAlign: "left", wordBreak: "break-all", fontSize: { xs: "0.8rem", sm: "1rem" },  color: '#101828' }}>
+                        {data?.phone && data.phone.includes('/') ?
+                            data.phone.split('/').map((item, index) => (
+                                <span key={index} style={{ marginRight: "0rem" }}> {item}{index !== data.phone.split('/').length - 1 ? ',' : ''} </span>
+                            ))
+                            :
+                            data?.phone || data?.phoneNumber || "+255 090 094"
+                        }
+                    </Box>
+                </Box>
+                
+                <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
+                    <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.8rem", sm: "1rem" }, fontWeight: 500, color: '#101828' }}>Shop Address</Box>
+                    <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.8rem", sm: "1rem" }, color: '#101828' }}>{data?.shopAddress || "No. 7 Adams Street."}</Box>
+                </Box>
+
+                <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
+                    <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.8rem", sm: "1rem" }, fontWeight: 500, color: '#101828' }}> GPS Stamp:</Box>
+                    <Box sx={{ width: "50%", textAlign: "left", wordBreak: "break-all", fontSize: { xs: "0.8rem", sm: "1rem" },  color: '#101828' }}>
+                        {/* FIX: Use optional chaining to ensure data.gps exists before calling .split() */}
+                        {data?.gps?.split(',').map((item, index, arr) => (
+                            <span key={index} style={{ marginRight: "0rem" }}> {item}{index !== arr.length - 1 ? ',' : ''} </span>
+                        )) || 'N/A'}
+                    </Box>
+                </Box>
+
+            </Box>
+        
+            <Box 
+                sx={{ 
+                    scale: {xs:"1",sm:"1"}, 
+                    display: "flex", 
+                    width: {md:"48%",xs:"90%"}, 
+                    flexDirection: "column",
+                    alignItems: "flex-start", 
+                    justifyContent: "flex-start", 
+                    gap: "10px", 
+                    marginTop: {xs:"20px", md:"0"}
+                }}
+            >
+                <Typography variant="subtitle1" sx={{ fontSize: '1.2rem', fontWeight: 'bold', color: '#101828', marginBottom: "5px" }}>
+                    Products & Services
+                </Typography>
+                <Typography variant="subtitle1" sx={{ fontSize: '0.7rem',color: '#50545bff', marginBottom: "2px" }}>
+                    Products offered
+                </Typography>
+                
+                <Box sx={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+                    <Box sx={{ backgroundColor: '#F9FAFB', borderRadius: "6px", px: "10px", py: "5px", fontSize: '0.6rem',  }}>Fertilizers</Box>
+                    <Box sx={{ backgroundColor: '#F9FAFB', borderRadius: "6px", px: "10px", py: "5px", fontSize: '0.6rem',  }}>Seeds</Box>
+                    
+                    <Box sx={{ backgroundColor: '#F9FAFB', borderRadius: "6px", px: "10px", py: "5px", fontSize: '0.6rem',  }}>
+                        Pesticides
+                    </Box>
+                    <Box sx={{  backgroundColor: '#F9FAFB', borderRadius: "6px", px: "10px", py: "5px", fontSize: '0.6rem', }}>
+                        Tools
+                    </Box>
+                </Box>
+
+            </Box>
         </Grid>
+
+        <Grid 
+            item 
+            xs={12} 
+            md={4.5} 
+            sx={{ 
+                textAlign: 'center', 
+                height: "250px", 
+                display: "flex", 
+                justifyContent: "center", 
+                alignItems: "flex-start", 
+                gap: "1rem", 
+                flexDirection: "row", 
+                paddingLeft: {md:"1rem", xs:"0"}, 
+                marginTop: { xs: "20px", md: "0" }
+            }}
+        >
+            <div
+                style={{
+                    textDecoration: 'none',
+                    overflow: 'hidden',
+                    width: '100%',
+                    height: '100%',
+                    borderRadius: "0.75rem",
+                }}
+            >
+                <div
+                    style={{
+                        height: '100%',
+                        width: '100%',
+                        maxWidth: '100%',
+                        backgroundColor: data?.gps ? 'transparent' : '#E0E0E0', 
+                        position: 'relative' 
+                    }}
+                >
+                    <div 
+                        style={{ 
+                            position: 'absolute', 
+                            top: '50%', 
+                            left: '50%', 
+                            transform: 'translate(-50%, -100%)', 
+                            width: '30px', 
+                            height: '30px', 
+                            borderRadius: '50%',
+                            backgroundColor: 'red', 
+                            border: '3px solid white',
+                            zIndex: 10
+                        }} 
+                    />
+                    
+                    {!data?.gps ?
+                        <iframe
+                            style={{ height: '100%', width: '100%', border: 0 }}
+                            frameBorder="0"
+                            src={`https://www.google.com/maps/embed/v1/place?q=+13.1383064,-14.1242743&zoom=11&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
+                            allowFullScreen
+                        ></iframe>
+                        :
+                        <iframe
+                            style={{ height: '100%', width: '100%', border: 0 }}
+                            frameBorder="0"
+                            // FIX: Added optional chaining to ensure split doesn't run on undefined
+                            src={`https://www.google.com/maps/embed/v1/place?q=$${data.gps?.split(',')[0]},${data.gps?.split(',')[1]}&zoom=11&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
+                            allowFullScreen
+                        ></iframe>
+                    }
+                </div>
+
+                <Modal
+                    open={open}
+                    onClose={handleClose}
+                    aria-labelledby="modal-modal-title"
+                    aria-describedby="modal-modal-description"
+                >
+                    <Box sx={style}>
+                        <iframe
+                            style={{ height: '100%', width: '100%', border: 0 }}
+                            frameBorder="0"
+                            src={`https://www.google.com/maps/embed/v1/streetview?location=$${data.gps?.split(',')[0]},${data.gps?.split(',')[1]}&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
+                            allowFullScreen
+                        ></iframe>
+                    </Box>
+                </Modal>
+            </div>
         </Grid>
 
         
-
        <Box 
-        sx={{ display: "flex", justifyContent: "flex-end", width: "100%",position:{xs:"absolute",sm:"relative"},top:{xs:"-1.2rem",sm:"0rem"},left:{xs:"1.5rem",sm:"0rem"} }}
-        onClick={ () => {
-          console.log("WHAT IS THIS GUYS NAME-->",data)
-          const username =/* data.name_first__last || data.name;*/ data && data._id //using id now cuz mane is inconsistent
-          // //console.log(username);
-          dispatch(fetchSpecificResponse(username));
-          // dispatch(fetchSpecificResponse(username)) // Put username/Id
-          setTimeout(() => {
-            navigate("/dashboard/edit-farmer")
-          }, 2000);
-        } }
+        sx={{ 
+            display: "flex", 
+            justifyContent: "flex-end", 
+            width: "100%", 
+            position:{xs:"absolute", md:"absolute"}, 
+            top:{xs:"10px", md:"10px"},
+            left:{xs:"0", md:"0"}, 
+            pointerEvents: 'none' 
+        }}
        >
-        <Box sx={{ justifySelf: "flex-end", marginRight: "10%", marginTop: "-5%", cursor: "pointer" }}>
-          <CreateIcon />
+        <Box 
+            sx={{ 
+                justifySelf: "flex-end", 
+                marginRight: "10px", 
+                marginTop: "0", 
+                cursor: "pointer", 
+                pointerEvents: 'auto'
+            }}
+            onClick={ () => {
+                console.log("WHAT IS THIS GUYS NAME-->",data)
+                const username = data && data._id
+                dispatch(fetchSpecificResponse(username));
+                setTimeout(() => {
+                    navigate("/dashboard/edit-farmer")
+                }, 2000);
+            } }
+        >
+          <CreateIcon sx={{ color: '#667085', fontSize: '1.2rem' }} />
         </Box>
     </Box>
 
-      </Grid>
     </Grid>
+</Grid>
 
     <br />
   </Grid>
