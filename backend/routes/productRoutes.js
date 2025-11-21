@@ -20,7 +20,7 @@ router.get('/top',getTopProducts)
 
 
 router.get('/all',getAllProducts)
-router.route('/oneretailer').get(getAllProductsForOneRetailer)
+
 router.route('/updateProduce').post(updateProduce)
 router.route('/addProduce').post(addProduce)
 

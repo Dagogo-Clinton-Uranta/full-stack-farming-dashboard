@@ -237,10 +237,10 @@ console.log("ALL REQUESTS FOR ONE RETAILER--->",allRequestsForOneRetailer)
               <RetailerDetailsCard data ={retailerInFocus && retailerInFocus} headerOne={'Statistics'} headerTwo={'Agent'} value={''} type={'one'}  farmName={'Jenkins Farm'} farmerName={"Djibril Cisse"} city={"Dakar, Senegal"} email={"djibril@ufarmx.com"} phoneNumber={"+221 555-123-1000"}  image={jeansfarmer}/>
             </div>
            </Grid>
-        <br />
+        
 
         
-        <Grid container spacing={2} style={{position:"relative",left:"1rem", marginTop:'2rem'}}>
+        <Grid container spacing={2} style={{position:"relative",left:"1rem", marginTop:'0rem'}}>
           
           <div style={{ background: 'transparent ', padding: '10px',width:"100%" }}>
              

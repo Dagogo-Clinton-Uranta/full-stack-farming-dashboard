@@ -282,7 +282,7 @@ export default function RetailerAdditionalInfoCard({data,type,image,agentId,agen
                         position: 'relative' 
                     }}
                 >
-                    <div 
+                    {/*<div 
                         style={{ 
                             position: 'absolute', 
                             top: '50%', 
@@ -295,23 +295,25 @@ export default function RetailerAdditionalInfoCard({data,type,image,agentId,agen
                             border: '3px solid white',
                             zIndex: 10
                         }} 
-                    />
+                    />*/}
                     
                     {!data?.gps ?
-                        <iframe
-                            style={{ height: '100%', width: '100%', border: 0 }}
-                            frameBorder="0"
-                            src={`https://www.google.com/maps/embed/v1/place?q=+13.1383064,-14.1242743&zoom=11&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
-                            allowFullScreen
-                        ></iframe>
+                      <iframe
+                      style={{ height: '100%', width: '100%', border: 0 }}
+                      frameBorder="0"
+                      // FIX: Added optional chaining to ensure split doesn't run on undefined
+                      src={`https://www.google.com/maps/embed/v1/place?q=$${data.gps?.split(',')[0]},${data.gps?.split(',')[1]}&zoom=11&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
+                      allowFullScreen
+                  ></iframe>
+                       
                         :
                         <iframe
-                            style={{ height: '100%', width: '100%', border: 0 }}
-                            frameBorder="0"
-                            // FIX: Added optional chaining to ensure split doesn't run on undefined
-                            src={`https://www.google.com/maps/embed/v1/place?q=$${data.gps?.split(',')[0]},${data.gps?.split(',')[1]}&zoom=11&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
-                            allowFullScreen
-                        ></iframe>
+                        style={{ height: '100%', width: '100%', border: 0 }}
+                        frameBorder="0"
+                        src={`https://www.google.com/maps/embed/v1/place?q=+13.1383064,-14.1242743&zoom=11&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
+                        allowFullScreen
+                    ></iframe>
+                      
                     }
                 </div>
 
