@@ -294,7 +294,7 @@ export default function RetailerAdditionalInfoCard({data,type,image,agentId,agen
                             backgroundColor: 'red', 
                             border: '3px solid white',
                             zIndex: 10
-                        }} 
+                        }}  
                     />*/}
                     
                     {!data?.gps ?
