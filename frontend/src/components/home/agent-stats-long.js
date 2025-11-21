@@ -273,7 +273,7 @@ export default function AgentStatsLong({ farmers }) {
                   >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start' }}>
                       <div>{/*THE NUMBERS SHOULD GO HERE */}</div>{' '}
-                      <img src={params.row.image} style={{ height: '50px', width: '65px', borderRadius: '50%' }} />
+                      <img src={params.row.image} style={{ height: '60px', width: '60px', borderRadius: '50%' }} />
                     </div>
 
                     <span
