@@ -15,6 +15,7 @@ import athlete from 'src/assets/images/farmer3.jpeg';
 import { FaPlus } from 'react-icons/fa6';
 import FakeFormsStatsLong from 'src/components/home/fake-forms-stats-long';
 import SearchIcon from '@mui/icons-material/Search';
+import { fetchAllRequests } from 'src/redux/actions/group.action';
 
 export default function RequestsPage() {
   const theme = useTheme();
@@ -88,7 +89,12 @@ setTimeout(()=>{
 
   },[user])
 
+  
 
+  useEffect(()=>{
+
+   dispatch(fetchAllRequests())
+  },[])
 
 
   useEffect(() => {
@@ -266,7 +272,7 @@ setTimeout(()=>{
                 borderRadius: '10px',
               }}
             >
-              <RequestCard header={'Rejected'} value={allRequests ? allRequests.filter((item)=>(item.status === 'Rejected')).length:'0'} additions={'0'} img={athlete}  />
+              <RequestCard header={'Denied'} value={allRequests ? allRequests.filter((item)=>(item.status === 'Denied')).length:'0'} additions={'0'} img={athlete}  />
             </Paper>
           </Grid>
         </Grid>

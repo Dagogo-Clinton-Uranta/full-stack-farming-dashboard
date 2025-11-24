@@ -314,12 +314,12 @@ const columns =
                 backgroundColor:
                   params.row.status === 'Approved'
                     ? '#B4DAC5'
-                    : params.row.status === 'Rejected'
+                    : params.row.status === 'Denied'
                     ? '#F9B8C5'
                     : '#E4E7EC',
                 borderRadius: '20px',
                 color:
-                  params.row.status === 'Approved' ? '#0B7D3E' : params.row.status === 'Rejected' ? '#D8173D' : 'black',
+                  params.row.status === 'Approved' ? '#0B7D3E' : params.row.status === 'Denied' ? '#D8173D' : 'black',
                 padding: '1px',
                 paddingLeft: '4px',
                 paddingRight: '4px',
@@ -620,10 +620,10 @@ export default function FakeFormsStatsLong({ forms }) {
           })}
           initialState={{
             pagination: {
-              paginationModel: { page: 0, pageSize: 10 },
+              paginationModel: { page: 0, pageSize: 3 },
             },
           }}
-          pageSizeOptions={[10]}
+          pageSizeOptions={[3]}
           checkboxSelection={true}
         />
       )}

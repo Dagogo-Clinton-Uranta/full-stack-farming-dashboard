@@ -40,7 +40,7 @@ export default function RequestInfoTwoCard() {
  
 
   const updateRequestStatus = (requestObject)=>{
-    //console.log("UPDATING THE STATUS  OF THE REQUEST HAS BEGUN -->")
+    console.log("UPDATING THE STATUS  OF THE REQUEST HAS BEGUN -->",requestObject)
   dispatch(updateRequestDetails(requestObject))
 
   }
@@ -85,22 +85,74 @@ export default function RequestInfoTwoCard() {
 
                 {/* Rating */}
                 <Box display="flex" alignItems="center" gap={1} mt={1} justifyContent={{ xs: "center", sm: "flex-start" }}>
-                  <Typography variant="body1" sx={{ color: "#739D2A", fontWeight: "400" }}>
-                    7.0
+                  <Typography variant="body1" sx={{ 
+                    //color: "#739D2A", 
+                    color: farmerInFocus && farmerInFocus.riskScore?
+                          
+                    (farmerInFocus.riskScore< 4?
+                    "#DF2007"
+                    :
+                  farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
+                   "#ED9E0B"
+                   :
+                  "#0A9C36"
+                     )
+                    :
+                    '#0A9C36',
+                  fontWeight: "400" }}>
+                  {farmerInFocus && farmerInFocus.riskScore?farmerInFocus.riskScore :"7.0"}
                   </Typography>
                   
                   <Box
                     sx={{
-                      bgcolor: "#E9F4D7",
-                      color: "#739D2A",
+                      //bgcolor: "#E9F4D7",
+                      backgroundColor: farmerInFocus && farmerInFocus.riskScore?
+                          
+                        (farmerInFocus.riskScore< 4?
+                        "#DF20074D"
+                        :
+                      farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
+                       "#ED9E0B4D"
+                       :
+                      "#0A9C364D"
+                         )
+                        :
+                        '#0A9C364D',
+                      //color: "#739D2A",
+                      color: farmerInFocus && farmerInFocus.riskScore?
+                          
+                      (farmerInFocus.riskScore< 4?
+                      "#DF2007"
+                      :
+                    farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
+                     "#ED9E0B"
+                     :
+                    "#0A9C36"
+                       )
+                      :
+                      '#0A9C36',
                       borderRadius: 1,
                       px: 1,
                       fontSize: "0.75rem",
                     }}
                   >
-                    Very Good
+                    {
+                     farmerInFocus && farmerInFocus.riskScore?
+                    ( farmerInFocus.riskScore< 4?
+                      "Poor"
+                      :
+                    farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
+                     "Good"
+                     :
+                    "Very Good"
+                     
+                    )
+                     : 
+                     "Good"
+                      }
                   </Box>
                 </Box>
+
 
                 {/* Contact Info */}
                 <Stack spacing={0.5} mt={1} sx={{ alignItems: { xs: "center", sm: "flex-start" } }}>

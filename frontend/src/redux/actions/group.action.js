@@ -1911,7 +1911,7 @@ export const fetchAllRequests = (/*token*/) => async (dispatch,getState) => {
     .then((results) => {
       const pageRequests = results.data
    
-       console.log("results from ALLLLLLLLLL of requests-->",pageRequests)
+       console.log("results from ALLLLLLLLLL of requests UPDATE REQUEST-->",pageRequests)
  
  let requestsFromDBArray = [...pageRequests.requests]
  
@@ -2116,7 +2116,7 @@ export const updateRequestDetails = (requestObject/*,token*/) => async (dispatch
     }
    }*/
 
-
+   console.log("WHAT IS REQUEST OBJECT-->",requestObject)
 
 
   axios.post(`https://ufarmx-business-server.vercel.app/api/requests/updaterequestdetails`,requestObject/*,config*/)
@@ -2136,6 +2136,7 @@ export const updateRequestDetails = (requestObject/*,token*/) => async (dispatch
      //dispatch(saveAllRequests(requestsFromDBArray));
 
      notifySuccessFxn("Request has been updated!");
+     dispatch(fetchAllRequests())
   
    } else {
       notifyErrorFxn("Error updating request,please try again");
