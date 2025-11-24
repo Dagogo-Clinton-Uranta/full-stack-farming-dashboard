@@ -15,6 +15,7 @@ const initialState = {
        allRequests: [],
        allRequestsForOneRetailer: [],
        allProductsForOneRetailer: [],
+       productsForRequestInFocus:{},
        allRetailers: [],
        filteredForms:[],
        allResponses: [],
@@ -118,6 +119,9 @@ clearCurrentFarmersForThisAgent: (state, action) => {
 },
   saveCurrentResponsesToDisplay: (state, action) => {
     state.currentResponsesToDisplay = action.payload;
+},
+saveProductsForRequestInFocus: (state, action) => {
+  state.productsForRequestInFocus = action.payload;
 },
 saveCurrentResponsesToDisplayAdmin: (state, action) => {
   state.currentResponsesToDisplayAdmin = action.payload;
@@ -446,6 +450,7 @@ export const {
  saveSpecificResponseToDisplay,
 
  saveCurrentAgentsToDisplay,
+ saveProductsForRequestInFocus,
  saveAgentInFocus,
  saveResponseInFocus,
  saveRetailerInFocus,

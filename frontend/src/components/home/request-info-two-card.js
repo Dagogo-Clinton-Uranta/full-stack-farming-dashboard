@@ -110,7 +110,7 @@ export default function RequestInfoTwoCard() {
                   </Box>
                   <Box display="flex" alignItems="center" gap={1}>
                     <PhoneIcon fontSize="small" />
-                    <Typography variant="body2">773 990 101</Typography>
+                    <Typography variant="body2">{farmerInFocus && farmerInFocus.phoneNumber?farmerInFocus.phoneNumber :"773 990 101"}</Typography>
                   </Box>
                   <Box display="flex" alignItems="center" gap={1}>
                     <CalendarTodayIcon fontSize="small" />

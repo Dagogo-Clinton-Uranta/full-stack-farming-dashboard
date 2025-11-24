@@ -71,6 +71,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveAllRetailerProducts,
   saveAllRequestsForOneRetailer,
   saveAllProductsForOneRetailer,
+  saveProductsForRequestInFocus,
 
 
 } from '../reducers/group.slice';
@@ -2124,7 +2125,7 @@ export const updateRequestDetails = (requestObject/*,token*/) => async (dispatch
   
       console.log("results from ONE PARTICULAR REQUEST-->",pageRequests)
 
-let requestsFromDBArray = [...pageRequests.requests]
+//let requestsFromDBArray = [...pageRequests.requests]
 
 
 
@@ -2145,6 +2146,52 @@ let requestsFromDBArray = [...pageRequests.requests]
  }).catch((error) => {
    console.log("Error getting document:", error);
    notifyErrorFxn("Error updating request,please try again");
+  
+ });
+
+
+}
+
+
+
+export const fetchProductsForRequestInFocus = (productIdArray/*token*/) => async (dispatch,getState) => {
+ 
+  //console.log("WHAT IS BEINGG PASSED IN, IN THE PRODUCTS ID ARRAY-->",productIdArray)
+  ////console.log("WE ARE FETCHING ALL FARMERS FOR ONE RETAILER, DO WE HAVE A TOKEN?-->",token)
+  //const config = {
+  //  headers:{
+  //    'Content-type':"application/json",
+  //    Authorization:`Bearer ${token}`
+  //  }
+  // }
+
+
+
+
+ axios.post(`https://ufarmx-business-server.vercel.app/api/retailer-products/requestinfocus`,{productIdArray:productIdArray}/*,config*/)
+   .then((results) => {
+     const pageRequests = results.data
+  
+      //console.log("results from ALLLLLLLLLL of products for request in focus-->",pageRequests)
+
+let requestsFromDBArray = [...pageRequests]
+
+
+
+   if (requestsFromDBArray.length > 0) {
+    
+     //console.log("All requests Data:", requestsFromDBArray);
+  
+     dispatch(saveProductsForRequestInFocus(requestsFromDBArray));
+  
+   } else {
+      
+       dispatch(saveProductsForRequestInFocus(requestsFromDBArray ));
+     
+      
+   }
+ }).catch((error) => {
+   console.log("Error getting document:", error);
   
  });
 

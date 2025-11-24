@@ -8,6 +8,10 @@ import {
   Grid,
 } from '@mui/material';
 
+
+
+
+
 const seedItems = [
   {
     title: 'Maize Seeds (2kg)',
@@ -31,10 +35,12 @@ const seedItems = [
   },
 ];
 
-const RequestProductCard = () => {
+const RequestProductCard = ({requestProducts}) => {
+
+  console.log("IN THE COMPONENT ITSELF ?--->",requestProducts)
   return (
     <Stack spacing={2} width="100%">
-      {seedItems.map((item, index) => (
+      {requestProducts && requestProducts.length > 0 &&  requestProducts.map((item, index) => (
         <Paper
           key={index}
           elevation={2}
@@ -65,10 +71,10 @@ const RequestProductCard = () => {
                 {/* Text */}
                 <Box>
                   <Typography variant="subtitle1" fontWeight={600}>
-                    {item.title}
+                    {item.name}
                   </Typography>
                   <Box display="flex" alignItems="center">
-                    <Typography variant="body2" color="text.secondary" sx={{maxWidth:"70%"}}>
+                    <Typography variant="body2" color="text.secondary" sx={{maxWidth:"80%"}}>
                       {item.description}
                     </Typography>
 
@@ -116,7 +122,9 @@ const RequestProductCard = () => {
             </Grid>
           </Grid>
         </Paper>
-      ))}
+ ))
+
+}
     </Stack>
   );
 };

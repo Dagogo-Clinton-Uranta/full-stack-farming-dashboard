@@ -45,7 +45,7 @@ import horse from 'src/assets/images/horse.jpeg'
 import noimage from 'src/assets/images/no-image.jpg'
 import CropDepositStatsLong from 'src/components/home/crop-deposit-stats-long';
 import AgentCard from 'src/components/home/agent-card';
-import { fetchAgentById } from 'src/redux/actions/group.action';
+import { fetchAgentById,fetchProductsForRequestInFocus } from 'src/redux/actions/group.action';
 
 import RequestInfoTwoCard from 'src/components/home/request-info-two-card';
 import CreditHistoryRequestCard from 'src/components/home/credit-history-request-card';
@@ -104,10 +104,37 @@ setActiveButton('Credit');
   };
 
 
-  const { myGroups, isLoading,farmerInFocus,agentInFocus,currentDepositsToDisplay } = useSelector((state) => state.group);
+  const { myGroups, isLoading,farmerInFocus,agentInFocus,currentDepositsToDisplay,productsForRequestInFocus,requestInFocus} = useSelector((state) => state.group);
   //const { students } = useSelector((state) => state.student);
   
   console.log("farmer in focus is PROFILE PAGE INPUTS-->",farmerInFocus)
+
+
+useEffect(()=>{
+
+  if(requestInFocus && requestInFocus.products && requestInFocus.products.length){
+     dispatch(fetchProductsForRequestInFocus(requestInFocus.products))
+  }
+ 
+ 
+ },[requestInFocus])
+ 
+ 
+ useEffect(()=>{
+ 
+  setProductsForThisRequest(productsForRequestInFocus)
+ 
+  //console.log("PRODUCTS FOR THIS REQUEST IS-->",productsForRequestInFocus)
+  
+  },[productsForRequestInFocus])
+  
+ 
+ 
+ 
+ //console.log("PRODUCTS GOTTEN BACK FOR REQUEST IN FOCUS--->",productsForRequestInFocus)
+ 
+   const [productsForThisRequest, setProductsForThisRequest] = useState(productsForRequestInFocus)
+ 
 
 
 
@@ -247,27 +274,27 @@ setActiveButton('Credit');
   const [selectedFilter, setSelectedFilter] = useState('');
 
 
-  let updatedCropDeposits = []
-  console.log("crop deposits --->",currentDepositsToDisplay)
+  //let updatedCropDeposits = []
+ // console.log("crop deposits --->",currentDepositsToDisplay)
   console.log("FARMER IN FOCUS IS --->",farmerInFocus && farmerInFocus)
-  console.log("CURRENT DEPOSITS TO DISPLAY--->",currentDepositsToDisplay.map((item)=>(item.nom_de_lagriculteur)))
+  //console.log("CURRENT DEPOSITS TO DISPLAY--->",currentDepositsToDisplay.map((item)=>(item.nom_de_lagriculteur)))
 
-  currentDepositsToDisplay.filter((item)=>( item.nom_de_lagriculteur.includes(farmerInFocus.firstName?farmerInFocus.firstName:farmerInFocus.name &&farmerInFocus.name ))).forEach((item,index)=>{
-
-    updatedCropDeposits.push({
-      ...item,
-      id:item._id,
-      quality:item.tat?item.tat:item.quality &&item.quality,
-      cropName:item.type_de_culture?item.type_de_culture :item.product && item.product ,
-      companyName: item.nom_de_lagriculteur?item.nom_de_lagriculteur :item.farmerName && item.farmerName,
-      depositDate:item.date_darrive?item.date_darrive :item.dateOfArrival ?item.dateOfArrival: new Date(item.createdAt).toLocaleDateString(),
-      earnings:item.quantit?item.quantit:0,
-      photo:item.joindre_photo_1?item.joindre_photo_1:item.joindre_photo_2?item.joindre_photo_2:null,
-      index:index
-
-    })
-
-  })
+ // currentDepositsToDisplay.filter((item)=>( item.nom_de_lagriculteur.includes(farmerInFocus.firstName?farmerInFocus.firstName:farmerInFocus.name &&farmerInFocus.name ))).forEach((item,index)=>{
+//
+ //   updatedCropDeposits.push({
+ //     ...item,
+ //     id:item._id,
+ //     quality:item.tat?item.tat:item.quality &&item.quality,
+ //     cropName:item.type_de_culture?item.type_de_culture :item.product && item.product ,
+ //     companyName: item.nom_de_lagriculteur?item.nom_de_lagriculteur :item.farmerName && item.farmerName,
+ //     depositDate:item.date_darrive?item.date_darrive :item.dateOfArrival ?item.dateOfArrival: new Date(item.createdAt).toLocaleDateString(),
+ //     earnings:item.quantit?item.quantit:0,
+ //     photo:item.joindre_photo_1?item.joindre_photo_1:item.joindre_photo_2?item.joindre_photo_2:null,
+ //     index:index
+//
+ //   })
+//
+ // })
 
 
   const [farmersFromDB,setFarmersFromDB] =  useState([]);
@@ -456,7 +483,7 @@ function formatMongoDate(mongoDateStr) {
          {/*<span style={{color:"grey"}}>{farmerInFocus && farmerInFocus.farmer_id?`#${farmerInFocus.farmer_id}`:farmerInFocus && farmerInFocus._id?`#${farmerInFocus._id.slice(0,5)}`:" #685ab"}  </span>*/}
       
          <span>
-         {  farmerInFocus.createdAt && farmerInFocus.createdAt?formatMongoDate(farmerInFocus.createdAt  && farmerInFocus.createdAt):"Jun 24 2025 at 3:26pm"}
+         {farmerInFocus &&  farmerInFocus.createdAt && farmerInFocus.createdAt?formatMongoDate(farmerInFocus.createdAt  && farmerInFocus.createdAt):"Jun 24 2025 at 3:26pm"}
           </span>
       
          </div>
@@ -606,7 +633,7 @@ function formatMongoDate(mongoDateStr) {
        
        {activeButton === "Requests" &&
         <>
-        <RequestProductCard/>
+        <RequestProductCard  requestProducts={productsForThisRequest?productsForThisRequest:[]}/>
         <br/>
         </>
          

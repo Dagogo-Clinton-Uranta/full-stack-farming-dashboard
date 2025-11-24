@@ -65,8 +65,8 @@ const useStyles = makeStyles({
   },
 });
 
-const columns = !isMobile
-  ? [
+const columns = 
+  [
       /*{
         field: 'id',
         headerName: 'Request',
@@ -340,7 +340,7 @@ const columns = !isMobile
         width: 90,
         height: 450,
         renderCell: (params) => {
-          return <div style={{ fontsize: '1rem' }}>₦{params.row.total || '48,602'}</div>;
+          return <div style={{ fontsize: '1rem' }}>₦{params.row.totalAmount || '48,602'}</div>;
         },
       },
       // { field: 'invoice', headerName: ' Invoice', width: 170,height:450, renderCell: (params) => {
@@ -357,52 +357,7 @@ const columns = !isMobile
         height: 250,
       },
     ]
-  : [
-      {
-        field: 'id',
-        headerName: '#',
-        width: 250,
-        renderCell: (params) => {},
-      },
-      {
-        field: 'name',
-        headerName: 'Name',
-        width: 120,
-        height: 250,
-        renderCell: (params) => {
-          //const fullName = `${params.row.fName} ${params.row.lName}`;
-          return (
-            <div
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: '2.5rem', width: 450 }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start' }}>
-                <div>{/*THE NUMBERS SHOULD GO HERE */}</div>
-              </div>
-
-              <span
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'flex-start',
-                  textAlign: 'left',
-                  width: '40px',
-                  fontSize: '0.5rem',
-                }}
-              >
-                {params.row.name}
-              </span>
-            </div>
-          );
-        },
-      },
-
-      {
-        field: 'actions',
-        headerName: '',
-        width: 150,
-        height: 250,
-      },
-    ];
+  
 
 export default function FakeFormsStatsLong({ forms }) {
   const navigate = useNavigate();
@@ -414,9 +369,7 @@ export default function FakeFormsStatsLong({ forms }) {
 
   //console.log('WHAT IS ENTERING REQUESTS TABLE?--->', forms);
 
-  const handleActionClick = (student) => {
-    navigate('/dashboard/edit-student', { state: { student } });
-  };
+  ;
 
   const handleCellClick = (param, event) => {
     event.defaultMuiPrevented = param.field !== 'actions';
