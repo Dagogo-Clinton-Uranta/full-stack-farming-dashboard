@@ -139,7 +139,7 @@ const columns = !isMobile
       {
         field: 'address',
         headerName: 'Address',
-        width: 240,
+        width: 210,
         height: 450,
         renderCell: (params) => {
           return (
@@ -163,7 +163,7 @@ const columns = !isMobile
       {
         field: 'actions',
         headerName: 'Action',
-        width: 70,
+        width: 130,
         height: 250,
       },
     ]
@@ -282,9 +282,9 @@ export default function RetailerStatsLong({ forms }) {
               return {
                 ...col,
                 renderCell: (params) => (
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: '5rem',background:"pink !important" }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: '5rem', }}>
                    
-                    <div sx={{ display: 'flex', gap: '1.5rem' }}>
+                    <div sx={{ display: 'flex', gap: '0.5rem' }}>
 
                     <span
                         onClick={() => {
@@ -304,7 +304,7 @@ export default function RetailerStatsLong({ forms }) {
                             setLoading(false);
                           }, 1000);
                         }}
-                        style={{ cursor: 'pointer', color: '#90C434', fontsize: '0.8rem',position:"relative",left:"-2rem !important" }}
+                        style={{ cursor: 'pointer', color: '#90C434', fontsize: '0.8rem' }}
                       >
                         Edit
                       </span>
@@ -328,7 +328,7 @@ export default function RetailerStatsLong({ forms }) {
                             setLoading(false);
                           }, 1000);
                         }}
-                        style={{ cursor: 'pointer', color: '#0A6054', fontsize: '0.8rem',position:"relative",left:"-1rem !important" }}
+                        style={{ cursor: 'pointer', color: '#0A6054', fontsize: '0.8rem',marginLeft:"0.5rem"}}
                       >
                         View
                       </span>
