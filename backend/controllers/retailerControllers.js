@@ -348,7 +348,7 @@ const updateRetailer = asyncHandler(async (req,res)=>{
   const {fields} = req.body
  
   const objectId = new mongoose.Types.ObjectId(fields._id)
-  let response= await Response.findById(objectId)
+  let response= await Retailer.findById(objectId)
   console.log('BACKEND FOR UPDATING RESPONSES HAS BEEN REACHED--->',fields)
  // console.log('THE RESPONSE TO UPDATE HAS BEEN FOUND',response)
  if (response) {

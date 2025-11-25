@@ -26,6 +26,9 @@ import farmer7 from 'src/assets/images/farmer7.jpeg';
 import farmer8 from 'src/assets/images/farmer8.jpeg';
 import farmer9 from 'src/assets/images/farmer9.jpeg';
 import farmer10 from 'src/assets/images/farmer10.jpeg';
+import noimage from 'src/assets/images/no-image.jpg';
+
+
 import { FaChevronDown, FaEnvelope, FaIdCard, FaMapMarker, FaMapMarkerAlt } from 'react-icons/fa';
 import { MdOutlineMultilineChart, MdOutlineScoreboard } from "react-icons/md";
 import { MdSmartphone } from 'react-icons/md';
@@ -173,7 +176,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
           bottom: { xs: "0", sm: "0.3rem" },
           left: { xs: "0", sm: "-1rem" }
         }}>
-          <img src={image && image}
+          <img src={noimage}
             onError={({ currentTarget }) => {
               currentTarget.onerror = null; 
               currentTarget.src = index === 0 ? farmer1 : index === 1 ? farmer2 : index === 2 ? farmer3 : index === 3 ? farmer4 : index === 4 ? farmer5 : index === 5 ? farmer6 : index === 6 ? farmer7 : index === 7 ? farmer8 : index === 8 ? farmer9 : index === 9 ? farmer10 : farmer10;

@@ -380,7 +380,7 @@ export default function FakeFormsStatsLong({ forms }) {
   const [loading, setLoading] = React.useState(false);
 
   return (
-    <div style={{ height: 350, width: '100%' }}>
+    <div style={{ height: 950, width: '100%' }}>
       {!classes.row ? (
         <CircularProgress />
       ) : (
@@ -620,10 +620,10 @@ export default function FakeFormsStatsLong({ forms }) {
           })}
           initialState={{
             pagination: {
-              paginationModel: { page: 0, pageSize: 3 },
+              paginationModel: { page: 0, pageSize: 10 },
             },
           }}
-          pageSizeOptions={[3]}
+          pageSizeOptions={[10]}
           checkboxSelection={true}
         />
       )}
