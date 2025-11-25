@@ -208,7 +208,7 @@ const columns = !isMobile
       {
         field: 'actions',
         headerName: '',
-        width: 150,
+        width: 200,
         height: 250,
       },
     ];
@@ -282,9 +282,32 @@ export default function RetailerStatsLong({ forms }) {
               return {
                 ...col,
                 renderCell: (params) => (
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: '5rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: '5rem',background:"pink !important" }}>
                    
-                    <div sx={{ display: 'flex', gap: '0.5rem' }}>
+                    <div sx={{ display: 'flex', gap: '1.5rem' }}>
+
+                    <span
+                        onClick={() => {
+                          setLoading(true);
+                          if (params.row) {
+                            dispatch(saveRetailerInFocus(params.row));
+                            dispatch(fetchAllRetailerProducts(params.row._id))
+                          } else {
+                            dispatch(clearRetailerInFocus(params.row));
+                          }
+
+                          setTimeout(() => {
+                            navigate('/dashboard/view-retailer');
+                          }, 1200);
+
+                          setTimeout(() => {
+                            setLoading(false);
+                          }, 1000);
+                        }}
+                        style={{ cursor: 'pointer', color: '#90C434', fontsize: '0.8rem',position:"relative",left:"-2rem !important" }}
+                      >
+                        Edit
+                      </span>
                     
 
                       <span
@@ -305,7 +328,7 @@ export default function RetailerStatsLong({ forms }) {
                             setLoading(false);
                           }, 1000);
                         }}
-                        style={{ cursor: 'pointer', color: '#0A6054', fontsize: '1rem' }}
+                        style={{ cursor: 'pointer', color: '#0A6054', fontsize: '0.8rem',position:"relative",left:"-1rem !important" }}
                       >
                         View
                       </span>
