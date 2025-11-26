@@ -1466,6 +1466,7 @@ export const fetchAllResponsesForOneAgentAdminModule = (agentId) => async (dispa
   
      if(results.data.message === "success"){
       notifySuccessFxn("Response Successfully Updated!")
+      dispatch(fetchAllRetailers())
      }
      else{
   
