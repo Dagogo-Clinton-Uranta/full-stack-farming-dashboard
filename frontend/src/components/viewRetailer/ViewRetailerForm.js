@@ -187,7 +187,8 @@ const handleChange = (e) => {
                       sx={{minWidth: "100%", color:"black"}}
                       InputLabelProps={{ shrink: true }} 
                       InputProps={{ sx: {height:"3rem", paddingLeft:"1rem", color:"black"}}}
-                      onChange={(e)=>{dispatch(saveRetailerInFocus({...retailerInFocus} ))  }}
+                     // onChange={(e)=>{dispatch(saveRetailerInFocus({...retailerInFocus} ))  }}
+                      onChange={(e)=>{console.log("CHANGING NOW!--->",`${retailerInFocus[key]}`);dispatch(saveRetailerInFocus({...retailerInFocus,[key]:e.target.value  } ))  }}
                       key={key}
                       label={key}
                       disabled={key === "_id" || key==="id"||key === "retailer_user_id"}
