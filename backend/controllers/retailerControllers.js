@@ -356,6 +356,8 @@ const updateRetailer = asyncHandler(async (req,res)=>{
   for (const [key, value] of Object.entries(fields)) {
     response[key] = value;
   }
+    await response.save()
+  console.log('THERE IS A RESPONSE PRESENT WHEN UPDATING RETAILER--->')
   }
 else{
     console.log('THE RETAILER  FAILED TO UPDATE')
