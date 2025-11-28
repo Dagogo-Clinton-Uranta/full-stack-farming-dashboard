@@ -323,4 +323,88 @@ export default function RequestInfoTwoCard() {
                   });
                 }}
                 style={{
-                  minWidth: 
+                  minWidth: { xs: "100%", sm: "5rem" },
+                  paddingTop: "0.5rem",
+                  paddingBottom: "0.5rem",
+                  borderRadius: "0.5rem",
+                  border: "0.1px solid #ccc"
+                }}
+              />
+            </Box> 
+          </Box>
+
+          <Button
+            variant="contained"
+            sx={{
+              backgroundColor: '#0A6054',
+              position: { xs: "static", sm: "absolute" },
+              width: { xs: "100%", sm: "6rem" },
+              top: { xs: "auto", sm: "5.5rem" },
+              left: { xs: "auto", sm: "1rem" },
+              borderRadius: "0.5rem",
+              color: 'white',
+              marginTop: { xs: "1rem", sm: "0rem" },
+              '&:hover': {
+                backgroundColor: '#7db62d'
+              }
+            }}
+            onClick={() => { updateRequestStatus(currentRequest) }}
+          >
+            Submit
+          </Button>
+          </Box>
+        </Grid>
+
+    {/* <Card sx={{ borderRadius: 3, height: "100%" }}>
+      <CardContent>
+        <Grid container spacing={3}>
+          
+          <Grid item xs={6}>
+            <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
+              Farm Details
+            </Typography>
+            <Stack spacing={1}>
+              <Box display="flex" justifyContent="space-between">
+                <Typography variant="body2">Total Acres</Typography>
+                <Typography variant="body2">15</Typography>
+              </Box>
+              <Box display="flex" justifyContent="space-between">
+                <Typography variant="body2">Owned</Typography>
+                <Typography variant="body2">10</Typography>
+              </Box>
+              <Box display="flex" justifyContent="space-between">
+                <Typography variant="body2">Leased</Typography>
+                <Typography variant="body2">5</Typography>
+              </Box>
+            </Stack>
+          </Grid>
+
+         
+          <Grid item xs={6}>
+            <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
+              Crop
+            </Typography>
+            <Typography variant="body2" gutterBottom>
+              Secondary
+            </Typography>
+            <Stack direction="row" spacing={1} flexWrap="wrap" mb={1}>
+              <Chip    sx={{ backgroundColor: "#E4E7EC",fontWeight: 500}} label="Hay" variant="outlined" />
+              <Chip  sx={{ backgroundColor: "#E4E7EC",fontWeight: 500}}  label="Cover Crop" variant="outlined" />
+            </Stack>
+            <Typography variant="body2" gutterBottom>
+              Primary Crops
+            </Typography>
+            <Stack direction="row" spacing={1} flexWrap="nowrap">
+              <Chip  sx={{ backgroundColor: "#E4E7EC",fontWeight: 500}}  label="Corn" variant="outlined" />
+              <Chip  sx={{ backgroundColor: "#E4E7EC",fontWeight: 500}}  label="Soybeans" variant="outlined" />
+              <Chip  sx={{ backgroundColor: "#E4E7EC",fontWeight: 500}}  label="Onions" variant="outlined" />
+            </Stack>
+          </Grid>
+        </Grid>
+      </CardContent>
+    </Card>
+    */}
+  </Grid>
+</Grid>
+  );
+}

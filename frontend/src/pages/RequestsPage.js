@@ -231,7 +231,7 @@ setTimeout(()=>{
             >
               <RequestCard
                 header={'Pending'}
-                value={ allRequests ? allRequests.filter((item)=>(item.status === 'Pending')).length:'0'}  // currentAgentsToDisplay.length{/*"N23,500,000"*/}
+                value={ allRequests ? allRequests.filter((item)=>(item.status.toLowerCase() === 'pending')).length:'0'}  // currentAgentsToDisplay.length{/*"N23,500,000"*/}
                 img={athlete}
                 additions={'0'} 
               />
@@ -252,7 +252,7 @@ setTimeout(()=>{
                 borderRadius: '10px',
               }}
             >
-              <RequestCard header={'Responded'} value={ allRequests ? allRequests.filter((item)=>(item.status === 'Approved')).length:'0'} img={athlete} additions={'0'} />
+              <RequestCard header={'Responded'} value={ allRequests ? allRequests.filter((item)=>(item.status.toLowerCase() !== 'pending')).length:'0'} img={athlete} additions={'0'} />
             </Paper>
           </Grid>
 
@@ -272,7 +272,7 @@ setTimeout(()=>{
                 borderRadius: '10px',
               }}
             >
-              <RequestCard header={'Denied'} value={allRequests ? allRequests.filter((item)=>(item.status === 'Denied')).length:'0'} additions={'0'} img={athlete}  />
+              <RequestCard header={'Denied'} value={allRequests ? allRequests.filter((item)=>(item.status.toLowerCase() === 'denied')).length:'0'} additions={'0'} img={athlete}  />
             </Paper>
           </Grid>
         </Grid>
