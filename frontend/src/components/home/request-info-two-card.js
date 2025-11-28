@@ -323,38 +323,4 @@ export default function RequestInfoTwoCard() {
                   });
                 }}
                 style={{
-                  minWidth: { xs: "100%", sm: "5rem" },
-                  paddingTop: "0.5rem",
-                  paddingBottom: "0.5rem",
-                  borderRadius: "0.5rem",
-                  border: "0.1px solid #ccc"
-                }}
-              />
-            </Box> 
-          </Box>
-
-          <Button
-            variant="contained"
-            sx={{
-              backgroundColor: '#0A6054',
-              position: { xs: "static", sm: "absolute" },
-              width: { xs: "100%", sm: "6rem" },
-              top: { xs: "auto", sm: "5.5rem" },
-              left: { xs: "auto", sm: "1rem" },
-              borderRadius: "0.5rem",
-              color: 'white',
-              marginTop: { xs: "1rem", sm: "0rem" },
-              '&:hover': {
-                backgroundColor: '#7db62d'
-              }
-            }}
-            onClick={() => { updateRequestStatus(currentRequest) }}
-          >
-            Submit
-          </Button>
-          </Box>
-        </Grid>
-      </Grid>
-    </Grid>
-  );
-}
+                  minWidth: 
