@@ -252,7 +252,7 @@ useEffect(()=>{
          
        >
         <FaPlus   style={{marginRight:"0.1rem"}}/>
-        New SuperAdmin
+        New Admin
        </Button>
 
 </Grid>
@@ -361,7 +361,8 @@ useEffect(()=>{
  </div>
  
  
-    <Button
+   { /*
+   <Button
     onClick={()=>{navigate('/dashboard/add-admin')}}
           variant={'contained'}
           style={{
@@ -382,6 +383,7 @@ useEffect(()=>{
          <FaPlus   style={{marginRight:"0.1rem"}}/>
          New Admin
         </Button>
+  */}
  
  </Grid>
  

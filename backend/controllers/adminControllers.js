@@ -383,50 +383,102 @@ if(outOfStockProductsArray.length > 0 || nonExistentProductArray.some((item)=>(i
 //@desc  Create an admin
 //@route POST /api/admins
 //@access Private/Admin
-const createAdmin = asyncHandler(async (req,res)=>{
- try{
-  res.header("Access-Control-Allow-Origin","*")
-   const user = new User({
-    firstName:req.body.firstName,
-    lastName:req.body.lastName,
-    role:req.body.role,
-    email:req.body.email,
-    phoneNumber:req.body.phone,
-    is_active:req.body.is_active,
-    passWord:req.body.password,
-    location:req.body.country,
-    
-   
-   })
+//const createAdmin = asyncHandler(async (req,res)=>{
+// try{
+//  res.header("Access-Control-Allow-Origin","*")
+//   const user = new User({
+//    firstName:req.body.firstName,
+//    lastName:req.body.lastName,
+//    role:req.body.role,
+//    email:req.body.email,
+//    phoneNumber:req.body.phone,
+//    is_active:req.body.is_active,
+//    passWord:req.body.password,
+//    location:req.body.country,
+//    
+//   
+//   })
+//
+//  
+//
+//   const createdUser = await user.save()
+//
+//  
+//   const admin = new Admin({
+//    firstName:req.body.firstName,
+//    lastName:req.body.lastName,
+//    role:req.body.role,
+//    email:req.body.email,
+//    phoneNumber:req.body.phone,
+//    is_active:req.body.is_active,
+//    password:req.body.password,
+//    location:req.body.country,
+//    user_id: new mongoose.Types.ObjectId(createdUser._id)
+//   
+//   })
+//
+//   /*const createdAdmin =*/ await admin.save()
+//
+//    res.status(201).json({message:"successful"})
+//
+//  }catch(e){
+//
+//    console.log("ERROR IS --->",e)
+//  }
+//
+//})
 
-  
 
-   const createdUser = await user.save()
 
-  
-   const admin = new Admin({
-    firstName:req.body.firstName,
-    lastName:req.body.lastName,
-    role:req.body.role,
-    email:req.body.email,
-    phoneNumber:req.body.phone,
-    is_active:req.body.is_active,
-    password:req.body.password,
-    location:req.body.country,
-    user_id: new mongoose.Types.ObjectId(createdUser._id)
-   
-   })
+const createAdmin = asyncHandler(async (req, res) => {
+  try {
+    res.header("Access-Control-Allow-Origin", "*");
 
-   /*const createdAdmin =*/ await admin.save()
+    const { firstName, lastName, role, email, phone, is_active, password, country } = req.body;
 
-    res.status(201).json({message:"successful"})
+    // 1. Check if user already exists
+    const existingUser = await User.findOne({ email: email });
+    if (existingUser) {
+      return res.status(200).json({ message: "This user already exists" });
+    }
 
-  }catch(e){
+    // 2. Create new user
+    const user = new User({
+      firstName,
+      lastName,
+      role,
+      email,
+      phoneNumber: phone,
+      is_active,
+      passWord: password,
+      location: country,
+    });
 
-    console.log("ERROR IS --->",e)
+    const createdUser = await user.save();
+
+    // 3. Create admin linked to the user
+    const admin = new Admin({
+      firstName,
+      lastName,
+      role,
+      email,
+      phoneNumber: phone,
+      is_active,
+      password,
+      location: country,
+      user_id: createdUser._id
+    });
+
+    await admin.save();
+
+    return res.status(201).json({ message: "successful" });
+
+  } catch (e) {
+    console.log("ERROR IS --->", e);
+    return res.status(500).json({ message: "Server error" });
   }
+});
 
-})
 
 
 

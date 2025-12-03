@@ -149,51 +149,104 @@ const deleteAgent = asyncHandler(async (req,res)=>{
 //@desc  Create a agent
 //@route POST /api/agents
 //@access Private/Admin
-const createAgent = asyncHandler(async (req,res)=>{
-  res.header("Access-Control-Allow-Origin","*")
-  
-    console.log("WE AHVE REACHED CREATE NEW AGENT!--->",req.body)
-  const user = new User({
-    firstName:req.body.firstName,
-    lastName:req.body.lastName,
-    agentId:req.body.agentId,
-    gender:req.body.gender,
-    image:req.body.image,
-    is_active:true,
-    email:req.body.email,
-   // photo:,
-    phone:req.body.phone,
-    role:"Agent",
-    password:"123456",
-    location:req.body.country,
-    
-   })
+//const createAgent = asyncHandler(async (req,res)=>{
+//  res.header("Access-Control-Allow-Origin","*")
+//  
+//    console.log("WE AHVE REACHED CREATE NEW AGENT!--->",req.body)
+//  const user = new User({
+//    firstName:req.body.firstName,
+//    lastName:req.body.lastName,
+//    agentId:req.body.agentId,
+//    //gender:req.body.gender,
+//    image:req.body.image,
+//    is_active:true,
+//    email:req.body.email,
+//   // photo:,
+//    phone:req.body.phone,
+//    role:"Agent",
+//    password:"123456",
+//    location:req.body.country,
+//    
+//   })
+//
+//  
+//
+//   const createdUser = await user.save()
+//  
+//  
+//  
+//  const agent = new Agent({
+//    firstName:req.body.firstName,
+//    lastName:req.body.lastName,
+//    agentId:req.body.agentId,
+//    //gender:req.body.gender,
+//   
+//   // photo:,
+//    phoneNumber:req.body.phone,
+//   
+//    password:"123456",
+//    location:req.body.country,
+//    
+//   
+//   })
+//
+//   const createdAgent = await agent.save()
+//    res.status(201).json(createdAgent)
+//
+//})
 
-  
 
-   const createdUser = await user.save()
-  
-  
-  
-  const agent = new Agent({
-    firstName:req.body.firstName,
-    lastName:req.body.lastName,
-    agentId:req.body.agentId,
-    gender:req.body.gender,
-   
-   // photo:,
-    phoneNumber:req.body.phone,
-   
-    password:"123456",
-    location:req.body.country,
-    
-   
-   })
 
-   const createdAgent = await agent.save()
-    res.status(201).json(createdAgent)
+const createAgent = asyncHandler(async (req, res) => {
+  try {
+    res.header("Access-Control-Allow-Origin", "*");
 
-})
+    const { firstName, lastName, agentId, image, email, phone,password, country } = req.body;
+
+    // 1. Check if user already exists
+    const existingUser = await User.findOne({ email: email });
+    if (existingUser) {
+      return res.status(200).json({ message: "This user already exists" });
+    }
+
+    console.log("WE HAVE REACHED CREATE NEW AGENT!--->", req.body);
+
+    // 2. Create user record
+    const user = new User({
+      firstName,
+      lastName,
+      agentId,
+      image,
+      is_active: true,
+      email,
+      phone,
+      role: "Agent",
+      password: password,
+      location: country,
+    });
+
+    const createdUser = await user.save();
+
+    // 3. Create agent record
+    const agent = new Agent({
+      firstName,
+      lastName,
+      agentId,
+      phoneNumber: phone,
+      password: password,
+      location: country,
+    });
+
+    const createdAgent = await agent.save();
+
+    return res.status(201).json(createdAgent);
+
+  } catch (err) {
+    console.error("Error in createAgent --->", err);
+    return res.status(500).json({ message: "Server error" });
+  }
+});
+
 
 
 //@desc  update a agent

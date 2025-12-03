@@ -154,10 +154,12 @@ console.log("AGENTS RES IS --->",res)
 
   console.log("ADDING NEW Agent")
   axios.post(`${baseUrl}/api/agents`,{...farmerInfo,image:res})
-  .then(()=>{
+  .then((res)=>{
     console.log("we have refetched all agents")
    dispatch(fetchAgentsFromPage())
-  }).then(()=>{
+
+   return res
+  }).then((res)=>{
 
 
   
@@ -181,7 +183,12 @@ console.log("AGENTS RES IS --->",res)
 
 
 
-    notifySuccessFxn('Agent Successfully Added!')
+      if(res.data && !res.data.message){
+        notifySuccessFxn('Agent Successfully Added!')
+        }
+        else if(res.data && res.data.message && res.data.message !== "successful"){
+          notifyErrorFxn(res.data.message)
+        }
   })
 
 }).catch((error) => {
@@ -323,10 +330,12 @@ export const addNewAdmin = (adminInfo,navigate,setLaoding,stateSetters) => async
   
   console.log("ADDING NEW Admin")
   axios.post(`${baseUrl}/api/admins`,adminInfo)
-  .then(()=>{
+  .then((res)=>{
     console.log("we have refetched all admins")
    dispatch(fetchAllAdmins())
-  }).then(()=>{
+
+   return res
+  }).then((res)=>{
 
 
 
@@ -348,8 +357,12 @@ export const addNewAdmin = (adminInfo,navigate,setLaoding,stateSetters) => async
 
     dispatch(fetchAllAdmins())
   
+    if(res.data && res.data.message === "successful"){
     notifySuccessFxn('Admin Successfully Added!')
-
+    }
+    else if(res.data && res.data.message !== "successful"){
+      notifyErrorFxn(res.data.message)
+    }
 
   })
 

@@ -112,7 +112,7 @@ const generatedString =uuidv4()
      firstName,
       lastName,
       email,
-     password:"123456",
+     password:generatedString && generatedString.slice(0,8),
      is_active:true,
       phone,
          };
@@ -212,8 +212,9 @@ const generatedString =uuidv4()
         <div style={{position:"relative"}}>
         <TextField
             name="Email"
-            placeholder="Email Address"
+            placeholder="Email Address *"
             component="label"
+            required
             fullWidth
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -224,7 +225,7 @@ const generatedString =uuidv4()
                 width:"100%",
                 height:"3rem",
                 backgroundColor:"white",
-                border:"0px solid lightgrey",
+                border:"0px solid white",
                 paddingLeft:"20px"
               }
             }}
@@ -268,7 +269,7 @@ const generatedString =uuidv4()
       
          
         <FormControl sx={{ minWidth: {xs: "100%", sm: 140}, background: 'white'}}> {/**this one does not show, it is for evening out the rows */}
-         <Select
+        {/* <Select
            value={country}
            onChange={(e) => setCountry(e.target.value)}
            displayEmpty
@@ -285,7 +286,20 @@ const generatedString =uuidv4()
        <MenuItem value={'Senegal'}>Senegal</MenuItem>
        <MenuItem value={'Nigeria'}>Nigeria</MenuItem>
        <MenuItem value={'Cameroon'}>Cameroon</MenuItem>
-         </Select>
+          </Select>*/}
+
+
+         <TextField 
+          name="location" 
+          required 
+          label="Location" 
+          value={country} 
+          onChange={(e) => setCountry(e.target.value)} 
+          InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}
+          fullWidth
+        />
+
+
        </FormControl>
 
       </Stack>
@@ -314,7 +328,32 @@ const generatedString =uuidv4()
       <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ my: 5 }}>
      
       </Stack>
-  
+
+
+      <Stack sx={{display:"flex",justifyContent:"center",alignItems:"center", flexDirection:{xs:"column",sm:"column",md:"row"},gap:"1rem"}}>
+      
+      {<LoadingButton 
+       
+       onClick={()=>{navigate(-1)}}
+       size="large" type="button" variant="contained" disabled={loading} sx={{marginRight:{xs:"0rem",sm:"0rem",md:"0rem"},fontWeight:"500",color: '#21712E',backgroundColor: '#F2F4F7', border:"1px solid #21712E",width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},borderRadius:"0.5rem"}}>
+      
+       { "Back"}
+      </LoadingButton>}
+      
+      
+      <LoadingButton 
+       
+      
+       size="large" type="submit" variant="contained" disabled={loading} sx={{ width:"100%",fontWeight:"500",maxWidth:{xs:"20rem",sm:"29rem"},color: 'white',backgroundColor: '#0A6054',borderRadius:"0.5rem"}}>
+      
+       {loading ? "Loading..." : "Submit"}
+      </LoadingButton>
+
+
+
+      </Stack>
+
+     {/*
        <center>
        <LoadingButton 
          size="large" 
@@ -332,6 +371,7 @@ const generatedString =uuidv4()
         {loading ? "Loading..." : "Submit"}
       </LoadingButton>
       </center>
+        */}
  
  </>
 

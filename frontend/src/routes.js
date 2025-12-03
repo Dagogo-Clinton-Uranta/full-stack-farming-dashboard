@@ -75,6 +75,7 @@ import EditFarmerPage from './pages/EditFarmerPage';
 import DepositPageRegMgr from './pages/DepositPageRegMgr';
 import DepositFarmerPage from './pages/DepositFarmerPage';
 import DepositPage from './pages/DepositPage';
+import ViewSuperAdminPage from './pages/ViewSuperAdminPage';
 
 
 export default function Router() {
@@ -99,6 +100,7 @@ export default function Router() {
         { path: 'add-retailer', element: <AddRetailerPage /> },
         { path: 'add-admin', element: <AddAdminPage /> },
         { path: 'add-superadmin', element: <AddSuperAdminPage /> },
+        { path: 'admin-profile', element: <ViewSuperAdminPage /> },
         
         { path: 'crop-profile', element: <CropProfilePage /> },
         { path: 'farmer-profile', element: <FarmerProfilePage /> },

@@ -197,7 +197,7 @@ const stateSetters = {
      }}>  
       
      <Grid item xs={12} sm={5}> 
-       <Stack spacing={3}>
+       <Stack spacing={3} style={{marginTop:"4rem"}}>
        
        <TextField 
          name="firstName" 
@@ -210,7 +210,18 @@ const stateSetters = {
        />
 
 
-       <FormControl sx={{ minWidth: {xs: "100%", sm: 140}, background: 'white' }}>
+       <TextField 
+          name="email" 
+          required 
+          label="Email" 
+          value={email} 
+          onChange={(e) => setEmail(e.target.value)} 
+          InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}
+          fullWidth
+        />
+
+
+      {/* <FormControl sx={{ minWidth: {xs: "100%", sm: 140}, background: 'white' }}>
          <Select
            value={gender}
            onChange={(e) => setGender(e.target.value)}
@@ -228,7 +239,7 @@ const stateSetters = {
        <MenuItem value={'male'}>Male</MenuItem>
        <MenuItem value={'female'}>Female</MenuItem>
          </Select>
-       </FormControl>
+          </FormControl>*/}
        {/* 
         <FormControl sx={{ minWidth: 140, background: 'white' }}>
          <Select
@@ -344,15 +355,7 @@ const stateSetters = {
           fullWidth
         />
 
-        <TextField 
-          name="email" 
-          required 
-          label="Email" 
-          value={email} 
-          onChange={(e) => setEmail(e.target.value)} 
-          InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}
-          fullWidth
-        />
+      
        
         {/*<TextField name="familySize" required label="Family size"  value={familySize} onChange={(e) => setFamilySize(e.target.value)} InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}/>*/}
       
@@ -468,8 +471,36 @@ const stateSetters = {
       <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ my: 5 }}>
      
       </Stack>
+
+
+
+      <Stack sx={{display:"flex",justifyContent:"center",alignItems:"center", flexDirection:{xs:"column",sm:"column",md:"row"},gap:"1rem"}}>
+      
+      {<LoadingButton 
+       
+       onClick={()=>{navigate(-1)}}
+       size="large" type="button" variant="contained" disabled={loading} sx={{marginRight:{xs:"0rem",sm:"0rem",md:"0rem"},fontWeight:"500",color: '#21712E',backgroundColor: '#F2F4F7', border:"1px solid #21712E",width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},borderRadius:"0.5rem"}}>
+      
+       { "Back"}
+      </LoadingButton>}
+      
+      
+      <LoadingButton 
+       
+      
+       size="large" type="submit" variant="contained" disabled={loading} sx={{ width:"100%",fontWeight:"500",maxWidth:{xs:"20rem",sm:"29rem"},color: 'white',backgroundColor: '#0A6054',borderRadius:"0.5rem"}}>
+      
+       {loading ? "Loading..." : "Submit"}
+      </LoadingButton>
+
+
+
+      </Stack>
+
+
   
-       <center>
+       {/*
+        <center>
        <LoadingButton 
          size="large" 
          type="submit" 
@@ -487,6 +518,7 @@ const stateSetters = {
         {loading ? "Loading..." : "Submit"}
       </LoadingButton>
       </center>
+      */}
  
  </>
 

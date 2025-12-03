@@ -16,7 +16,7 @@ import farmer8 from 'src/assets/images/farmer8.jpeg';
 import farmer9 from 'src/assets/images/farmer9.jpeg';
 import farmer10 from 'src/assets/images/farmer10.jpeg';
 
-import { saveFarmerInFocus } from 'src/redux/reducers/group.slice';
+import { saveFarmerInFocus,saveAdminInFocus } from 'src/redux/reducers/group.slice';
 import { useDispatch } from 'react-redux';
 import { makeStyles } from '@mui/styles';
 
@@ -227,10 +227,10 @@ export default function SuperAdminStatsLong({ farmers }) {
                       <span
                         onClick={() => {
                           setLoading(true);
-                          //dispatch(saveFarmerInFocus(params.row))
+                          dispatch(saveAdminInFocus(params.row))
 
                           setTimeout(() => {
-                            // navigate('/dashboard/farmer-profile')
+                            navigate('/dashboard/admin-profile')
                           }, 600);
 
                           setTimeout(() => {
