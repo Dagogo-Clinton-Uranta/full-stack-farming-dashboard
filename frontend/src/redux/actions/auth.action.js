@@ -334,6 +334,7 @@ export const uploadProfileImage = (profileData, file, userID, navigate, setLoadi
 }
 
 
+
 export const updateProfile = (profileData, userID/*, file, navigate, setLoading, url*/) => async (dispatch) => {
   // return  
   //db.collection('users').doc(userID).update({

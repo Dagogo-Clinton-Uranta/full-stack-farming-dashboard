@@ -85,6 +85,12 @@ const navConfig = [
     //path: '#',
     icon:<FaChartBar /> /*icon('settings')*/,
   },
+  {
+    title: 'Settings',
+     path: '/dashboard/settings',
+    //path: '#',
+    icon:icon('settings'),
+  },
 
  
 ];

@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchMyGroups } from 'src/redux/actions/group.action';
-import { fetchUserData, updateProfile  /*, updateUserSettings, uploadProfileSettings*/ } from 'src/redux/actions/auth.action';
+import { updateAdminPassword /*, updateUserSettings, uploadProfileSettings*/ } from 'src/redux/actions/group.action';
 
 import merge from 'lodash/merge';
 // @mui
@@ -195,7 +195,7 @@ export default function SettingsPage() {
 
           <center style={{marginTop:"1rem"}}>
           <Button
-            //onClick={()=>{navigate('/dashboard/add-agent')}}
+            onClick={()=>{/*console.log("user user_id is --->",user)*/dispatch(updateAdminPassword(user&& user.user_id,state.password)) }}
                   variant={'contained'}
                   style={{
                     minHeight: '50px',

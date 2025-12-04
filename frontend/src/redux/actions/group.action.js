@@ -101,6 +101,25 @@ export const addNewDeposit = (deposit) => async (dispatch) => {
 
 }
 
+export const updateAdminPassword = (userID,newPassowrd) => async (dispatch) => {
+
+  
+
+  axios.post(`${baseUrl}/api/users/changepassword`,{userID,password:newPassowrd})
+  .then((results)=>{
+
+  if(results.data.message === "success"){
+    notifySuccessFxn("Password Successfully Updated!")
+   }
+   else{
+
+    notifyErrorFxn("Error updating Password, please try again")
+
+   }
+  })
+
+  }
+
 
 
 export const addNewFarmer = (farmerInfo) => async (dispatch) => {

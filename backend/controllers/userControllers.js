@@ -28,6 +28,43 @@ import mongoose from 'mongoose'
 
 dotenv.config()
 
+
+
+//@desc  update a users password 
+//@route POST /api/users/changePassword
+//@access Public
+const changeUserPassword = asyncHandler(async (req, res) => {
+
+  res.header("Access-Control-Allow-Origin","*")
+  const { userID, password } = req.body
+  console.log("/api/users/changePassword has been reached!--->",userID)
+  console.log("password to update with is--->",password)
+  try{
+  //complete code here
+  const objectId = new mongoose.Types.ObjectId(userID)
+  let user= await User.findById(objectId)
+
+
+  if (!user) {
+    return res.status(200).json({ message: "User not found" });
+  }
+
+  // update the password field (must be passWord)
+  user.passWord = password;
+  console.log("user was found--->",user)
+  // triggers the bcrypt pre-save middleware
+  await user.save();
+
+  return res.json({ message:"success"});
+
+}catch(e){
+  return res.json({ message:"failure"});
+}
+
+
+})
+
+
 //@desc  Auth user & get a token
 //@route POST /api/users/login
 //@access Public
@@ -667,7 +704,7 @@ const updateUser = asyncHandler(async (req, res) => {
 
 
 export {
-  authUser, presentClientMessage, presentAdminMessage, getUserProfile, registerUser,
+  authUser, presentClientMessage, presentAdminMessage, getUserProfile, registerUser,changeUserPassword,
   updateUserProfile, updateUserNotes ,getUsers, deleteUser, getUserById, updateUser,verifyUser
 }
 

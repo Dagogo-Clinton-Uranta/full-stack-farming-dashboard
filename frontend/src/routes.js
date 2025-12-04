@@ -39,7 +39,7 @@ import LoginPageFarmer from './pages/LoginPageFarmer';
 import HomePageFarmer from './pages/HomePageFarmer';
 import FarmerProductsPage from './pages/FarmerProductsPage';
 import DepositsPage from './pages/DepositFarmerPage';
-import SettingsPage from './pages/SettingsPage';
+
 import ViewFormsPage from './pages/ViewFormsPage';
 import FormsPage from './pages/FormsPage';
 import ResponsesPageRegMgr from './pages/ResponsesPageRegMgr';
@@ -76,7 +76,7 @@ import DepositPageRegMgr from './pages/DepositPageRegMgr';
 import DepositFarmerPage from './pages/DepositFarmerPage';
 import DepositPage from './pages/DepositPage';
 import ViewSuperAdminPage from './pages/ViewSuperAdminPage';
-
+import SettingsPage from './pages/SettingsPage';
 
 export default function Router() {
   const routes = useRoutes([
@@ -116,6 +116,8 @@ export default function Router() {
   },
 
   { path: 'farmer-settings', element: <SettingsPage /> },
+
+  { path: 'settings', element: <SettingsPage /> },
   { path: 'farmers-products', element: <FarmersProductsPage /> },
 
        
