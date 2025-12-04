@@ -17,20 +17,20 @@ const adminSchema =  mongoose.Schema({
         
 
 
-},{timestamps:true })
+},{strict:false,timestamps:true })
 
-adminSchema.methods.matchPassword = async function(enteredPassword){
-  return await bcrypt.compare(enteredPassword,this.password)
-}
-
-adminSchema.pre('save', async function(next){
-   if(!this.isModified('password')){
-     next()  //.isModified is part of mongoose ? what do they traditionally use it for ? this pre is mongooses middleware though
-   }
-
-  const salt = await bcrypt.genSalt(10)
-  this.password = await bcrypt.hash(this.password,salt)
-})
+//adminSchema.methods.matchPassword = async function(enteredPassword){
+//  return await bcrypt.compare(enteredPassword,this.password)
+//}
+//
+//adminSchema.pre('save', async function(next){
+//   if(!this.isModified('password')){
+//     next()  //.isModified is part of mongoose ? what do they traditionally use it for ? this pre is mongooses middleware though
+//   }
+//
+//  const salt = await bcrypt.genSalt(10)
+//  this.password = await bcrypt.hash(this.password,salt)
+//})
 
 const Admin = mongoose.model('Admindbs',adminSchema)
 

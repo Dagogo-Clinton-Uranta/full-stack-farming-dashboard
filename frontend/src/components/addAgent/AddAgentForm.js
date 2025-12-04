@@ -144,18 +144,30 @@ const stateSetters = {
   const addAgent = (e) => {
     e.preventDefault();
     setLoading(true);
+    setTimeout(()=>{setLoading(false)},2000);
+
+
+
+    if(!country||!firstName ||!lastName ||!email ||!generatedString ||! phone ||!selectedFile ){
+      notifyErrorFxn("Please fill in all fields before submitting!")
+      return
+    }
+
+
     const agentInfo = {
      
-     gender,
      country,
      firstName,
       lastName,
       email,
-      image:selectedFile.selectedFile,
+      password:generatedString && generatedString.slice(0,8),
+      image:selectedFile && selectedFile.selectedFile,
        agentId:Math.floor(Math.random() * 1000).toString().padStart(3, '0'),
 
       phone,
          };
+
+
 
     
     if(selectedFile && !selectedFile.selectedFile){
@@ -168,7 +180,7 @@ const stateSetters = {
          }
 
 
-    setTimeout(()=>{setLoading(false)},4000)
+    
   }
 
 
@@ -271,10 +283,11 @@ const stateSetters = {
        {/*<TextField name="farmSize" required label="Farm size" value={farmSize} onChange={(e) => setFarmSize(e.target.value)} InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}/>*/}
         
         <div style={{position:"relative"}}>
-        <TextField
+          <TextField
             name="lname"
             placeholder="Photo"
             component="label"
+            required
             fullWidth
             value={picture}
             onChange={handleChange}
@@ -303,6 +316,7 @@ const stateSetters = {
            
                 <input
                   type="file"
+                  required
                   style={{ 
                     display: 'flex',
                     width:"100%",
@@ -366,6 +380,7 @@ const stateSetters = {
            value={country}
            onChange={(e) => setCountry(e.target.value)}
            displayEmpty
+           required
            label=""
            sx={{
              height: 45,

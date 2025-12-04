@@ -22,6 +22,7 @@
   "author": "Dagogo Clinton Uranta",
   "license": "MIT",
   "dependencies": {
+    "@aws-sdk/client-ses": "^3.943.0",
     "@emotion/react": "^11.13.5",
     "@emotion/styled": "^11.13.5",
     "@mui/material": "^6.1.9",
@@ -35,7 +36,6 @@
     "express-async-handler": "^1.1.4",
     "googleapis": "^71.0.0",
     "jsonwebtoken": "^8.5.1",
-    
     "mongoose": "^5.13.22",
     "morgan": "^1.10.0",
     "multer": "^1.4.2",
@@ -43,7 +43,6 @@
     "react-apexcharts": "^1.4.1",
     "react-datepicker": "^4.7.0",
     "react-device-detect": "^2.2.3",
-    
     "react-phone-input-2": "^2.15.1",
     "xoauth2": "^1.2.0"
   },

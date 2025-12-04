@@ -165,6 +165,7 @@ const generatedString =uuidv4()
            value={role}
            onChange={(e) => setRole(e.target.value)}
            displayEmpty
+           required 
            label=""
            sx={{
              height: 45,

@@ -175,6 +175,11 @@ console.log("AGENTS RES IS --->",res)
   axios.post(`${baseUrl}/api/agents`,{...farmerInfo,image:res})
   .then((res)=>{
     console.log("we have refetched all agents")
+    /* email sending to new agent - start*/
+
+     
+
+    /*email sending to new agent - end */
    dispatch(fetchAgentsFromPage())
 
    return res
