@@ -73,6 +73,12 @@ const navConfig = [
     //path: '#',
     icon:<PiShippingContainer /> /*icon('settings')*/,
   },
+  {
+    title: 'Settings',
+     path: '/dashboard/settings',
+    //path: '#',
+    icon:icon('settings'),
+  },
 
  
 ];
