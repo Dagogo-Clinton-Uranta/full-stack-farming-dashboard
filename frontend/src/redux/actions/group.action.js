@@ -2271,6 +2271,40 @@ export const fetchAllRetailerProducts = (id) => async (dispatch,getState) => {
 }
 
 
+export const deleteRetailer = (retailerObject) => async (dispatch,getState) => {
+ 
+
+
+  
+    console.log("deleting reatiler --->",retailerObject)
+    axios.post(`${baseUrl}/api/retailers/delete`,retailerObject)
+    .then((res)=>{
+      
+     dispatch(fetchAllRetailers())
+  
+     return res
+    }).then((res)=>{
+  
+  
+    
+      dispatch(fetchAllRetailers())
+    
+      if(res.data && res.data.message === "success"){
+      notifySuccessFxn('Retailer Successfully Deleted!')
+      }
+      else if(res.data && res.data.message !== "success"){
+        notifyErrorFxn(res.data.message)
+      }
+  
+    })
+  
+  
+
+
+
+}
+
+
 
 
 

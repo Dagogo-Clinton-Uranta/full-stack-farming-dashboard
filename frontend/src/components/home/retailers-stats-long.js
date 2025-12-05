@@ -26,7 +26,7 @@ import {
 } from 'src/redux/reducers/group.slice';
 import { useDispatch, useSelector } from 'react-redux';
 import { makeStyles } from '@mui/styles';
-import { fetchAllFarmerProduce, fetchAllRetailerProducts, fetchFarmerById, fetchRetailerFarmerById } from 'src/redux/actions/group.action';
+import { deleteRetailer,fetchAllFarmerProduce, fetchAllRetailerProducts, fetchFarmerById, fetchRetailerFarmerById } from 'src/redux/actions/group.action';
 
 const random = Math.random() * 11;
 //console.log('Math random is-->', random);
@@ -284,7 +284,7 @@ export default function RetailerStatsLong({ forms }) {
                 renderCell: (params) => (
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: '5rem', }}>
                    
-                    <div sx={{ display: 'flex', gap: '0.5rem' }}>
+                    <div sx={{ display: 'flex', gap: '0.15rem',position:"relative",left:"-1rem" }}>
 
                     <span
                         onClick={() => {
@@ -331,6 +331,29 @@ export default function RetailerStatsLong({ forms }) {
                         style={{ cursor: 'pointer', color: '#0A6054', fontsize: '0.8rem',marginLeft:"0.5rem"}}
                       >
                         View
+                      </span>
+
+
+                      <span
+                        onClick={() => {
+                          setLoading(true);
+                          if (params.row) {
+                            if(window.confirm("Are you sure you want to delete this retailer?")){
+
+                               dispatch(deleteRetailer(params.row))
+                            }
+                            
+                          } 
+
+                          
+
+                          setTimeout(() => {
+                            setLoading(false);
+                          }, 1200);
+                        }}
+                        style={{ cursor: 'pointer', color: 'red', fontsize: '0.8rem',marginLeft:"0.5rem"}}
+                      >
+                        Delete
                       </span>
                     </div>
 
