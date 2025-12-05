@@ -443,33 +443,33 @@ const createAdmin = asyncHandler(async (req, res) => {
     }
 
     // 2. Create new user
-    //const user = new User({
-    //  firstName,
-    //  lastName,
-    //  role,
-    //  email,
-    //  phoneNumber: phone,
-    //  is_active,
-    //  passWord: password,
-    //  location: country,
-    //});
-
-    //const createdUser = await user.save();
-
-
-
-    const createdUser = await User.collection.insertOne({ //inserting without hashing password, so nut using user.save
+    const user = new User({
       firstName,
       lastName,
       role,
       email,
       phoneNumber: phone,
       is_active,
-      passWord: password,   // saved raw
+      passWord: password,
       location: country,
-      createdAt: new Date(),
-      updatedAt: new Date()
     });
+
+    const createdUser = await user.save();
+
+
+
+  //  const createdUser = await User.collection.insertOne({ //inserting without hashing password, so nut using user.save
+  //    firstName,
+  //    lastName,
+  //    role,
+  //    email,
+  //    phoneNumber: phone,
+  //    is_active,
+  //    passWord: password,   // saved raw
+  //    location: country,
+  //    createdAt: new Date(),
+  //    updatedAt: new Date()
+  //  });
 
     // 3. Create admin linked to the user
     const admin = new Admin({
@@ -478,8 +478,8 @@ const createAdmin = asyncHandler(async (req, res) => {
       role,
       email,
       phoneNumber: phone,
-      is_active,
-      password,
+      isActive:is_active,
+      //password,
       location: country,
       user_id: createdUser._id
     });

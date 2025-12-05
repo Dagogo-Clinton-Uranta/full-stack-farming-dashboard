@@ -49,24 +49,25 @@ const changeUserPassword = asyncHandler(async (req, res) => {
     return res.status(200).json({ message: "User not found" });
   }
 
+  
+
+ // const updatedUser = await User.findByIdAndUpdate( this is an encryptionless way of updating passwords - we arent using it for now
+ //   objectId,
+ //   { passWord: password },   // no hashing
+ //   { new: true }
+ // );
+//
+ // if (!updatedUser) {
+ //   return res.status(200).json({ message: "User not found" });
+ // }
+
   // update the password field (must be passWord)
- // user.passWord = password;
-  console.log("user was found--->",user)
-  // triggers the bcrypt pre-save middleware
+  user.passWord = password;
+ console.log("user was found--->",user)
+ // triggers the bcrypt pre-save middleware
 
 
-  const updatedUser = await User.findByIdAndUpdate(
-    objectId,
-    { passWord: password },   // no hashing
-    { new: true }
-  );
-
-  if (!updatedUser) {
-    return res.status(200).json({ message: "User not found" });
-  }
-
-
-  //await user.save(); this will do encryption, and i dont need encryption for now
+  await user.save();  //this will do encryption, and i need encryption for now
 
   return res.json({ message:"success"});
 

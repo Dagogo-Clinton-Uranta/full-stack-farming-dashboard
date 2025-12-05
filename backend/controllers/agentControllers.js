@@ -216,23 +216,7 @@ const createAgent = asyncHandler(async (req, res) => {
     console.log("WE HAVE REACHED CREATE NEW AGENT!--->", req.body);
 
     // 2. Create user record
-    //const user = new User({
-    //  firstName,
-    //  lastName,
-    //  agentId,
-    //  image,
-    //  is_active: true,
-    //  email,
-    //  phone,
-    //  role: "Agent",
-    //  password: password,
-    //  location: country,
-    //});
-//
-    //const createdUser = await user.save();
-
-
-    const createdUser = await User.collection.insertOne({
+    const user = new User({
       firstName,
       lastName,
       agentId,
@@ -241,11 +225,27 @@ const createAgent = asyncHandler(async (req, res) => {
       email,
       phone,
       role: "Agent",
-      passWord: password,   // saved as-is
+      passWord: password,
       location: country,
-      createdAt: new Date(),
-      updatedAt: new Date()
     });
+
+    const createdUser = await user.save();
+
+
+   // const createdUser = await User.collection.insertOne({ in case i need to cancel encryption
+   //   firstName,
+   //   lastName,
+   //   agentId,
+   //   image,
+   //   is_active: true,
+   //   email,
+   //   phone,
+   //   role: "Agent",
+   //   passWord: password,   // saved as-is
+   //   location: country,
+   //   createdAt: new Date(),
+   //   updatedAt: new Date()
+   // });
 
     // 3. Create agent record
     const agent = new Agent({
@@ -253,7 +253,7 @@ const createAgent = asyncHandler(async (req, res) => {
       lastName,
       agentId,
       phoneNumber: phone,
-      password: password,
+      //password: password,
       location: country,
     });
 
