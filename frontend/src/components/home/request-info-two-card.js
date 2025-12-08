@@ -33,58 +33,74 @@ export default function RequestInfoTwoCard() {
   const [aiForm,setAiForm] = useState(false)
 
 
-  //console.log("REQUEST IN FOCUS IS -->",requestInFocus)
+  console.log("FARMER IN FOCUS IS (ON VIEW REQUESTS PAGE) -->",farmerInFocus)
 
   const [currentRequest,setCurrentRequest] = useState(requestInFocus && requestInFocus)
 
- 
+  function formatDateWithSuffix(isoString) {
+    const date = new Date(isoString);
+  
+    const day = date.getDate();
+    const year = date.getFullYear();
+  
+    const month = date.toLocaleString("en-US", { month: "long" });
+  
+    // Determine suffix
+    const suffix =
+      day % 10 === 1 && day !== 11 ? "st" :
+      day % 10 === 2 && day !== 12 ? "nd" :
+      day % 10 === 3 && day !== 13 ? "rd" :
+      "th";
+  
+    return `${day}${suffix} ${month} ${year}`;
+  }
 
   const updateRequestStatus = (requestObject)=>{
-    console.log("UPDATING THE STATUS  OF THE REQUEST HAS BEGUN -->",requestObject)
+    console.log("UPDATING THE STATUS  OF THE REQUEST HAS BEGUN -->")
   dispatch(updateRequestDetails(requestObject))
 
   }
 
   return (
-    <Grid container spacing={2} sx={{ width: "100%",fontFamily:"Poppins" }}>
-      {/* Left Box */}
-      <Grid item xs={12} md={6}>
-        <Card sx={{ borderRadius: 3, height: "100%" }}>
-          <CardContent>
-            <Box display="flex" alignItems="flex-start" gap={2} flexDirection={{ xs: "column", sm: "row" }}>
-              {/* Avatar */}
-              <Avatar
-                src="https://via.placeholder.com/100"
-                alt="Amira Khan"
-                sx={{ width: 80, height: 80, alignSelf: { xs: "center", sm: "flex-start" } }}
+<Grid container spacing={2} sx={{ width: "100%" }}>
+  {/* Left Box */}
+  <Grid item xs={12} md={6}>
+    <Card sx={{ borderRadius: 3, height: "100%" }}>
+      <CardContent>
+        <Box display="flex" alignItems="flex-start" gap={2} flexDirection={{ xs: "column", sm: "row" }}>
+          {/* Avatar */}
+          <Avatar
+            src="https://via.placeholder.com/100"
+            alt="Amira Khan"
+            sx={{ width: 80, height: 80, alignSelf: { xs: "center", sm: "flex-start" } }}
+          />
+          <Box flex={1} sx={{ width: "100%" }}>
+            {/* Header */}
+            <Box display="flex" alignItems="center" justifyContent="space-between" gap={1} flexDirection={{ xs: "column", sm: "row" }}>
+              <Typography variant="h6" fontWeight="bold" sx={{ textAlign: { xs: "center", sm: "left" } }}>
+                {requestInFocus && requestInFocus.farmerName?requestInFocus.farmerName :"Amira Khan"}
+              </Typography>
+              <Chip
+                label="My Farmer"
+                size="small"
+                sx={{ 
+                  backgroundColor:"#FFE6BD",
+                  color:"#B36034",
+                  position: "relative", 
+                  left: { xs: "0", sm: "-1.5rem" },
+                  mt: { xs: 1, sm: 0 }
+                }}
               />
-              <Box flex={1} sx={{ width: "100%" }}>
-                {/* Header */}
-                <Box display="flex" alignItems="center" justifyContent="space-between" gap={1} flexDirection={{ xs: "column", sm: "row" }}>
-                  <Typography variant="h6" fontWeight="bold" sx={{ textAlign: { xs: "center", sm: "left" } }}>
-                    {requestInFocus && requestInFocus.farmerName ? requestInFocus.farmerName : "Amira Khan"}
-                  </Typography>
-                  <Chip
-                    label="My Farmer"
-                    size="small"
-                    sx={{ 
-                      backgroundColor: "#FFE6BD",
-                      color: "#B36034",
-                      position: "relative",
-                      left: { xs: "0rem", sm: "-1.5rem" },
-                      marginTop: { xs: "0.5rem", sm: "0rem" }
-                    }}
-                  />
-                </Box>
 
-                {/* Location */}
-                <Box display="flex" style={{ position: "relative" }} alignItems="center" gap={0.5} mt={0.5} justifyContent={{ xs: "center", sm: "flex-start" }}>
-                  <LocationOnIcon fontSize="small" />
-                  <Typography variant="body2">Dakar, Senegal</Typography>
-                </Box>
+              {/* Location */}
+              <Box display="flex" style={{position:"relative"}} alignItems="center" gap={0.5} mt={0.5} sx={{ justifyContent: { xs: "center", sm: "flex-start" } }}>
+                <LocationOnIcon fontSize="small" />
+                <Typography variant="body2">Dakar, Senegal</Typography>
+              </Box>
+            </Box>
 
-                {/* Rating */}
-                <Box display="flex" alignItems="center" gap={1} mt={1} justifyContent={{ xs: "center", sm: "flex-start" }}>
+               {/* Rating */}
+               <Box display="flex" alignItems="center" gap={1} mt={1} justifyContent={{ xs: "center", sm: "flex-start" }}>
                   <Typography variant="body1" sx={{ 
                     //color: "#739D2A", 
                     color: farmerInFocus && farmerInFocus.riskScore?
@@ -153,31 +169,30 @@ export default function RequestInfoTwoCard() {
                   </Box>
                 </Box>
 
-
-                {/* Contact Info */}
-                <Stack spacing={0.5} mt={1} sx={{ alignItems: { xs: "center", sm: "flex-start" } }}>
-                  <Box display="flex" alignItems="center" gap={1}>
-                    <EmailIcon fontSize="small" />
-                    <Typography variant="body2">default@gmail.com</Typography>
-                  </Box>
-                  <Box display="flex" alignItems="center" gap={1}>
-                    <PhoneIcon fontSize="small" />
-                    <Typography variant="body2">{farmerInFocus && farmerInFocus.phoneNumber?farmerInFocus.phoneNumber :"773 990 101"}</Typography>
-                  </Box>
-                  <Box display="flex" alignItems="center" gap={1}>
-                    <CalendarTodayIcon fontSize="small" />
-                    <Typography variant="body2">10 years in Business</Typography>
-                  </Box>
-                </Stack>
+            {/* Contact Info */}
+            <Stack spacing={0.5} mt={1} sx={{ alignItems: { xs: "center", sm: "flex-start" } }}>
+              <Box display="flex" alignItems="center" gap={1}>
+                <EmailIcon fontSize="small" />
+                <Typography variant="body2">default@gmail.com</Typography>
               </Box>
-            </Box>
-          </CardContent>
-        </Card>
-      </Grid>
+              <Box display="flex" alignItems="center" gap={1}>
+                <PhoneIcon fontSize="small" />
+                <Typography variant="body2">{farmerInFocus && farmerInFocus.phoneNumber?farmerInFocus.phoneNumber :"773 990 101"}</Typography>
+              </Box>
+              <Box display="flex" alignItems="center" gap={1}>
+                <CalendarTodayIcon fontSize="small" />
+                <Typography variant="body2">10 years in Business</Typography>
+              </Box>
+            </Stack>
+          </Box>
+        </Box>
+      </CardContent>
+    </Card>
+  </Grid>
 
-      {/* Right Box */}
-      <Grid item xs={12} md={6}>
-        <Grid item xs={12} sm={12} sx={{ 
+  {/* Right Box */}
+  <Grid item xs={12} md={6}>
+  <Grid item xs={12} sm={12} sx={{ 
           textAlign: 'center',
           // display: "flex",
           justifyContent:"space-evenly",
@@ -201,6 +216,7 @@ export default function RequestInfoTwoCard() {
           }}>
             Authorization
           </Typography>
+      {requestInFocus && requestInFocus.status && requestInFocus.status === "Pending" &&
           <Box sx={{display: {md:'flex', xs: 'block'},top:"0.7rem",position:"relative"}}>
 
           <Box sx={{
@@ -353,6 +369,136 @@ export default function RequestInfoTwoCard() {
             Submit
           </Button>
           </Box>
+
+}
+
+
+
+
+{requestInFocus && requestInFocus.status && requestInFocus.status === "Approved" &&
+          <Box
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", md: "row" },
+            justifyContent: "space-between",
+            gap: 4,
+            padding: 2,
+            marginTop:"2rem",
+            width:"100%"
+            
+            
+          }}
+        >
+        
+         
+
+           {/* Status */}
+           <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start",justifyContent:"flex-start",width:"max-content" }}>
+            <h3 style={{ margin: 0, fontWeight: "600", fontSize: "1rem" }}>
+              Status
+            </h3>
+            <p style={{padding:"5px 10px",backgroundColor:requestInFocus.status==="Approved"?"#B4DAC5":requestInFocus.status==="Denied"?"#F9B8C5":"#E4E7EC",borderRadius:"20px",color:requestInFocus.status==="Approved"?"#0B7D3E":requestInFocus.status==="Denied"?"#D8173D":"black", marginTop: "0.4rem", fontSize: "0.8rem", color: "#333" }}>
+              Approved
+            </p>
+
+
+          </Box>
+
+           {/* Due Date */}
+           <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start" ,justifyContent:"flex-start",width:"max-content" }}>
+            <h3 style={{ margin: 0, fontWeight: "600", fontSize: "1rem" }}>
+              Date
+            </h3>
+            <p style={{ marginTop: "0.4rem", fontSize: "0.8rem", color: "#333",textAlign:"left" }}>
+            {requestInFocus && requestInFocus.updatedAt?formatDateWithSuffix(requestInFocus.updatedAt):"December 1, 2025"}
+            </p>
+          </Box>
+
+           {/* Payment Terms */}
+           <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start",justifyContent:"flex-start",width:"max-content"  }}>
+            <h3 style={{ margin: 0, fontWeight: "600", fontSize: "1rem",textAlign:"left" }}>
+              Payment Terms
+            </h3>
+            <p style={{ marginTop: "0.4rem", fontSize: "0.8rem", color: "#333",textAlign:"left" }}>
+            {requestInFocus && requestInFocus.paymentTerms?requestInFocus.paymentTerms:"3 installments"}
+            </p>
+          </Box>
+        
+          {/* Next Payment */}
+          <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start",justifyContent:"flex-start" ,width:"max-content" }}>
+            <h3 style={{ margin: 0, fontWeight: "600", fontSize: "1rem",textAlign:"left" }}>
+              Due Date
+            </h3>
+            <p style={{ marginTop: "0.4rem", fontSize: "0.8rem", color: "#333",textAlign:"left" }}>
+              {requestInFocus && requestInFocus.paymentDueDate?formatDateWithSuffix(requestInFocus.paymentDueDate):"15th January, 2026"}
+            </p>
+          </Box>
+        
+         
+        
+        </Box>
+        
+
+}
+
+
+
+{requestInFocus && requestInFocus.status && requestInFocus.status === "Denied" &&
+          <Box
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", md: "row" },
+            justifyContent: "space-between",
+            gap: 4,
+            padding: 2,
+            
+            marginTop:"2rem"
+          }}
+        >
+        
+           {/* Status */}
+           <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
+            <h3 style={{ margin: 0, fontWeight: "600", fontSize: "1.2rem" }}>
+              Status
+            </h3>
+            <p style={{backgroundColor:requestInFocus.status==="Approved"?"#B4DAC5":requestInFocus.status==="Denied"?"#F9B8C5":"#E4E7EC",borderRadius:"20px",color:requestInFocus.status==="Approved"?"#0B7D3E":requestInFocus.status==="Denied"?"#D8173D":"black", marginTop: "0.4rem", fontSize: "1rem", color: "#333",padding:" 5px 10px" }}>
+              Denied
+            </p>
+          </Box>
+
+           {/* Due Date */}
+           <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
+            <h3 style={{ margin: 0, fontWeight: "600", fontSize: "1.2rem" }}>
+              Date
+            </h3>
+            <p style={{ marginTop: "0.4rem", fontSize: "1rem", color: "#333",textAlign:"left" }}>
+            {requestInFocus && requestInFocus.updatedAt?formatDateWithSuffix(requestInFocus.updatedAt):"December 1, 2025"}
+            </p>
+          </Box>
+
+   
+
+         
+          {/* Next Payment */}
+          <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
+            <h3 style={{ margin: 0, fontWeight: "600", fontSize: "1.2rem" }}>
+              Reason
+            </h3>
+            <p style={{ marginTop: "0.4rem", fontSize: "1rem", color: "#333",textAlign:"left" }}>
+              {"Bad Credit"} 
+            </p>
+          </Box>
+        
+        </Box>
+        
+
+}
+
+
+
+
+
+
         </Grid>
 
     {/* <Card sx={{ borderRadius: 3, height: "100%" }}>
