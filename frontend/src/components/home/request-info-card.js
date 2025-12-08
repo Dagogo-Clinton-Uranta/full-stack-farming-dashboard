@@ -502,7 +502,7 @@ twoMonthsFromNow.setMonth(twoMonthsFromNow.getMonth() + 5);
 
            <Box sx={{display:"flex",justifyContent:"center",alignItems:"flex-start",width:"100%",flexDirection:"column",scale:"0.8"}}> 
             <Box  sx={{width:"max-content",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.1rem"} }}>
-              Payment Terms 
+              Terms 
               </Box>   
               <Box  sx={{width:"50%",textAlign:"center",fontSize:{xs:"0.8rem",sm:"1.1rem",md:"1.6rem"},fontWeight:"1rem",color:"#000000"}}> 
               <Select sx={{minWidth:"6rem"}}
@@ -510,7 +510,7 @@ twoMonthsFromNow.setMonth(twoMonthsFromNow.getMonth() + 5);
                id="status-select"
                //value={status}
                default={' '}
-               label="Payment Terms"
+               label="Terms"
                onChange={(e)=>{setCurrentRequest({...currentRequest,paymentTerms:e.target.value})}  }
              >
                <MenuItem value=" ">One Installment</MenuItem>

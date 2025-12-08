@@ -279,7 +279,7 @@ export default function RequestInfoTwoCard() {
               textAlign: "center",
               fontSize: { xs: "0.8rem", sm: "1.1rem", md: "1.1rem" }
             }}>
-              Payment Terms 
+              Terms 
             </Box>   
             <Box sx={{
               width: { xs: "100%", sm: "50%" },
@@ -293,7 +293,7 @@ export default function RequestInfoTwoCard() {
                 labelId="status-label"
                 id="status-select"
                 default={' '}
-                label="Payment Terms"
+                label="Terms"
                 onChange={(e) => { setCurrentRequest({ ...currentRequest, paymentTerms: e.target.value }) }}
               >
                 <MenuItem value=" ">One Installment</MenuItem>
@@ -417,7 +417,7 @@ export default function RequestInfoTwoCard() {
            {/* Payment Terms */}
            <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start",justifyContent:"flex-start",width:"max-content"  }}>
             <h3 style={{ margin: 0, fontWeight: "600", fontSize: "1rem",textAlign:"left" }}>
-              Payment Terms
+              Terms
             </h3>
             <p style={{ marginTop: "0.4rem", fontSize: "0.8rem", color: "#333",textAlign:"left" }}>
             {requestInFocus && requestInFocus.paymentTerms?requestInFocus.paymentTerms:"3 installments"}
