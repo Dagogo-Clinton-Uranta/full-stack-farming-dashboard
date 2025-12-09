@@ -1787,8 +1787,16 @@ export const updateFarmerSingleInput = (farmerObject) => async (dispatch) => {
 }
 
 
+export const submitNewResponseIntakeTesting= (response,photo,setStep1,setStep2,setStep3,stateSetters) => async (dispatch) => {
 
-export const submitNewResponseIntake = (response,photo,setStep1,setStep2,setStep3,stateSetters) => async (dispatch) => {
+  console.log("RESPONSE COMING WHEN ADDING A FARMER IN IS -->",response)
+
+
+
+}
+
+
+export const submitNewResponseIntake= (response,photo,setStep1,setStep2,setStep3,stateSetters) => async (dispatch) => {
   const uploadToS3 = async (file) => {
 
     console.log("PABOUT TO SEND TO S3--->",file)
@@ -1819,7 +1827,46 @@ export const submitNewResponseIntake = (response,photo,setStep1,setStep2,setStep
   uploadToS3(photo)
   .then( async(res) => {
 
-  await axios.post(`${baseUrl}/api/responses/`,{...response,responseObject:{...response.responseObject,photo:res}}).then((results)=>{
+
+  /*CALCULATION OF CREDIT SCORE*/
+
+  const farmerDetailsObject = {
+
+    hasID:response.responseObject.hasID,
+    age:response.responseObject.age,
+    educationLevel:response.responseObject.educationLevel,
+    farmingExperience:response.responseObject.farmingExperience,
+    familySize:response.responseObject && response.responseObject.noOfChildren && response.responseObject.noOfSpouse?(Number(response.responseObject.noOfChildren)?Number(response.responseObject.noOfChildren):0 )+ (Number(response.responseObject.noOfSpouse)?Number(response.responseObject.noOfSpouse):0  ) :0,
+    farmingCrop:response.responseObject.farmingCrop,
+    landOwnership: response.responseObject.landOwnership,
+    farmSize:response.responseObject.farmSize ,
+     farmSizeUnit:response.responseObject.farmSizeUnit,
+    insurance:response.responseObject.insurance,
+    irrigation:response.responseObject.irrigation,
+    offFarmIncome:response.responseObject.offFarmIncome,
+    salesChannel:response.responseObject.salesChannel,
+    farmerGroups:response.responseObject.farmerGroups
+    
+    }
+
+  const creditScoreObject = await axios.post('https://ufarmx-credit-server.vercel.app/calculate-score',farmerDetailsObject)
+
+
+
+  
+  console.log("credit score object is ---->",creditScoreObject)
+
+ /*CALCULATION OF CREDIT SCORE - END*/
+
+if(creditScoreObject && creditScoreObject.data && creditScoreObject.data.riskScore){
+
+  await axios.post(`${baseUrl}/api/responses/`,{
+    ...response,responseObject:{
+      ...response.responseObject,
+      photo:res,
+     riskScore:creditScoreObject && creditScoreObject.data && creditScoreObject.data.riskScore
+    }
+  }).then((results)=>{
       console.log("AXIOS REQUEST FOR ADDING NEW RESPONSE HAS BEGUN")
 
    if(results.data.message === "success"){
@@ -1886,6 +1933,11 @@ export const submitNewResponseIntake = (response,photo,setStep1,setStep2,setStep
    }).catch((err)=>{
     console.log("Error getting document:", err);
    })
+
+  }
+   else{  notifyErrorFxn("Could not calculate farmer's risk score, please try again")
+   return
+  }
 
   }).catch((err)=>{
     console.log("Error UPLOADING TO S3:", err);

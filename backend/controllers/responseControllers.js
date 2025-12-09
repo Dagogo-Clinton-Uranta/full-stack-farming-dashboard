@@ -1,5 +1,6 @@
 import Response from '../models/responseModel.js'
 import Farmer from '../models/farmerModel.js'
+import RetailerFarmer from '../models/retailerFarmerModel.js'
 import Deposit from '../models/depositModel.js'
 import asyncHandler from 'express-async-handler'
 //const Response = require('../models/responseModel.js')
@@ -179,7 +180,10 @@ const createResponse = asyncHandler(async (req,res)=>{
    //ACCOUNTING FOR ALL SORTS OF FARMER INTAKE FORM AND THEN ADDING FARMERS
    if(req.body.form_id === "65a59487c662a50026d882b4" ||
    req.body.form_id === "64943746c9bab60032545942"||
-    req.body.form_id ==="65a7cf31682d210027cca007"){
+    req.body.form_id ==="65a7cf31682d210027cca007"||
+     req.body.responseObject && req.body.responseObject.riskScore
+  
+  ){
     
       console.log("Deposits Farmers from backend-->")
 
@@ -195,6 +199,20 @@ const createResponse = asyncHandler(async (req,res)=>{
        }) 
 
        const createdFarmer = await farmer.save()
+
+
+       const retailerFarmer = new RetailerFarmer({
+        form_id:new mongoose.Types.ObjectId(req.body.form_id),
+         agent_user_id:req.body.agent_user_id,
+         admin_user_id:new mongoose.Types.ObjectId(req.body.admin_user_id),
+         last_updated_by:new mongoose.Types.ObjectId(req.body.last_updated_by),
+         is_deleted:req.body.is_deleted,
+         ...req.body.responseObject,
+         OriginalResponseId: new mongoose.Types.ObjectId(createdResponse._id),
+  
+       }) 
+
+       const createdRetailerFarmer = await retailerFarmer.save()
 
    }
 
@@ -224,7 +242,7 @@ const createResponse = asyncHandler(async (req,res)=>{
 
        }) 
 
-       const createdFarmer = await deposit.save()
+        await deposit.save()
 
     }
 
