@@ -72,11 +72,19 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
   const handleClose = () => setOpen(false);
   
   function normalizeAge(ageValue) {
+  
     // If it's null, undefined, or empty, return as is
     if (!ageValue) return ageValue;
+
+
+    // If it's a string that contains the word "year", just return it as is
+    if (typeof ageValue === "string") {
+      return ageValue;
+    }
+  
   
     // If it's already a number, assume it's an age in years
-    if (typeof ageValue === "number") return ageValue;
+    if (typeof ageValue === "number") return ageValue.toString();
   
     // If it's a string that contains the word "year", just return it as is
     if (typeof ageValue === "string" && ageValue.toLowerCase().includes("year")) {
@@ -486,7 +494,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
           <Box sx={{ scale: "1", display: "flex", width: {sm:"47%",xs:"90%"}, flexDirection: "column", alignItems: "center", justifyContent: "flex-start", gap: "1.5rem" }}>
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
               <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" } }}>Age</Box>
-              <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" } }}>{data && data.age && normalizeAge(data.age)}</Box>
+              <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" } }}>{data && data.age!==null && normalizeAge(data.age.toString())  }</Box>
             </Box>
 
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
