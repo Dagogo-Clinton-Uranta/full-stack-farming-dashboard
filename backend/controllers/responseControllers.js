@@ -8,6 +8,8 @@ import asyncHandler from 'express-async-handler'
 import mongoose from 'mongoose'
 //const mongoose = require('mongoose')
 
+import Sendchamp from "sendchamp-sdk";
+
 //@desc  Fetch all responses in pages
 //@route GET /api/responses
 //@access Public
@@ -213,6 +215,53 @@ const createResponse = asyncHandler(async (req,res)=>{
        }) 
 
        const createdRetailerFarmer = await retailerFarmer.save()
+
+
+
+        
+       console.log("WHAT IS REQ.BODY WHEN ADDING A NEW FARMER...",req.body)
+
+       /*THIS IS PROBABLY WHERE A REGULAR FARMER IS BEING ADDED - SO I AM ADDING SMS SENDING HERE */
+ 
+       if(req.body.responseObject && (req.body.responseObject.phone||req.body.responseObject.phoneNumber) ){
+ 
+      
+             const SendchampConstructor = Sendchamp.default || Sendchamp;
+             const sendchamp = new SendchampConstructor({
+               mode: "live",
+               publicKey:process.env.REACT_APP_SENDCHAMP_ACCESS_KEY,
+                 url: 'https://api.sendchamp.com/api/v1',
+             });
+             const sms = sendchamp.SMS;
+             const options = {
+               to: [(req.body.phone||req.body.phone)],
+               message: "Welcome to Ufarmx!   We’ve set up your account and you’re all ready to get started. Over the coming days, we’ll share updates and best practices to help you make the most of your experience on the platform. Together, we can create meaningful impact—unlocking opportunities, building trust, and ensuring that farmers have the support they need to grow.",
+               sender_name: "Sendchamp",
+               route: "DND_NG",
+             };
+             
+             async function sendSmsAsync() {
+                 try {
+                     const response = await sms.send(options);
+                     console.log("SUCCESS RESPONSE:=====>", response);
+                 } catch (error) {
+                     console.error("FULL SENDCHAMP ERROR OBJECT:=====>", error);
+                     if (error.response) {
+                         console.error("HTTP Status Code:", error.response.status);
+                         // console.error("HTTP Response Data:", error.response.data);
+                     }
+                 }
+             }
+             sendSmsAsync();
+        
+ 
+                   
+ 
+       }
+
+
+
+
 
    }
 

@@ -356,7 +356,7 @@ const getGeolocation = () =>{
     educationLevel,
      offFarmIncome,
      offFarmIncomeDetails, 
-     
+     phone,
      landOwnership,
      farmerGroups, 
      farmerGroupMembershipDetails, 
@@ -813,6 +813,7 @@ else{
 <PhoneInput
   country={'us'} // Default country (you can change to any valid country code)
   value={phone}
+  required
   onChange={setPhone} // Update the phone number on change
   enableSearch={true} // Allow users to search for countries
   placeholder="Enter phone number"
