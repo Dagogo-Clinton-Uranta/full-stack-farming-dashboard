@@ -262,6 +262,7 @@ export default function RequestInfoTwoCard() {
                 <MenuItem value="Approved">Approved</MenuItem>
                 <MenuItem value="Pending">Pending</MenuItem>
                 <MenuItem value="Denied">Denied</MenuItem>
+                <MenuItem value="Activated">Activated</MenuItem>
               </Select>
             </Box> 
           </Box>

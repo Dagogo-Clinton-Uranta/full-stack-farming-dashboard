@@ -20,11 +20,14 @@ import nodemailer from 'nodemailer'
 
 import dotenv from 'dotenv'
 
+import { v4 as uuidv4 } from 'uuid';
+
 import mongoose from 'mongoose'
 /*import { gmail } from 'googleapis/build/src/apis/gmail' THIS SHOULDNT BE HERE*/
 
 //I'm using this bit of code to  convert my strings to object Id
 
+import { SESClient, SendEmailCommand } from "@aws-sdk/client-ses";
 
 dotenv.config()
 
@@ -70,6 +73,132 @@ const changeUserPassword = asyncHandler(async (req, res) => {
   await user.save();  //this will do encryption, and i need encryption for now
 
   return res.json({ message:"success"});
+
+}catch(e){
+  return res.json({ message:"failure"});
+}
+
+
+})
+
+
+
+
+//@desc  reset a users password with a random string and send an email 
+//@route POST /api/users/resetpassword
+//@access Public
+const resetUserPassword = asyncHandler(async (req, res) => {
+
+  res.header("Access-Control-Allow-Origin","*")
+  const {email } = req.body
+  console.log("/api/users/resetpassword has been reached!--->")
+  console.log("password to check for is--->",email)
+  try{
+  
+  //const objectId = new mongoose.Types.ObjectId(userID)
+  let user = await User.findOne({ email: email });
+
+
+  if (!user) {
+    return res.status(200).json({ message: "User with this email was not found" });
+  }
+
+  let randomPassword =uuidv4() && uuidv4().substring(0,8)
+
+/* -- DO NOT DELETE THE CODE BELOW - YOU MAY NEED THE CODE SOMEDAY -TO BYPASS ENCRYPTION*/
+
+
+ // const updatedUser = await User.findByIdAndUpdate( this is an encryptionless way of updating passwords - we arent using it for now
+ //   objectId,
+ //   { passWord: password },   // no hashing
+ //   { new: true }
+ // );
+//
+ // if (!updatedUser) {
+ //   return res.status(200).json({ message: "User not found" });
+ // }
+
+  // update the password field (must be passWord)
+
+/* -- DO NOT DELETE THE CODE ABOVE - YOU MAY NEED THE CODE SOMEDAY -TO BYPASS ENCRYPTION*/
+
+  user.passWord = randomPassword;
+ console.log("user was found--->",user)
+ // triggers the bcrypt pre-save middleware
+
+
+  await user.save();  //this will do encryption, and i need encryption for now
+
+
+
+
+
+  //SEND PASSWORD RESET EMAIL TO USER - start
+      // Initialize the SES client
+const sesClient = new SESClient({
+  region: "eu-west-2", // e.g. "us-east-1" - come and remove these environemt variables before pushing o !
+  credentials: {
+    accessKeyId:process.env.REACT_APP_ACCESS_KEY_ID,
+    secretAccessKey:process.env.REACT_APP_SECRET_ACCESS_KEY,
+  },
+});
+
+
+
+
+    try {
+      const params = {
+        Destination: {
+          ToAddresses: [req.body.email], // recipient email
+        },
+        Message: {
+          Body: {
+            Text: {
+              Data: "UfarmX – Password Reset",
+            },
+            Html: {
+              Data: ` <h2>Your password has been reset</h2>
+                    
+                     <br/>
+                     <br/>
+                      <p>You password has been reset successfully.</p>
+                      <br/>
+                      <p>Your new password is ${randomPassword && randomPassword}.</p>
+                      <br/>
+  
+  
+                      <p>Kindly login to the platform with your email and password, and then change your password.</p>
+                      <br/>
+  
+                      <p>Warm Regards,</p>
+                      <p>– The uFarmX Team</p>`
+            },
+          },
+          Subject: {
+            Data: "UfarmX – Password Reset",
+          },
+        },
+        Source: 'info@ufarmx.com'//process.env.SES_FROM_EMAIL, // must be a verified SES sender
+      };
+  
+      const command = new SendEmailCommand(params);
+      /*const response =*/ await sesClient.send(command);
+  
+      //console.log("✅ Email sent successfully:", response.MessageId);
+      return res.json({ message:"success"});
+     /* return response;*/
+    } catch (error) {
+      console.error("❌ Error sending email:", error);
+      return res.status(200).json({ message: "Server error, email not sent" });
+    }
+
+
+    /**SEND PASSWORD RESET EMAIL TO USER - END */
+
+
+
+
+  
 
 }catch(e){
   return res.json({ message:"failure"});
@@ -718,7 +847,7 @@ const updateUser = asyncHandler(async (req, res) => {
 
 
 export {
-  authUser, presentClientMessage, presentAdminMessage, getUserProfile, registerUser,changeUserPassword,
+  authUser, presentClientMessage, presentAdminMessage, getUserProfile, registerUser,changeUserPassword,resetUserPassword,
   updateUserProfile, updateUserNotes ,getUsers, deleteUser, getUserById, updateUser,verifyUser
 }
 

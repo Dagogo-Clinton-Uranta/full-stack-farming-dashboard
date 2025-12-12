@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // @mui
-import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox } from '@mui/material';
+import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox, Typography, Box } from '@mui/material';
 import { LoadingButton } from '@mui/lab';
 // components
 import Iconify from '../iconify';
@@ -72,6 +72,25 @@ export default function LoginForm() {
         }
 
       </Stack>
+
+
+          <Box
+                  sx={{
+                    display: 'flex',
+                    flexDirection: 'row',
+                    justifyContent:'center',
+                    gap: {md:'48px', xs:'16px'},
+                    mb:1
+                  }}
+                >
+                 
+                   {/* Forgot Password Text Under Form */}
+                  <Typography variant="body2">
+                    <Link href="/forgot-password" variant="subtitle2">
+                      <span style={{ color: '#90C434' }}>Forgot Password ? </span>
+                    </Link>
+                  </Typography>
+                </Box>
 
       <LoadingButton /*onClick={(e)=>{setLoading(true);userSignin(e) }}*/ fullWidth size="large" type="submit" variant={'contained'} disabled={loading} style={{ backgroundColor: '#0A6054',color: 'white',
            border: '1px solid black',borderRadius:"0.5rem", color: 'white',fontWeight:"400"}}>

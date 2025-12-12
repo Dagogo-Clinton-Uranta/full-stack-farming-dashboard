@@ -77,6 +77,7 @@ import DepositFarmerPage from './pages/DepositFarmerPage';
 import DepositPage from './pages/DepositPage';
 import ViewSuperAdminPage from './pages/ViewSuperAdminPage';
 import SettingsPage from './pages/SettingsPage';
+import ForgotPasswordPage from './pages/ForgotPasswordPage';
 
 export default function Router() {
   const routes = useRoutes([
@@ -193,6 +194,10 @@ export default function Router() {
    { path: 'add-new-product', element: <AddNewProductPage /> },
 
       ],
+    },
+    {
+      path: 'forgot-password',
+      element: <ForgotPasswordPage />,
     },
     {
       path: 'login',

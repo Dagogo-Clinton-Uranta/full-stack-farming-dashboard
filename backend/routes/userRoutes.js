@@ -1,7 +1,7 @@
 import express from 'express'
 //const express = require('express')
 
-import {authUser,changeUserPassword,presentClientMessage,presentAdminMessage, getUserProfile, registerUser,updateUserProfile,updateUserNotes,getUsers, deleteUser,getUserById, updateUser,verifyUser} from '../controllers/userControllers.js'
+import {authUser,changeUserPassword,resetUserPassword,presentClientMessage,presentAdminMessage, getUserProfile, registerUser,updateUserProfile,updateUserNotes,getUsers, deleteUser,getUserById, updateUser,verifyUser} from '../controllers/userControllers.js'
 //const {authUser,presentClientMessage,presentAdminMessage, getUserProfile, registerUser,updateUserProfile,updateUserNotes,getUsers, deleteUser,getUserById, updateUser,verifyUser} =require('../controllers/userControllers.js')
 
 import {protect,admin} from '../Middleware/authMiddleware.js'
@@ -16,6 +16,7 @@ const router = express.Router()
 router.route('/login').post(authUser)
 router.route('/').post(registerUser).get(/*protect,admin,*/getUsers)
 router.route('/changepassword').post(changeUserPassword)
+router.route('/resetpassword').post(resetUserPassword)
 router.route('/notes').put(protect,updateUserNotes)
 router.route('/clientMessage').patch(presentClientMessage)
 router.route('/adminMessage').patch(protect,admin,presentAdminMessage)

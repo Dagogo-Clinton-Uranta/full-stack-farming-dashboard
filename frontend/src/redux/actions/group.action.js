@@ -1787,6 +1787,33 @@ export const updateFarmerSingleInput = (farmerObject) => async (dispatch) => {
 }
 
 
+export const sendPasswordResetEmail= (email) => async (dispatch) => {
+
+
+  await axios.post(`${baseUrl}/api/users/resetpassword`,{
+    email
+  }).then((results)=>{
+      console.log("AXIOS REQUEST FOR ADDING NEW RESPONSE HAS BEGUN")
+
+   if(results.data.message === "success"){
+    notifySuccessFxn("Please check your email for your new password! ")
+    
+
+   }
+   else{
+
+    notifyErrorFxn("Error resetting your password, please check the email provided and try again!")
+     return
+   }
+    
+   }).catch((err)=>{
+    console.log("Error getting document:", err);
+   })
+
+
+}
+
+
 export const submitNewResponseIntakeTesting= (response,photo,setStep1,setStep2,setStep3,stateSetters) => async (dispatch) => {
 
   console.log("RESPONSE COMING WHEN ADDING A FARMER IN IS -->",response)
@@ -1794,6 +1821,10 @@ export const submitNewResponseIntakeTesting= (response,photo,setStep1,setStep2,s
 
 
 }
+
+
+
+
 
 
 export const submitNewResponseIntake= (response,photo,setStep1,setStep2,setStep3,stateSetters) => async (dispatch) => {

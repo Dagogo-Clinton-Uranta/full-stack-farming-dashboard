@@ -62,6 +62,10 @@ const initialState = {
        isFarmer:false,
        tablesSet:false,
       chatGptAnswer:'',
+      firstName:" ",
+       lastName:" ",
+       email:" ",
+       password:" ",
 
        currentCropFilter:/.*/ ,
        currentCropTypeFilter:/.*/ ,
@@ -301,7 +305,18 @@ saveAllRetailers: (state, action) => {
       },
       
     
-
+      saveFirstName: (state, action) => {
+        state.firstName = action.payload;
+      },
+      saveLastName: (state, action) => {
+        state.lastName = action.payload;
+      },
+      saveEmail: (state, action) => {
+        state.email = action.payload;
+      },
+      savePassword: (state, action) => {
+        state.password = action.payload;
+      },
 
 
     savePublicGroup: (state, action) => {
@@ -434,6 +449,10 @@ export const {
  saveFarmerInFocus,
  saveAdminInFocus,
  saveInputToUpdateInFocus,
+ saveFirstName,
+ saveLastName,
+ saveEmail,
+ savePassword,
 
  saveProductInFocus,
  saveTotalPagesFarmers,

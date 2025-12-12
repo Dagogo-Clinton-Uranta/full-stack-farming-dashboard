@@ -90,7 +90,7 @@ const RequestProductCard = ({requestProducts}) => {
 
 
               {/* Price next to description, 2rem to the right */}
-              <Box sx={{ml:"60%",position:"relative",top:"-2.2rem"}}>
+              <Box sx={{ml:"80%",position:"relative",top:"-2.2rem"}}>
               <Typography
                       variant="subtitle1"
                       fontWeight={500}
@@ -103,6 +103,7 @@ const RequestProductCard = ({requestProducts}) => {
 
             {/* Right Section: Buttons */}
             <Grid item xs={12} sm={3}>
+             { /*
               <Stack direction="row" spacing={1} justifyContent="flex-end">
                 <Button
                   variant="contained"
@@ -119,6 +120,8 @@ const RequestProductCard = ({requestProducts}) => {
                   Reject
                 </Button>
               </Stack>
+              */}
+
             </Grid>
           </Grid>
         </Paper>
