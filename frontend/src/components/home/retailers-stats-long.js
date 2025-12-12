@@ -2,6 +2,9 @@ import * as React from 'react';
 import { DataGrid } from '@mui/x-data-grid';
 import { Button, CircularProgress, Divider, Grid } from '@mui/material';
 import { Link, useNavigate } from 'react-router-dom';
+import { BsPencil } from "react-icons/bs";
+import { CiTrash } from "react-icons/ci";
+import { IoEyeOutline } from "react-icons/io5";
 
 import { isMobile } from 'react-device-detect';
 
@@ -306,7 +309,7 @@ export default function RetailerStatsLong({ forms }) {
                         }}
                         style={{ cursor: 'pointer', color: '#90C434', fontsize: '0.8rem' }}
                       >
-                        Edit
+                       <BsPencil />
                       </span>
                     
 
@@ -330,7 +333,7 @@ export default function RetailerStatsLong({ forms }) {
                         }}
                         style={{ cursor: 'pointer', color: '#0A6054', fontsize: '0.8rem',marginLeft:"0.5rem"}}
                       >
-                        View
+                        <IoEyeOutline />
                       </span>
 
 
@@ -351,9 +354,9 @@ export default function RetailerStatsLong({ forms }) {
                             setLoading(false);
                           }, 1200);
                         }}
-                        style={{ cursor: 'pointer', color: 'red', fontsize: '0.8rem',marginLeft:"0.5rem"}}
+                        style={{ cursor: 'pointer', color: 'gray', fontsize: '0.8rem',marginLeft:"0.5rem"}}
                       >
-                        Delete
+                       <CiTrash />
                       </span>
                     </div>
 

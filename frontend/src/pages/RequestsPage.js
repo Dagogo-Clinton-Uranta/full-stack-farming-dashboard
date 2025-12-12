@@ -217,7 +217,7 @@ setTimeout(()=>{
                </Grid>
            <Grid container spacing={2} style={{position:"relative",left:"1rem", marginTop:'2rem'}}>
            {/* First Grid Item */}
-           <Grid item xs={12} md={3.92} lg={3.92}>
+           <Grid item xs={12} md={2.92} lg={2.92}>
             <Paper
               sx={{
                 p: 0,
@@ -239,27 +239,9 @@ setTimeout(()=>{
           </Grid>
           
 
-          {/* Second Grid Item */}
-          <Grid item xs={12} md={3.92} lg={3.92}>
-            <Paper
-              sx={{
-                p: 0,
-                display: 'flex',
-                flexDirection: 'column',
-                height: 'max-content',
-                border: '1px solid #F8F8F8',
-                backgroundColor: '#F8F8F8',
-                borderRadius: '10px',
-              }}
-            >
-              <RequestCard header={'Responded'} value={ allRequests ? allRequests.filter((item)=>(item.status.toLowerCase() !== 'pending')).length:'0'} img={athlete} additions={'0'} />
-            </Paper>
-          </Grid>
 
-        
-
-          {/* third Grid Item */}
-          <Grid item xs={12} md={3.92} lg={3.92}>
+          {/* second Grid Item */}
+          <Grid item xs={12} md={2.92} lg={2.92}>
             <Paper
               sx={{
                 p: 0,
@@ -275,6 +257,50 @@ setTimeout(()=>{
               <RequestCard header={'Denied'} value={allRequests ? allRequests.filter((item)=>(item.status.toLowerCase() === 'denied')).length:'0'} additions={'0'} img={athlete}  />
             </Paper>
           </Grid>
+
+
+
+
+          {/* third Grid Item */}
+          <Grid item xs={12} md={2.92} lg={2.92}>
+            <Paper
+              sx={{
+                p: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                height: 'max-content',
+                border: '1px solid #F8F8F8',
+                backgroundColor: '#F8F8F8',
+                borderRadius: '10px',
+              }}
+            >
+              <RequestCard header={'Approved'} value={ allRequests ? allRequests.filter((item)=>(item.status.toLowerCase() === 'approved')).length:'0'} img={athlete} additions={'0'} />
+            </Paper>
+          </Grid>
+
+
+
+          {/* fourth Grid Item */}
+          <Grid item xs={12} md={2.92} lg={2.92}>
+            <Paper
+              sx={{
+                p: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                height: 'max-content',
+                border: '1px solid #F8F8F8',
+                backgroundColor: '#F8F8F8',
+                borderRadius: '10px',
+              }}
+            >
+              <RequestCard header={'Activated'} value={ allRequests ? allRequests.filter((item)=>(item.status.toLowerCase() === 'activated')).length:'0'} img={athlete} additions={'0'} />
+            </Paper>
+          </Grid>
+
+
+
+
+
         </Grid>
         <br />
 

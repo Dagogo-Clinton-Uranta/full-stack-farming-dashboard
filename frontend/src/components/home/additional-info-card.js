@@ -165,7 +165,8 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
         justifyContent: "flex-start",
         backgroundColor: "#FFF",
         borderRadius: "1rem",
-        padding: { xs: "1.5rem 1rem", sm: "0" }
+        padding: { xs: "1.5rem 1rem", sm: "0" },
+        
       }}>
         <Grid item xs={12} sm={12} sx={{
           textAlign: 'center',
@@ -174,7 +175,9 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
           justifyContent: { xs: "center", sm: "flex-start" },
           position: "relative",
           bottom: { xs: "0", sm: "0.3rem" },
-          left: { xs: "0", sm: "-1rem" }
+          left: { xs: "0", sm: "0.5rem" },
+          
+
         }}>
           <img src={image && image}
             onError={({ currentTarget }) => {
@@ -620,7 +623,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
 
 
-          <Grid item xs={12} sm={4} sx={{ textAlign: 'center', height: "10rem", display: "flex", justifyContent: "center", alignItems: "flex-start", gap: "1rem", flexDirection: "row", fontSize: "1rem", paddingLeft: "3rem",position:{xs:"relative",sm:"absolute"},top:{sm:"15rem",xs:"0rem"},left:{sm:"41rem",xs:"-2rem"} }}>
+          <Grid item xs={12} sm={4} sx={{ textAlign: 'center', height: "10rem", display: "flex", justifyContent: "center", alignItems: "flex-start", gap: "1rem", flexDirection: "row", fontSize: "1rem", paddingLeft: "3rem",position:{xs:"relative",sm:"absolute"},top:{sm:"-2rem",xs:"0rem"},left:{sm:"66.5%",xs:"-2rem"} }}>
           {!data.gps ?
             <div
               style={{

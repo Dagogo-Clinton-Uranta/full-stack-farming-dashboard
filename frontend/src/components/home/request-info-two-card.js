@@ -216,7 +216,7 @@ export default function RequestInfoTwoCard() {
           }}>
             Authorization
           </Typography>
-      {requestInFocus && requestInFocus.status && requestInFocus.status === "Pending" &&
+      {requestInFocus && requestInFocus.status && requestInFocus.status.toLowerCase() === "no status" && //we arent using this block for now, unless to harvest the styles
           <Box sx={{display: {md:'flex', xs: 'block'},top:"0.7rem",position:"relative"}}>
 
           <Box sx={{
@@ -370,14 +370,27 @@ export default function RequestInfoTwoCard() {
             Submit
           </Button>
           </Box>
+          //WE AREN'T USING THIS BLOCK FOR NOW - END
 
 }
 
 
 
-
-{requestInFocus && requestInFocus.status && requestInFocus.status === "Approved" &&
-          <Box
+{requestInFocus && requestInFocus.status && requestInFocus.status.toLowerCase() === "pending" &&
+    
+    <Box
+    
+      sx={{
+        width: "100%",            // occupy full width at all sizes
+        flexBasis: "100%",        // force new row in flex layout
+        display: "flex",
+        flexDirection: "column",
+        gap: "0.5rem",
+        alignItems: "center",
+        justifyContent: "center",
+       }}
+   >
+      <Box
           sx={{
             display: "flex",
             flexDirection: { xs: "column", md: "row" },
@@ -398,7 +411,163 @@ export default function RequestInfoTwoCard() {
             <h3 style={{ margin: 0, fontWeight: "600", fontSize: "1rem" }}>
               Status
             </h3>
-            <p style={{padding:"5px 10px",backgroundColor:requestInFocus.status==="Approved"?"#B4DAC5":requestInFocus.status==="Denied"?"#F9B8C5":"#E4E7EC",borderRadius:"20px",color:requestInFocus.status==="Approved"?"#0B7D3E":requestInFocus.status==="Denied"?"#D8173D":"black", marginTop: "0.4rem", fontSize: "0.8rem", color: "#333" }}>
+            <p style={{padding:"5px 10px",backgroundColor:(requestInFocus.status==="Approved"||requestInFocus.status==="Activated")?"#B4DAC5":requestInFocus.status==="Denied"?"#F9B8C5":"#E4E7EC",borderRadius:"20px",color:requestInFocus.status==="Approved"?"#0B7D3E":requestInFocus.status==="Denied"?"#D8173D":"black", marginTop: "0.4rem", fontSize: "0.8rem", color: "#333" }}>
+              Pending
+            </p>
+
+
+          </Box>
+
+           {/* Due Date */}
+           <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start" ,justifyContent:"flex-start",width:"max-content" }}>
+            <h3 style={{ margin: 0, fontWeight: "600", fontSize: "1rem" }}>
+              Date
+            </h3>
+            <p style={{ marginTop: "0.4rem", fontSize: "0.8rem", color: "#333",textAlign:"left" }}>
+            {requestInFocus && requestInFocus.updatedAt?formatDateWithSuffix(requestInFocus.updatedAt):"December 1, 2025"}
+            </p>
+          </Box>
+
+           {/* Payment Terms */}
+           <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start",justifyContent:"flex-start",width:"max-content"  }}>
+            <h3 style={{ margin: 0, fontWeight: "600", fontSize: "1rem",textAlign:"left" }}>
+              Terms
+            </h3>
+            <p style={{ marginTop: "0.4rem", fontSize: "0.8rem", color: "#333",textAlign:"left" }}>
+            {requestInFocus && requestInFocus.paymentTerms?requestInFocus.paymentTerms:"3 installments"}
+            </p>
+          </Box>
+        
+          {/* Next Payment */}
+          <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start",justifyContent:"flex-start" ,width:"max-content" }}>
+            <h3 style={{ margin: 0, fontWeight: "600", fontSize: "1rem",textAlign:"left" }}>
+              Due Date
+            </h3>
+            <p style={{ marginTop: "0.4rem", fontSize: "0.8rem", color: "#333",textAlign:"left" }}>
+              {requestInFocus && requestInFocus.paymentDueDate?formatDateWithSuffix(requestInFocus.paymentDueDate):"15th January, 2026"}
+            </p>
+          </Box>
+
+
+        
+        </Box>
+
+        {/*Status changer*/}
+   <Box
+   sx={{
+     width: "100%",            // occupy full width at all sizes
+     flexBasis: "100%",        // force new row in flex layout
+     display: "flex",
+     flexDirection: "row",
+     gap: "0.5rem",
+     alignItems: "center",
+     justifyContent: "center",
+     marginTop: { xs: "1rem", md: "0" }
+   }}
+ >
+ 
+   {/* Select input */}
+   <Box
+     sx={{
+       width: { xs: "100%", sm: "50%" },
+       textAlign: "center",
+       fontSize: { xs: "0.8rem", sm: "1.1rem", md: "1.6rem" },
+       color: "#000000"
+     }}
+   >
+     <Select
+       sx={{
+         minWidth: { xs: "100%", sm: "12rem" },
+         paddingLeft: "10px"
+       }}
+       MenuProps={{
+         PaperProps: {
+           sx: {
+             "& .MuiMenuItem-root": {
+               paddingLeft: "10px"
+             }
+           }
+         }
+       }}
+       labelId="status-label"
+       id="status-select"
+       defaultValue="Select"
+       label="Status"
+       onChange={(e) =>
+         setCurrentRequest({ ...currentRequest, status: e.target.value })
+       }
+     >
+       <MenuItem value="Approved">Approved</MenuItem>
+       <MenuItem value="Pending">Pending</MenuItem>
+       <MenuItem value="Denied">Denied</MenuItem>
+       <MenuItem value="Activated">Activated</MenuItem>
+     </Select>
+   </Box>
+ 
+   {/* Submit button */}
+   <Button
+     variant="contained"
+     sx={{
+       backgroundColor: "#0A6054",
+       width: { xs: "100%", sm: "6rem" },
+       marginTop: { xs: "1rem", sm: "0.5rem" },
+       borderRadius: "0.5rem",
+       color: "white",
+       "&:hover": {
+         backgroundColor: "#7db62d"
+       }
+     }}
+     onClick={() => {
+       updateRequestStatus(currentRequest);
+     }}
+   >
+     Submit
+   </Button>
+
+  </Box>
+</Box>
+        
+
+}
+
+
+
+
+{requestInFocus && requestInFocus.status && requestInFocus.status.toLowerCase() === "approved" &&
+       
+       <Box 
+       sx={{
+        width: "100%",            // occupy full width at all sizes
+        flexBasis: "100%",        // force new row in flex layout
+        display: "flex",
+        flexDirection: "column",
+        gap: "0.5rem",
+        alignItems: "center",
+        justifyContent: "center",
+       }}
+       >
+       <Box
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", md: "row" },
+            justifyContent: "space-between",
+            gap: 4,
+            padding: 2,
+            marginTop:"2rem",
+            width:"100%"
+            
+            
+          }}
+        >
+        
+         
+
+           {/* Status */}
+           <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start",justifyContent:"flex-start",width:"max-content" }}>
+            <h3 style={{ margin: 0, fontWeight: "600", fontSize: "1rem" }}>
+              Status
+            </h3>
+            <p style={{padding:"5px 10px",backgroundColor:(requestInFocus.status==="Approved"||requestInFocus.status==="Activated")?"#B4DAC5":requestInFocus.status==="Denied"?"#F9B8C5":"#E4E7EC",borderRadius:"20px",color:requestInFocus.status==="Approved"?"#0B7D3E":requestInFocus.status==="Denied"?"#D8173D":"black", marginTop: "0.4rem", fontSize: "0.8rem", color: "#333" }}>
               Approved
             </p>
 
@@ -434,18 +603,106 @@ export default function RequestInfoTwoCard() {
               {requestInFocus && requestInFocus.paymentDueDate?formatDateWithSuffix(requestInFocus.paymentDueDate):"15th January, 2026"}
             </p>
           </Box>
-        
-         
+
+
         
         </Box>
+
+
+   {/*Status changer*/}
+   <Box
+   sx={{
+     width: "100%",            // occupy full width at all sizes
+     flexBasis: "100%",        // force new row in flex layout
+     display: "flex",
+     flexDirection: "row",
+     gap: "0.5rem",
+     alignItems: "center",
+     justifyContent: "center",
+     marginTop: { xs: "1rem", md: "0" }
+   }}
+ >
+ 
+   {/* Select input */}
+   <Box
+     sx={{
+       width: { xs: "100%", sm: "50%" },
+       textAlign: "center",
+       fontSize: { xs: "0.8rem", sm: "1.1rem", md: "1.6rem" },
+       color: "#000000"
+     }}
+   >
+     <Select
+       sx={{
+         minWidth: { xs: "100%", sm: "12rem" },
+         paddingLeft: "10px"
+       }}
+       MenuProps={{
+         PaperProps: {
+           sx: {
+             "& .MuiMenuItem-root": {
+               paddingLeft: "10px"
+             }
+           }
+         }
+       }}
+       labelId="status-label"
+       id="status-select"
+       defaultValue="Select"
+       label="Status"
+       onChange={(e) =>
+         setCurrentRequest({ ...currentRequest, status: e.target.value })
+       }
+     >
+       <MenuItem value="Approved">Approved</MenuItem>
+       <MenuItem value="Pending">Pending</MenuItem>
+       <MenuItem value="Denied">Denied</MenuItem>
+       <MenuItem value="Activated">Activated</MenuItem>
+     </Select>
+   </Box>
+ 
+   {/* Submit button */}
+   <Button
+     variant="contained"
+     sx={{
+       backgroundColor: "#0A6054",
+       width: { xs: "100%", sm: "6rem" },
+       marginTop: { xs: "1rem", sm: "0.5rem" },
+       borderRadius: "0.5rem",
+       color: "white",
+       "&:hover": {
+         backgroundColor: "#7db62d"
+       }
+     }}
+     onClick={() => {
+       updateRequestStatus(currentRequest);
+     }}
+   >
+     Submit
+   </Button>
+ 
+ </Box>
+
+ </Box>
         
 
 }
 
 
 
-{requestInFocus && requestInFocus.status && requestInFocus.status === "Denied" &&
-          <Box
+{requestInFocus && requestInFocus.status && requestInFocus.status.toLowerCase() === "denied" &&
+       
+   <Box 
+   sx={{
+    width: "100%",            // occupy full width at all sizes
+    flexBasis: "100%",        // force new row in flex layout
+    display: "flex",
+    flexDirection: "column",
+    gap: "0.5rem",
+    alignItems: "center",
+    justifyContent: "center",
+   }}> 
+       <Box
           sx={{
             display: "flex",
             flexDirection: { xs: "column", md: "row" },
@@ -462,7 +719,7 @@ export default function RequestInfoTwoCard() {
             <h3 style={{ margin: 0, fontWeight: "600", fontSize: "1.2rem" }}>
               Status
             </h3>
-            <p style={{backgroundColor:requestInFocus.status==="Approved"?"#B4DAC5":requestInFocus.status==="Denied"?"#F9B8C5":"#E4E7EC",borderRadius:"20px",color:requestInFocus.status==="Approved"?"#0B7D3E":requestInFocus.status==="Denied"?"#D8173D":"black", marginTop: "0.4rem", fontSize: "1rem", color: "#333",padding:" 5px 10px" }}>
+            <p style={{backgroundColor:(requestInFocus.status==="Approved"||requestInFocus.status==="Activated")?"#B4DAC5":requestInFocus.status==="Denied"?"#F9B8C5":"#E4E7EC",borderRadius:"20px",color:requestInFocus.status==="Approved"?"#0B7D3E":requestInFocus.status==="Denied"?"#D8173D":"black", marginTop: "0.4rem", fontSize: "1rem", color: "#333",padding:" 5px 10px" }}>
               Denied
             </p>
           </Box>
@@ -489,9 +746,245 @@ export default function RequestInfoTwoCard() {
               {"Bad Credit"} 
             </p>
           </Box>
+
+
+
+  
         
         </Box>
+
+
+ {/*Status changer*/}
+ <Box
+ sx={{
+   width: "100%",            // occupy full width at all sizes
+   flexBasis: "100%",        // force new row in flex layout
+   display: "flex",
+   flexDirection: "row",
+   gap: "0.5rem",
+   alignItems: "center",
+   justifyContent: "center",
+   marginTop: { xs: "1rem", md: "0" }
+ }}
+>
+
+ {/* Select input */}
+ <Box
+   sx={{
+     width: { xs: "100%", sm: "50%" },
+     textAlign: "center",
+     fontSize: { xs: "0.8rem", sm: "1.1rem", md: "1.6rem" },
+     color: "#000000"
+   }}
+ >
+   <Select
+     sx={{
+       minWidth: { xs: "100%", sm: "12rem" },
+       paddingLeft: "10px"
+     }}
+     MenuProps={{
+       PaperProps: {
+         sx: {
+           "& .MuiMenuItem-root": {
+             paddingLeft: "10px"
+           }
+         }
+       }
+     }}
+     labelId="status-label"
+     id="status-select"
+     defaultValue="Select"
+     label="Status"
+     onChange={(e) =>
+       setCurrentRequest({ ...currentRequest, status: e.target.value })
+     }
+   >
+     <MenuItem value="Approved">Approved</MenuItem>
+     <MenuItem value="Pending">Pending</MenuItem>
+     <MenuItem value="Denied">Denied</MenuItem>
+     <MenuItem value="Activated">Activated</MenuItem>
+   </Select>
+ </Box>
+
+ {/* Submit button */}
+ <Button
+   variant="contained"
+   sx={{
+     backgroundColor: "#0A6054",
+     width: { xs: "100%", sm: "6rem" },
+     marginTop: { xs: "1rem", sm: "0.5rem" },
+     borderRadius: "0.5rem",
+     color: "white",
+     "&:hover": {
+       backgroundColor: "#7db62d"
+     }
+   }}
+   onClick={() => {
+     updateRequestStatus(currentRequest);
+   }}
+ >
+   Submit
+ </Button>
+
+</Box>
+
+</Box>
         
+
+}
+
+
+
+
+{requestInFocus && requestInFocus.status && requestInFocus.status.toLowerCase() === "activated"&&
+        
+    <Box 
+    sx={{
+     width: "100%",            // occupy full width at all sizes
+     flexBasis: "100%",        // force new row in flex layout
+     display: "flex",
+     flexDirection: "column",
+     gap: "0.5rem",
+     alignItems: "center",
+     justifyContent: "center",
+    }}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", md: "row" },
+            justifyContent: "space-between",
+            gap: 4,
+            padding: 2,
+            marginTop:"2rem",
+            width:"100%"
+            
+            
+          }}
+        >
+        
+         
+     
+           {/* Status */}
+           <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start",justifyContent:"flex-start",width:"max-content" }}>
+            <h3 style={{ margin: 0, fontWeight: "600", fontSize: "1rem" }}>
+              Status
+            </h3>
+            <p style={{padding:"5px 10px",backgroundColor:(requestInFocus.status==="Approved"||requestInFocus.status==="Activated")?"#B4DAC5":requestInFocus.status==="Denied"?"#F9B8C5":"#E4E7EC",borderRadius:"20px",color:requestInFocus.status==="Approved"?"#0B7D3E":requestInFocus.status==="Denied"?"#D8173D":"black", marginTop: "0.4rem", fontSize: "0.8rem", color: "#333" }}>
+              Activated
+            </p>
+
+
+          </Box>
+
+           {/* Due Date */}
+           <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start" ,justifyContent:"flex-start",width:"max-content" }}>
+            <h3 style={{ margin: 0, fontWeight: "600", fontSize: "1rem" }}>
+              Date
+            </h3>
+            <p style={{ marginTop: "0.4rem", fontSize: "0.8rem", color: "#333",textAlign:"left" }}>
+            {requestInFocus && requestInFocus.updatedAt?formatDateWithSuffix(requestInFocus.updatedAt):"December 1, 2025"}
+            </p>
+          </Box>
+
+           {/* Payment Terms */}
+           <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start",justifyContent:"flex-start",width:"max-content"  }}>
+            <h3 style={{ margin: 0, fontWeight: "600", fontSize: "1rem",textAlign:"left" }}>
+              Terms
+            </h3>
+            <p style={{ marginTop: "0.4rem", fontSize: "0.8rem", color: "#333",textAlign:"left" }}>
+            {requestInFocus && requestInFocus.paymentTerms?requestInFocus.paymentTerms:"3 installments"}
+            </p>
+          </Box>
+        
+          {/* Next Payment */}
+          <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start",justifyContent:"flex-start" ,width:"max-content" }}>
+            <h3 style={{ margin: 0, fontWeight: "600", fontSize: "1rem",textAlign:"left" }}>
+              Due Date
+            </h3>
+            <p style={{ marginTop: "0.4rem", fontSize: "0.8rem", color: "#333",textAlign:"left" }}>
+              {requestInFocus && requestInFocus.paymentDueDate?formatDateWithSuffix(requestInFocus.paymentDueDate):"15th January, 2026"}
+            </p>
+          </Box>
+
+        
+        </Box>
+
+
+
+            {/*Status changer*/}
+            <Box
+            sx={{
+              width: "100%",            // occupy full width at all sizes
+              flexBasis: "100%",        // force new row in flex layout
+              display: "flex",
+              flexDirection: "row",
+              gap: "0.5rem",
+              alignItems: "center",
+              justifyContent: "center",
+              marginTop: { xs: "1rem", md: "0" }
+            }}
+          >
+          
+            {/* Select input */}
+            <Box
+              sx={{
+                width: { xs: "100%", sm: "50%" },
+                textAlign: "center",
+                fontSize: { xs: "0.8rem", sm: "1.1rem", md: "1.6rem" },
+                color: "#000000"
+              }}
+            >
+              <Select
+                sx={{
+                  minWidth: { xs: "100%", sm: "12rem" },
+                  paddingLeft: "10px"
+                }}
+                MenuProps={{
+                  PaperProps: {
+                    sx: {
+                      "& .MuiMenuItem-root": {
+                        paddingLeft: "10px"
+                      }
+                    }
+                  }
+                }}
+                labelId="status-label"
+                id="status-select"
+                defaultValue="Select"
+                label="Status"
+                onChange={(e) =>
+                  setCurrentRequest({ ...currentRequest, status: e.target.value })
+                }
+              >
+                <MenuItem value="Approved">Approved</MenuItem>
+                <MenuItem value="Pending">Pending</MenuItem>
+                <MenuItem value="Denied">Denied</MenuItem>
+                <MenuItem value="Activated">Activated</MenuItem>
+              </Select>
+            </Box>
+          
+            {/* Submit button */}
+            <Button
+              variant="contained"
+              sx={{
+                backgroundColor: "#0A6054",
+                width: { xs: "100%", sm: "6rem" },
+                marginTop: { xs: "1rem", sm: "0.5rem" },
+                borderRadius: "0.5rem",
+                color: "white",
+                "&:hover": {
+                  backgroundColor: "#7db62d"
+                }
+              }}
+              onClick={() => {
+                updateRequestStatus(currentRequest);
+              }}
+            >
+              Submit
+            </Button>
+          
+          </Box>
+       </Box> 
 
 }
 

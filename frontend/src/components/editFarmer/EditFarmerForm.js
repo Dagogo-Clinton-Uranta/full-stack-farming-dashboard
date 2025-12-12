@@ -186,7 +186,7 @@ const handleChange = (e) => {
    <>
 
      <Grid item xs={12} sm={5}> 
-       <Stack spacing={3} sx={{minHeight:"100%", paddingTop:"0rem", display:"flex", alignItems:"flex-start", justifyContent:"flex-start"}}>
+       <Stack spacing={3} sx={{minHeight:"100%", paddingTop:"0rem", display:"flex", alignItems:"flex-start", justifyContent:"flex-start",marginTop:"5rem"}}>
        
        {Object.keys(responseInFocus).slice(0,Math.floor(Object.keys(responseInFocus).length/2)).map((key) => (
         <TextField 
@@ -236,7 +236,7 @@ const handleChange = (e) => {
       <Grid item xs={12} sm={5}> 
        <Stack spacing={3}>
        
-       {Object.keys(responseInFocus && responseInFocus).slice(Math.floor(Object.keys(responseInFocus &&responseInFocus.length/2)), Object.keys(responseInFocus).length ).map((key) => (
+       {Object.keys(responseInFocus && responseInFocus).slice((Math.ceil((Object.keys((responseInFocus &&responseInFocus)).length)/2) ), (Object.keys(responseInFocus)).length ).map((key) => (
         <TextField 
           sx={{color:"black", width: "100%"}}
           InputLabelProps={{ shrink: true }} 
