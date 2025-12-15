@@ -298,8 +298,7 @@ export default function RequestInfoTwoCard() {
                 onChange={(e) => { setCurrentRequest({ ...currentRequest, paymentTerms: e.target.value }) }}
               >
                 <MenuItem value=" ">One Installment</MenuItem>
-                <MenuItem value=" ">Two Installments</MenuItem>
-                <MenuItem value=" ">Three Installments</MenuItem>
+               
               </Select>
             </Box> 
           </Box>
@@ -434,7 +433,7 @@ export default function RequestInfoTwoCard() {
               Terms
             </h3>
             <p style={{ marginTop: "0.4rem", fontSize: "0.8rem", color: "#333",textAlign:"left" }}>
-            {requestInFocus && requestInFocus.paymentTerms?requestInFocus.paymentTerms:"3 installments"}
+            {requestInFocus && requestInFocus.paymentTerms?requestInFocus.paymentTerms:"1 installment(s)"}
             </p>
           </Box>
         
@@ -589,7 +588,7 @@ export default function RequestInfoTwoCard() {
               Terms
             </h3>
             <p style={{ marginTop: "0.4rem", fontSize: "0.8rem", color: "#333",textAlign:"left" }}>
-            {requestInFocus && requestInFocus.paymentTerms?requestInFocus.paymentTerms:"3 installments"}
+            {requestInFocus && requestInFocus.paymentTerms?requestInFocus.paymentTerms:"1 installment(s)"}
             </p>
           </Box>
         
@@ -889,7 +888,7 @@ export default function RequestInfoTwoCard() {
               Terms
             </h3>
             <p style={{ marginTop: "0.4rem", fontSize: "0.8rem", color: "#333",textAlign:"left" }}>
-            {requestInFocus && requestInFocus.paymentTerms?requestInFocus.paymentTerms:"3 installments"}
+            {requestInFocus && requestInFocus.paymentTerms?requestInFocus.paymentTerms:"1 installment(s)"}
             </p>
           </Box>
         

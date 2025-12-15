@@ -632,10 +632,24 @@ function formatMongoDate(mongoDateStr) {
        }
        
        {activeButton === "Requests" &&
+         
         <>
+        { productsForThisRequest.length > 0 ?
+          <>
+        
+       
         <RequestProductCard  requestProducts={productsForThisRequest?productsForThisRequest:[]}/>
         <br/>
+          </>
+        :
+        <>
+        <p>No products in this request, please contact retailer</p>
+        <br/>
+        
         </>
+        }
+        </>
+          
          
       } 
 

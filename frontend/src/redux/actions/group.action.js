@@ -2287,10 +2287,30 @@ export const fetchProductsForRequestInFocus = (productIdArray/*token*/) => async
   //  }
   // }
 
+  const normalizedProductIdArray = productIdArray.map(item => {
+    // Case 1: already an ID (string or ObjectId-like)
+    if (typeof item === 'string') {
+      return item;
+    }
+
+    // Case 2: object with a product field
+    if (typeof item === 'object' && item.product) {
+      return item.product;
+    }
+
+    return null;
+  }).filter(Boolean); // remove null/undefined values
+
+  // Optional: guard against empty arrays
+  if (!normalizedProductIdArray.length) {
+    console.warn('No valid product IDs found');
+    return;
+  }
 
 
 
- axios.post(`https://ufarmx-business-server.vercel.app/api/retailer-products/requestinfocus`,{productIdArray:productIdArray}/*,config*/)
+
+ axios.post(`https://ufarmx-business-server.vercel.app/api/retailer-products/requestinfocus`,{productIdArray:normalizedProductIdArray}/*,config*/)
    .then((results) => {
      const pageRequests = results.data
   
