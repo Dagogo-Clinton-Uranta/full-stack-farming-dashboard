@@ -521,7 +521,7 @@ export default function FakeFormsStatsLong({ forms }) {
                         onClick={() => {
                           //console.log('WHAT IS RETAILER FARMER ID-->', params.row.retailer_farmer_id);
                           dispatch(saveRequestInFocus(params.row));
-                          dispatch(fetchRetailerFarmerById(params.row.retailer_farmer_id)).then(() => {
+                          dispatch(fetchRetailerFarmerById(params.row.retailer_farmer_id||params.row.farmer)).then(() => {
                             setTimeout(() => {
                               navigate('/dashboard/farmer-request');
                             }, 600);

@@ -2238,6 +2238,7 @@ export const updateRequestDetails = (requestObject/*,token*/) => async (dispatch
    }*/
 
    console.log("WHAT IS REQUEST OBJECT-->",requestObject)
+   
 
 
   axios.post(`https://ufarmx-business-server.vercel.app/api/requests/updaterequestdetails`,requestObject/*,config*/)
