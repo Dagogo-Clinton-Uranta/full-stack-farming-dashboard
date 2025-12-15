@@ -265,7 +265,7 @@ const createResponse = asyncHandler(async (req,res)=>{
             Authorization: `Bearer ${process.env.REACT_APP_SENDCHAMP_ACCESS_KEY}`
           },
           body:JSON.stringify({
-            "to": `${(req.body.phone||req.body.phoneNumber) && (req.body.phone||req.body.phoneNumber) }`,
+            "to": [`${(req.body.phone||req.body.phoneNumber) && (req.body.phone||req.body.phoneNumber)}`],
             "message":'Welcome to Ufarmx!   We’ve set up your account and you’re all ready to get started. Over the coming days, we’ll share updates to help you make the most of your experience on the platform.',
             "sender_name": 'Sendchamp',
             "route": 'dnd'
