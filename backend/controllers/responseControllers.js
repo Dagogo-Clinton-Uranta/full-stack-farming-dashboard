@@ -9,6 +9,7 @@ import mongoose from 'mongoose'
 //const mongoose = require('mongoose')
 
 import Sendchamp from "sendchamp-sdk";
+import request from 'request';
 
 //@desc  Fetch all responses in pages
 //@route GET /api/responses
@@ -226,33 +227,56 @@ const createResponse = asyncHandler(async (req,res)=>{
        if(req.body.responseObject && (req.body.responseObject.phone||req.body.responseObject.phoneNumber) ){
  
       
-             const SendchampConstructor = Sendchamp.default || Sendchamp;
-             const sendchamp = new SendchampConstructor({
-               mode: "live",
-               publicKey:process.env.REACT_APP_SENDCHAMP_ACCESS_KEY,
-                 url: 'https://api.sendchamp.com/api/v1',
-             });
-             const sms = sendchamp.SMS;
-             const options = {
-               to: [(req.body.phone||req.body.phone)],
-               message: "Welcome to Ufarmx!   We’ve set up your account and you’re all ready to get started. Over the coming days, we’ll share updates and best practices to help you make the most of your experience on the platform. Together, we can create meaningful impact—unlocking opportunities, building trust, and ensuring that farmers have the support they need to grow.",
-               sender_name: "Sendchamp",
-               route: "DND_NG",
-             };
-             
-             async function sendSmsAsync() {
-                 try {
-                     const response = await sms.send(options);
-                     console.log("SUCCESS RESPONSE:=====>", response);
-                 } catch (error) {
-                     console.error("FULL SENDCHAMP ERROR OBJECT:=====>", error);
-                     if (error.response) {
-                         console.error("HTTP Status Code:", error.response.status);
-                         // console.error("HTTP Response Data:", error.response.data);
-                     }
-                 }
-             }
-             sendSmsAsync();
+         //    const SendchampConstructor = Sendchamp.default || Sendchamp;
+         //    const sendchamp = new SendchampConstructor({
+         //      mode: "live",
+         //      publicKey:process.env.REACT_APP_SENDCHAMP_ACCESS_KEY,
+         //        url: 'https://api.sendchamp.com/api/v1',
+         //    });
+         //    const sms = sendchamp.SMS;
+         //    const options = {
+         //      to: [(req.body.phone||req.body.phone)],
+         //      message:"Welcome to Ufarmx!   We’ve set up your account and you’re all ready to get started. Over the coming days, we’ll share updates and best practices to help you make the most of your experience on the platform.",
+         //      sender_name:"Sendchamp",
+         //      route: "dnd",
+         //    };
+         //    
+         //    async function sendSmsAsync() {
+         //        try {
+         //            const response = await sms.send(options);
+         //            console.log("SUCCESS RESPONSE:=====>", response);
+         //        } catch (error) {
+         //            console.error("FULL SENDCHAMP ERROR OBJECT:=====>", error);
+         //            if (error.response) {
+         //                console.error("HTTP Status Code:", error.response.status);
+         //                // console.error("HTTP Response Data:", error.response.data);
+         //            }
+         //        }
+         //    }
+         //    sendSmsAsync();
+
+
+         const options = {
+          method: 'POST',
+          url: 'https://api.sendchamp.com/api/v1/sms/send',
+          headers: {
+            Accept: 'application/json,text/plain,*/*',
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${process.env.REACT_APP_SENDCHAMP_ACCESS_KEY}`
+          },
+          body:JSON.stringify({
+            "to": `${(req.body.phone||req.body.phoneNumber) && (req.body.phone||req.body.phoneNumber) }`,
+            "message":'Welcome to Ufarmx!   We’ve set up your account and you’re all ready to get started. Over the coming days, we’ll share updates to help you make the most of your experience on the platform.',
+            "sender_name": 'Sendchamp',
+            "route": 'dnd'
+          })
+        };
+        
+        request(options, function (error, response, body) {
+         // if (error) throw new Error(error); // DONT THROW ANY ERRORS FOR NOW, WE DONT WANT OT STOP THE FLOW OF OUR MONGOdb, JUST FAIL SILENTLY
+        
+          console.log("THIS IS THE SENDCHAMP REQUEST BODY-->",body);
+        });
         
  
                    
