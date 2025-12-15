@@ -259,10 +259,10 @@ export default function RequestInfoTwoCard() {
                 label="Status"
                 onChange={(e) => { setCurrentRequest({ ...currentRequest, status: e.target.value }) }}
               >
-                <MenuItem value="Approved">Approved</MenuItem>
+                <MenuItem value="Approved">Approve</MenuItem>
                 <MenuItem value="Pending">Pending</MenuItem>
-                <MenuItem value="Denied">Denied</MenuItem>
-                <MenuItem value="Activated">Activated</MenuItem>
+                <MenuItem value="Denied">Deny</MenuItem>
+                <MenuItem value="Activated">Activate</MenuItem>
               </Select>
             </Box> 
           </Box>
@@ -497,10 +497,9 @@ export default function RequestInfoTwoCard() {
          setCurrentRequest({ ...currentRequest, status: e.target.value })
        }
      >
-       <MenuItem value="Approved">Approved</MenuItem>
-       <MenuItem value="Pending">Pending</MenuItem>
-       <MenuItem value="Denied">Denied</MenuItem>
-       <MenuItem value="Activated">Activated</MenuItem>
+       <MenuItem value="Approved">Approve</MenuItem>
+       <MenuItem value="Denied">Deny</MenuItem>
+      
      </Select>
    </Box>
  
@@ -654,10 +653,8 @@ export default function RequestInfoTwoCard() {
          setCurrentRequest({ ...currentRequest, status: e.target.value })
        }
      >
-       <MenuItem value="Approved">Approved</MenuItem>
-       <MenuItem value="Pending">Pending</MenuItem>
-       <MenuItem value="Denied">Denied</MenuItem>
-       <MenuItem value="Activated">Activated</MenuItem>
+      
+       <MenuItem value="Activated">Activate</MenuItem>
      </Select>
    </Box>
  
@@ -755,7 +752,7 @@ export default function RequestInfoTwoCard() {
 
 
  {/*Status changer*/}
- <Box
+ {/*<Box
  sx={{
    width: "100%",            // occupy full width at all sizes
    flexBasis: "100%",        // force new row in flex layout
@@ -768,7 +765,7 @@ export default function RequestInfoTwoCard() {
  }}
 >
 
- {/* Select input */}
+
  <Box
    sx={{
      width: { xs: "100%", sm: "50%" },
@@ -799,14 +796,14 @@ export default function RequestInfoTwoCard() {
        setCurrentRequest({ ...currentRequest, status: e.target.value })
      }
    >
-     <MenuItem value="Approved">Approved</MenuItem>
+     <MenuItem value="Approved">Approve</MenuItem>
      <MenuItem value="Pending">Pending</MenuItem>
-     <MenuItem value="Denied">Denied</MenuItem>
-     <MenuItem value="Activated">Activated</MenuItem>
+     <MenuItem value="Denied">Deny</MenuItem>
+     <MenuItem value="Activated">Activate</MenuItem>
    </Select>
  </Box>
 
- {/* Submit button */}
+ 
  <Button
    variant="contained"
    sx={{
@@ -826,7 +823,7 @@ export default function RequestInfoTwoCard() {
    Submit
  </Button>
 
-</Box>
+</Box>*/}
 
 </Box>
         
@@ -912,7 +909,7 @@ export default function RequestInfoTwoCard() {
 
 
             {/*Status changer*/}
-            <Box
+            {/*<Box
             sx={{
               width: "100%",            // occupy full width at all sizes
               flexBasis: "100%",        // force new row in flex layout
@@ -925,7 +922,7 @@ export default function RequestInfoTwoCard() {
             }}
           >
           
-            {/* Select input */}
+           
             <Box
               sx={{
                 width: { xs: "100%", sm: "50%" },
@@ -956,14 +953,14 @@ export default function RequestInfoTwoCard() {
                   setCurrentRequest({ ...currentRequest, status: e.target.value })
                 }
               >
-                <MenuItem value="Approved">Approved</MenuItem>
+                <MenuItem value="Approved">Approve</MenuItem>
                 <MenuItem value="Pending">Pending</MenuItem>
-                <MenuItem value="Denied">Denied</MenuItem>
-                <MenuItem value="Activated">Activated</MenuItem>
+                <MenuItem value="Denied">Deny</MenuItem>
+                <MenuItem value="Activated">Activate</MenuItem>
               </Select>
             </Box>
           
-            {/* Submit button */}
+            
             <Button
               variant="contained"
               sx={{
@@ -983,7 +980,7 @@ export default function RequestInfoTwoCard() {
               Submit
             </Button>
           
-          </Box>
+          </Box>*/}
        </Box> 
 
 }

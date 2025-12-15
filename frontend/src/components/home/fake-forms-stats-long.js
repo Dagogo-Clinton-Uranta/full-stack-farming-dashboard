@@ -89,11 +89,11 @@ const columns =
         renderCell: (params) => {
           return (
             <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
-              {params.row.approvedDate && new Date(params.row.approvedDate).toDateString()}
+              {(params.row.approvedDate||params.row.updatedAt) && new Date(params.row.approvedDate||params.row.updatedAt).toDateString()}
 
               <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
-                {params.row.approvedDate &&
-                  new Date(params.row.approvedDate).toLocaleTimeString('en-US', {
+                {(params.row.approvedDate||params.row.updatedAt) &&
+                  new Date(params.row.approvedDate||params.row.updatedAt).toLocaleTimeString('en-US', {
                     hour: 'numeric',
                     minute: '2-digit',
                     hour12: true,
