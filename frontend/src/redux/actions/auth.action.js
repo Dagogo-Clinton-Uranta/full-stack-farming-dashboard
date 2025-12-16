@@ -5,7 +5,7 @@ import { notifyErrorFxn, notifySuccessFxn } from 'src/utils/toast-fxn';
 import { clearGroup, saveIsAgent, saveIsFarmer, saveIsAdmin,saveIsSuperAdmin } from '../reducers/group.slice';
 //import { clearPitch } from '../reducers/pitch.slice';
 import baseUrl from './baseUrl';
-import { fetchAllFarmers, fetchAllResponses,fetchAgentByPhone,
+import { fetchAllFarmers,fetchAllRetailerFarmers, fetchAllResponses,fetchAgentByPhone,
   fetchFarmerByPhone, fetchAllForms, fetchAllAdmins, 
   fetchFarmersForOneAgent, fetchAllResponsesForOneAgent, 
   fetchAllFarmerProduce, fetchAllRequests, 
@@ -45,6 +45,7 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
 
      console.log("we have refetched all farmers")
      dispatch(fetchAllFarmers())
+     dispatch(fetchAllRetailerFarmers())
      dispatch(fetchAllFarmerProduce())
      dispatch(fetchAllResponses());
      dispatch(fetchAllForms());
@@ -71,6 +72,7 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
 
    console.log("we have refetched all farmers")
    dispatch(fetchAllFarmers())
+   dispatch(fetchAllRetailerFarmers())
    dispatch(fetchAllFarmerProduce())
    dispatch(fetchAllResponses());
    dispatch(fetchAllForms());

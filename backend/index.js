@@ -66,6 +66,9 @@ import retailerRoutes from './routes/retailerRoutes.js'
 import retailerProductRoutes from './routes/retailerProductRoutes.js'
 //const reatilerProductRoutes =require('./routes/retailerProductRoutes.js')
 
+import retailerFarmerRoutes from './routes/retailerFarmerRoutes.js'
+//const reatilerFarmerRoutes =require('./routes/retailerFarmerRoutes.js')
+
 
 import {presentAdminMessage} from './controllers/userControllers.js'
 //const {authUser, getUserProfile, registerUser,updateUserProfile,getUsers, deleteUser,getUserById, updateUser} =require('../controllers/userControllers.js')
@@ -95,6 +98,7 @@ app.use(cors({
 }))
 app.use('/api/products',productRoutes)
 app.use('/api/retailer-products',retailerProductRoutes)
+app.use('/api/retailer-farmers',retailerFarmerRoutes)
 app.use('/api/users',userRoutes) 
 app.use('/api/admins',adminRoutes) 
 app.use('/api/orders',orderRoutes)

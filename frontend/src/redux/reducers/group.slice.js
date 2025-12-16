@@ -4,6 +4,7 @@ const initialState = {
        myGroups: [], 
        allGroups: [], 
        allFarmers: [], 
+       allRetailerFarmers: [],
        allProducts: [], 
        currentProductsToDisplay: [], 
        allAdmins: [], 
@@ -32,6 +33,7 @@ const initialState = {
        groupMembers: [], 
        employeer: {}, 
        currentFarmersToDisplay:[],
+       currentRetailerFarmersToDisplay:[],
        currentFarmersForThisAgent:[],
        currentResponsesToDisplay:[],
        currentResponsesToDisplayAdmin:[],
@@ -97,6 +99,14 @@ const groupSlice = createSlice({
     saveCurrentFarmersToDisplay: (state, action) => {
       state.currentFarmersToDisplay = action.payload;
   },
+
+  saveCurrentRetailerFarmersToDisplay: (state, action) => {
+    state.currentRetailerFarmersToDisplay = action.payload;
+},
+clearCurrentRetailerFarmersToDisplay: (state, action) => {
+  state.currentRetailerFarmersToDisplay = [];
+},
+
 
   saveTablesSet: (state, action) => {
     state.tablesSet = action.payload;
@@ -215,7 +225,9 @@ clearFormInFocus: (state, action) => {
   state.formInFocus = {}
 },
 
-
+clearFarmerInFocus: (state, action) => {
+  state.farmerInFocus = {}
+},
 
 
 saveAgentInFocus: (state, action) => {
@@ -227,6 +239,9 @@ saveAgentInFocus: (state, action) => {
     saveAllFarmers: (state, action) => {
       state.allFarmers = action.payload;
   },
+  saveAllRetailerFarmers: (state, action) => {
+    state.allRetailerFarmers = action.payload;
+},
   saveAllProducts: (state, action) => {
     state.allProducts = action.payload;
 },
@@ -413,6 +428,7 @@ export const {
  saveAllGroup,
  saveTablesSet,
  saveAllFarmers,
+ saveAllRetailerFarmers,
  saveAllProducts,
  saveCurrentProductsToDisplay,
  saveAllAdmins,
@@ -437,6 +453,8 @@ export const {
  clearFilteredForms,
  saveAllAgents,
  saveCurrentFarmersToDisplay,
+ saveCurrentRetailerFarmersToDisplay,
+ clearCurrentRetailerFarmersToDisplay,
  clearCurrentFarmersToDisplay,
  saveCurrentFarmersForThisAgent,
  clearCurrentFarmersForThisAgent,
@@ -447,6 +465,7 @@ export const {
  saveCurrentFormsToDisplay,
  clearCurrentFormsToDisplay,
  saveFarmerInFocus,
+ clearFarmerInFocus,
  saveAdminInFocus,
  saveInputToUpdateInFocus,
  saveFirstName,

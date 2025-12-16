@@ -294,6 +294,56 @@ const updateRequest = asyncHandler(async (req,res)=>{
 
 
 
+//@desc  payoff a request
+//@route POST /api/requests/payoff
+//@access Public
+const payOffRequest = asyncHandler(async (req,res)=>{
+ 
+
+
+  res.header("Access-Control-Allow-Origin","*")
+  //console.log('BACKEND FOR PAYING OFF REQUESTS HAS BEEN REACHED--->',req.body)
+  const fields = req.body
+
+ 
+ 
+  const objectId = new mongoose.Types.ObjectId(fields.request_id)
+  let request= await Request.findById(objectId)
+ 
+  if (!request) {
+    return res.status(404).json({ message: "Request not found" });
+  }
+
+  console.log('THE REQUEST TO UPDATE HAS BEEN FOUND',request)
+   if(request){
+ 
+    
+    request.status = "Closed";
+    request.markModified("status");
+    
+    if (!request.paymentsMade) {
+      request.paymentsMade = [];
+    }
+    
+    request.paymentsMade.push({ amount: fields.totalAmount });
+    
+    request.updatedAt = new Date();
+    
+    await request.save();
+    
+    res.status(200).json({ message: "success" });
+   }else{
+    console.log('THE REQUEST  FAILED TO UPDATE')
+     //res.status(304)
+    // throw new Error('Request not found')
+     res.status(200).json({message:"failure"})
+   }
+
+})
+
+
+
+
 
 //@desc  Fetch single request
 //@route GET /api/requests/:id
@@ -481,7 +531,7 @@ const getTopRequests = asyncHandler(async (req,res)=>{
 })
 
 
-export {getRequests,getAllRequests,getAllRequestsForOneAgent,getAllRequestsForOneRetailer,getRequestByPhone, getRequestById,deleteRequest, createRequest, updateRequest, updateRequestStockCount, createRequestReview ,getTopRequests}
+export {payOffRequest,getRequests,getAllRequests,getAllRequestsForOneAgent,getAllRequestsForOneRetailer,getRequestByPhone, getRequestById,deleteRequest, createRequest, updateRequest, updateRequestStockCount, createRequestReview ,getTopRequests}
 //exports.getRequests = getRequests
 //exports.getRequestById = getRequestById
 //exports.deleteRequest = deleteRequest

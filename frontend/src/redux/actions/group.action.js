@@ -7,6 +7,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
    saveGroupMembers, saveMyGroup, 
   savePrivateGroup, savePublicGroup,
   saveCurrentFarmersToDisplay,
+  saveCurrentRetailerFarmersToDisplay,
   clearCurrentFarmersToDisplay,
 
   saveTotalPagesFarmers,
@@ -28,6 +29,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveTotalPagesFilteredResponses,
   saveTotalPagesFilteredAgents,
   saveAllFarmers,
+  saveAllRetailerFarmers,
   saveAllFarmersForThisAgent,
   saveAllResponses,
   saveAllResponsesAdmin,
@@ -72,6 +74,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveAllRequestsForOneRetailer,
   saveAllProductsForOneRetailer,
   saveProductsForRequestInFocus,
+  clearCurrentRetailerFarmersToDisplay,
 
 
 } from '../reducers/group.slice';
@@ -753,6 +756,115 @@ let farmersFromDBArray = []
 
 
 }
+
+
+
+
+export const fetchAllRetailerFarmers = () => async (dispatch,getState) => {
+ 
+  //preparing the function for eventual use of tokens
+    const {auth:{user}} = getState()
+  
+    ////console.log("WE ARE FETCHING ALL FARMERS, DO WE HAVE A TOKEN?-->",user)
+    //const config = {
+    //  headers:{
+    //    'Content-type':"application/json",
+    //    Authorization:`Bearer ${user.token}`
+    //  }
+    // }
+  
+    const farmer1 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724863974/farmer8_l3ewpm.png"
+    const farmer2 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724863990/farmer2_icjojq.png"
+    const farmer3 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724863997/farmer5_ip0m4q.png"
+    const farmer4 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724863998/farmer7_zsvpiv.png"
+    const farmer5 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724863996/farmer3_ngfl1i.png"
+    const farmer6 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724866493/farmer1_ijfjvu.png"
+    const farmer7 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724866568/farmer10_bnpjqc.png"
+    const farmer8 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724866571/farmer9_l6pqj5.png"
+    const farmer9 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724866573/farmer4_mp8ffo.png"
+    const farmer10 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724866573/farmer6_fnwxhj.png"
+    
+  
+  
+    //dispatch(clearCurrentFarmersToDisplay());
+    //dispatch(saveTotalPagesFarmers(0))
+  
+  
+  
+  
+  
+   axios.get(`${baseUrl}/api/retailer-farmers/all`/*,config*/)
+     .then((results) => {
+       const pageFarmers = results.data
+    
+        console.log("results from ALLLLLLLLLL RETAILER of farmers-->",pageFarmers)
+  
+  let farmersFromDBArray = []
+  
+  
+       pageFarmers && pageFarmers.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))/*.filter((item)=>(item.farmsize||item.farm_size||item.farmSize||item.size_of_farm ))*/.forEach((item,index)=>{
+        
+          //console.log("ITEM'S PHOTO IS -->",item.photo && item.photo)
+      
+     
+      
+          return  farmersFromDBArray.push({
+         ...item,
+        // id:item._id?item._id:item.OriginalResponseId? item.OriginalResponseId: "8Gnbs3WPwJ7ZzzvHgORs",
+        // farmerName:item.name?item.name:item.nom_de_lagriculteur?item.nom_de_lagriculteur:item.name_first__last?item.name_first__last:item.what_is_your_name?item.what_is_your_name :item.firstName && item.lastName?item.firstName + " " + item.lastName: "No Name",
+        // cropType:"Cash Crops",
+        // location:item.location ? item.location:index%2==0?"Oyo Nigeria":"Dakar Sénégal", /**LOCATIONS IN DB ARE IN GEOGRAPHICAL CODE */
+        // gps:item.location?item.location:" ",
+        // lastHarvest:"30",
+        // index:index,
+        // age: item.age?item.age:"45",
+        // farmSize: item.farm_size?item.farm_size:item.size_of_farm?item.size_of_farm  :"7",
+        // market:item.market?item.market:"Local Market",
+        // typeOfChemical:item.typeOfChemical?item.typeOfChemical:"Yes, Ire",
+        // organicFarmingInterest:item.organicFarmingInterest?item.organicFarmingInterest:"Yes",
+  
+        // id:item._id?item._id:item.OriginalResponseId? item.OriginalResponseId: "8Gnbs3WPwJ7ZzzvHgORs",
+  
+        // photo:item.photo?item.photo:item.take_a_picture?item.take_a_picture :index === 0?farmer1:index=== 1?farmer2:index === 2?farmer3:index === 3?farmer4:index === 4?farmer5:index === 5?farmer6:index === 6?farmer7:index === 7?farmer8:index === 8?farmer9:index === 9?farmer10:farmer10 ,
+        // onboardDate:item.createdAt && new Date(item.createdAt) ?
+        // 
+        // `${String(new Date(item.createdAt).getDate()).padStart(2, '0')}-${String(new Date(item.createdAt).getMonth() + 1).padStart(2, '0')}-${new Date(item.createdAt).getFullYear()}`
+        //
+        // :
+   
+        // "01-01-2024",
+       })
+  
+  
+  
+    })
+  
+  
+     if (farmersFromDBArray.length > 0) {
+       dispatch(isItLoading(false));
+       console.log("All RETAILER FARMERS Data:", farmersFromDBArray);
+    
+       dispatch(saveAllRetailerFarmers(farmersFromDBArray));
+      // dispatch(saveFilteredFarmers(farmersFromDBArray));
+  
+     dispatch(saveCurrentRetailerFarmersToDisplay(farmersFromDBArray/*.slice(farmersFromDBArray.length-10,farmersFromDBArray.length)*/  ) );
+      // dispatch(saveTotalPagesFarmers(pageFarmers.pages))
+     } else {
+         dispatch(isItLoading(false));
+         dispatch(saveCurrentRetailerFarmersToDisplay(farmersFromDBArray/*.slice(farmersFromDBArray.length-10,farmersFromDBArray.length)*/  ));
+         dispatch(saveTotalPagesFarmers(pageFarmers.pages))
+         console.log("No farmers returned!");
+     }
+   }).catch((error) => {
+     console.log("Error getting document:", error);
+     dispatch(isItLoading(false));
+   });
+  
+  
+  }
+
+
+
 
 
 
@@ -1586,6 +1698,38 @@ export const updateFarmerInput = (farmerObject) => async (dispatch) => {
    })
 
 }
+
+
+export const payOffRequest = (farmerObject) => async (dispatch) => {
+    
+ 
+ if(farmerObject && farmerObject.request_id === "none"){
+
+  notifyErrorFxn("This farmer has not made a request")
+  return
+ }
+  else{
+
+  await  axios.post(`${baseUrl}/api/requests/payoff`,{...farmerObject}).then((results)=>{
+      console.log("AXIOS REQUEST FOR UPDATING FARMER INPUT HAS BEGUN")
+
+   if(results.data.message === "success"){
+    notifySuccessFxn("Request Successfully Paid off!")
+   }
+   else{
+
+    notifyErrorFxn("Error updating reques, please try again")
+
+   }
+    
+   }).catch((err)=>{
+    console.log("Error getting document:", err);
+   })
+
+  }
+
+}
+
 
 
 export const updateFarmerHarvest = (farmerObject) => async (dispatch) => {
@@ -2814,7 +2958,9 @@ farmersFilteredByName = farmersFilteredByName
  .filter((item)=>(
   item.name &&  item.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(nameCharacters) || 
   item.firstName &&   item.firstName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(nameCharacters) ||
-  item.lastName && item.lastName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(nameCharacters) 
+  item.lastName && item.lastName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(nameCharacters) ||
+  item.Name &&  item.Name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(nameCharacters) ||
+  item["Name First & Last"] &&  item["Name First & Last"].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(nameCharacters) 
 
   ))
 
@@ -2822,15 +2968,15 @@ farmersFilteredByName = farmersFilteredByName
   if(farmersFilteredByName.length){
     dispatch(saveFilteredFarmers(farmersFilteredByName));
    // dispatch(sectionFarmersFromPage(page,allFarmers,farmersFilteredByName))
-  dispatch(saveCurrentFarmersToDisplay(farmersFilteredByName/*.slice(10 * (page - 1), (10 * (page - 1)) + 10)*/  ));
-    dispatch(saveTotalPagesFarmers(Math.ceil(farmersFilteredByName.length / 10)));
+  dispatch(saveCurrentRetailerFarmersToDisplay(farmersFilteredByName/*.slice(10 * (page - 1), (10 * (page - 1)) + 10)*/  ));
+   // dispatch(saveTotalPagesFarmers(Math.ceil(farmersFilteredByName.length / 10)));
   }
   
     else {
   
       dispatch(clearFilteredFarmers(farmersFilteredByName));
     //  dispatch(sectionFarmersFromPage(page,[],[]))
-    dispatch(clearCurrentFarmersToDisplay(farmersFilteredByName/*.slice(10 * (page - 1), (10 * (page - 1)) + 10)*/ ));
+    dispatch(clearCurrentRetailerFarmersToDisplay(farmersFilteredByName/*.slice(10 * (page - 1), (10 * (page - 1)) + 10)*/ ));
       dispatch(saveTotalPagesFarmers(0));
     }
 

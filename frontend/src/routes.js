@@ -60,7 +60,7 @@ import FarmerInputFillFormsPage from './pages/FarmerInputFillFormsPage';
 import FarmerProduceFillFormsPage from './pages/FarmerProduceFillFormsPage';
 import FarmerInputUpdatePage from './pages/FarmerInputUpdatePage';
 import FarmerCreditAnalysisFormsPage from './pages/FarmeCreditAnalysisFormsPage';
-import FarmerRepaymentFormsPage from './pages/FarmeRepaymentFormsPage';
+import FarmerRepaymentFormsPage from './pages/FarmerRepaymentFormsPage';
 
 import AddNewProductPage from './pages/AddNewProductPage';
 import FarmerHarvestCycleFormsPage from './pages/FarmerHarvestCycleFormsPage';

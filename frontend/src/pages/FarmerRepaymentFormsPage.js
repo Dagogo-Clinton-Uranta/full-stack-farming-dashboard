@@ -14,7 +14,7 @@ import { FaArrowCircleLeft } from "react-icons/fa";
 import AddResponseForm from 'src/components/addResponse/AddResponseForm';
 import FillFormForm from 'src/components/fillForm/FillFormForm';
 
-import InTakeFormCopy from 'src/components/farmerIntakeForm/inTakeFormCopy';
+import RepaymentForm from 'src/components/farmerIntakeForm/RepaymentForm';
 
 import { useSelector } from 'react-redux';
 import FarmersFollowUpForm from 'src/components/farmerFollowupfillForm/FarmersFollowUpForm';
@@ -96,7 +96,7 @@ export default function FarmerRepaymentFormsPage() {
              <Box sx={{width:{md:"100%", xs: '100%'},display:"flex",alignItems:"flex-start",justifyContent:"center",marginTop:"-5rem"}}>
           
             
-            <InTakeFormCopy />
+            <RepaymentForm />
 
             {/* <FarmersCreditAnalysisForm /> */}
             </Box>

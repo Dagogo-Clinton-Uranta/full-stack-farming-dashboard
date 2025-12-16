@@ -20,7 +20,7 @@ import nodemailer from 'nodemailer'
 
 import dotenv from 'dotenv'
 
-import uuid from 'uuid';
+//import uuid from 'uuid';
 
 
 import mongoose from 'mongoose'
@@ -32,7 +32,7 @@ import { SESClient, SendEmailCommand } from "@aws-sdk/client-ses";
 
 dotenv.config()
 
-const { v4: uuidv4 } = uuid;
+//const { v4: uuidv4 } = uuid;
 
 //@desc  update a users password 
 //@route POST /api/users/changePassword
@@ -104,7 +104,7 @@ const resetUserPassword = asyncHandler(async (req, res) => {
     return res.status(200).json({ message: "User with this email was not found" });
   }
 
-  let randomPassword =uuidv4() && uuidv4().substring(0,8)
+  let randomPassword =/*uuidv4() && uuidv4().substring(0,8)*/ '12dsccx'
 
 /* -- DO NOT DELETE THE CODE BELOW - YOU MAY NEED THE CODE SOMEDAY -TO BYPASS ENCRYPTION*/
 

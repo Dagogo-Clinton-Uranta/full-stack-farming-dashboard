@@ -279,7 +279,7 @@ export default function FormsStatsLong({ forms }) {
                               ) {
                                 navigate('/dashboard/farmers-intake-fill-form');
                               }
-                              if (
+                              else if (
                                 params.row.title.includes('Farmer Repayment Form') ||
                                 params.row.title.includes('Repayment')|| params.row.title.toLowerCase().includes('repayment')
                               ) {
@@ -317,7 +317,15 @@ export default function FormsStatsLong({ forms }) {
                               params.row.title.includes('Velingara')
                             ) {
                               navigate('/dashboard/farmers-intake-fill-form');
-                            } else {
+                            }
+                            else if (
+                              params.row.title.includes('Farmer Repayment Form') ||
+                              params.row.title.includes('Repayment')|| params.row.title.toLowerCase().includes('repayment')
+                            ) {
+
+                              navigate('/dashboard/farmer-repayment-form')
+                            }
+                            else {
                               navigate('/dashboard/view-form');
                             }
                           }, 1200);
