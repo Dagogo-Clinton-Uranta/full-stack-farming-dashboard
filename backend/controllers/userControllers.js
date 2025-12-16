@@ -20,7 +20,8 @@ import nodemailer from 'nodemailer'
 
 import dotenv from 'dotenv'
 
-import { v4 as uuidv4 } from 'uuid';
+import uuid from 'uuid';
+const { v4: uuidv4 } = uuid;
 
 import mongoose from 'mongoose'
 /*import { gmail } from 'googleapis/build/src/apis/gmail' THIS SHOULDNT BE HERE*/
@@ -31,7 +32,7 @@ import { SESClient, SendEmailCommand } from "@aws-sdk/client-ses";
 
 dotenv.config()
 
-
+const { v4: uuidv4 } = uuid;
 
 //@desc  update a users password 
 //@route POST /api/users/changePassword
