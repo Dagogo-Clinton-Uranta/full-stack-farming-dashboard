@@ -309,13 +309,32 @@ const payOffRequest = asyncHandler(async (req,res)=>{
  
   const objectId = new mongoose.Types.ObjectId(fields.request_id)
   let request= await Request.findById(objectId)
+
+
+  
  
   if (!request) {
     return res.status(404).json({ message: "Request not found" });
   }
 
-  console.log('THE REQUEST TO UPDATE HAS BEEN FOUND',request)
+  
    if(request){
+
+    console.log('THE REQUEST TO PAYOFF HAS BEEN FOUND--->',request)
+
+    const objectId2 = new mongoose.Types.ObjectId(fields._id) //._id contains the retailers id
+    let retailerFarmer = await RetailerFarmer.findById(objectId2)
+    
+
+    if(retailerFarmer){
+       
+      retailerFarmer.availableBalance = 10
+      retailerFarmer.markModified("availableBalance");
+     
+      await retailerFarmer.save();
+      
+
+    }
  
     
     request.status = "Closed";

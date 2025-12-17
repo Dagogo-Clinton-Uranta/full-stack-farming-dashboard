@@ -707,7 +707,7 @@ promptKey === "What is Your Phone Number?"?
      <TextField
         fullWidth
         variant="outlined"
-        value={farmerInFocus && farmerInFocus.availableBalance? farmerInFocus.availableBalance:farmerInFocus && farmerInFocus.balance ? farmerInFocus.balance:" "}
+        value={farmerInFocus && farmerInFocus.totalAmount? farmerInFocus.totalAmount:farmerInFocus && farmerInFocus.total ? farmerInFocus.total:" "}
         label="Balance"
         placeholder="Balance"
         sx={{ color: "black", width: "100%" }}

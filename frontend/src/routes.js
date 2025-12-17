@@ -80,6 +80,7 @@ import DepositPage from './pages/DepositPage';
 import ViewSuperAdminPage from './pages/ViewSuperAdminPage';
 import SettingsPage from './pages/SettingsPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
+import FarmerCreditAnalysisFormsTwoPage from './pages/FarmeCreditAnalysisFormsTwoPage';
 
 export default function Router() {
   const routes = useRoutes([
@@ -186,6 +187,8 @@ export default function Router() {
    { path: 'farmer-input-fill-form', element: <FarmerInputFillFormsPage /> },
    { path: 'harvest-input-fill-form', element: <HarvestInputFormPage /> },
    { path: 'farmer-harvest-cycle-form', element: <FarmerHarvestCycleFormsPage /> },
+
+   { path: 'farmer-credit-analysis-form-2', element: <FarmerCreditAnalysisFormsTwoPage /> },
 
    { path: 'farmer-repayment-form', element: <FarmerRepaymentFormsPage /> },
 

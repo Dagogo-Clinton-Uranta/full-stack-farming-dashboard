@@ -286,6 +286,13 @@ export default function FormsStatsLong({ forms }) {
 
                                 navigate('/dashboard/farmer-repayment-form')
                               }
+                              else if (
+                                params.row.title.includes('Farmer Credit Analysis') ||
+                                params.row.title.includes('credit analysis')|| params.row.title.toLowerCase().includes('credit analysis')
+                              ) {
+
+                                navigate('/dashboard/farmer-credit-analysis-form-2')
+                              }
                               
                               else {
                                 navigate('/dashboard/view-form');
@@ -325,6 +332,14 @@ export default function FormsStatsLong({ forms }) {
 
                               navigate('/dashboard/farmer-repayment-form')
                             }
+                            else if (
+                              params.row.title.includes('Farmer Credit Analysis') ||
+                              params.row.title.includes('credit analysis')|| params.row.title.toLowerCase().includes('credit analysis')
+                            ) {
+
+                              navigate('/dashboard/farmer-credit-analysis-form-2')
+                            }
+                            
                             else {
                               navigate('/dashboard/view-form');
                             }
