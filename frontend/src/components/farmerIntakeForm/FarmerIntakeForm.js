@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // @mui
-import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox, Grid, Button, Avatar, FormControl, MenuItem, Select, Typography, Divider, CardMedia, FormControlLabel, RadioGroup, Radio, Chip, Paper, Box, FormGroup } from '@mui/material';
+import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox, Grid, Button, Avatar, FormControl, MenuItem, Select, Typography, Divider, CardMedia, FormControlLabel, RadioGroup, Radio, Chip, Paper, Box, FormGroup, InputLabel } from '@mui/material';
 import { LoadingButton } from '@mui/lab';
 // components
 // /import Iconify from '../iconify';
@@ -279,6 +279,7 @@ const getGeolocation = () =>{
   const [showPassword, setShowPassword] = useState(false);
   const [selectedFile, setSelectedFile] = useState({selectedFile: [], selectedFileName: []});
   const [file, setFile] = useState();
+  const ageOptions = Array.from({ length: 76 }, (_, index) => index + 15); // Generates ages from 15 to 90
 
   const [fields, setFields] = useState(formInFocus && formInFocus.fields);
 
@@ -398,15 +399,22 @@ const getGeolocation = () =>{
 
 
   const submitResponse = (updatedFields,photo) =>{
-    //console.log("PROCESS BEGUN--->",photo)
+    console.log("UPDATED FIELDS --->",updatedFields)
     setLoading(true)
    
 if(gpsLocation.longitude === null ||gpsLocation.latitude === null ){
  notifyErrorFxn("Please Fetch Co-ordinates, before Submitting!")
+ setTimeout( ()=>{setLoading(false) },2500)
 }
 else if(!photo){
   notifyErrorFxn("Please Upload a photo before submitting!")
+  setTimeout( ()=>{setLoading(false) },2500)
 }
+else if(updatedFields && updatedFields.responseObject &&  !updatedFields.responseObject.farmSize){
+  notifyErrorFxn("Please fill in all fields before submitting!")
+  setTimeout( ()=>{setLoading(false) },2500)
+}
+
 else{
    dispatch(submitNewResponseIntake(updatedFields,photo,setStep1,setStep2,setStep3,stateSetters))
 }
@@ -465,7 +473,7 @@ else{
 
 <>
  
-     <Grid container xs={12} spacing={2} style={{width:"1100px",display:"flex", alignItems:"center",justifyContent:"center",gap:"4rem"}}>  
+     <Grid container xs={12} spacing={2} style={{width:"1100px",display:"flex", alignItems:"center",justifyContent:"center",gap:"4rem",marginTop:"0rem"}}>  
     
     
     
@@ -514,7 +522,7 @@ else{
    <>
 
    <Grid container sx={{display:"flex",justifyContent:"center",flexDirection:{xs:"column",sm:"row"},gap:{md:"3rem"}}}>
-     <Grid item sm={fields && fields.length < 2 ?12:5 }  xs={12}   > 
+     <Grid item sm={fields && fields.length < 2 ?12:5 }  xs={12}    > 
        <Stack spacing={3}  sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:{xs:"center",sm:"flex-start"},justifyContent:"center"}}  >
    
 
@@ -550,25 +558,27 @@ else{
         />
 
  
-        <TextField
-          key={"promptKey"}
-          label={'Age'}
-          value={age}
-          type={'date'}
-          onChange={(e)=>{setAge(e.target.value)}}
-          sx={{ color: 'black',maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"} }}
-          InputLabelProps={{ shrink: true , 
-         
-         }}
-          InputProps={{
-            style: { height: '3rem', paddingLeft: '1rem', color: 'gray',backgroundColor:"#F9FAFB",paddingRight:"1rem", },
-          }}
-          
-          variant="outlined"
-          fullWidth
-          margin="normal"
-        />
-
+ 
+ {
+  <>
+<InputLabel id="age-label">Age</InputLabel>
+  <Select
+    labelId="age-label"
+    id="age-select"
+    value={age}
+    onChange={(e) => setAge(e.target.value)}
+    label="Age"
+    sx={{ color: 'black',width:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"},height:"2.5rem", backgroundColor: "#F9FAFB", paddingLeft: '1rem', color: 'gray', paddingRight: '1rem'  }}
+   
+  >
+    {ageOptions.map((ageValue) => (
+      <MenuItem key={ageValue} value={ageValue}>
+        {ageValue} 
+      </MenuItem>
+    ))}
+  </Select>
+ </>
+    }
 
 
       
@@ -649,7 +659,7 @@ else{
       
     
       <Grid item xs={12} sm={5} > 
-       <Stack spacing={3}  sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:{xs:"center",sm:"flex-start"},justifyContent:"center"}} >
+       <Stack spacing={3}  sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:{xs:"center",sm:"flex-start"},justifyContent:"center",marginTop:"-3rem"}} >
       
         <TextField
           key={"promptKey"}
@@ -666,142 +676,186 @@ else{
           margin="normal"
         />
 
-{<Select  
-          sx={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem',maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"} , color: 'black',backgroundColor:"#F9FAFB"}}
-         inputProps={{
-          style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
-         
-      }}
-        
-          labelId="hi-label"
-          id="hi"
-          value={gender}
-          label="Gender"
-          displayEmpty
-          renderValue={(selected) => {
-            if (selected.length === 0) {
-              return <em style={{color:"lightgray"}}>Gender</em>;
-            }
+{
+  <FormControl
+  sx={{
+    width: "100%",
+    maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" },
+  }}
+  variant="outlined"
+>
+  {/* Label for Select */}
+  <InputLabel id="hi-label">Gender</InputLabel>
 
-            return selected;
-          }}
-          onChange={(event) => {
-            setGender(event.target.value);
-          }}
-        >
-       
-  <MenuItem disabled value={""}>Gender</MenuItem>   
-  <MenuItem  value={"Male"}>Male</MenuItem>
-  <MenuItem   value={"Female"}>Female</MenuItem>
+  <Select
+    sx={{
+      backgroundColor: "#FFFFFF",
+      borderRadius: "0.1rem",
+      width: "100%",
+      height: '3rem',
+      paddingLeft: '1rem',
+      color: 'black',
+      backgroundColor: "#F9FAFB",
+    }}
+    labelId="hi-label"  // Match with InputLabel's `id`
+    id="hi"
+    value={gender}
+    label="Gender"
+    displayEmpty
+    renderValue={(selected) => {
+      if (selected.length === 0) {
+        return <em style={{ color: "lightgray" }}></em>;
+      }
+      return selected;
+    }}
+    onChange={(event) => {
+      setGender(event.target.value);
+    }}
+  >
+    <MenuItem disabled value={""}>Gender</MenuItem>
+    <MenuItem value={"Male"}>Male</MenuItem>
+    <MenuItem value={"Female"}>Female</MenuItem>
+  </Select>
+</FormControl>
+
+        }
+ 
+
+ 
+{<FormControl
+  sx={{
+    width: "100%",
+    maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" },
+  }}
+  variant="outlined"
+>
+  {/* Label for Select */}
+  <InputLabel id="marital-status-label">Marital Status</InputLabel>
+
+  <Select
+    sx={{
+      backgroundColor: "#FFFFFF",
+      borderRadius: "0.1rem",
+      width: "100%",
+      height: '3rem',
+      paddingLeft: '1rem',
+      color: 'black',
+      backgroundColor: "#F9FAFB",
+    }}
+    labelId="marital-status-label"  // Match with InputLabel's `id`
+    id="hi"
+    value={maritalStatus}
+    label=""
+    displayEmpty
+    renderValue={(selected) => {
+      if (selected.length === 0) {
+        return <em style={{ color: "lightgray" }}></em>;
+      }
+      return selected;
+    }}
+    onChange={(event) => {
+      setMaritalStatus(event.target.value);
+    }}
+  >
+    <MenuItem disabled value={""}>select</MenuItem>
+    <MenuItem value={"Single"}>Single</MenuItem>
+    <MenuItem value={"Married"}>Married</MenuItem>
+    <MenuItem value={"Divorced"}>Divorced</MenuItem>
+  </Select>
+</FormControl>
+
+        }
+ 
+
+
+      {  
+        <FormControl 
+      sx={{ width: "100%", maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" } }}
+      variant="outlined"
+    >
+      {/* Label for Select */}
+      <InputLabel id="no-of-children-label">No of Children</InputLabel>
+
+      <Select
+        sx={{
+          backgroundColor: "#FFFFFF",
+          borderRadius: "0.1rem",
+          width: "100%",
+          height: '3rem',
+          paddingLeft: '1rem',
+          color: 'black',
+          backgroundColor: "#F9FAFB",
+        }}
+        labelId="no-of-children-label"  // Match with InputLabel's `id`
+        id="hi"
+        value={noOfChildren}
+        label=""  // This label will be shown
+        displayEmpty
+        renderValue={(selected) => {
+          if (selected.length === 0) {
+            return <em style={{ color: "lightgray" }}></em>;
+          }
+          return selected;
+        }}
+        onChange={(event) => {
+          setNoOfChildren(event.target.value);
+        }}
+      >
+        <MenuItem disabled value={"0"}>0</MenuItem>
+        <MenuItem value={"1"}>1</MenuItem>
+        <MenuItem value={"2"}>2</MenuItem>
+        <MenuItem value={"3"}>3</MenuItem>
+        <MenuItem value={"4"}>4</MenuItem>
+        <MenuItem value={"5"}>5</MenuItem>
+        <MenuItem value={"6"}>6</MenuItem>
+      </Select>
+    </FormControl>
   
-
-       
-        </Select>}
- 
+}
 
  
-{<Select
-          sx={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB",maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"} }}
-         inputProps={{
-          style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
-        
-      }}
-        
-          labelId="hi-label"
-          id="hi"
-          value={maritalStatus}
-          label="Marital Status"
-          displayEmpty
-          renderValue={(selected) => {
-            if (selected.length === 0) {
-              return <em style={{color:"lightgray"}}>Marital Status</em>;
-            }
+{<FormControl
+  sx={{
+    width: "100%",
+    maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" },
+  }}
+  variant="outlined"
+>
+  {/* Label for Select */}
+  <InputLabel id="hi-3-label">ID type</InputLabel>
 
-            return selected;
-          }}
-          onChange={(event) => {
-            setMaritalStatus(event.target.value);
-          }}
-        >
-       
-  <MenuItem disabled value={""}>select</MenuItem>   
-  <MenuItem  value={"Single"}>Single</MenuItem>
-  <MenuItem   value={"Married"}>Married</MenuItem>
-  <MenuItem   value={"Divorced"}>Divorced</MenuItem>
-
-       
-        </Select>}
- 
-
-
-        
- {<Select
-          sx={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB",maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"} }}
-         inputProps={{
-          style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
-         
-      }}
-        
-          labelId="hi-label"
-          id="hi"
-          value={noOfChildren}
-          label="No of Children"
-          displayEmpty
-          renderValue={(selected) => {
-            if (selected.length === 0) {
-              return <em style={{color:"lightgray"}}>No of Children</em>;
-            }
-
-            return selected;
-          }}
-          onChange={(event) => {
-            setNoOfChildren(event.target.value);
-          }}
-        >
-       
-  <MenuItem disabled value={"0"}>0</MenuItem>   
-  <MenuItem  value={"1"}>1</MenuItem>
-  <MenuItem   value={"2"}>2</MenuItem>
-  <MenuItem   value={"3"}>3</MenuItem>
-  <MenuItem   value={"4"}>4</MenuItem>
-  <MenuItem   value={"5"}>5</MenuItem>
-  <MenuItem   value={"6"}>6</MenuItem>
-
-       
-        </Select>}
-
- 
-{<Select
-          sx={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB",maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"} }}
-         inputProps={{
-          style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
-         
-      }}
-        
-          labelId="hi-label"
-          id="hi"
-          value={idTpye}
-          label="ID type"
-          displayEmpty
-          renderValue={(selected) => {
-            if (selected.length === 0) {
-              return <em style={{color:"lightgray"}}>ID type</em>;
-            }
-
-            return selected;
-          }}
-          onChange={(event) => {
-            setIdTpye(event.target.value);
-          }}
-        >
-       
-  <MenuItem disabled value={""}>ID Type</MenuItem>   
-  <MenuItem  value={"Passport"}>Passport</MenuItem>
-  <MenuItem   value={"National Identification"}>National Identification</MenuItem>
-  <MenuItem   value={"Drivers License"}>Drivers License</MenuItem>
-
-       
-        </Select>}
+  <Select
+    sx={{
+      backgroundColor: "#FFFFFF",
+      borderRadius: "0.1rem",
+      width: "100%",
+      height: '3rem',
+      paddingLeft: '1rem',
+      color: 'black',
+      backgroundColor: "#F9FAFB",
+    }}
+    labelId="hi-3-label"  // Match with InputLabel's `id`
+    id="hi"
+    value={idTpye}
+    label=""
+    displayEmpty
+    renderValue={(selected) => {
+      if (selected.length === 0) {
+        return <em style={{ color: "lightgray" }}></em>;
+      }
+      return selected;
+    }}
+    onChange={(event) => {
+      setIdTpye(event.target.value);
+    }}
+  >
+    <MenuItem disabled value={""}>ID Type</MenuItem>
+    <MenuItem value={"Passport"}>Passport</MenuItem>
+    <MenuItem value={"National Identification"}>National Identification</MenuItem>
+    <MenuItem value={"Drivers License"}>Drivers License</MenuItem>
+  </Select>
+</FormControl>
+}
 
 
 
@@ -885,37 +939,49 @@ else{
     <Grid item xs={5} > 
        <Stack spacing={3}   sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:{xs:"center",sm:"flex-start"},justifyContent:"center"}} >
 
-  <Select
-          sx={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB", maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"} }}
-         inputProps={{
-          style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
-         
-      }}
-        
-          labelId="hi-label"
-          id="hi"
-          value={farmingType}
-          label="Farming Type"
-          displayEmpty
-          renderValue={(selected) => {
-            if (selected.length === 0) {
-              return <em style={{color:"lightgray"}}>Farming type</em>;
-            }
+ {
+ <FormControl
+ sx={{
+   width: "100%",
+   maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" },
+ }}
+ variant="outlined"
+>
+ {/* Label for Select */}
+ <InputLabel id="hi-label">Farming Type</InputLabel>
 
-            return selected;
-          }}
-          onChange={(event) => {
-            setFarmingType(event.target.value);
-          }}
-        >
-       
-  <MenuItem disabled value={""}>select</MenuItem>   
-  <MenuItem  value={"manual"}>manual</MenuItem>
-  <MenuItem   value={"mechanized"}>mechanized</MenuItem>
- 
+ <Select
+   sx={{
+     backgroundColor: "#FFFFFF",
+     borderRadius: "0.1rem",
+     width: "100%",
+     height: '3rem',
+     paddingLeft: '1rem',
+     color: 'black',
+     backgroundColor: "#F9FAFB",
+   }}
+   labelId="hi-label"  // Match with InputLabel's `id`
+   id="hi"
+   value={farmingType}
+   label="Farming Type"
+   displayEmpty
+   renderValue={(selected) => {
+     if (selected.length === 0) {
+       return <em style={{ color: "lightgray" }}></em>;
+     }
+     return selected;
+   }}
+   onChange={(event) => {
+     setFarmingType(event.target.value);
+   }}
+ >
+   <MenuItem disabled value={""}>select</MenuItem>
+   <MenuItem value={"manual"}>manual</MenuItem>
+   <MenuItem value={"mechanized"}>mechanized</MenuItem>
+ </Select>
+</FormControl>
 
-       
-        </Select>
+}
 
         <div style={{marginTop:"3.2rem"}}>
                    Farm Size (Acre / Hectare) 
@@ -1036,7 +1102,7 @@ else{
           key={"promptKey"}
           label={'Previous Production'}
           value={previousProduction}
-          onClick={(event) => {  setPreviousProduction(event.target.value);}} 
+          onChange={(event) => {  setPreviousProduction(event.target.value);}} 
           sx={{ color: 'black',maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
@@ -1047,83 +1113,106 @@ else{
           margin="normal"
         />
 
-        
-   <Select
-          sx={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB",maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"}}}
-         inputProps={{
-          style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
-         
-      }}
-        
-          labelId="hi-label"
-          id="hi"
-          value={whereDoYouSell}
-          label="Where do you sell your products?"
-          displayEmpty
-          renderValue={(selected) => {
-            if (selected.length === 0) {
-              return <em style={{color:"lightgray"}}>Where do you sell your products?</em>;
-            }
 
-            return selected;
-          }}
-          onChange={(event) => {
-            setWhereDoYouSell(event.target.value);
-          }}
-        >
-       
-  <MenuItem disabled value={""}>select</MenuItem>   
-  <MenuItem  value={"Market"}>Market</MenuItem>
-  <MenuItem   value={"Harbour"}>Harbour</MenuItem>
-  <MenuItem   value={"Reseller"}>Reseller</MenuItem>
-  
+ {       
+<FormControl
+  sx={{
+    width: "100%",
+    maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" },
+  }}
+  variant="outlined"
+>
+  {/* Label for Select */}
+  <InputLabel id="hi-label">Where do you sell your products?</InputLabel>
 
-       
-        </Select>
-
- 
   <Select
-          sx={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%",marginLeft:{xs:"50%",sm:"0%"}, maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"},height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB"}}
-         inputProps={{
-          style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
-         
-      }}
-        
-          labelId="his-label"
-          id="his"
-          value={farmingExperience}
-          label="Farming Exp"
-          displayEmpty
-          renderValue={(selected) => {
-            if (selected.length === 0) {
-              return <em style={{color:"lightgray"}}>Farming Experience</em>;
-            }
+    sx={{
+      backgroundColor: "#FFFFFF",
+      borderRadius: "0.1rem",
+      width: "100%",
+      height: '3rem',
+      paddingLeft: '1rem',
+      color: 'black',
+      backgroundColor: "#F9FAFB",
+    }}
+    labelId="hi-label"  // Match with InputLabel's `id`
+    id="hi"
+    value={whereDoYouSell}
+    label="Where do you sell your products?"
+    displayEmpty
+    renderValue={(selected) => {
+      if (selected.length === 0) {
+        return <em style={{ color: "lightgray" }}></em>;
+      }
+      return selected;
+    }}
+    onChange={(event) => {
+      setWhereDoYouSell(event.target.value);
+    }}
+  >
+    <MenuItem disabled value={""}>select</MenuItem>
+    <MenuItem value={"Market"}>Market</MenuItem>
+    <MenuItem value={"Harbour"}>Harbour</MenuItem>
+    <MenuItem value={"Reseller"}>Reseller</MenuItem>
+  </Select>
+</FormControl>
+    }
 
-            return selected;
-          }}
-          onChange={(event) => {
-            setFarmingExperience(event.target.value);
-          }}
-        >
-       
-  <MenuItem disabled value={""}>select</MenuItem>   
-  <MenuItem  value={"1 Year"}>1 Year</MenuItem>
-  <MenuItem  value={"2 Years"}>2 Years</MenuItem>
-  <MenuItem  value={"3 Years"}>3 Years</MenuItem>
-  <MenuItem  value={"4 Years"}>4 Years</MenuItem>
-  <MenuItem  value={"5 Years"}>5 Years</MenuItem>
-  <MenuItem  value={"6 Years"}>6 Years</MenuItem>
-  <MenuItem  value={"7 Years"}>7 Years</MenuItem>
-  <MenuItem  value={"8 Years"}>8 Years</MenuItem>
-  <MenuItem  value={"9 Years"}>9 Years</MenuItem>
-  <MenuItem  value={"10 Years"}>10 Years</MenuItem>
-  <MenuItem  value={"11 Years"}>11 Years</MenuItem>
-  <MenuItem  value={"12 Years"}>12 Years</MenuItem>
-  <MenuItem  value={">12 Years"}> Greater than 12 Years</MenuItem>
+ {
+  <FormControl
+  sx={{
+    width: "100%",
+    marginLeft: { xs: "50%", sm: "0%" },
+    maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" },
+  }}
+  variant="outlined"
+>
+  {/* Label for Select */}
+  <InputLabel id="his-label">Farming Experience</InputLabel>
 
-       
-        </Select>
+  <Select
+    sx={{
+      backgroundColor: "#FFFFFF",
+      borderRadius: "0.1rem",
+      width: "100%",
+      height: '3rem',
+      paddingLeft: '1rem',
+      color: 'black',
+      backgroundColor: "#F9FAFB",
+    }}
+    labelId="his-label"  // Match with InputLabel's `id`
+    id="his"
+    value={farmingExperience}
+    label="Farming Experience"
+    displayEmpty
+    renderValue={(selected) => {
+      if (selected.length === 0) {
+        return <em style={{ color: "lightgray" }}></em>;
+      }
+      return selected;
+    }}
+    onChange={(event) => {
+      setFarmingExperience(event.target.value);
+    }}
+  >
+    <MenuItem disabled value={""}>select</MenuItem>
+    <MenuItem value={"1 Year"}>1 Year</MenuItem>
+    <MenuItem value={"2 Years"}>2 Years</MenuItem>
+    <MenuItem value={"3 Years"}>3 Years</MenuItem>
+    <MenuItem value={"4 Years"}>4 Years</MenuItem>
+    <MenuItem value={"5 Years"}>5 Years</MenuItem>
+    <MenuItem value={"6 Years"}>6 Years</MenuItem>
+    <MenuItem value={"7 Years"}>7 Years</MenuItem>
+    <MenuItem value={"8 Years"}>8 Years</MenuItem>
+    <MenuItem value={"9 Years"}>9 Years</MenuItem>
+    <MenuItem value={"10 Years"}>10 Years</MenuItem>
+    <MenuItem value={"11 Years"}>11 Years</MenuItem>
+    <MenuItem value={"12 Years"}>12 Years</MenuItem>
+    <MenuItem value={">12 Years"}>Greater than 12 Years</MenuItem>
+  </Select>
+</FormControl>
 
+    }
 
 
         
@@ -1190,7 +1279,7 @@ else{
           key={"promptKey"}
           label={'Farm Size'}
           value={farmSize}
-          onClick={(e)=>{setFarmSize(e.target.value)}}
+          onChange={(e)=>{setFarmSize(e.target.value)}}
           sx={{ color: 'black',maxWidth:{xs:"25rem",sm:"70%",md:"80%",lg:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
@@ -1249,76 +1338,99 @@ else{
                 </div>
  
 
- 
+ {
+                <FormControl
+  sx={{
+    width: "100%",
+    maxWidth: { xs: "25rem", sm: "70%", md: "80%", lg: "100%" },
+  }}
+  variant="outlined"
+>
+  {/* Label for Select */}
+  <InputLabel id="hi-label">Previous Chemicals Used</InputLabel>
+
   <Select
-          sx={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem',maxWidth:{xs:"25rem",sm:"70%",md:"80%",lg:"100%"}, paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB"}}
-         inputProps={{
-          style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
-        
-      }}
-        
-          labelId="hi-label"
-          id="hi"
-          value={previousChemicals}
-          label="Previous Chemicals used"
-          displayEmpty
-          renderValue={(selected) => {
-            if (selected.length === 0) {
-              return <em style={{color:"lightgray"}}>Previous Chemicals Used?</em>;
-            }
-
-            return selected;
-          }}
-          onChange={(event) => {
-            setPreviousChemicals(event.target.value);
-          }}
-        >
-       
-  <MenuItem disabled value={""}>select</MenuItem>   
-  <MenuItem  value={"NPK-15-15-15"}>NPK-15-15-15</MenuItem>
-  <MenuItem   value={"NPK-30-15-30"}>NPK-30-15-30</MenuItem>
-  <MenuItem   value={"NPK-30-30-30"}>NPK-30-30-30</MenuItem>
-
-       
-        </Select>
-
+    sx={{
+      backgroundColor: "#FFFFFF",
+      borderRadius: "0.1rem",
+      width: "100%",
+      height: '3rem',
+      maxWidth: { xs: "25rem", sm: "70%", md: "80%", lg: "100%" },
+      paddingLeft: '1rem',
+      color: 'black',
+      backgroundColor: "#F9FAFB",
+    }}
+    labelId="hi-label"  // Match with InputLabel's `id`
+    id="hi"
+    value={previousChemicals}
+    label="Previous Chemicals Used"
+    displayEmpty
+    renderValue={(selected) => {
+      if (selected.length === 0) {
+        return <em style={{ color: "lightgray" }}> </em>;
+      }
+      return selected;
+    }}
+    onChange={(event) => {
+      setPreviousChemicals(event.target.value);
+    }}
+  >
+    <MenuItem disabled value={""}>select</MenuItem>
+    <MenuItem value={"NPK-15-15-15"}>NPK-15-15-15</MenuItem>
+    <MenuItem value={"NPK-30-15-30"}>NPK-30-15-30</MenuItem>
+    <MenuItem value={"NPK-30-30-30"}>NPK-30-30-30</MenuItem>
+  </Select>
+</FormControl>
+    }
 
        
  
   
 
-        
- <Select
-          sx={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%",maxWidth:{xs:"28em",sm:"70%",md:"80%",lg:"100%"}, height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB"}}
-         inputProps={{
-          style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
-         
-      }}
-        
-          labelId="hi-label"
-          id="hi"
-          value={input}
-          label="No of Children"
-          displayEmpty
-          renderValue={(selected) => {
-            if (selected.length === 0) {
-              return <em style={{color:"lightgray"}}>Input</em>;
-            }
+  {      
+    <FormControl
+  sx={{
+    width: "100%",
+    maxWidth: { xs: "28em", sm: "70%", md: "80%", lg: "100%" },
+  }}
+  variant="outlined"
+>
+  {/* Label for Select */}
+  <InputLabel id="hi-label">Input</InputLabel>
 
-            return selected;
-          }}
-          onChange={(event) => {
-            setInput(event.target.value);
-          }}
-        >
-       
-  <MenuItem disabled value={""}>select</MenuItem>   
-  <MenuItem  value={"NPK-15-15-15"}>NPK-15-15-15</MenuItem>
-  <MenuItem   value={"NPK-30-15-15"}>NPK-30-15-15</MenuItem>
-  <MenuItem   value={"NPK-15-15-30"}>NPK-15-15-30</MenuItem>
+  <Select
+    sx={{
+      backgroundColor: "#FFFFFF",
+      borderRadius: "0.1rem",
+      width: "100%",
+      height: '3rem',
+      paddingLeft: '1rem',
+      color: 'black',
+      backgroundColor: "#F9FAFB",
+    }}
+    labelId="hi-label"  // Match with InputLabel's `id`
+    id="hi"
+    value={input}
+    label="Input"
+    displayEmpty
+    renderValue={(selected) => {
+      if (selected.length === 0) {
+        return <em style={{ color: "lightgray" }}></em>;
+      }
+      return selected;
+    }}
+    onChange={(event) => {
+      setInput(event.target.value);
+    }}
+  >
+    <MenuItem disabled value={""}>select</MenuItem>
+    <MenuItem value={"NPK-15-15-15"}>NPK-15-15-15</MenuItem>
+    <MenuItem value={"NPK-30-15-15"}>NPK-30-15-15</MenuItem>
+    <MenuItem value={"NPK-15-15-30"}>NPK-15-15-30</MenuItem>
+  </Select>
+</FormControl>
 
-       
-        </Select>
+    }
 
 
         <TextField
@@ -1505,39 +1617,50 @@ else{
 
 
 
-
-              <Select
-          sx={{backgroundColor:"#FFFFFF",borderRadius:"0.1rem",width:"100%", height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB",maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"}}}
-         inputProps={{
-          style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
-         
-      }}
-        
-          labelId="hi-label"
-          id="hi"
-          value={whereDoYouSell}
-          label="Sales Channel"
-          displayEmpty
-          renderValue={(selected) => {
-            if (selected.length === 0) {
-              return <em style={{color:"lightgray"}}>Sales Channel</em>;
-            }
-
-            return selected;
-          }}
-          onChange={(event) => {
-            setWhereDoYouSell(event.target.value);
-          }}
-        >
-       
-            <MenuItem disabled value={""}>select</MenuItem>   
-            <MenuItem  value={"Contract Buyer/Cooperative"}>Contract Buyer/Cooperative</MenuItem>
-            <MenuItem   value={"Open Market Regular Buyers"}>Open Market Regular Buyers</MenuItem>
-            <MenuItem   value={"Local/occasional marker only"}>Local/occasional marker only</MenuItem>
-  
-
-       
-        </Select>
+       {
+             <FormControl
+             sx={{
+               width: "100%",
+               maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" },
+             }}
+             variant="outlined"
+           >
+             {/* Label for Select */}
+             <InputLabel id="hi-label">Sales Channel</InputLabel>
+           
+             <Select
+               sx={{
+                 backgroundColor: "#FFFFFF",
+                 borderRadius: "0.1rem",
+                 width: "100%",
+                 height: '3rem',
+                 paddingLeft: '1rem',
+                 color: 'black',
+                 backgroundColor: "#F9FAFB",
+               }}
+               labelId="hi-label"  // Match with InputLabel's `id`
+               id="hi"
+               value={salesChannel}
+               label="Sales Channel"
+               displayEmpty
+               renderValue={(selected) => {
+                 if (selected.length === 0) {
+                   return <em style={{ color: "lightgray" }}></em>;
+                 }
+                 return selected;
+               }}
+               onChange={(event) => {
+                 setSalesChannel(event.target.value);
+               }}
+             >
+               <MenuItem disabled value={""}>select</MenuItem>
+               <MenuItem value={"Contract Buyer/Cooperative"}>Contract Buyer/Cooperative</MenuItem>
+               <MenuItem value={"Open Market Regular Buyers"}>Open Market Regular Buyers</MenuItem>
+               <MenuItem value={"Local/occasional market only"}>Local/occasional market only</MenuItem>
+             </Select>
+           </FormControl>
+           
+    }
         <p style={{marginTop:"0.5rem"}}>
          Select the primary sales channel for this farmer
         </p>
@@ -1906,13 +2029,13 @@ else{
           <div style={{display:"inline-flex"}}>Input:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{input}</span></div>
 
 
-         <div style={{display:"inline-flex"}}>Previous Cost:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{`${previousCost} CFA`}</span></div>
+         <div style={{display:"inline-flex"}}>Previous Cost:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{`${previousCost} ${previousCost&& 'NGN'}`}</span></div>
 
          <div style={{display:"inline-flex"}}>Land Ownership:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{landOwnership}</span></div>
 
-         <div style={{display:"inline-flex"}}>Off Farm Income:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{offFarmIncome}</span></div>
+         <div style={{display:"inline-flex"}}>Off Farm Income:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{offFarmIncome?"true":"false"}</span></div>
 
-         <div style={{display:"inline-flex"}}>Farm Group Membership:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{farmerGroups}</span></div>
+         <div style={{display:"inline-flex"}}>Farm Group Membership:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{farmerGroups?"true":"false"}</span></div>
 
 
 

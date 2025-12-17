@@ -366,6 +366,8 @@ useEffect(()=>{
 
 
     let farmersFromDBArray = []
+
+    console.log("WHAT IS ALL FARMERS ANYWAY?===>", allFarmers.slice(0,5) )
   
    allFarmers && allFarmers.slice(0,5).forEach((item,index)=>(
   
@@ -881,11 +883,11 @@ return (
          textAlign: {xs: "center", sm: "left"}
        }}>Farmers</p>
         </Grid>
-      
-      
-      
-       <Grid item xs={6} sm={2} sx={{mb: 0, display: {xs: "none", sm: "block"}}} style={{width:"80%"}}>
-    <FormControl sx={{ minWidth: 140, background: 'white', opacity: "0"  }}>
+
+
+
+        <Grid item xs={6} sm={2} sx={{mb: 0, display: {xs: "none", sm: "block"}}}>
+    <FormControl sx={{ minWidth: 140, background: 'white', opacity: "0" }}>
          <Select
            value={selectedClass}
            disabled={true}
@@ -934,6 +936,9 @@ return (
          </Select>
        </FormControl>
      </Grid>
+      
+ 
+   
      &nbsp; &nbsp;
 
      <Box sx={{ width: {xs: "100%", sm: "20%"}, marginTop: {xs: "0.5%", sm: "1.2%"}}}>
