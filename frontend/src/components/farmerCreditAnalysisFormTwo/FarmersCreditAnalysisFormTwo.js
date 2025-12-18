@@ -11,7 +11,7 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { useDispatch, useSelector } from 'react-redux';
 import { signup, uploadImage } from 'src/redux/actions/auth.action';
-import {  filterFarmersByName,  updateFarmerInput, } from 'src/redux/actions/group.action';
+import {  filterFarmersByName,  updateFarmerInput, calculateFarmerScore, } from 'src/redux/actions/group.action';
 import { notifySuccessFxn } from 'src/utils/toast-fxn';
 import { makeStyles } from '@mui/styles/node';
 import { saveFarmerInFocus } from 'src/redux/reducers/group.slice';
@@ -101,7 +101,6 @@ export default function AddRequestsForm() {
     totalPagesFarmers,
     allFarmers,
     filteredFarmers,
-    currentDepositsToDisplay,
     farmerInFocus,
     formInFocus,
     loggedInAgent
@@ -114,7 +113,8 @@ export default function AddRequestsForm() {
   //console.log("logged in agent------->",loggedInAgent)
 
   //console.log("farmer in focus------->",farmerInFocus)
-
+   console.log('currentFarmersToDisplay=========>>>>>>>>>', currentFarmersToDisplay)
+   console.log('allFarmers=========>>>>>>>>>', allFarmers)
   const [age, setAge] = useState('');
 
   /*
@@ -367,28 +367,90 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
     setFile(URL.createObjectURL(event.target.files[0]));
     setPicture(event.target.files[0].name);
 };
+console.log('farmerInFocus======>>>>>>>>', farmerInFocus)
+  const prepareApiData = () => {
+    const allResponses = { ...formValues1, ...formValues2 };
+    
+    const rawFarmSize = farmerInFocus?.size_of_farm || "";
+    const farmSizeValue = rawFarmSize.split(" ")[0] || "0";
+    const farmUnitValue = rawFarmSize.split(" ")[1] || "acres";
 
- 
-  const storeRandomNumber = () => {
-    setLoading(true);
-    const minDelay = 10000; // 10 seconds
-    const maxDelay = 15000; // 15 seconds
-    const delay = Math.floor(Math.random() * (maxDelay - minDelay + 1)) + minDelay;
+    return {
+      identification: farmerInFocus?.do_you_have_identification || "no",
+      age: Number(farmerInFocus?.age) || 0,
+      educationLevel: allResponses["educationLevel"] || "no",
+      familySize: String(farmerInFocus?.family_size || "1"),
+      farmingCrop: farmerInFocus?.what_crop_are_you_farming || "maize",
+      landOwnership: allResponses["landOwnership"] || "owned", 
+      farmSize: farmSizeValue,
+      farmUnit: farmUnitValue,
+      hasInsurance: allResponses["hasInsurance"] || "no",
+      hasIrrigation: allResponses["hasIrrigation"] || "no",
+      offFarmIncome: String(allResponses["offFarmIncome"] || "false"),
+      farmerGroups: String(allResponses["farmerGroups"] || "false"),
+    };
+  };
+  // const storeRandomNumber = () => {
+  //   setLoading(true);
+  //   const minDelay = 10000; // 10 seconds
+  //   const maxDelay = 15000; // 15 seconds
+  //   const delay = Math.floor(Math.random() * (maxDelay - minDelay + 1)) + minDelay;
 
-    setTimeout(() => {
-      navigate('/dashboard/credit-score')
-      const min = 7.5;
-      const max = 9.8;
-      const random = Math.random() * (max - min) + min;
-      const rounded = Math.round(random * 10) / 10;
+  //   setTimeout(() => {
+  //     navigate('/dashboard/credit-score')
+  //     const min = 7.5;
+  //     const max = 9.8;
+  //     const random = Math.random() * (max - min) + min;
+  //     const rounded = Math.round(random * 10) / 10;
 
-      // Simulating storage
-      setRandomVal(farmerInFocus && farmerInFocus.riskScore?farmerInFocus.riskScore:rounded);
-      setLoading(false)
-    }, delay);
+  //     // Simulating storage
+  //     setRandomVal(farmerInFocus && farmerInFocus.riskScore?farmerInFocus.riskScore:rounded);
+  //     setLoading(false)
+  //   }, delay);
+  // }
+
+const storeRandomNumber = () => {
+  if (!farmerInFocus) {
+    alert("Please select a farmer first");
+    return;
   }
 
+  setLoading(true);
 
+  // 1. Prepare the data for the API
+  const apiData = prepareApiData();
+
+console.log('apiData===========>>>>>>>>>>>', apiData)
+
+  // 2. Dispatch the action you defined earlier
+  dispatch(calculateFarmerScore(apiData))
+    .then((res) => {
+      // Access the data here!
+      const score = res.data.riskScore;
+      const isSuccess = res.data.success;
+      // dispatch(farmerInFocus && farmerInFocus.riskScore(score))
+      console.log("The actual risk score is========>>>>>>>>>>", score);
+      
+      // setRandomVal(score); 
+      
+    setTimeout(() => {
+      setLoading(false);
+
+      const updatedFarmer = {
+        ...farmerInFocus,
+        creditScore: score 
+      };
+
+      dispatch(saveFarmerInFocus(updatedFarmer));
+
+      navigate('/dashboard/credit-score');
+    }, 2000);
+    })
+    .catch((err) => {
+      setLoading(false);
+      console.log("Submission failed", err);
+    });
+};
  
 
   return (
@@ -457,7 +519,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
         value={searchValue}
         onChange={handleInputChange}
         onFocus={() => setIsDropdownOpen(true)}
-        //onBlur={handleBlur}
+        // onBlur={handleBlur}
         placeholder="Search Farmer"
         sx={{ color: "black", width: "100%" }}
         InputLabelProps={{ shrink: true }}
