@@ -218,12 +218,12 @@ export default function CreditScorePage() {
   const [selectedFilter, setSelectedFilter] = useState('');
 
 
-  const riskScore = farmerInFocus?.riskScore;
-
+  const creditScore = farmerInFocus?.creditScore;
+ console.log('creditScore========>>>>>>>>>',creditScore)
   const creditScoreFactors = {};
   
-  if (riskScore !== undefined && riskScore !== null) {
-    const base = riskScore * 10; // convert to percentage (e.g., 7 -> 70)
+  if (creditScore !== undefined && creditScore !== null) {
+    const base = creditScore * 10; // convert to percentage (e.g., 7 -> 70)
     const total = base * 5;      // total should sum to this (e.g., 7 -> 350%)
     
     const min = base * 0.8;
@@ -255,8 +255,8 @@ export default function CreditScorePage() {
 
   const overview = {};
   
-  if (riskScore !== undefined && riskScore !== null) {
-    const base = riskScore * 10; // convert to percentage (e.g., 7 -> 70)
+  if (creditScore !== undefined && creditScore !== null) {
+    const base = creditScore * 10; // convert to percentage (e.g., 7 -> 70)
     const total = base * 3;      // total should sum to this (e.g., 7 -> 210%)
     
     const min = base * 0.8;
@@ -361,12 +361,12 @@ export default function CreditScorePage() {
                   {/* Left Box - Flex 1 */}
                   <Box flex={1} display="flex" flexDirection="column" alignItems="center" sx={{position:"relative",top:"-1rem"}}>
                     <Typography variant="h3" fontWeight={700} color="#141B34" style={{fontFamily:"Poppins",
-                       color: farmerInFocus && farmerInFocus.riskScore?
+                       color: farmerInFocus && farmerInFocus.creditScore?
                           
-                       (farmerInFocus.riskScore< 4?
+                       (farmerInFocus.creditScore< 4?
                        "#DF2007"
                        :
-                     farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
+                     farmerInFocus.creditScore >=4 && farmerInFocus.creditScore <7?
                       "#ED9E0B"
                       :
                      "#0A9C36"
@@ -374,19 +374,19 @@ export default function CreditScorePage() {
                        :
                        '#0A9C36',
                     }}>
-                     { farmerInFocus && farmerInFocus.riskScore?farmerInFocus.riskScore:"7.5"}
+                     { farmerInFocus && farmerInFocus.creditScore?farmerInFocus.creditScore:"7.5"}
                     </Typography>
                     <Typography sx={{ color: '#5F5F5F', fontSize: '14px', mb: 1,fontFamily:"Poppins" }}>out of 10</Typography>
                     <Button
                       variant="contained"
                       sx={{
                         fontFamily:"Poppins",
-                        backgroundColor: farmerInFocus && farmerInFocus.riskScore?
+                        backgroundColor: farmerInFocus && farmerInFocus.creditScore?
                           
-                        (farmerInFocus.riskScore< 4?
+                        (farmerInFocus.creditScore< 4?
                         "#DF2007"
                         :
-                      farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
+                      farmerInFocus.creditScore >=4 && farmerInFocus.creditScore <7?
                        "#ED9E0B"
                        :
                       "#0A9C36"
@@ -405,11 +405,11 @@ export default function CreditScorePage() {
                       }}
                     >
                       {
-                     farmerInFocus && farmerInFocus.riskScore?
-                    ( farmerInFocus.riskScore< 4?
+                     farmerInFocus && farmerInFocus.creditScore?
+                    ( farmerInFocus.creditScore< 4?
                       "Poor"
                       :
-                    farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
+                    farmerInFocus.creditScore >=4 && farmerInFocus.creditScore <7?
                      "Good"
                      :
                     "Excellent"
@@ -446,12 +446,12 @@ export default function CreditScorePage() {
                     >
                       <Box
                         sx={{
-                          width: farmerInFocus && farmerInFocus.riskScore?
+                          width: farmerInFocus && farmerInFocus.creditScore?
                           
-                          (farmerInFocus.riskScore< 4?
+                          (farmerInFocus.creditScore< 4?
                           "20%"
                           :
-                        farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
+                        farmerInFocus.creditScore >=4 && farmerInFocus.creditScore <7?
                          "50%"
                          :
                         "85%"
@@ -459,12 +459,12 @@ export default function CreditScorePage() {
                           :
                           '#0A9C36',
                           height: '100%',
-                          backgroundColor: farmerInFocus && farmerInFocus.riskScore?
+                          backgroundColor: farmerInFocus && farmerInFocus.creditScore?
                           
-                          (farmerInFocus.riskScore< 4?
+                          (farmerInFocus.creditScore< 4?
                           "#DF2007"
                           :
-                        farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
+                        farmerInFocus.creditScore >=4 && farmerInFocus.creditScore <7?
                          "#ED9E0B"
                          :
                         "#0A9C36"
@@ -478,13 +478,13 @@ export default function CreditScorePage() {
                     {/* Text below progress bar */}
                     <Box display="flex" alignItems="center">
 
-                     {farmerInFocus && farmerInFocus.riskScore> 4 &&
-                      <ArrowUpward fontSize="small" sx={{ color: farmerInFocus && farmerInFocus.riskScore?
+                     {farmerInFocus && farmerInFocus.creditScore> 4 &&
+                      <ArrowUpward fontSize="small" sx={{ color: farmerInFocus && farmerInFocus.creditScore?
                           
-                          (farmerInFocus.riskScore< 4?
+                          (farmerInFocus.creditScore< 4?
                           "#DF2007"
                           :
-                          farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
+                          farmerInFocus.creditScore >=4 && farmerInFocus.creditScore <7?
                          "#ED9E0B"
                          :
                         "#0A9C36"
@@ -494,13 +494,13 @@ export default function CreditScorePage() {
                           }
 
 
-                  {farmerInFocus && farmerInFocus.riskScore<= 4 &&
-                      <ArrowDownward fontSize="small" sx={{ color: farmerInFocus && farmerInFocus.riskScore?
+                  {farmerInFocus && farmerInFocus.creditScore<= 4 &&
+                      <ArrowDownward fontSize="small" sx={{ color: farmerInFocus && farmerInFocus.creditScore?
                           
-                          (farmerInFocus.riskScore< 4?
+                          (farmerInFocus.creditScore< 4?
                           "#DF2007"
                           :
-                        farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
+                        farmerInFocus.creditScore >=4 && farmerInFocus.creditScore <7?
                          "#DF2007"
                          :
                         "#DF2007"
@@ -510,12 +510,12 @@ export default function CreditScorePage() {
                           }
 
 
-                      <Typography sx={{ color: farmerInFocus && farmerInFocus.riskScore?
+                      <Typography sx={{ color: farmerInFocus && farmerInFocus.creditScore?
                           
-                          (farmerInFocus.riskScore< 4?
+                          (farmerInFocus.creditScore< 4?
                           "#DF2007"
                           :
-                        farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
+                        farmerInFocus.creditScore >=4 && farmerInFocus.creditScore <7?
                          "#ED9E0B"
                          :
                         "#0A9C36"
@@ -524,7 +524,7 @@ export default function CreditScorePage() {
                           '#0A9C36', fontSize: '14px',fontFamily:"Poppins" }}>
                        
                        
-                       {farmerInFocus &&  farmerInFocus.riskScore< 4?
+                       {farmerInFocus &&  farmerInFocus.creditScore< 4?
                        "0.2 point(s) this month"
                        :
                        "1.1 point(s) this month"
@@ -557,12 +557,12 @@ export default function CreditScorePage() {
                           <Typography variant="h6" fontWeight={500} color="#141B34" fontFamily="Poppins">
                            { 
                            
-                            farmerInFocus && farmerInFocus.riskScore?
+                            farmerInFocus && farmerInFocus.creditScore?
                           
-                          (farmerInFocus.riskScore< 4?
+                          (farmerInFocus.creditScore< 4?
                           "Small Setback"
                           :
-                        farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
+                        farmerInFocus.creditScore >=4 && farmerInFocus.creditScore <7?
                          "Good Progress"
                          :
                         "Good Progress"
@@ -584,12 +584,12 @@ export default function CreditScorePage() {
                       >
 
 
-                     { farmerInFocus && farmerInFocus.riskScore?
+                     { farmerInFocus && farmerInFocus.creditScore?
                           
-                          (farmerInFocus.riskScore< 4?
+                          (farmerInFocus.creditScore< 4?
                           "Your credit score has decreased by 0.2 points this month. Don't be discouraged—continue making timely payments and improving farm performance to get back on track."
                           :
-                        farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
+                        farmerInFocus.creditScore >=4 && farmerInFocus.creditScore <7?
                          "Your credit score has improved by 1.1 point(s) this month. Keep up the good work with consistent payments and farm performance"
                          :
                         " Your credit score has improved by 1.1 point(s) this month. Keep up the good work with consistent payments and farm performance."

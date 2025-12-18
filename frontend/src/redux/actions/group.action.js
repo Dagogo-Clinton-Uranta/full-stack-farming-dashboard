@@ -80,6 +80,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
 } from '../reducers/group.slice';
 import axios from 'axios';
 import baseUrl from './baseUrl';
+import creditScoreBaseUrl from './creditScoreUrl';
 import { useSelector } from 'react-redux';
 
 
@@ -135,6 +136,21 @@ export const addNewFarmer = (farmerInfo) => async (dispatch) => {
   }).then(()=>{
     notifySuccessFxn('Farmer Successfully Added!')
   })
+
+}
+
+export const calculateFarmerScore = (farmerInfo) => async (dispatch) => {
+  console.log("GENERATING CREDIT SCORE============>>>>>>>>")
+  const res = axios.post(`${creditScoreBaseUrl}`,farmerInfo)
+  return res
+  .then((res) => {
+      dispatch(fetchAllFarmers());
+      return res;
+    })
+    .then((res) => {
+      notifySuccessFxn('Farmer Score Calculated!');
+      return res;
+    });
 
 }
 
