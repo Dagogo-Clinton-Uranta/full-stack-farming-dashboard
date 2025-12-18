@@ -564,7 +564,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
      <TextField
         fullWidth
         variant="outlined"
-        value={farmerInFocus && farmerInFocus.farmerId}
+        value={farmerInFocus && farmerInFocus.farmerId?farmerInFocus.farmerId:""}
         label="Farmer ID"
         placeholder="Farmer ID"
         sx={{ color: "black", width: "100%" }}
@@ -587,9 +587,9 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
      <TextField
         fullWidth
         variant="outlined"
-        value={farmerInFocus && farmerInFocus.request_id && farmerInFocus.request_id !== "none"?"Yes":"No"}
-        label="Request Made"
-        placeholder="Request Made"
+        value={farmerInFocus && farmerInFocus._id?(farmerInFocus && farmerInFocus.request_id && farmerInFocus.request_id !== "none"  && farmerInFocus.status &&  farmerInFocus.status.toLowerCase() === "activated" ?"Yes":"No"):" " }
+        label="Active Request"
+        placeholder="Active Request"
         sx={{ color: "black", width: "100%" }}
         InputLabelProps={{ shrink: true }}
         InputProps={{
@@ -615,7 +615,7 @@ promptKey === "What is Your Phone Number?"?
 <TextField
           key={promptKey}
           label={promptKey}
-          value={farmerInFocus && farmerInFocus.phone?farmerInFocus.phone:farmerInFocus && farmerInFocus.phone_number?farmerInFocus.phone_number:farmerInFocus && farmerInFocus.phoneNumber?farmerInFocus.phoneNumber:formValues1[promptKey]}
+          value={farmerInFocus && farmerInFocus.phone?farmerInFocus.phone:farmerInFocus && farmerInFocus.phone_number?farmerInFocus.phone_number:farmerInFocus && farmerInFocus.phoneNumber?farmerInFocus.phoneNumber:''}
           onChange={handleChange1(promptKey)}
           sx={{ color: 'black', width: "100%" }}
           InputLabelProps={{ shrink: true }}
@@ -673,19 +673,6 @@ promptKey === "What is Your Phone Number?"?
       
 
 
-       {/*fields.slice(Math.floor(fields.length/2), fields.length   ).map((item) => (
-        <TextField 
-        style={{color:"black"}}
-        InputLabelProps={{ shrink: true }} 
-        InputProps={{ style:{height:"3rem",paddingLeft:"1rem",color:"black"}}}
-        onChange={(e) => handlePromptChange(item.id, e.target.value)}
-           key={item.prompt}
-          label={item.prompt}
-          value={item.name}
-          variant="outlined"
-        />
-      ))*/}
-
     
 {
   <Grid xs={12} item sx={{marginRight: {xs: "0rem", sm: "1rem"}, marginBottom: "0rem", width: "100%"}}>
@@ -693,7 +680,7 @@ promptKey === "What is Your Phone Number?"?
      <TextField
         fullWidth
         variant="outlined"
-        value={farmerInFocus && farmerInFocus.phone?farmerInFocus.phone:farmerInFocus && farmerInFocus.phone_number?farmerInFocus.phone_number:farmerInFocus && farmerInFocus.phoneNumber && farmerInFocus.phoneNumber}
+        value={farmerInFocus && farmerInFocus.phone?farmerInFocus.phone:farmerInFocus && farmerInFocus.phone_number?farmerInFocus.phone_number:farmerInFocus && farmerInFocus.phoneNumber?farmerInFocus.phoneNumber:" "}
         label="Phone"
         placeholder="Phone Number"
         sx={{ color: "black", width: "100%" }}
@@ -718,8 +705,8 @@ promptKey === "What is Your Phone Number?"?
         fullWidth
         variant="outlined"
         value={farmerInFocus && farmerInFocus.totalAmount? farmerInFocus.totalAmount:farmerInFocus && farmerInFocus.total ? farmerInFocus.total:" "}
-        label="Balance"
-        placeholder="Balance"
+        label="Amount to Be Paid"
+        placeholder="Amount to Be Paid"
         sx={{ color: "black", width: "100%" }}
         InputLabelProps={{ shrink: true }}
         InputProps={{
@@ -867,7 +854,15 @@ promptKey === "What is Your Phone Number?"?
 
       {<LoadingButton 
         
-        onClick={ /*storeRandomNumber */()=>{dispatch(payOffRequest(farmerInFocus))  } }
+        onClick={ ()=>{
+          dispatch(payOffRequest(farmerInFocus))  
+           
+          setTimeout(()=>{
+            setSearchValue('');
+            dispatch(clearFarmerInFocus())
+          },2000)
+        
+        } }
         size="large" type="button" variant="contained" disabled={loading} sx={{
           marginRight: {xs: "0rem", sm: "0rem", md: "0rem"},
           color: 'white',

@@ -1719,9 +1719,9 @@ export const updateFarmerInput = (farmerObject) => async (dispatch) => {
 export const payOffRequest = (farmerObject) => async (dispatch) => {
     
  
- if(farmerObject && farmerObject.request_id === "none"){
+ if(farmerObject && farmerObject.request_id === "none" ||farmerObject.status && farmerObject.status.toLowerCase() !== "activated" ){
 
-  notifyErrorFxn("This farmer has not made a request")
+  notifyErrorFxn("This farmer does not have any active requests to repay")
   return
  }
   else{

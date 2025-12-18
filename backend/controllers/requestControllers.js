@@ -453,7 +453,7 @@ const payOffRequest = asyncHandler(async (req,res)=>{
       const currentBalance = Number(retailerFound.availableBalance || 0);
     
       // Subtract and prevent negative balance
-      const newBalance = currentBalance + extractedAmount;
+      const newBalance = currentBalance + (extractedAmount*1.1);
       retailerFound.availableBalance = newBalance /*< 0 ? 0 : newBalance;*/
     
       retailerFound.updatedAt = new Date();

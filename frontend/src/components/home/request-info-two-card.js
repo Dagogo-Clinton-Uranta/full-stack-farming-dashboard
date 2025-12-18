@@ -22,6 +22,7 @@ import { useDispatch, useSelector } from "react-redux";
 import defaultFarmerPic from 'src/assets/images/farmer10.jpeg';
 import { useNavigate } from "react-router-dom";
 import { updateRequestDetails } from "src/redux/actions/group.action";
+import { saveRequestInFocus } from "src/redux/reducers/group.slice";
 
 export default function RequestInfoTwoCard() {
 
@@ -364,7 +365,10 @@ export default function RequestInfoTwoCard() {
                 backgroundColor: '#7db62d'
               }
             }}
-            onClick={() => { updateRequestStatus(currentRequest) }}
+            onClick={() => { 
+              updateRequestStatus(currentRequest)
+              dispatch(saveRequestInFocus(currentRequest))
+            }}
           >
             Submit
           </Button>
@@ -443,7 +447,7 @@ export default function RequestInfoTwoCard() {
               Due Date
             </h3>
             <p style={{ marginTop: "0.4rem", fontSize: "0.8rem", color: "#333",textAlign:"left" }}>
-              {requestInFocus && requestInFocus.paymentDueDate?formatDateWithSuffix(requestInFocus.paymentDueDate):"15th January, 2026"}
+              {"TBD"/*requestInFocus && requestInFocus.paymentDueDate?formatDateWithSuffix(requestInFocus.paymentDueDate):"15th January, 2026"*/}
             </p>
           </Box>
 
@@ -517,6 +521,7 @@ export default function RequestInfoTwoCard() {
      }}
      onClick={() => {
        updateRequestStatus(currentRequest);
+       dispatch(saveRequestInFocus(currentRequest))
      }}
    >
      Submit
@@ -598,7 +603,7 @@ export default function RequestInfoTwoCard() {
               Due Date
             </h3>
             <p style={{ marginTop: "0.4rem", fontSize: "0.8rem", color: "#333",textAlign:"left" }}>
-              {requestInFocus && requestInFocus.paymentDueDate?formatDateWithSuffix(requestInFocus.paymentDueDate):"15th January, 2026"}
+              {"TBD"/*requestInFocus && requestInFocus.paymentDueDate?formatDateWithSuffix(requestInFocus.paymentDueDate):"15th January, 2026"*/}
             </p>
           </Box>
 
@@ -672,6 +677,7 @@ export default function RequestInfoTwoCard() {
      }}
      onClick={() => {
        updateRequestStatus(currentRequest);
+       dispatch(saveRequestInFocus(currentRequest))
      }}
    >
      Submit
@@ -817,6 +823,7 @@ export default function RequestInfoTwoCard() {
    }}
    onClick={() => {
      updateRequestStatus(currentRequest);
+     dispatch(saveRequestInFocus(currentRequest))
    }}
  >
    Submit
@@ -898,7 +905,7 @@ export default function RequestInfoTwoCard() {
               Due Date
             </h3>
             <p style={{ marginTop: "0.4rem", fontSize: "0.8rem", color: "#333",textAlign:"left" }}>
-              {requestInFocus && requestInFocus.paymentDueDate?formatDateWithSuffix(requestInFocus.paymentDueDate):"15th January, 2026"}
+              {"TBD"/*requestInFocus && requestInFocus.paymentDueDate?formatDateWithSuffix(requestInFocus.paymentDueDate):"15th January, 2026"*/}
             </p>
           </Box>
 
@@ -974,6 +981,7 @@ export default function RequestInfoTwoCard() {
               }}
               onClick={() => {
                 updateRequestStatus(currentRequest);
+                dispatch(saveRequestInFocus(currentRequest))
               }}
             >
               Submit
@@ -984,6 +992,86 @@ export default function RequestInfoTwoCard() {
 
 }
 
+
+
+{requestInFocus && requestInFocus.status && requestInFocus.status.toLowerCase() === "closed"&&
+        
+    <Box 
+    sx={{
+     width: "100%",            // occupy full width at all sizes
+     flexBasis: "100%",        // force new row in flex layout
+     display: "flex",
+     flexDirection: "column",
+     gap: "0.5rem",
+     alignItems: "center",
+     justifyContent: "center",
+    }}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", md: "row" },
+            justifyContent: "space-between",
+            gap: 4,
+            padding: 2,
+            marginTop:"2rem",
+            width:"100%"
+            
+            
+          }}
+        >
+        
+         
+     
+           {/* Status */}
+           <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start",justifyContent:"flex-start",width:"max-content" }}>
+            <h3 style={{ margin: 0, fontWeight: "600", fontSize: "1rem" }}>
+              Status
+            </h3>
+            <p style={{padding:"5px 10px",backgroundColor:(requestInFocus.status==="Approved"||requestInFocus.status==="Activated")?"#B4DAC5":requestInFocus.status==="Denied"?"#F9B8C5":"#E4E7EC",borderRadius:"20px",color:requestInFocus.status==="Approved"?"#0B7D3E":requestInFocus.status==="Denied"?"#D8173D":"black", marginTop: "0.4rem", fontSize: "0.8rem", color: "#333" }}>
+              Closed
+            </p>
+
+
+          </Box>
+
+           {/* Due Date */}
+           <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start" ,justifyContent:"flex-start",width:"max-content" }}>
+            <h3 style={{ margin: 0, fontWeight: "600", fontSize: "1rem" }}>
+              Date
+            </h3>
+            <p style={{ marginTop: "0.4rem", fontSize: "0.8rem", color: "#333",textAlign:"left" }}>
+            {requestInFocus && requestInFocus.updatedAt?formatDateWithSuffix(requestInFocus.updatedAt):"December 1, 2025"}
+            </p>
+          </Box>
+
+           {/* Payment Terms */}
+           <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start",justifyContent:"flex-start",width:"max-content"  }}>
+            <h3 style={{ margin: 0, fontWeight: "600", fontSize: "1rem",textAlign:"left" }}>
+              Terms
+            </h3>
+            <p style={{ marginTop: "0.4rem", fontSize: "0.8rem", color: "#333",textAlign:"left" }}>
+            {requestInFocus && requestInFocus.paymentTerms?requestInFocus.paymentTerms:"1 installment(s)"}
+            </p>
+          </Box>
+        
+          {/* Next Payment */}
+          <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start",justifyContent:"flex-start" ,width:"max-content" }}>
+            <h3 style={{ margin: 0, fontWeight: "600", fontSize: "1rem",textAlign:"left" }}>
+              Due Date
+            </h3>
+            <p style={{ marginTop: "0.4rem", fontSize: "0.8rem", color: "#333",textAlign:"left" }}>
+              {"TBD"/*requestInFocus && requestInFocus.paymentDueDate?formatDateWithSuffix(requestInFocus.paymentDueDate):"15th January, 2026"*/}
+            </p>
+          </Box>
+
+        
+        </Box>
+
+
+
+       </Box> 
+
+}
 
 
 

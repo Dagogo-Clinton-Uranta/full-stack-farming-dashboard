@@ -35,6 +35,10 @@ const seedItems = [
   },
 ];
 
+const parseCurrency = (value) =>
+  Number(String(value).replace(/[^0-9.]/g, "")) || 0;
+
+
 const RequestProductCard = ({requestProducts}) => {
 
   console.log("IN THE COMPONENT ITSELF ?--->",requestProducts)
@@ -54,7 +58,7 @@ const RequestProductCard = ({requestProducts}) => {
         >
           <Grid container alignItems="center" justifyContent="space-between" spacing={2}>
             {/* Left Section: Image + Text */}
-            <Grid item xs={12} sm={9}>
+            <Grid item container xs={12} sm={9}>
               <Box display="flex" alignItems="center">
                 {/* Image Placeholder */}
                 <Box
@@ -86,22 +90,85 @@ const RequestProductCard = ({requestProducts}) => {
               </Box>
 
 
-
-
+            
+              
 
               {/* Price next to description, 2rem to the right */}
-              <Box sx={{ml:"80%",position:"relative",top:"-2.2rem"}}>
-              <Typography
+              <Box sx={{ml:"80%",position:"relative",top:"-2.2rem",display:"flex", justifyContent:"center",alignItems:"center",gap:"1.5rem"}}>
+                  <Typography
                       variant="subtitle1"
                       fontWeight={500}
                       sx={{ whiteSpace: 'nowrap' }}
                     >
                       {item.price}
                     </Typography>
+
+                    <Typography
+                      variant="subtitle1"
+                      fontWeight={500}
+                      sx={{ whiteSpace: 'nowrap' }}
+                    >
+                      {'x'}
+                    </Typography>
+
+
+
+                    <Typography
+                      variant="subtitle1"
+                      fontWeight={500}
+                      sx={{ whiteSpace: 'nowrap' }}
+                    >
+                      {item.quantityRequested}
+                    </Typography>
+
+
+                    <Typography
+                      variant="subtitle1"
+                      fontWeight={500}
+                      sx={{ whiteSpace: 'nowrap',marginLeft:"6rem" }}
+                    >
+                      {(parseCurrency(item.price) * item.quantityRequested).toLocaleString()}
+
+                    </Typography>
               </Box>
+
+
+               {/* Quantity Requested */}
+               {/*<Box sx={{ml:"80%",position:"relative",top:"-2.2rem"}}>
+              <Typography
+                      variant="subtitle1"
+                      fontWeight={500}
+                      sx={{ whiteSpace: 'nowrap' }}
+                    >
+                      {'X'}
+                    </Typography>
+                </Box>*/}
+
+
+
+                {/* Quantity Requested */}
+                {/*<Box sx={{ml:"80%",position:"relative",top:"-2.2rem"}}>
+              <Typography
+                      variant="subtitle1"
+                      fontWeight={500}
+                      sx={{ whiteSpace: 'nowrap' }}
+                    >
+                      {item.quantityRequested}
+                    </Typography>
+              </Box>*/}
+             
+            
+
+
+
             </Grid>
 
-            {/* Right Section: Buttons */}
+
+
+
+
+
+            {/* Right Section: Former Approve and Reject Buttons */}
             <Grid item xs={12} sm={3}>
              { /*
               <Stack direction="row" spacing={1} justifyContent="flex-end">
@@ -128,6 +195,122 @@ const RequestProductCard = ({requestProducts}) => {
  ))
 
 }
+
+<Paper
+          
+          elevation={2}
+          sx={{
+            width: '100%',
+            p: 2,
+            border: '1px dashed #90caf9',
+            borderRadius: 2,
+            bgcolor: '#f9f9f9',
+          }}
+        >
+          <Grid container alignItems="center" justifyContent="space-between" spacing={2}>
+            {/* Left Section: Image + Text */}
+            <Grid item container xs={12} sm={9}>
+              <Box display="flex" alignItems="center">
+                {/* Image Placeholder */}
+                <Box
+                  sx={{
+                    width: 64,
+                    height: 64,
+                    minWidth: 64,
+                    backgroundColor: '#e0e0e0',
+                    borderRadius: '10px',
+                    mr: 2,
+                    opacity:"0"
+                  }}
+                />
+
+                {/* Text */}
+                <Box>
+                  <Typography variant="subtitle1" fontWeight={600}>
+                    
+                  </Typography>
+                  <Box display="flex" alignItems="center">
+                    <Typography variant="body2" color="text.secondary" sx={{maxWidth:"80%"}}>
+                      
+                    </Typography>
+
+                    
+                  </Box>
+
+                  
+                </Box>
+              </Box>
+
+
+            
+              
+
+              {/* Price next to description, 2rem to the right */}
+              <Box sx={{ml:"80%",position:"relative",top:"-2.2rem",display:"flex", justifyContent:"center",alignItems:"center",gap:"1.5rem"}}>
+                  <Typography
+                      variant="subtitle1"
+                      fontWeight={500}
+                      sx={{ whiteSpace: 'nowrap',opacity:"0" }}
+                    >
+                     1
+                    </Typography>
+
+                    <Typography
+                      variant="subtitle1"
+                      fontWeight={500}
+                      sx={{ whiteSpace: 'nowrap',opacity:"0" }}
+                    >
+                      {'x'}
+                    </Typography>
+
+
+
+                    <Typography
+                      variant="subtitle1"
+                      fontWeight={500}
+                      sx={{ whiteSpace: 'nowrap',marginLeft:"1rem" }}
+                    >
+                      {'Total'}
+                    </Typography>
+
+
+                    <Typography
+                      variant="subtitle1"
+                      fontWeight={500}
+                      sx={{ whiteSpace: 'nowrap',marginLeft:"6.5rem" }}
+                    >
+                      {
+                       requestProducts &&
+                       requestProducts.length > 0 &&
+                       (
+                         requestProducts
+                           .reduce((total, item) => {
+                             return total + (parseCurrency(item.price) * Number(item.quantityRequested || 0));
+                           }, 0)
+                           .toLocaleString()
+                       )
+                       
+                      }
+
+                    </Typography>
+              </Box>
+
+
+             
+            
+
+
+
+            </Grid>
+
+
+          </Grid>
+        </Paper>
+
+
+
+
+
     </Stack>
   );
 };

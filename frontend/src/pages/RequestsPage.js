@@ -100,7 +100,15 @@ setTimeout(()=>{
   useEffect(() => {
     /*THIS USE EFFECT IS IMPORTANT TO ASSGIN AN ID SO MUI DATA GRID WILL ACCEPT THE DATA */
   const forcedId =  []
-  allRequests &&  allRequests.forEach((item,index)=>{
+  //sort requests in order of createdAt here
+  const sortedRequests = [...allRequests].sort(
+    (a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)
+  ) 
+
+  console.log("ARE THEY IN ORDER OF LATEST ?--->",sortedRequests)
+  
+
+  sortedRequests &&  sortedRequests.forEach((item,index)=>{
    /*   console.log("Names are ", item);
     if(item.title === "Farmer Credit Analysis") {
       forcedId.push({

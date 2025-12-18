@@ -121,10 +121,19 @@ useEffect(()=>{
  
  
  useEffect(()=>{
+
+let productsRequestedWithUpdatedQuantities = productsForRequestInFocus.map((product)=>(
+{
+  ...product,
+  quantityRequested:requestInFocus.quantities && requestInFocus.quantities.filter((item)=>(item.productId === product._id)) && (requestInFocus.quantities.filter((item)=>(item.productId === product._id)))[0].quantity ? (requestInFocus.quantities.filter((item)=>(item.productId === product._id)))[0].quantity:"1"
+}
+))
+
+console.log("PRODUCTS WITH REQUESTED QUANTITY UPDATES-->",productsRequestedWithUpdatedQuantities)
  
-  setProductsForThisRequest(productsForRequestInFocus)
+  setProductsForThisRequest(productsRequestedWithUpdatedQuantities)
  
-  //console.log("PRODUCTS FOR THIS REQUEST IS-->",productsForRequestInFocus)
+  
   
   },[productsForRequestInFocus])
   
