@@ -56,7 +56,7 @@ export default function RequestInfoTwoCard() {
   }
 
   const updateRequestStatus = (requestObject)=>{
-    console.log("UPDATING THE STATUS  OF THE REQUEST HAS BEGUN -->")
+    console.log("UPDATING THE STATUS  OF THE REQUEST HAS BEGUN -->",requestObject)
   dispatch(updateRequestDetails(requestObject))
 
   }

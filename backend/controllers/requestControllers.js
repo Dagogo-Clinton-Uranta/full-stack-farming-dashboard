@@ -6,6 +6,7 @@ import asyncHandler from 'express-async-handler'
 //const asyncHandler = require('express-async-handler')
 import mongoose from 'mongoose'
 import RetailerFarmer from '../models/retailerFarmerModel.js'
+import Retailer from '../models/retailerModel.js'
 //const mongoose = require('mongoose')
 
 //@desc  Fetch all requests in pages
@@ -294,6 +295,119 @@ const updateRequest = asyncHandler(async (req,res)=>{
 
 
 
+
+//@desc  update request details
+//@route POST /api/requests/updatedetails
+//@access Public
+const updateRequestDetails = asyncHandler(async (req,res)=>{
+ 
+
+  res.header("Access-Control-Allow-Origin","*")
+  //const {fields} = req.body
+ 
+  const objectId = new mongoose.Types.ObjectId(req.body._id)
+  let request= await Request.findById(objectId)
+  console.log('BACKEND FOR UPDATING REQUEST DETAILS HAS BEEN REACHED--->',req.body)
+  
+ // console.log('THE RESPONSE TO UPDATE HAS BEEN FOUND',request)
+   if(request){
+   
+     //we are only updating due date, status and updated at here
+     
+       request.paymentDueDate = req.body.paymentDueDate && req.body.paymentDueDate
+       request.paymentTerms  = req.body.paymentTerms && req.body.paymentTerms
+       request.status = req.body.status && req.body.status 
+      
+    request.updatedAt =  new Date().toISOString();
+
+    if (request.status === "Approved" || request.status === "approved") {
+      // ✅ Call approveRequest method here
+    //  await approveRequest(req, res);
+    }
+
+
+
+    if (
+      req.body.status === "Activated" ||
+      req.body.status === "activated"
+    ) {
+      // Find retailer
+      const retailerObjectId = new mongoose.Types.ObjectId(req.body.retailer_id);
+      const retailerFound = await Retailer.findById(retailerObjectId); 
+    
+      if (retailerFound) {
+        console.log("BASED ON REQUEST, RETAILER FOUND--->", retailerFound)
+      
+    
+      // Extract numeric value from strings like "39,938", "N39,932", "₦39,932"
+      const amountString = String(req.body.totalAmount || "");
+      const extractedAmount = Number(
+        amountString.replace(/[^0-9.]/g, "")
+      );
+    
+      const currentBalance = Number(retailerFound.availableBalance || 0);
+    
+      // Subtract and prevent negative balance
+      const newBalance = currentBalance - extractedAmount;
+      retailerFound.availableBalance = newBalance /*< 0 ? 0 : newBalance*/;
+    
+      retailerFound.updatedAt = new Date();
+    
+      await retailerFound.save();
+    }
+
+
+
+     // Find retailer farmer
+                // i use findOne because I assume theres only going to be one farmer with said farmerId
+     const retailerFarmerFound = await RetailerFarmer.findOne({farmerId:req.body.farmerId && req.body.farmerId});
+
+     if (retailerFarmerFound) {
+       console.log("BASED ON EQUEST, RETAILER FARMER FOUND---->",retailerFarmerFound)
+      
+    
+      // Extract numeric value from strings like "39,938", "N39,932", "₦39,932"
+      const amountString = String(req.body.totalAmount || "");
+      const extractedAmount = Number(
+        amountString.replace(/[^0-9.]/g, "")
+      );
+    
+      const currentBalance = Number(retailerFarmerFound.availableBalance || 0);
+    
+      // Subtract and prevent negative balance
+      const newBalance = currentBalance + extractedAmount;
+      retailerFarmerFound.availableBalance = newBalance < 0 ? 0 : newBalance;
+    
+      retailerFarmerFound.updatedAt = new Date();
+    
+      await retailerFarmerFound.save();
+    }
+    
+  }
+
+
+
+
+    //find the retailerFarmer and add to their balance - also find them in the farmers collection and add to their balance
+
+      
+   
+     /*const updatedRequest =*/ await request.save()
+     res.status(200).json({message:"success"})
+   }else{
+    console.log('THE RESPONSE  FAILED TO UPDATE')
+     //res.status(304)
+    // throw new Error('Request not found')
+     res.status(200).json({message:"failure"})
+   }
+
+})
+
+
+
+
+
+
 //@desc  payoff a request
 //@route POST /api/requests/payoff
 //@access Public
@@ -310,7 +424,7 @@ const payOffRequest = asyncHandler(async (req,res)=>{
   const objectId = new mongoose.Types.ObjectId(fields.request_id)
   let request= await Request.findById(objectId)
 
-
+  console.log('WHEN CLOSING OFF A REQUEST, WHAT IS REQ BODY--->',req.body)
   
  
   if (!request) {
@@ -322,18 +436,56 @@ const payOffRequest = asyncHandler(async (req,res)=>{
 
     console.log('THE REQUEST TO PAYOFF HAS BEEN FOUND--->',request)
 
-    const objectId2 = new mongoose.Types.ObjectId(fields._id) //._id contains the retailers id
-    let retailerFarmer = await RetailerFarmer.findById(objectId2)
+      // Find retailer TO ADD TO HIS BALANCE
+      const retailerObjectId = new mongoose.Types.ObjectId(req.body.retailer_id);
+      const retailerFound = await Retailer.findById(retailerObjectId); 
     
-
-    if(retailerFarmer){
-       
-      retailerFarmer.availableBalance = 10
-      retailerFarmer.markModified("availableBalance");
-     
-      await retailerFarmer.save();
+      if (retailerFound) {
+        console.log("BASED ON REQUEST, RETAILER FOUND--->", retailerFound)
       
+    
+      // Extract numeric value from strings like "39,938", "N39,932", "₦39,932"
+      const amountString = String(req.body.totalAmount || "");
+      const extractedAmount = Number(
+        amountString.replace(/[^0-9.]/g, "")
+      );
+    
+      const currentBalance = Number(retailerFound.availableBalance || 0);
+    
+      // Subtract and prevent negative balance
+      const newBalance = currentBalance + extractedAmount;
+      retailerFound.availableBalance = newBalance /*< 0 ? 0 : newBalance;*/
+    
+      retailerFound.updatedAt = new Date();
+    
+      await retailerFound.save();
+    }
 
+
+
+     // Find retailer farmer TO SUBTRACT FROM HIS BALANCE
+                // i use findOne because I assume theres only going to be one farmer with said farmerId
+     const retailerFarmerFound = await RetailerFarmer.findOne({farmerId:req.body.farmerId && req.body.farmerId});
+
+     if (retailerFarmerFound) {
+       console.log("BASED ON EQUEST, RETAILER FARMER FOUND---->",retailerFarmerFound)
+      
+    
+      // Extract numeric value from strings like "39,938", "N39,932", "₦39,932"
+      const amountString = String(req.body.totalAmount || "");
+      const extractedAmount = Number(
+        amountString.replace(/[^0-9.]/g, "")
+      );
+    
+      const currentBalance = Number(retailerFarmerFound.availableBalance || 0);
+    
+      // Subtract and prevent negative balance
+      const newBalance = currentBalance - extractedAmount;
+      retailerFarmerFound.availableBalance = newBalance < 0 ? 0 : newBalance;
+    
+      retailerFarmerFound.updatedAt = new Date();
+    
+      await retailerFarmerFound.save();
     }
  
     
@@ -550,7 +702,7 @@ const getTopRequests = asyncHandler(async (req,res)=>{
 })
 
 
-export {payOffRequest,getRequests,getAllRequests,getAllRequestsForOneAgent,getAllRequestsForOneRetailer,getRequestByPhone, getRequestById,deleteRequest, createRequest, updateRequest, updateRequestStockCount, createRequestReview ,getTopRequests}
+export {updateRequestDetails,payOffRequest,getRequests,getAllRequests,getAllRequestsForOneAgent,getAllRequestsForOneRetailer,getRequestByPhone, getRequestById,deleteRequest, createRequest, updateRequest, updateRequestStockCount, createRequestReview ,getTopRequests}
 //exports.getRequests = getRequests
 //exports.getRequestById = getRequestById
 //exports.deleteRequest = deleteRequest

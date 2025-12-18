@@ -2383,9 +2383,9 @@ export const updateRequestDetails = (requestObject/*,token*/) => async (dispatch
 
    console.log("WHAT IS REQUEST OBJECT-->",requestObject)
    
+ //axios.post(`http://localhost:5000/api/requests/updaterequestdetails`,requestObject/*,config*/)
 
-
-  axios.post(`https://ufarmx-business-server.vercel.app/api/requests/updaterequestdetails`,requestObject/*,config*/)
+  axios.post(`${baseUrl}/api/requests/updaterequestdetails`,requestObject)
    .then((results) => {
      const pageRequests = results.data
   

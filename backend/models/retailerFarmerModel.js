@@ -65,7 +65,7 @@ const retailerFarmersSchema =  mongoose.Schema({
        farmingCrop:{type:String ,required:false },
         productSoldTo:{type:String ,required:false },
         typeOfChemical:{type:String ,required:false },
-
+        availableBalance:{type:Number ,required:false ,default:0},
         organicFarmingInterest: {type:String ,required:false },
         harvestSize:{type:String ,required:false },
         harvestPurpose:{type:String ,required:false },

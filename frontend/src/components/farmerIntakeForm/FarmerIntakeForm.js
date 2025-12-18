@@ -316,6 +316,11 @@ const getGeolocation = () =>{
   const [formValues, setFormValues] = useState(initialFormObject);
 
   //console.log("FORM ID IS ===>",formInFocus &&formInFocus._id)
+
+  const generateRandomSixNumbers = () => {
+    return Math.floor(100000 + Math.random() * 900000).toString();
+  };
+  
   const finalObject = 
     
    {
@@ -323,8 +328,10 @@ const getGeolocation = () =>{
     agent_user_id:null,
     admin_user_id:formInFocus &&formInFocus.user_id,
     last_updated_by:formInFocus &&formInFocus.user_id,
+    farmerId:generateRandomSixNumbers(),
     is_deleted:false,
     responseObject:{
+      farmerId:generateRandomSixNumbers(),//random string here,
      firstName,
      lastName,
      otherNames,
@@ -358,6 +365,7 @@ const getGeolocation = () =>{
      offFarmIncome,
      offFarmIncomeDetails, 
      phone,
+     
      landOwnership,
      farmerGroups, 
      farmerGroupMembershipDetails, 

@@ -21,6 +21,7 @@ const RetailerSchema =  mongoose.Schema({
         phoneNumber:{type:String,required:false ,default:"023456789"},
         companyAddress:{type:String,required:false ,default:"sample address"},
       retailer_user_id:{type:mongoose.Schema.Types.ObjectId,required:false, ref:'User'},
+      availableBalance:{type:Number ,required:false ,default:0},
 
         //price:{type:String ,required:false ,default:"0"},
         

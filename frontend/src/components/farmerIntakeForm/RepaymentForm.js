@@ -93,6 +93,16 @@ export default function RepaymentForm() {
 
 
   useEffect(() => {
+    if(farmerInFocus && farmerInFocus._id){
+      dispatch(clearFarmerInFocus());
+    }
+  }, []);
+
+
+
+
+
+  useEffect(() => {
     return () => {
       dispatch(clearFarmerInFocus());
     };
@@ -234,7 +244,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
   };
 
 
- // console.log("FARMER IN FOCUS--->",farmerInFocus)
+  console.log("FARMER IN FOCUS--->",farmerInFocus)
   
 
   const handleItemClick = (farmer) => {
@@ -857,7 +867,7 @@ promptKey === "What is Your Phone Number?"?
 
       {<LoadingButton 
         
-        onClick={ /*storeRandomNumber */()=>{dispatch(payOffRequest(farmerInFocus))} }
+        onClick={ /*storeRandomNumber */()=>{dispatch(payOffRequest(farmerInFocus))  } }
         size="large" type="button" variant="contained" disabled={loading} sx={{
           marginRight: {xs: "0rem", sm: "0rem", md: "0rem"},
           color: 'white',
