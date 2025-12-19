@@ -122,12 +122,12 @@ useEffect(()=>{
  
  useEffect(()=>{
 
-let productsRequestedWithUpdatedQuantities = productsForRequestInFocus && productsForRequestInFocus.map((product)=>(
+let productsRequestedWithUpdatedQuantities = productsForRequestInFocus && productsForRequestInFocus.length > 0? productsForRequestInFocus.map((product)=>(
 {
   ...product,
   quantityRequested:requestInFocus && requestInFocus.quantities && requestInFocus.quantities.filter((item)=>(item.productId === product._id)) && (requestInFocus.quantities && requestInFocus.quantities.filter((item)=>(item.productId === product._id)))[0] && (requestInFocus.quantities && requestInFocus.quantities.filter((item)=>(item.productId === product._id)))[0].quantity ? (requestInFocus.quantities.filter((item)=>(item.productId === product._id)))[0].quantity:"1"
 }
-))
+)):[]
 
 console.log("PRODUCTS WITH REQUESTED QUANTITY UPDATES-->",productsRequestedWithUpdatedQuantities)
  
