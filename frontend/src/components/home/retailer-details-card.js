@@ -317,10 +317,10 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
         
       </Grid>
 
-      <Grid 
+    <Grid 
   item 
   xs={4} 
-  sm={1.8} 
+  sm={3.6} 
   style={{ 
     textAlign: 'center',
     height: "10.5rem",
@@ -341,7 +341,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
     alignSelf: "flex-start",
     margin: 0
   }}>
-    Active Credits
+    Balance
   </p>
 
   {/* Centered number */}
@@ -351,10 +351,11 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
     justifyContent: "center",
     alignItems: "center"
   }}>
-    <p style={{ margin: 0,fontSize:"2.5rem" }}>10</p>
+    <p style={{ margin: 0,fontSize:"2.5rem" }}>₦{' '}{`${Math.abs(Number(data.availableBalance || 0)).toLocaleString()}`} </p>
   </div>
 </Grid>
 
+{/* used to be another box called products
 <Grid 
   item 
   xs={4} 
@@ -373,7 +374,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
     marginTop: { xs: "1rem", sm: "0" }
   }}
 >
-  {/* Top-left text */}
+ 
   <p style={{ 
     textAlign: "left",
     alignSelf: "flex-start",
@@ -382,7 +383,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
     Products
   </p>
 
-  {/* Centered number */}
+ 
   <div style={{ 
     flex: 1,
     display: "flex",
@@ -392,6 +393,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
     <p style={{ margin: 0,fontSize:"2.5rem" }}>54</p>
   </div>
 </Grid>
+*/}
 
 
 <Grid 
@@ -412,7 +414,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
     marginTop: { xs: "1rem", sm: "0" }
   }}
 >
-  {/* Top-left text */}
+ 
   <p style={{ 
     textAlign: "left",
     alignSelf: "flex-start",
@@ -421,7 +423,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
     Products
   </p>
 
-  {/* Centered number */}
+ 
   <div style={{ 
     flex: 1,
     display: "flex",
