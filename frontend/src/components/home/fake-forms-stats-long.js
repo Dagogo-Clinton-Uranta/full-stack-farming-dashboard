@@ -126,7 +126,7 @@ const columns =
                   left: '-0rem',
                 }}
               >
-                {params.row.farmerName}
+                {params.row.farmerName && params.row.farmerName.length > 12?`${params.row.farmerName.slice(0,11)}...` : params.row.farmerName}
               </span>
               <div
                 style={{
