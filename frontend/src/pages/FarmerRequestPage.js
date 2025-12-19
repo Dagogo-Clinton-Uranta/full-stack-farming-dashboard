@@ -154,7 +154,7 @@ console.log("PRODUCTS WITH REQUESTED QUANTITY UPDATES-->",productsRequestedWithU
     useEffect(()=>{
 
 
-      const inputsReplicated = farmerInFocus && farmerInFocus.inputs? farmerInFocus.inputs.map((item)=>(
+      const inputsReplicated = farmerInFocus && farmerInFocus.inputs? farmerInFocus.inputs && farmerInFocus.inputs.map((item)=>(
         {_id:item._id,
           id:item.id,
           amountSpent:item.amountSpent,
@@ -193,7 +193,7 @@ console.log("PRODUCTS WITH REQUESTED QUANTITY UPDATES-->",productsRequestedWithU
     useEffect(()=>{
 
 
-      const harvestsReplicated = farmerInFocus && farmerInFocus.inputs? farmerInFocus.inputs.map((item)=>(
+      const harvestsReplicated = farmerInFocus && farmerInFocus.inputs?farmerInFocus.inputs && farmerInFocus.inputs.map((item)=>(
         {...item,
           harvestDate:item.harvestEnd?item.harvestEnd:" 04-12-2025"
         }
