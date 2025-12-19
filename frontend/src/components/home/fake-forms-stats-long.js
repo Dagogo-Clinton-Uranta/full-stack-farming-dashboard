@@ -299,7 +299,7 @@ const columns =
         width: 70,
         height: 450,
         renderCell: (params) => {
-          return <div>{params.row.items || '3'}</div>;
+          return <div>{params.row.products && params.row.products.length ? params.row.products.length :'0'}</div>;
         },
       },
       {
