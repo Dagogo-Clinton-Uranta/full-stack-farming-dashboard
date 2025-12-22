@@ -338,7 +338,7 @@ export default function FormsStatsLong({ forms }) {
                             ) {
 
                               navigate('/dashboard/farmer-credit-analysis-form-2')
-                            }
+                            } 
                             
                             else {
                               navigate('/dashboard/view-form');
