@@ -81,6 +81,7 @@ import ViewSuperAdminPage from './pages/ViewSuperAdminPage';
 import SettingsPage from './pages/SettingsPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import FarmerCreditAnalysisFormsTwoPage from './pages/FarmeCreditAnalysisFormsTwoPage';
+import FarmerGenerateCreditScoreForm from './components/FarmerGenerateCreditScoreForm/FarmerGenerateCreditScoreForm';
 
 export default function Router() {
   const routes = useRoutes([
@@ -196,6 +197,7 @@ export default function Router() {
    { path: 'farmer-produce-fill-form', element: <FarmerProduceFillFormsPage /> },
    { path: 'farmer-input-update', element: <FarmerInputUpdatePage /> },
    { path: 'farmers-intake-fill-form', element: <FarmerIntakeFillFormsPage /> },
+   { path: 'generate-credit-score-form', element: <FarmerGenerateCreditScoreForm /> },
 
    
 

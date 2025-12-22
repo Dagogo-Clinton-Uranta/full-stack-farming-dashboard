@@ -79,7 +79,7 @@ const schema = Yup.object().shape({
   }));
 
 
-export default function FarmerIntakeForm2() {
+export default function FarmerGenerateCreditScoreForm() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const classes = useStyles();
