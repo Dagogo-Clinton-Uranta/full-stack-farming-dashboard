@@ -528,6 +528,31 @@ export default function RequestInfoTwoCard() {
    </Button>
 
   </Box>
+
+
+
+
+  {/* Offer Letter Url */}
+        <Box sx={{ display: "flex", flexDirection: "row", alignItems: "center",justifyContent:"flex-end" ,width:"100%" }}>
+            
+             <a
+             href={requestInFocus.offerLetterUrl}
+             target="_blank"
+             rel="noopener noreferrer"
+             style={{
+               marginTop: "0.4rem",
+               fontSize: "0.8rem",
+               color: "#333",
+               textAlign: "left",
+               textDecoration:"none"
+
+             }}
+           >
+             <h6 style={{ margin: 0, fontWeight: "600", fontSize: "1rem",textAlign:"left",color: "blue",cursor:"pointer" }}>
+              Offer Letter
+            </h6>
+           </a>
+          </Box>
 </Box>
         
 
@@ -685,6 +710,30 @@ export default function RequestInfoTwoCard() {
  
  </Box>
 
+
+
+  {/* Offer Letter Url */}
+  <Box sx={{ display: "flex", flexDirection: "row", alignItems: "center",justifyContent:"flex-end" ,width:"100%" }}>
+            
+            <a
+            href={requestInFocus.offerLetterUrl?requestInFocus.offerLetterUrl:"https://ufarmx-media.s3.eu-west-2.amazonaws.com/1.png"}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              marginTop: "0.4rem",
+              fontSize: "0.8rem",
+              color: "#333",
+              textAlign: "left",
+              textDecoration:"none"
+
+            }}
+          >
+            <h6 style={{ margin: 0, fontWeight: "600", fontSize: "1rem",textAlign:"left",color: "blue",cursor:"pointer" }}>
+             Offer Letter
+           </h6>
+          </a>
+         </Box>
+
  </Box>
         
 
@@ -830,6 +879,29 @@ export default function RequestInfoTwoCard() {
  </Button>
 
 </Box>*/}
+
+
+  {/* Offer Letter Url */}
+  <Box sx={{ display: "flex", flexDirection: "row", alignItems: "center",justifyContent:"flex-end" ,width:"100%" }}>
+            
+            <a
+            href={requestInFocus.offerLetterUrl?requestInFocus.offerLetterUrl:"https://ufarmx-media.s3.eu-west-2.amazonaws.com/1.png"}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              marginTop: "0.4rem",
+              fontSize: "0.8rem",
+              color: "#333",
+              textAlign: "left",
+              textDecoration:"none"
+
+            }}
+          >
+            <h6 style={{ margin: 0, fontWeight: "600", fontSize: "1rem",textAlign:"left",color: "blue",cursor:"pointer" }}>
+             Offer Letter
+           </h6>
+          </a>
+         </Box>
 
 </Box>
         
@@ -988,6 +1060,31 @@ export default function RequestInfoTwoCard() {
             </Button>
           
           </Box>*/}
+
+
+  {/* Offer Letter Url */}
+        <Box sx={{ display: "flex", flexDirection: "row", alignItems: "center",justifyContent:"flex-end" ,width:"100%" }}>
+            
+            <a
+            href={requestInFocus.offerLetterUrl?requestInFocus.offerLetterUrl:"https://ufarmx-media.s3.eu-west-2.amazonaws.com/1.png"}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              marginTop: "0.4rem",
+              fontSize: "0.8rem",
+              color: "#333",
+              textAlign: "left",
+              textDecoration:"none"
+
+            }}
+          >
+            <h6 style={{ margin: 0, fontWeight: "600", fontSize: "1rem",textAlign:"left",color: "blue",cursor:"pointer" }}>
+             Offer Letter
+           </h6>
+          </a>
+         </Box>
+
+
        </Box> 
 
 }
@@ -1066,6 +1163,29 @@ export default function RequestInfoTwoCard() {
 
         
         </Box>
+
+
+  {/* Offer Letter Url */}
+  <Box sx={{ display: "flex", flexDirection: "row", alignItems: "center",justifyContent:"flex-end" ,width:"100%" }}>
+            
+            <a
+            href={requestInFocus.offerLetterUrl?requestInFocus.offerLetterUrl:"https://ufarmx-media.s3.eu-west-2.amazonaws.com/1.png"}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              marginTop: "0.4rem",
+              fontSize: "0.8rem",
+              color: "#333",
+              textAlign: "left",
+              textDecoration:"none"
+
+            }}
+          >
+            <h6 style={{ margin: 0, fontWeight: "600", fontSize: "1rem",textAlign:"left",color: "blue",cursor:"pointer" }}>
+             Offer Letter
+           </h6>
+          </a>
+         </Box>
 
 
 
