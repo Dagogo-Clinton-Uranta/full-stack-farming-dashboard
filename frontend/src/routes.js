@@ -202,7 +202,7 @@ export default function Router() {
    
 
    { path: 'add-new-product', element: <AddNewProductPage /> },
-
+ 
       ],
     },
     {
