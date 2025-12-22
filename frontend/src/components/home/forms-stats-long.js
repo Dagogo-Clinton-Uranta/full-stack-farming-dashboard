@@ -293,6 +293,9 @@ export default function FormsStatsLong({ forms }) {
 
                                 navigate('/dashboard/farmer-credit-analysis-form-2')
                               }
+                              else if( params.row.title.includes('Generate Credit Score Form')||params.row.title.toLowerCase().includes('generate credit score form') ){
+                              navigate('/dashboard/generate-credit-score-form')
+                            }
                               
                               else {
                                 navigate('/dashboard/view-form');
@@ -339,7 +342,9 @@ export default function FormsStatsLong({ forms }) {
 
                               navigate('/dashboard/farmer-credit-analysis-form-2')
                             } 
-                            
+                            else if( params.row.title.includes('Generate Credit Score Form')||params.row.title.toLowerCase().includes('generate credit score form') ){
+                              navigate('/dashboard/generate-credit-score-form')
+                            }
                             else {
                               navigate('/dashboard/view-form');
                             }
