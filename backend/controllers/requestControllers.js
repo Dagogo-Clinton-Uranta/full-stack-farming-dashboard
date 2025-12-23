@@ -6,6 +6,7 @@ import asyncHandler from 'express-async-handler'
 //const asyncHandler = require('express-async-handler')
 import mongoose from 'mongoose'
 import RetailerFarmer from '../models/retailerFarmerModel.js'
+import RetailerProduct from '../models/retailerProductModel.js'
 import Retailer from '../models/retailerModel.js'
 //const mongoose = require('mongoose')
 
@@ -382,6 +383,69 @@ const updateRequestDetails = asyncHandler(async (req,res)=>{
     
       await retailerFarmerFound.save();
     }
+
+    //UPDATING RETAILER PRODUCT QUANTITIES  - END
+
+    const productsIdArray = req.body.products; 
+    // products can be:
+    // 1) [ "id1", "id2" ]
+    // 2) [ { product: "id1" }, { product: "id2" } ]
+    
+    const quantitiesArray = req.body.quantities ? req.body.quantities : [];
+    
+    let productAndQuantitiesArray = [];
+    
+    // CASE 1: quantities array exists
+    if (quantitiesArray.length > 0) {
+      // assume quantitiesArray already contains objects like:
+      // [{ productId, quantity }]
+      productAndQuantitiesArray = quantitiesArray;
+    } else {
+      // CASE 2: quantities array does NOT exist
+      // normalize products array into [{ productId, quantity }]
+      productAndQuantitiesArray = productsIdArray.map(item => {
+        // if item is an object, extract product id
+        if (typeof item === "object" && item.product) {
+          return {
+            productId: item.product,
+            quantity: 1
+          };
+        }
+    
+        // if item is a string (ObjectId)
+        return {
+          productId: item,
+          quantity: 1
+        };
+      });
+    }
+    
+    // update products
+    for (const product of productAndQuantitiesArray) {
+      const productObjectId = new mongoose.Types.ObjectId(product.productId);
+      const productFound = await RetailerProduct.findById(productObjectId);
+    
+      if (productFound) {
+        console.log(
+          "BASED ON REQUEST, RETAILER PRODUCT WE ARE GOING TO UPDATE THE QUANTITY OF IS --->",
+          productFound._id
+        );
+    
+        const newQuantity =
+          Number(productFound.quantity) - Number(product.quantity || 1);
+    
+        // prevent negative quantities
+        productFound.quantity = Math.max(0, newQuantity);
+        productFound.updatedAt = new Date();
+    
+        await productFound.save();
+      }
+    }
+
+    //UPDATING RETAILER PRODUCT QUANTITIES  - END
+    
+
+    
     
   }
 

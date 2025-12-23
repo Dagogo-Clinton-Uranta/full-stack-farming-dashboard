@@ -181,7 +181,7 @@ const columns = !isMobile
         width: 120,
         height: 450,
         renderCell: (params) => {
-          return <div style={{ fontsize: '1rem' }}>₦{params.row.price || '48,602'}</div>;
+          return <div style={{ fontsize: '1rem' }}>{/*₦*/}{params.row.price || '48,602'}</div>;
         },
       },
       // { field: 'invoice', headerName: ' Invoice', width: 170,height:450, renderCell: (params) => {

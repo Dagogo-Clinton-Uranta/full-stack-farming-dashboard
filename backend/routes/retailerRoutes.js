@@ -1,7 +1,7 @@
 import express from 'express'
 //const express= require('express')
 
-import {getProducts, getProductById,deleteRetailer, updateProduct,updateRetailer,getTopProducts,getAllRetailerProducts,createProductReview, updateProductStockCount,updateProduce,addProduce,getRetailers, createRetailerByAdmin} from '../controllers/retailerControllers.js'
+import {getProducts, getProductById,deleteRetailer, updateProduct,updateRetailer,getTopProducts,getAllRetailerProducts,createProductReview, updateProductStockCount,updateProduce,addProduce,getRetailers, createRetailerByAdmin, getRetailerById} from '../controllers/retailerControllers.js'
 //const {getProducts, getProductById,deleteProduct,createProduct, updateProduct,getTopProducts,createProductReview, updateProductStockCount}= require('../controllers/productControllers.js')
 
 import {protect,admin} from '../Middleware/authMiddleware.js'
@@ -35,7 +35,7 @@ router.route('/addProduce').post(addProduce)
 
  router.route('/delete').post(deleteRetailer)
  
-router.route('/:id').get(getProductById).delete(protect,admin,deleteRetailer).put(protect/*,admin*/,updateProduct)
+router.route('/:id').get(getRetailerById).delete(protect,admin,deleteRetailer).put(protect/*,admin*/,updateProduct)
                        /*the admin you commented out above is your defence against casual
                         users manually trying to edit a product, maybe make another middleware called merchant that grants
                         limited access,like if the 'merchant' middleware is on the route, 

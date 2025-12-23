@@ -50,6 +50,28 @@ products = await Product.find({...keyword, countInStock:{$gt:0}}).limit(pageSize
 })
 
 
+
+
+//@desc  Fetch single retailer
+//@route GET /api/retailer/:id
+//@access Private
+const getRetailerById = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+  const objectId = new mongoose.Types.ObjectId(req.params.id)
+  const retailer = await Retailer.findById(objectId)
+
+  console.log("GET  RETAILER BY ID HAS BEEN HIT!!",retailer)
+  if(retailer){res.json(retailer)}
+   else{ res.status(404) /*with the custom error handler, if you dont put a res.status, it'll be 500 by default, and you don't have to res.json anymore, it'll just be handled, if yo throw a new error ? please study error handlers */
+   throw new Error('Retailer not found')}
+})
+
+
+
+
+
+
+
 //@desc  Create a retailer (admins only)
 //@route POST /api/retailer/adminsonly
 //@access Public
@@ -664,7 +686,7 @@ const getAllRetailerProducts = asyncHandler(async (req,res)=>{
 
 
 
-export {getRetailers,createRetailerByAdmin,addNewRetailer,getProducts,updateRetailer, getProductById,deleteRetailer, createProduct,addProduce,updateProduce, updateProduct, updateProductStockCount, createProductReview ,getTopProducts,getAllRetailerProducts}
+export {getRetailers,getRetailerById,createRetailerByAdmin,addNewRetailer,getProducts,updateRetailer, getProductById,deleteRetailer, createProduct,addProduce,updateProduce, updateProduct, updateProductStockCount, createProductReview ,getTopProducts,getAllRetailerProducts}
 //exports.getProducts = getProducts
 //exports.getProductById = getProductById
 //exports.deleteProduct = deleteProduct

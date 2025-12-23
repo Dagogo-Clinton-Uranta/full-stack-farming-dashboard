@@ -59,6 +59,8 @@ const style = {
 
 export default function RetailerDetailsCard({data,type,image,agentId,agentAddedId,farmerId,farmerName,farmName,phoneNumber,email,city,index,setAiForm,aiForm}) {
   const { user } = useSelector((state) => state.auth);
+  const { allProductsForOneRetailer } = useSelector((state) => state.group);
+
   console.log("data in RETAILER DETAILS CARD-->",data)
   const navigate = useNavigate()
 
@@ -351,7 +353,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
     justifyContent: "center",
     alignItems: "center"
   }}>
-    <p style={{ margin: 0,fontSize:"2.5rem" }}>₦{' '}{`${Math.abs(Number(data.availableBalance || 0)).toLocaleString()}`} </p>
+    <p style={{ margin: 0,fontSize:"2.5rem" }}>₦{' '}{`${Math.abs(Number(data && data.availableBalance || 0)).toLocaleString()}`} </p>
   </div>
 </Grid>
 
@@ -430,7 +432,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
     justifyContent: "center",
     alignItems: "center"
   }}>
-    <p style={{ margin: 0,fontSize:"2.5rem" }}>300</p>
+    <p style={{ margin: 0,fontSize:"2.5rem" }}>{allProductsForOneRetailer?allProductsForOneRetailer.length:'300'}</p>
   </div>
 </Grid>
 

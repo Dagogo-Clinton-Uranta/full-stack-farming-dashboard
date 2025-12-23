@@ -302,7 +302,7 @@ export default function RetailerAdditionalInfoCard({data,type,image,agentId,agen
                       style={{ height: '100%', width: '100%', border: 0 }}
                       frameBorder="0"
                       // FIX: Added optional chaining to ensure split doesn't run on undefined
-                      src={`https://www.google.com/maps/embed/v1/place?q=$${data.gps?.split(',')[0]},${data.gps?.split(',')[1]}&zoom=11&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
+                      src={`https://www.google.com/maps/embed/v1/place?q=$${data && data.gps?.split(',')[0]},${data &&  data.gps?.split(',')[1]}&zoom=11&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
                       allowFullScreen
                   ></iframe>
                        
@@ -327,7 +327,7 @@ export default function RetailerAdditionalInfoCard({data,type,image,agentId,agen
                         <iframe
                             style={{ height: '100%', width: '100%', border: 0 }}
                             frameBorder="0"
-                            src={`https://www.google.com/maps/embed/v1/streetview?location=$${data.gps?.split(',')[0]},${data.gps?.split(',')[1]}&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
+                            src={`https://www.google.com/maps/embed/v1/streetview?location=$${data && data.gps?.split(',')[0]},${data && data.gps?.split(',')[1]}&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
                             allowFullScreen
                         ></iframe>
                     </Box>

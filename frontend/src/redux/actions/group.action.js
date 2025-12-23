@@ -75,6 +75,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveAllProductsForOneRetailer,
   saveProductsForRequestInFocus,
   clearCurrentRetailerFarmersToDisplay,
+  saveRetailerInFocus,
 
 
 } from '../reducers/group.slice';
@@ -2286,18 +2287,24 @@ export const fetchAllRequests = (/*token*/) => async (dispatch,getState) => {
            console.log("results from ALLLLLLLLLL of requests for one retailer-->",pageRequests)
      
      let requestsFromDBArray = [...pageRequests.requests]
+
+
      
      
      
         if (requestsFromDBArray.length > 0) {
+
+        let requestsSorted =  [...requestsFromDBArray].sort(
+            (a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)
+          ) 
          
-          console.log("All requests Data FOR ONE RETAILER:", requestsFromDBArray);
+          console.log("All requests Data FOR ONE RETAILER:", requestsSorted);
        
-          dispatch(saveAllRequestsForOneRetailer(requestsFromDBArray));
+          dispatch(saveAllRequestsForOneRetailer(requestsSorted ));
        
         } else {
            
-            dispatch(saveAllRequestsForOneRetailer(requestsFromDBArray ));
+            dispatch(saveAllRequestsForOneRetailer([] ));
           
            
         }
@@ -2379,6 +2386,41 @@ export const fetchRetailerFarmerById = (farmerId) => async (dispatch) => {
    }
  }).catch((error) => {
    console.log(" Overall Error getting document of farmer by ID:", error);
+   
+ });
+
+
+}
+
+
+
+export const fetchRetailerById = (retailerId) => async (dispatch) => {
+
+
+ axios.get(`${baseUrl}/api/retailers/${retailerId}`)
+   .then((results) => {
+
+    console.log("results from fetching retailer by his/her id--->",results)
+
+     const pageRetailers = results.data
+  
+      console.log("results from ffetching retailer by id DATA--->",pageRetailers)
+
+   if (pageRetailers) {
+    
+     console.log("retailer with this id is-->:", pageRetailers);
+     dispatch(saveRetailerInFocus(results.data));
+
+  
+   } else {
+      
+       dispatch(saveRetailerInFocus(results.data));
+       
+       console.log("No retailers returned, by FOR THIS ID!");
+       //notifyErrorFxn("Please Check your number and try again!");
+   }
+ }).catch((error) => {
+   console.log(" Overall Error getting document of retailer by ID:", error);
    
  });
 

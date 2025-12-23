@@ -429,7 +429,7 @@ export default function RetailerRequestsStatsLong({ forms }) {
   const [loading, setLoading] = React.useState(false);
 
   return (
-    <div style={{ height: 350, width: '100%' }}>
+    <div style={{ height: 520, width: '100%' }}>
       {!classes.row ? (
         <CircularProgress />
       ) : (
@@ -669,10 +669,10 @@ export default function RetailerRequestsStatsLong({ forms }) {
           })}
           initialState={{
             pagination: {
-              paginationModel: { page: 0, pageSize: 10 },
+              paginationModel: { page: 0, pageSize: 5 },
             },
           }}
-          pageSizeOptions={[10]}
+          pageSizeOptions={[5]}
           checkboxSelection={true}
         />
       )}

@@ -32,6 +32,7 @@ export default function ViewRetailersPage2() {
   const { 
      allRequests,
      allFarmers,
+     allRetailerFarmers,
      retailerInFocus,
     totalPagesForms,
     currentAgentsToDisplay,
@@ -110,7 +111,7 @@ setTimeout(()=>{
 
    dispatch(fetchRetailerProductsForOneRetailer(retailerInFocus && retailerInFocus._id))
 
-  },[retailerInFocus])
+  },[])
 
 
   useEffect(() => {
@@ -135,7 +136,7 @@ setTimeout(()=>{
     forcedId.push({
       ...item,
       id:item._id,
-      riskScore:allFarmers.filter((farmer)=>(farmer.farmerId === item.farmerId)) && allFarmers.filter((farmer)=>(farmer.farmerId === item.farmerId))[0]?allFarmers.filter((farmer)=>(farmer.farmerId === item.farmerId))[0].riskScore:"7.5"
+      riskScore:allRetailerFarmers.filter((farmer)=>(farmer.farmerId === item.farmerId)) && allRetailerFarmers.filter((farmer)=>(farmer.farmerId === item.farmerId))[0]?allRetailerFarmers.filter((farmer)=>(farmer.farmerId === item.farmerId))[0].riskScore:"7.5"
     })
   })
 
@@ -244,7 +245,7 @@ console.log("ALL REQUESTS FOR ONE RETAILER--->",allRequestsForOneRetailer)
           
           <div style={{ background: 'transparent ', padding: '10px',width:"100%" }}>
              
-             <RetailerAdditionalInfoCard data={retailerInFocus && retailerInFocus} headerOne={'Statistics'} headerTwo={'Profile'} value={''} type={'one'} image={retailerInFocus && retailerInFocus.photo?retailerInFocus.photo:retailerInFocus &&retailerInFocus.take_a_picture ?retailerInFocus.take_a_picture:retailerInFocus.image && retailerInFocus.image} index={retailerInFocus && retailerInFocus.index} farmName={''/*'Jenkins Farm'*/} farmerName={retailerInFocus && retailerInFocus.farmerName?retailerInFocus.farmerName:retailerInFocus && retailerInFocus.firstName && retailerInFocus.lastName?retailerInFocus.firstName + " " + retailerInFocus.lastName:"Joe Thomas"} city={retailerInFocus && retailerInFocus.location?retailerInFocus.location:"Dakar, Senegal"} email={"default@gmail.com"} agentId={retailerInFocus && retailerInFocus.agentAddedId} farmerId={retailerInFocus && retailerInFocus.farmerId} phoneNumber={retailerInFocus && retailerInFocus.phone_number?retailerInFocus.phone_number:"+221 555-380-1000"} />
+             <RetailerAdditionalInfoCard data={retailerInFocus && retailerInFocus} headerOne={'Statistics'} headerTwo={'Profile'} value={''} type={'one'} image={retailerInFocus && retailerInFocus.photo?retailerInFocus.photo:retailerInFocus &&retailerInFocus.take_a_picture ?retailerInFocus.take_a_picture:retailerInFocus && retailerInFocus.image ?retailerInFocus.image:""} index={retailerInFocus && retailerInFocus.index} farmName={''/*'Jenkins Farm'*/} farmerName={retailerInFocus && retailerInFocus.farmerName?retailerInFocus.farmerName:retailerInFocus && retailerInFocus.firstName && retailerInFocus.lastName?retailerInFocus.firstName + " " + retailerInFocus.lastName:"Joe Thomas"} city={retailerInFocus && retailerInFocus.location?retailerInFocus.location:"Dakar, Senegal"} email={"default@gmail.com"} agentId={retailerInFocus && retailerInFocus.agentAddedId} farmerId={retailerInFocus && retailerInFocus.farmerId} phoneNumber={retailerInFocus && retailerInFocus.phone_number?retailerInFocus.phone_number:"+221 555-380-1000"} />
            </div>
           </Grid>
 

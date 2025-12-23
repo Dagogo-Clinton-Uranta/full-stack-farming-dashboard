@@ -26,7 +26,7 @@ import {
 } from 'src/redux/reducers/group.slice';
 import { useDispatch, useSelector } from 'react-redux';
 import { makeStyles } from '@mui/styles';
-import { fetchAllFarmerProduce, fetchFarmerById, fetchRetailerFarmerById } from 'src/redux/actions/group.action';
+import { fetchAllFarmerProduce, fetchAllRetailerProducts, fetchFarmerById, fetchRetailerById, fetchRetailerFarmerById, fetchRetailerProductsForOneRetailer } from 'src/redux/actions/group.action';
 
 const random = Math.random() * 11;
 //console.log('Math random is-->', random);
@@ -291,8 +291,11 @@ export default function RetailerStats({ forms }) {
                         onClick={() => {
                           setLoading(true);
                           if (params.row) {
-                            dispatch(saveRetailerInFocus(params.row));
-                          } else {
+                            //dispatch(saveRetailerInFocus(params.row));
+                            dispatch(fetchRetailerById(params.row._id))
+                            dispatch(fetchAllRetailerProducts(params.row._id))
+                            dispatch(fetchRetailerProductsForOneRetailer(params.row && params.row._id))
+                          }  else {
                             dispatch(clearRetailerInFocus(params.row));
                           }
 
