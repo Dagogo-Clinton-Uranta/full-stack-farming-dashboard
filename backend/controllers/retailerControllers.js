@@ -161,7 +161,7 @@ const sesClient = new SESClient({
                      <p>Dear <strong>${req.body.firstName &&req.body.firstName||req.body.lastName &&req.body.lastName }</strong>,</p>
                      <br/>
                      <br/>
-                      <p>You have been registered as ${req.body.role && req.body.role === "Admin"?"an":"a"} ${req.body.role && req.body.role} on the platform. Welcome to the team!!!!!.</p>
+                      <p>You have been registered as ${req.body.role && req.body.role === "Admin"?"an":"a"} ${req.body.role && req.body.role} on the platform.</p>
                       <br/>
                       <p>Your account has been created. And your password is ${req.body.password &&req.body.password}.</p>
                       <br/>
