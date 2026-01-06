@@ -10,7 +10,7 @@ import * as Yup from 'yup';
 import { useDispatch, useSelector } from 'react-redux';
 import { signup, uploadImage } from 'src/redux/actions/auth.action';
 import { addNewAgent, addNewDeposit,addNewFarmer, addNewRetailer,addNewRetailerWithImage } from 'src/redux/actions/group.action';
-import { notifySuccessFxn } from 'src/utils/toast-fxn';
+import { notifyErrorFxn, notifySuccessFxn } from 'src/utils/toast-fxn';
 import { makeStyles } from '@mui/styles/node';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -164,15 +164,22 @@ const generatedString =uuidv4()
      companyName,
      address,
      firstName,
+     role:"Retailer",
+     password:uuidv4().slice(0,8),
       lastName,
       email,
       image:selectedFile.selectedFile,
-       agentId:Math.floor(Math.random() * 1000).toString().padStart(3, '0'),
+       agentId:"000",/*Math.floor(Math.random() * 1000).toString().padStart(3, '0')*/
 
       phone,
          };
+        
+         if(!selectedFile.selectedFile){
 
-         if(selectedFile.selectedFile){
+            notifyErrorFxn("Upload a Picture First!")
+            return
+         }
+        else if(selectedFile.selectedFile){
           dispatch(addNewRetailerWithImage(agentInfo, navigate, setLoading,
             setCountry,
             setPhone,
@@ -201,7 +208,7 @@ const generatedString =uuidv4()
           setPicture
          )); 
          }
-    setTimeout(()=>{setLoading(false)},4000)
+    setTimeout(()=>{setLoading(false)},2000)
   }
 
 

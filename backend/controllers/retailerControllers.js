@@ -5,6 +5,8 @@ import Retailer from '../models/retailerModel.js'
 import asyncHandler from 'express-async-handler'
 import mongoose from 'mongoose'
 
+import { SESClient, SendEmailCommand } from "@aws-sdk/client-ses";
+
 //const Product = require('../models/productModel.js')
 //const asyncHandler = require('express-async-handler')
 //const mongoose = require('mongoose')
@@ -91,7 +93,7 @@ const createRetailerByAdmin = asyncHandler(async (req,res)=>{
    // photo:,
     phone:req.body.phone,
     role:"Retailer",
-    password:"123456",
+    password:req.body && req.body.password?req.body.password:"123456",
     location:req.body.country,
     country:req.body.country,
     address:req.body.address,
@@ -125,7 +127,76 @@ const createRetailerByAdmin = asyncHandler(async (req,res)=>{
    console.log("WE HAVE ADDED A NEW RETAILER BY ADMIN!--->")
 
    const createdRetailer = await retailer.save()
-    res.status(201).json(createdRetailer)
+    //res.status(201).json(createdRetailer)
+
+
+
+
+    /*SEND WELCOME EMAIL TO RETAILER*/
+
+     // Initialize the SES client
+const sesClient = new SESClient({
+  region: "eu-west-2", // e.g. "us-east-1" - come and remove these environemt variables before pushing o !
+  credentials: {
+    accessKeyId:process.env.REACT_APP_ACCESS_KEY_ID,
+    secretAccessKey:process.env.REACT_APP_SECRET_ACCESS_KEY,
+  },
+});
+
+
+
+
+     try {
+      const params = {
+        Destination: {
+          ToAddresses: [req.body.email], // recipient email
+        },
+        Message: {
+          Body: {
+            Text: {
+              Data: "Welcome to the Ufarmx platform! 🚀.",
+            },
+            Html: {
+              Data: ` <h2>Welcome to uFarmX!</h2>
+                     <p>Dear <strong>${req.body.firstName &&req.body.firstName||req.body.lastName &&req.body.lastName }</strong>,</p>
+                     <br/>
+                     <br/>
+                      <p>You have been registered as ${req.body.role && req.body.role === "Admin"?"an":"a"} ${req.body.role && req.body.role} on the platform. Welcome to the team!!!!!.</p>
+                      <br/>
+                      <p>Your account has been created. And your password is ${req.body.password &&req.body.password}.</p>
+                      <br/>
+  
+                     
+  
+                      <p>Kindly login to the platform with your email and password.</p>
+                      <br/>
+  
+                      <p>Warm Regards,</p>
+                      <p>– The uFarmX Team</p>`
+            },
+          },
+          Subject: {
+            Data: "Welcome to UfarmX – Empowering Farmers Together",
+          },
+        },
+        Source: 'info@ufarmx.com'//process.env.SES_FROM_EMAIL, // must be a verified SES sender
+      };
+  
+      const command = new SendEmailCommand(params);
+      /*const response =*/ await sesClient.send(command);
+  
+     // console.log("✅ Email sent successfully:", response.MessageId);
+      //res.status(201).json(createdRetailer)
+      return res.status(201).json({ ...createdRetailer, message: "successful" });
+
+
+
+      /*SEND WELCOME EMAIL TO RETAILER -END*/
+    
+    } catch (error) {
+      console.error("❌ Error sending email:", error);
+      return res.status(200).json({ message: "Server error, email not sent" });
+    }
 
 
 }
