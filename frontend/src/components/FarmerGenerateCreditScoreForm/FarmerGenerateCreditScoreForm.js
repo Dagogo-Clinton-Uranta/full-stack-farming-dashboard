@@ -79,6 +79,10 @@ const schema = Yup.object().shape({
   }));
 
 
+
+  
+
+
 export default function FarmerGenerateCreditScoreForm() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -546,7 +550,7 @@ else{
                 image={file ? file : imageUrl !== "" ? imageUrl : DEFAULTIMG}
                 alt="IMG"
               />
-              <Button component="label" variant="contained" style={{ minHeight: '45px', minWidth: '145px', backgroundColor: '#0A6054', marginTop: '15px' }}>
+              <Button component="label" variant="contained" style={{ minHeight: '45px', minWidth: '145px', backgroundColor: '#0A6054', marginTop: '15px',boxShadow:"none",position:"relative",top:"-0.5rem" }}>
               <FaCamera style={{marginRight:"0.5rem",color:"white"}} /> <b>Take Photo</b>
                 <input
                   type="file"
@@ -562,37 +566,41 @@ else{
 
    <>
 
-   <Grid container sx={{display:"flex",justifyContent:"center",flexDirection:{xs:"column",sm:"row"},gap:{md:"3rem"}}}>
+   <Grid container sx={{display:"flex",justifyContent:"center",flexDirection:{xs:"column",sm:"row"},gap:{md:"3rem"} }}>
      <Grid item sm={fields && fields.length < 2 ?12:5 }  xs={12}    > 
-       <Stack spacing={3}  sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:{xs:"center",sm:"flex-start"},justifyContent:"center"}}  >
+       <Stack spacing={3}  sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:{xs:"center",sm:"flex-start"},justifyContent:"center",marginTop:"-3rem"}}  >
+   
 
+
+
+ 
+ 
  {
-  <>
-    <FormControl
+  
+  <FormControl
   sx={{
     width: "100%",
     maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" },
   }}
   variant="outlined"
 >
-    <InputLabel id="age-label">Age</InputLabel>
-      <Select
-        labelId="age-label"
-        id="age-select"
-        value={age}
-        onChange={(e) => setAge(e.target.value)}
-        label="Age"
-        sx={{ color: 'black',width:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"},height:"3rem", backgroundColor: "#F9FAFB", paddingLeft: '1rem', color: 'gray', paddingRight: '1rem'  }}
-      
-      >
-        {ageOptions.map((ageValue) => (
-          <MenuItem key={ageValue} value={ageValue}>
-            {ageValue} 
-          </MenuItem>
-        ))}
-      </Select>
-</FormControl>
- </>
+<InputLabel id="age-label" shrink>Age</InputLabel>
+  <Select
+    labelId="age-label"
+    id="age-select"
+    value={age}
+    onChange={(e) => setAge(e.target.value)}
+    label="Age"
+    sx={{ color: 'black',width:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"},height:"3rem", backgroundColor: "#F9FAFB", paddingLeft: '1rem', color: 'gray', paddingRight: '1rem'  }}
+   
+  >
+    {ageOptions.map((ageValue) => (
+      <MenuItem key={ageValue} value={ageValue}>
+        {ageValue} 
+      </MenuItem>
+    ))}
+  </Select>
+  </FormControl>
     }
 
 
@@ -618,7 +626,7 @@ else{
         
 
 
-             <div style={{marginTop:"3.2rem"}}>
+             <div style={{marginTop:"1.6rem"}}>
                    ID (Government Identification)*
                   <div style={inputContainer2}>
                   <FormControl style={{position:"relative",left:"-0rem",top:"-0rem",scale:"0.9"}}>
@@ -641,7 +649,7 @@ else{
                 </div>
 
 
-                <div style={{marginTop:"1rem"}}>
+                <div style={{marginTop:"0.5rem"}}>
                    Do you have a smartphone ?*
                   <div style={inputContainer2}>
                   <FormControl style={{position:"relative",left:"-0rem",top:"-0rem",scale:"0.9"}}>
@@ -674,7 +682,7 @@ else{
       
     
       <Grid item xs={12} sm={5} > 
-       <Stack spacing={3}  sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:{xs:"center",sm:"flex-start"},justifyContent:"center",marginTop:"-1.5rem"}} >
+       <Stack spacing={3}  sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:{xs:"center",sm:"flex-start"},justifyContent:"center",marginTop:"-3rem"}} >
       
 
 {
@@ -686,12 +694,12 @@ else{
   variant="outlined"
 >
   {/* Label for Select */}
-  <InputLabel id="hi-label">Gender</InputLabel>
+  <InputLabel id="hi-label" shrink>Gender</InputLabel>
 
   <Select
     sx={{
       backgroundColor: "#FFFFFF",
-      borderRadius: "0.1rem",
+      borderRadius: "0.5rem",
       width: "100%",
       height: '3rem',
       paddingLeft: '1rem',
@@ -731,12 +739,12 @@ else{
   variant="outlined"
 >
   {/* Label for Select */}
-  <InputLabel id="marital-status-label">Marital Status</InputLabel>
+  <InputLabel id="marital-status-label" shrink>Marital Status</InputLabel>
 
   <Select
     sx={{
       backgroundColor: "#FFFFFF",
-      borderRadius: "0.1rem",
+      borderRadius: "0.5rem",
       width: "100%",
       height: '3rem',
       paddingLeft: '1rem',
@@ -775,12 +783,12 @@ else{
       variant="outlined"
     >
       {/* Label for Select */}
-      <InputLabel id="no-of-children-label">No of Children</InputLabel>
+      <InputLabel id="no-of-children-label" shrink>No of Children</InputLabel>
 
       <Select
         sx={{
           backgroundColor: "#FFFFFF",
-          borderRadius: "0.1rem",
+          borderRadius: "0.5rem",
           width: "100%",
           height: '3rem',
           paddingLeft: '1rem',
@@ -823,12 +831,12 @@ else{
   variant="outlined"
 >
   {/* Label for Select */}
-  <InputLabel id="hi-3-label">ID type</InputLabel>
+  <InputLabel id="hi-3-label" shrink>ID type</InputLabel>
 
   <Select
     sx={{
       backgroundColor: "#FFFFFF",
-      borderRadius: "0.1rem",
+      borderRadius: "0.5rem",
       width: "100%",
       height: '3rem',
       paddingLeft: '1rem',
@@ -862,6 +870,36 @@ else{
 
 
 
+        {
+
+<Paper sx={{ width: '100%', maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"}  }}>
+<PhoneInput
+  country={'us'} // Default country (you can change to any valid country code)
+  value={phone}
+  required
+  onChange={setPhone} // Update the phone number on change
+  enableSearch={true} // Allow users to search for countries
+  placeholder="Enter phone number"
+  inputStyle={{
+    backgroundColor: "#F9FAFB", // Match your input background color
+    width: '100%',
+    height: '3rem',
+    borderRadius: '0.1rem',
+    paddingLeft: '3rem',
+    color: 'black',
+  }}
+  buttonStyle={{
+    backgroundColor: "#FFFFFF", // Match the select button background
+    borderRadius: '0.1rem',
+    height: '3rem',
+  }}
+  containerStyle={{
+    width: '100%',
+   
+  }}
+/>
+</Paper>
+        }
 
 
         
@@ -897,8 +935,8 @@ else{
  
 <>
      
-<Grid item xs={12}style={{maxWidth:"1000px",width:"90%",display:"flex",flexDirection:"column",alignItems:"flex-start", justifyContent:"center",marginBottom:"2.5rem",marginLeft:"2.5rem"}}>
-          <Typography color="textPrimary" variant="p" component="p" style={{ color: '#000000',position:"relative" }}>
+<Grid item xs={12}style={{maxWidth:"1100px",width:"90%",display:"flex",flexDirection:"column",alignItems:"flex-start", justifyContent:"center",marginBottom:"2.5rem",marginLeft:"0rem"}}>
+          <Typography color="textPrimary" variant="p" component="p" style={{ color: '#000000',position:"relative",top:"0rem" }}>
             Farm Information
           </Typography>
 
@@ -906,25 +944,26 @@ else{
           <Divider sx={{width:"100%", backgroundColor:"#90C434"}}/>
   </Grid>
 
-  <Grid container spacing={2} xs={12} sx={{display:"flex",alignItems:"center",flexDirection:{xs:"column",sm:"row"},justifyContent:"center",gap:"2rem"}} > 
+  <Grid container spacing={2} xs={12} sx={{width:"92%",display:"flex",alignItems:"center",flexDirection:{xs:"column",sm:"row"},justifyContent:"center",gap:"2rem"}} > 
     <Grid item xs={5} > 
-       <Stack spacing={3}   sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:{xs:"center",sm:"flex-start"},justifyContent:"center"}} >
+       <Stack spacing={3}   sx={{minHeight:"100%",paddingTop:"0rem", marginTop:"-3rem",display:"flex", alignItems:{xs:"center",sm:"flex-start"},justifyContent:"center"}} >
 
  {
  <FormControl
  sx={{
    width: "100%",
    maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" },
+   position:"relative",top:"3rem"
  }}
  variant="outlined"
 >
  {/* Label for Select */}
- <InputLabel id="hi-label">Farming Type</InputLabel>
+ <InputLabel id="hi-label" shrink>Farming Type</InputLabel>
 
  <Select
    sx={{
      backgroundColor: "#FFFFFF",
-     borderRadius: "0.1rem",
+     borderRadius: "0.5rem",
      width: "100%",
      height: '3rem',
      paddingLeft: '1rem',
@@ -954,7 +993,7 @@ else{
 
 }
 
-        <div style={{marginTop:"3.2rem"}}>
+        <div style={{marginTop:"3.2rem",position:"relative",top:"3rem"}}>
                    Farm Size (Acre / Hectare) 
                   <div style={inputContainer2}>
                   <FormControl style={{position:"relative",left:"-0rem",top:"-0rem",scale:"0.9"}}>
@@ -981,7 +1020,7 @@ else{
  
 
  
- <Grid container xs={10} style={{display:"flex",justifyContent:"flex-start",alignItems:"center",gap:"2rem"}} >
+ <Grid container xs={10} style={{display:"flex",justifyContent:"flex-start",alignItems:"center",gap:"2rem",marginTop:"7.2rem"}} >
 
   <Grid item xs={6}>
   {/*<Select
@@ -1094,12 +1133,12 @@ else{
   variant="outlined"
 >
   {/* Label for Select */}
-  <InputLabel id="hi-label">Where do you sell your products?</InputLabel>
+  <InputLabel id="hi-label" shrink>Where do you sell your products?</InputLabel>
 
   <Select
     sx={{
       backgroundColor: "#FFFFFF",
-      borderRadius: "0.1rem",
+      borderRadius: "0.5rem",
       width: "100%",
       height: '3rem',
       paddingLeft: '1rem',
@@ -1139,12 +1178,12 @@ else{
   variant="outlined"
 >
   {/* Label for Select */}
-  <InputLabel id="his-label">Farming Experience</InputLabel>
+  <InputLabel id="his-label" shrink>Farming Experience</InputLabel>
 
   <Select
     sx={{
       backgroundColor: "#FFFFFF",
-      borderRadius: "0.1rem",
+      borderRadius: "0.5rem",
       width: "100%",
       height: '3rem',
       paddingLeft: '1rem',
@@ -1318,12 +1357,12 @@ else{
   variant="outlined"
 >
   {/* Label for Select */}
-  <InputLabel id="hi-label">Previous Chemicals Used</InputLabel>
+  <InputLabel id="hi-label" shrink>Previous Chemicals Used</InputLabel>
 
   <Select
     sx={{
       backgroundColor: "#FFFFFF",
-      borderRadius: "0.1rem",
+      borderRadius: "0.5rem",
       width: "100%",
       height: '3rem',
       maxWidth: { xs: "25rem", sm: "70%", md: "80%", lg: "100%" },
@@ -1367,12 +1406,12 @@ else{
   variant="outlined"
 >
   {/* Label for Select */}
-  <InputLabel id="hi-label">Input</InputLabel>
+  <InputLabel id="hi-label" shrink>Input</InputLabel>
 
   <Select
     sx={{
       backgroundColor: "#FFFFFF",
-      borderRadius: "0.1rem",
+      borderRadius: "0.5rem",
       width: "100%",
       height: '3rem',
       paddingLeft: '1rem',
@@ -1443,7 +1482,7 @@ else{
 
 
 
-<Grid item  sm ={10.2} xs={10.5} style={{display:"flex",justifyContent:"center",alignItems:"center"}}>
+<Grid item  sm ={10} xs={10} style={{display:"flex",justifyContent:"flex-start",alignItems:"center"}}>
    <TextField
           key={"Challenges"}
           label={'Challenges'}
@@ -1466,7 +1505,7 @@ else{
                 }
             }
         }}
-          sx={{ color:'black',maxWidth:{xs:"20rem",sm:"70%",md:"90%",lg:"100%"} }}
+          sx={{ color:'black',position:"relative",left:"0.5rem",maxWidth:{xs:"20rem",sm:"70%",md:"90%",lg:"93.5%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
             style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
@@ -1478,9 +1517,9 @@ else{
  </Grid>
 
 
-<Grid item sm={10.2} xs={10.5} style={{width:"100%"}}>
+<Grid item sm={10} xs={10} style={{width:"100%"}}>
       {
-     <Box sx={{width:{xs:"20rem",sm:"70%",md:"90%",lg:"100%"},padding: '10px', border: '1px solid #00000033',marginLeft:{xs:"20.5rem",sm:"9rem",md:"3rem",lg:"0rem"} }}>
+     <Box sx={{position:"relative",left:"0.5rem",width:{xs:"20rem",sm:"70%",md:"90%",lg:"93.5%"},padding: '10px', border: '1px solid #00000033',marginLeft:{xs:"20.5rem",sm:"9rem",md:"3rem",lg:"0rem"} }}>
               <> 
                  &nbsp; 
                {  challenges.map((chipItem,index)=>(
@@ -1497,7 +1536,7 @@ else{
 
   <Grid container spacing={1} xs={12} sx={{display:"flex",alignItems:"center",flexDirection:{xs:"column",sm:"row"},justifyContent:"flex-start",gap:"0.3rem",marginTop:"0.5rem",position:"relative",left:"0.5rem"}} > 
       <Grid item xs={12} sm={5} > 
-      <Stack spacing={3} sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:{xs:"center",sm:"flex-start"},justifyContent:"center"}} >
+      <Stack spacing={3} sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:{xs:"center",sm:"flex-start"},justifyContent:"center",position:"relative",left:"1rem"}} >
       
                <div style={{marginTop:"0.7rem"}}>
                    Education / Training
@@ -1558,7 +1597,7 @@ else{
 
 
 
-        <div style={{marginTop:"3rem"}}>
+        <div style={{marginTop:"3rem",position:"relative",top:"0.5rem"}}>
 
           <p style={{fontWeight:"500"}}> 
          Land Ownership
@@ -1592,17 +1631,18 @@ else{
              <FormControl
              sx={{
                width: "100%",
-               maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" },
+               maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "90%" },
+               position:"relative",top:"0.1rem"
              }}
              variant="outlined"
            >
              {/* Label for Select */}
-             <InputLabel id="hi-label">Sales Channel</InputLabel>
+             <InputLabel id="hi-label" shrink>Sales Channel</InputLabel>
            
              <Select
                sx={{
                  backgroundColor: "#FFFFFF",
-                 borderRadius: "0.1rem",
+                 borderRadius: "0.5rem",
                  width: "100%",
                  height: '3rem',
                  paddingLeft: '1rem',
@@ -1640,7 +1680,7 @@ else{
       </Grid>
 
        <Grid item xs={12} sm={5}> 
-       <Stack spacing={3} sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:{xs:"center",sm:"flex-start"},justifyContent:"center"}} >
+       <Stack spacing={3} sx={{width:"90%",minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:{xs:"center",sm:"flex-start"},justifyContent:"center"}} >
         
 
        <div style={{marginTop:"0.7rem",width:"100%"}}>
@@ -1658,7 +1698,7 @@ else{
                  position: "relative",
                  left: "-0rem",
                  top: "-0rem",
-                 scale: "0.9",
+                 scale: "1",
                  width:"100%"
                }}
              >
@@ -1968,8 +2008,8 @@ else{
 
 <>
 
-<Grid item xs={12} style={{maxWidth:"1000px",width:"90%",display:"flex",flexDirection:"column",alignItems:"flex-start", justifyContent:"center",marginLeft:"2.5rem"}}>
-    <Typography color="textPrimary" variant="p" component="p" style={{ color: '#000000',position:"relative" }}>
+<Grid item xs={12} style={{maxWidth:"1050px",width:"100%",display:"flex",flexDirection:"column",alignItems:"flex-start", justifyContent:"center",marginLeft:"0rem",position:"relative",left:"2rem"}}>
+    <Typography color="textPrimary" variant="p" component="p" style={{ color: '#000000',position:"relative", }}>
       Farm Information
     </Typography>
 
@@ -1977,8 +2017,8 @@ else{
     <Divider sx={{width:"100%", backgroundColor:"#90C434"}}/>
 </Grid>
 
-<Grid container xs={12} style={{display:"flex",alignItems:"center",justifyContent:"center",gap:"3rem",marginTop:"3rem"}} > 
-<Grid item  sm={5} xs={12} style={{display:"flex",justifyContent:"center",alignItems:"center"}} > 
+<Grid container xs={12} style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:"3rem",marginTop:"3rem",position:"relative",left:"7rem"}} > 
+<Grid item  sm={5} xs={12} style={{display:"flex",justifyContent:"center",alignItems:"flex-start",position:"relative",top:"-3rem"}} > 
  <Stack spacing={3} >
 
          <div style={{display:"inline-flex"}}>Farming Type:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{"Crop"}</span></div>
@@ -2090,8 +2130,7 @@ else{
 
 <LoadingButton 
  
-//  onClick={()=>{ submitResponse(finalObject,selectedFile && selectedFile.selectedFile)  }}
- onClick={()=>{ handleGenerateCreditScore() }}
+ onClick={()=>{ submitResponse(finalObject,selectedFile && selectedFile.selectedFile)  }}
  size="large" type="button" variant="contained" disabled={loading} sx={{ width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},fontWeight:"500",color: 'white',backgroundColor: '#0A6054',borderRadius:"0.5rem"}}>
 
  {loading ? "Loading..." : "Submit"}
@@ -2175,6 +2214,5 @@ else{
 
 
 
-    </>
-  );
+    </>  );
 }

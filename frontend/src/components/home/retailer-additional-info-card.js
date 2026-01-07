@@ -176,12 +176,12 @@ export default function RetailerAdditionalInfoCard({data,type,image,agentId,agen
 
                 <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
                     <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.7rem", sm: "1rem" }, fontWeight: 500, color: '#101828' }}>Gender</Box>
-                    <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.7rem", sm: "1rem" }, color: '#101828' }}>{data && data.gender ? data.gender : "Male"}</Box>
+                    <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.7rem", sm: "1rem" }, color: '#101828' }}>{data && data.gender ? data.gender : " "}</Box>
                 </Box>
                 
                 <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
                     <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.7rem", sm: "1rem" }, fontWeight: 500, color: '#101828' }}>Marital Status</Box>
-                    <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.7rem", sm: "1rem" },  color: '#101828' }}>{data?.maritalStatus || "Married"}</Box>
+                    <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.7rem", sm: "1rem" },  color: '#101828' }}>{data?.maritalStatus || " "}</Box>
                 </Box>
 
                 <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
@@ -192,14 +192,14 @@ export default function RetailerAdditionalInfoCard({data,type,image,agentId,agen
                                 <span key={index} style={{ marginRight: "0rem" }}> {item}{index !== data.phone.split('/').length - 1 ? ',' : ''} </span>
                             ))
                             :
-                            data?.phone || data?.phoneNumber || "+255 090 094"
+                            data?.phone || data?.phoneNumber || " "
                         }
                     </Box>
                 </Box>
                 
                 <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
                     <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.8rem", sm: "1rem" }, fontWeight: 500, color: '#101828' }}>Shop Address</Box>
-                    <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.8rem", sm: "1rem" }, color: '#101828' }}>{data?.shopAddress || "No. 7 Adams Street."}</Box>
+                    <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.8rem", sm: "1rem" }, color: '#101828' }}>{data?.shopAddress || " "}</Box>
                 </Box>
 
                 <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 

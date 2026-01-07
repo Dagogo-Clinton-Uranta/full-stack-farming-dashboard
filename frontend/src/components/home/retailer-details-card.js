@@ -245,7 +245,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
                 
                    color: "black !important",
                 }}>
-                  {data && data.companyName? data.companyName:"Sample Retailers"}
+                  {data && data.companyName? data.companyName:" "}
                 </div>
               }
 
@@ -256,7 +256,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
                 top: "-0.2rem", 
                 marginBottom: "0.5rem" 
               }}>
-                Onboard Date: <b>{data && data.createdAt && !isNaN(new Date(data.createdAt).getTime()) ? new Date(data.createdAt).toDateString() : data && data.createdAt && !isNaN(new Date(data.createdAt).getTime()) ? new Date(data.createdAt).toDateString() : "Sept 23rd, 2025"}</b> 7:16PM
+                Onboard Date: <b>{data && data.createdAt && !isNaN(new Date(data.createdAt).getTime()) ? new Date(data.createdAt).toDateString() : data && data.createdAt && !isNaN(new Date(data.createdAt).getTime()) ? new Date(data.createdAt).toDateString() : " "}</b> 7:16PM
               </div>
 
               {agentAddedId &&
@@ -269,7 +269,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                 <FaIdCard style={{ fontSize: "0.9rem", cursor: "pointer" }}/>
                 <span style={{ wordBreak: "break-all",fontSize: "0.9rem" }}>
-                  {agentId}&nbsp;&nbsp;{data && data.gps ? data.gps:"14.4831° , 20.9592°"}
+                  {agentId}&nbsp;&nbsp;{data && data.gps ? data.gps:" "/*"14.4831° , 20.9592°"*/}
                 </span>
               </div>
 
@@ -285,14 +285,14 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
                   <FaMapMarker style={{ fontSize: "0.9rem", position: "relative", top: "0.3rem", cursor: "pointer" }}/>
                   &nbsp;&nbsp;
                   <div style={{ maxWidth: "16rem", wordBreak: "break-word" }}>
-                    {data && data.address ? (data.address.length > 25 ? `${data.address.slice(0,25)}...`:data.address ) : "79 BarrackRoad, Orile Iganmu..."}
+                    {data && data.address ? (data.address.length > 25 ? `${data.address.slice(0,25)}...`:data.address ) : " "}
                   </div>
                 </div>
               }
 
               <div style={{ fontSize: "0.9rem"}}>
                 <FaEnvelope className="iconHover" style={{ fontSize: "0.9rem", cursor: "pointer" }} />
-                &nbsp;&nbsp;- {data && data.email? data.email:"sample@retailers.com"}
+                &nbsp;&nbsp;- {data && data.email? data.email:" "}
               </div>
             </div>
 

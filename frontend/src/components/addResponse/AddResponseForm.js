@@ -179,7 +179,7 @@ const handleChange = (e) => {
 
 <>
     
-     <Grid container xs={12} spacing={2} sx={{width: {xs: "100%", sm: "1100px"}, display:"flex", alignItems:"center", justifyContent:"center", gap: {xs: "1rem", sm: "4rem"}}}>  
+     <Grid container xs={12} spacing={2} sx={{width: {xs: "100%", sm: "1100px"}, display:"flex", alignItems:"flex-start", justifyContent:"flex-start", gap: {xs: "1rem", sm: "4rem"}}}>  
      
    { responseInFocus && responseInFocus.responseObject ?
    

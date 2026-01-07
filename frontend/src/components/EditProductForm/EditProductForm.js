@@ -617,8 +617,8 @@ setUnitQuantity(productInFocus.unitQuantity)
           value={teacherPassportFile.selectedFileName}
           placeholder={"click to select an image"}
          // onChange={(e)=>{setNextHarvestQuantity(e.target.value);console.log("NEXT HARVEST QUANTITY-->",e.target.value)} }
-         // sx={{ color: 'black',maxWidth:{xs:"30rem",sm:"100%"} }}
-          style={{minWidth:"100%"}}
+          //sx={{ color: 'black',maxWidth:{xs:"30rem",sm:"100%"} }}
+          style={{minWidth:"27.5rem",maxWidth:'27.5rem'}}
           InputLabelProps={{ shrink: true }}
           InputProps={{
             style: { height: '3rem', paddingLeft: '1rem', color: 'black' },
