@@ -987,7 +987,7 @@ export default function RequestInfoTwoCard() {
 
 
             {/*Status changer*/}
-            {/*<Box
+           {/* <Box
             sx={{
               width: "100%",            // occupy full width at all sizes
               flexBasis: "100%",        // force new row in flex layout
@@ -1035,6 +1035,7 @@ export default function RequestInfoTwoCard() {
                 <MenuItem value="Pending">Pending</MenuItem>
                 <MenuItem value="Denied">Deny</MenuItem>
                 <MenuItem value="Activated">Activate</MenuItem>
+                <MenuItem value="Closed">Close</MenuItem>
               </Select>
             </Box>
           
@@ -1059,7 +1060,7 @@ export default function RequestInfoTwoCard() {
               Submit
             </Button>
           
-          </Box>*/}
+          </Box> */}
 
 
   {/* Offer Letter Url */}

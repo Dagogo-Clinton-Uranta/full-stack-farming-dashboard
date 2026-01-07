@@ -22,7 +22,7 @@ const RetailerSchema =  mongoose.Schema({
         companyAddress:{type:String,required:false ,default:"sample address"},
       retailer_user_id:{type:mongoose.Schema.Types.ObjectId,required:false, ref:'User'},
       availableBalance:{type:Number ,required:false ,default:0},
-
+         profit:{type:Number ,required:false ,default:0},
         //price:{type:String ,required:false ,default:"0"},
         
 
