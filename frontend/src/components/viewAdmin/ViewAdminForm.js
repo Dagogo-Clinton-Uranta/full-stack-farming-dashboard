@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState,useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 // @mui
 import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox, Grid, Button, Avatar, FormControl, MenuItem, Select } from '@mui/material';
@@ -68,7 +68,7 @@ export default function AddAdminForm() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const classes = useStyles();
-  const { adminInFocus } = useSelector((state) => state.group);
+  const { adminInFocus,allUsers } = useSelector((state) => state.group);
   
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState(adminInFocus && adminInFocus.email);
@@ -79,6 +79,20 @@ export default function AddAdminForm() {
   const [role,setRole]=  useState(adminInFocus && adminInFocus.role);
 
  
+  useEffect(()=>{
+
+if(adminInFocus && adminInFocus.user_id){
+ 
+
+  const matchingUser = allUsers.find(user => user._id === adminInFocus.user_id);
+  if (matchingUser) {
+
+    console.log("MATCHING USER IS-->",matchingUser)
+  setEmail(matchingUser && matchingUser.email)
+}
+
+}
+  },[])
 
 
   const stateSetters = {
@@ -214,7 +228,7 @@ const generatedString =uuidv4()
         <TextField
             name="Email"
             placeholder="Email Address *"
-            component="label"
+            
             required
             fullWidth
             value={email}
@@ -222,13 +236,27 @@ const generatedString =uuidv4()
             className={classes.searchInput}
             InputProps={{
               disableUnderline: true,
+              sx: {
+                "& input": {
+                  color: "#000",
+                },
+              },
               style:{
                 width:"100%",
                 height:"3rem",
                 backgroundColor:"white",
                 border:"0px solid white",
-                paddingLeft:"20px"
+                paddingLeft:"20px",
+                color: "#000",
               }
+
+            }}
+
+            sx={{
+              color: "#000",
+              "& .MuiInputBase-input": {
+                color: "#000 !important",
+              },
             }}
           />
         </div>

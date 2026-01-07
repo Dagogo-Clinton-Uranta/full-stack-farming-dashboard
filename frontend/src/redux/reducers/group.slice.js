@@ -8,6 +8,7 @@ const initialState = {
        allProducts: [], 
        currentProductsToDisplay: [], 
        allAdmins: [], 
+       allUsers: [],
        allSuperAdmins: [], 
        allFarmersForThisAgent: [], 
        filteredFarmers:[],
@@ -254,6 +255,11 @@ saveCurrentProductsToDisplay: (state, action) => {
   saveAllAdmins: (state, action) => {
     state.allAdmins = action.payload;
 },
+
+saveAllUsers: (state, action) => {
+  state.allUsers = action.payload;
+},
+
 saveAllSuperAdmins: (state, action) => {
   state.allSuperAdmins = action.payload;
 },
@@ -432,6 +438,7 @@ export const {
  saveAllProducts,
  saveCurrentProductsToDisplay,
  saveAllAdmins,
+ saveAllUsers,
  saveChatGptAnswer,
  saveAllSuperAdmins,
  saveAllFarmersForThisAgent,

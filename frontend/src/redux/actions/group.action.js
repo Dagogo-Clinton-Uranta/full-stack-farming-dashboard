@@ -76,6 +76,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveProductsForRequestInFocus,
   clearCurrentRetailerFarmersToDisplay,
   saveRetailerInFocus,
+  saveAllUsers,
 
 
 } from '../reducers/group.slice';
@@ -893,6 +894,8 @@ let users =[]
   .then((results) => {
     console.log("results from all USERS AND ADMINS",results)
      users = results.data
+
+     dispatch(saveAllUsers(users))
     
   })
 
