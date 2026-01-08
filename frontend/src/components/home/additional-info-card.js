@@ -73,8 +73,48 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
   
   function normalizeAge(ageValue) {
   
+    const ISO_MONGO_REGEX =
+    /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?([+-]\d{2}:\d{2}|Z)$/;
+  
+  const JS_DATE_STRING_REGEX =
+    /^[A-Z][a-z]{2} [A-Z][a-z]{2} \d{2} \d{4} \d{2}:\d{2}:\d{2} GMT[+-]\d{4} \(.+\)$/;
+  
+  function isMongoDateString(value) {
+    return (
+      typeof value === "string" &&
+      (ISO_MONGO_REGEX.test(value) || JS_DATE_STRING_REGEX.test(value))
+    );
+  }
+
+
     // If it's null, undefined, or empty, return as is
     if (!ageValue) return ageValue;
+   
+
+   
+
+  if(isMongoDateString(ageValue) ){
+    const dateChecker = new Date(ageValue);
+
+  if (!isNaN(dateChecker.getTime())) {
+    const today = new Date();
+    let age = today.getFullYear() - dateChecker.getFullYear();
+    console.log("WHAT IS THIS NEGATIVE AGE 1 ====>",today.getFullYear())
+    console.log("WHAT IS THIS NEGATIVE AGE 2 =====>",ageValue)
+
+    const m = today.getMonth() - dateChecker.getMonth();
+
+    // Adjust if birthday hasn’t occurred yet this year
+    if (m < 0 || (m === 0 && today.getDate() < dateChecker.getDate())) {
+      age--;
+    }
+
+    return age;
+  }
+
+}else{
+
+
 
 
     // If it's a string that contains the word "year", just return it as is
@@ -87,9 +127,9 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
     if (typeof ageValue === "number") return ageValue.toString();
   
     // If it's a string that contains the word "year", just return it as is
-    if (typeof ageValue === "string" && ageValue.toLowerCase().includes("year")) {
-      return ageValue;
-    }
+       if (typeof ageValue === "string" && ageValue.toLowerCase().includes("year")) {
+         return ageValue;
+       }
   
     // If it looks like a date string, try to parse it
     const date = new Date(ageValue);
@@ -105,6 +145,8 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
   
       return age;
     }
+
+  }
   }
 
   useEffect(() => {
@@ -497,7 +539,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
           <Box sx={{ scale: "1", display: "flex", width: {sm:"47%",xs:"90%"}, flexDirection: "column", alignItems: "center", justifyContent: "flex-start", gap: "1.5rem" }}>
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
               <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" } }}>Age</Box>
-              <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" } }}>{data && data.age!==null && normalizeAge(data.age && data.age.toString()?data.age.toString():data.Age && data.Age.toString()?data.Age.toString() :"0"  )  }</Box>
+              <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" } }}>{data && (data.age!==null ||data.Age !==null) && normalizeAge(data.age && data.age?data.age:data.Age && data.Age?data.Age :"0"  )  }</Box>
             </Box>
 
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
