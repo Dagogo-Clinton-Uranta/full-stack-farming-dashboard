@@ -536,7 +536,7 @@ export default function RequestInfoTwoCard() {
         <Box sx={{ display: "flex", flexDirection: "row", alignItems: "center",justifyContent:"flex-end" ,width:"100%" }}>
             
              <a
-             href={requestInFocus.offerLetterUrl}
+             href={(requestInFocus.requestDocs &&requestInFocus.requestDocs.offerLetterUrl)  ||requestInFocus.offerLetterUrl}
              target="_blank"
              rel="noopener noreferrer"
              style={{
@@ -716,7 +716,7 @@ export default function RequestInfoTwoCard() {
   <Box sx={{ display: "flex", flexDirection: "row", alignItems: "center",justifyContent:"flex-end" ,width:"100%" }}>
             
             <a
-            href={requestInFocus.offerLetterUrl?requestInFocus.offerLetterUrl:"https://ufarmx-media.s3.eu-west-2.amazonaws.com/1.png"}
+            href={(requestInFocus.requestDocs &&requestInFocus.requestDocs.offerLetterUrl)  || requestInFocus.offerLetterUrl}
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -885,7 +885,7 @@ export default function RequestInfoTwoCard() {
   <Box sx={{ display: "flex", flexDirection: "row", alignItems: "center",justifyContent:"flex-end" ,width:"100%" }}>
             
             <a
-            href={requestInFocus.offerLetterUrl?requestInFocus.offerLetterUrl:"https://ufarmx-media.s3.eu-west-2.amazonaws.com/1.png"}
+            href={(requestInFocus.requestDocs &&requestInFocus.requestDocs.offerLetterUrl)  ||requestInFocus.offerLetterUrl}
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -1067,7 +1067,7 @@ export default function RequestInfoTwoCard() {
         <Box sx={{ display: "flex", flexDirection: "row", alignItems: "center",justifyContent:"flex-end" ,width:"100%" }}>
             
             <a
-            href={requestInFocus.offerLetterUrl?requestInFocus.offerLetterUrl:"https://ufarmx-media.s3.eu-west-2.amazonaws.com/1.png"}
+            href={(requestInFocus.requestDocs &&requestInFocus.requestDocs.offerLetterUrl)  ||requestInFocus.offerLetterUrl}
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -1170,7 +1170,7 @@ export default function RequestInfoTwoCard() {
   <Box sx={{ display: "flex", flexDirection: "row", alignItems: "center",justifyContent:"flex-end" ,width:"100%" }}>
             
             <a
-            href={requestInFocus.offerLetterUrl?requestInFocus.offerLetterUrl:"https://ufarmx-media.s3.eu-west-2.amazonaws.com/1.png"}
+            href={(requestInFocus.requestDocs &&requestInFocus.requestDocs.offerLetterUrl)  ||requestInFocus.offerLetterUrl}
             target="_blank"
             rel="noopener noreferrer"
             style={{
