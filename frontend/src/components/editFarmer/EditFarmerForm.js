@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // @mui
-import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox, Grid, Button, Avatar, FormControl, MenuItem, Select } from '@mui/material';
+import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox, Grid, Button, InputLabel, FormControl, MenuItem, Select } from '@mui/material';
 import { LoadingButton } from '@mui/lab';
 // components
 import Iconify from '../iconify';
@@ -188,7 +188,7 @@ const handleChange = (e) => {
      <Grid item xs={12} sm={5}> 
        <Stack spacing={3} sx={{minHeight:"100%", paddingTop:"0rem", display:"flex", alignItems:"flex-start", justifyContent:"flex-start",marginTop:"5rem"}}>
        
-       {Object.keys(responseInFocus).slice(0,Math.floor(Object.keys(responseInFocus).length/2)).map((key) => (
+       {Object.keys(responseInFocus).filter((key) => key !== "agent_user_id").slice(0,Math.floor(Object.keys(responseInFocus).length/2)).map((key) => (
         <TextField 
           sx={{minWidth: "100%", color:"black"}}
           InputLabelProps={{ shrink: true }} 
@@ -196,6 +196,7 @@ const handleChange = (e) => {
           onChange={(e)=>{dispatch(saveResponseInFocus({...responseInFocus,responseInFocus,[key]:e.target.value  } ))  }}
           key={key}
           label={key}
+          fullWidth
           value={responseInFocus && responseInFocus[key]}
           variant="outlined"
         />
@@ -203,8 +204,10 @@ const handleChange = (e) => {
 
        {/**JOSHUA DO NOT MAKE CHANGES */}
           <Grid xs={12} sm={12} item sx={{marginBottom: "0rem", marginRight:"1rem"}}>
-             <FormControl sx={{ minWidth: {xs: "100%", sm: 440}, width:"100%" , background: 'white' }}>
+             <FormControl sx={{ minWidth: {xs: "100%", sm: 440}, width:"100%" , background: 'transparent' }}>
+              <InputLabel id="agent-label" sx={{color:"black", height: '100%'}}>Agent Name</InputLabel>
                   <Select
+                    labelId="agent-label"
                     value={responseInFocus && responseInFocus.agent_user_id}
                     onChange={(e)=>{ dispatch(saveResponseInFocus({...responseInFocus,agent_user_id:e.target.value,agentName:`${currentAgentsToDisplay.filter((item)=>(item.user_id === e.target.value))[0].firstName} ${currentAgentsToDisplay.filter((item)=>(item.user_id === e.target.value))[0].lastName}`  } ))  }}
                     displayEmpty
@@ -233,10 +236,10 @@ const handleChange = (e) => {
       </Grid> 
       
     
-      <Grid item xs={12} sm={5}> 
+      <Grid item xs={12} sm={5} mt={1.3}> 
        <Stack spacing={3}>
        
-       {Object.keys(responseInFocus && responseInFocus).slice((Math.ceil((Object.keys((responseInFocus &&responseInFocus)).length)/2) ), (Object.keys(responseInFocus)).length ).map((key) => (
+       {Object.keys(responseInFocus && responseInFocus).filter((key) => key !== "agentName").slice((Math.ceil((Object.keys((responseInFocus &&responseInFocus)).length)/2) ), (Object.keys(responseInFocus)).length ).map((key) => (
         <TextField 
           sx={{color:"black", width: "100%"}}
           InputLabelProps={{ shrink: true }} 
