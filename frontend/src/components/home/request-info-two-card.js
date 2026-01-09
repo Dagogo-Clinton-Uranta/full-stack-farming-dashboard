@@ -704,13 +704,14 @@ export default function RequestInfoTwoCard() {
        labelId="status-label"
        id="status-select"
        defaultValue="Select"
-       label="Status"
+      //  label="Status"
        onChange={(e) =>
          setCurrentRequest({ ...currentRequest, status: e.target.value })
        }
      >
       
        <MenuItem value="Activated">Activate</MenuItem>
+       <MenuItem value="Denied">Deny</MenuItem>
      </Select>
    </Box>
  
