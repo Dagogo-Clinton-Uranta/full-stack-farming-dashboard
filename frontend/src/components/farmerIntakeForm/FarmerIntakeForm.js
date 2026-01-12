@@ -107,6 +107,7 @@ export default function FarmerIntakeForm() {
   const {formInFocus} =useSelector((state) => state.group);
   //console.log("Form IN FOCUS------->",formInFocus)
  
+  const getTabIndex = (row, col) => row * 2 + col + 1;
 
  
 
@@ -538,6 +539,7 @@ else{
           <TextField
           key={"firstName"}
           label={'First Name'}
+          inputProps={{ tabIndex: getTabIndex(0, 0) }}
           value={firstName}
           onChange={(e)=>{setFirstName(e.target.value)}}
           sx={{ color: 'black',maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"} }}
@@ -553,6 +555,7 @@ else{
        <TextField
           key={"promptKey"}
           label={'Other Names'}
+          inputProps={{ tabIndex: getTabIndex(1, 0) }}
           value={otherNames}
           onChange={(e)=>{setOtherNames(e.target.value)}}
           sx={{ color: 'black',maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"} }}
@@ -581,6 +584,8 @@ else{
     labelId="age-label"
     id="age-select"
     value={age}
+    inputProps={{ tabIndex: getTabIndex(2, 0) }}
+   
     onChange={(e) => setAge(e.target.value)}
     label="Age"
     sx={{ color: 'black',width:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"},height:"3rem", backgroundColor: "#F9FAFB", paddingLeft: '1rem', color: 'gray', paddingRight: '1rem'  }}
@@ -607,6 +612,7 @@ else{
           InputLabelProps={{ shrink: true , 
          
          }}
+         inputProps={{ tabIndex: getTabIndex(3, 0) }}
           InputProps={{
             style: { height: '3rem', paddingLeft: '1rem', color: 'gray',backgroundColor:"#F9FAFB",paddingRight:"1rem", },
           }}
@@ -627,6 +633,7 @@ else{
                      aria-labelledby="demo-radio-buttons-group-label"
                      defaultValue="female"
                      name="radio-buttons-group"
+                     inputProps={{ tabIndex: getTabIndex(4, 0) }}
                    >
                       <FormControlLabel value={true}  control={<Radio  onChange={(e)=>{setHasID(true)}}  style={{color:"grey"}} />}  label={<Typography style={{fontFamily:"Public Sans, sans-serif",position:"relative"}}>Yes </Typography>} />
                      <FormControlLabel  value={false} control={<Radio  onChange={(e)=>{setHasID(false)}} style={{color:"grey"}} />} label={<Typography style={{fontFamily:"Public Sans, sans-serif",position:"relative",}}>No</Typography>}  />
@@ -641,7 +648,7 @@ else{
                 </div>
 
 
-                <div style={{marginTop:"0.5rem"}}>
+                <div style={{marginTop:"0.5rem",position:"relative",top:"-1rem"}}>
                    Do you have a smartphone ?*
                   <div style={inputContainer2}>
                   <FormControl style={{position:"relative",left:"-0rem",top:"-0rem",scale:"0.9"}}>
@@ -650,6 +657,7 @@ else{
                      aria-labelledby="demo-radio-buttons-group-label"
                      defaultValue={true}
                      name="radio-buttons-group"
+                     inputProps={{ tabIndex: getTabIndex(5, 0) }}
                    >
                       <FormControlLabel value={true} control={<Radio onChange={(e)=>{setHasSmartphone(true)}}  style={{color:"grey"}} />}  label={<Typography style={{fontFamily:"Public Sans, sans-serif",position:"relative"}}>Yes </Typography>} />
                      <FormControlLabel  value={false}  control={<Radio onChange={(e)=>{setHasSmartphone(false)}}  style={{color:"grey"}} />} label={<Typography style={{fontFamily:"Public Sans, sans-serif",position:"relative",}}>No</Typography>}  />
@@ -683,6 +691,7 @@ else{
           onChange={(e)=>{setLastName(e.target.value)}}
           sx={{ color: 'black',maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"} }}
           InputLabelProps={{ shrink: true }}
+          inputProps={{ tabIndex: getTabIndex(0, 1) }}
           InputProps={{
             style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
           }}
@@ -712,6 +721,7 @@ else{
       color: 'black',
       backgroundColor: "#F9FAFB",
     }}
+    inputProps={{ tabIndex: getTabIndex(1, 1) }}
     labelId="hi-label"  // Match with InputLabel's `id`
     id="hi"
     value={gender}
@@ -757,6 +767,8 @@ else{
       color: 'black',
       backgroundColor: "#F9FAFB",
     }}
+    inputProps={{ tabIndex: getTabIndex(2, 1) }}
+    
     labelId="marital-status-label"  // Match with InputLabel's `id`
     id="hi"
     value={maritalStatus}
@@ -801,6 +813,7 @@ else{
           color: 'black',
           backgroundColor: "#F9FAFB",
         }}
+        inputProps={{ tabIndex: getTabIndex(3, 1) }}
         labelId="no-of-children-label"  // Match with InputLabel's `id`
         id="hi"
         value={noOfChildren}
@@ -849,6 +862,7 @@ else{
       color: 'black',
       backgroundColor: "#F9FAFB",
     }}
+    inputProps={{ tabIndex: getTabIndex(4, 1) }}
     labelId="hi-3-label"  // Match with InputLabel's `id`
     id="hi"
     value={idTpye}
@@ -894,6 +908,7 @@ else{
     paddingLeft: '3rem',
     color: 'black',
   }}
+  inputProps={{ tabIndex: getTabIndex(5, 1) }}
   buttonStyle={{
     backgroundColor: "#FFFFFF", // Match the select button background
     borderRadius: '0.1rem',
@@ -950,16 +965,17 @@ else{
           <Divider sx={{width:"100%", backgroundColor:"#90C434"}}/>
   </Grid>
 
-  <Grid container spacing={2} xs={12} sx={{width:"92%",display:"flex",alignItems:"center",flexDirection:{xs:"column",sm:"row"},justifyContent:"center",gap:"2rem"}} > 
+  <Grid container spacing={2} xs={12} sx={{width:"92%",display:"flex",alignItems:"center",flexDirection:{xs:"column",sm:"row"},justifyContent:"center",gap:"2rem",marginTop:"-6rem"}} > 
     <Grid item xs={5} > 
-       <Stack spacing={3}   sx={{minHeight:"100%",paddingTop:"0rem", marginTop:"-3rem",display:"flex", alignItems:{xs:"center",sm:"flex-start"},justifyContent:"center"}} >
+       <Stack spacing={3}   sx={{minHeight:"100%",paddingTop:"0rem",position:"relative",top:"2rem",display:"flex", alignItems:{xs:"center",sm:"flex-start"},justifyContent:"center"}} >
 
  {
  <FormControl
  sx={{
    width: "100%",
    maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" },
-   position:"relative",top:"3rem"
+   position:"relative",top:"3rem",
+   
  }}
  variant="outlined"
 >
@@ -967,6 +983,7 @@ else{
  <InputLabel id="hi-label" shrink>Farming Type</InputLabel>
 
  <Select
+ inputProps={{ tabIndex: getTabIndex(6, 0) }}
    sx={{
      backgroundColor: "#FFFFFF",
      borderRadius: "0.5rem",
@@ -999,12 +1016,13 @@ else{
 
 }
 
-        <div style={{marginTop:"3.2rem",position:"relative",top:"3rem"}}>
+        <div style={{position:"relative",top:"2.5rem"}}>
                    Farm Size (Acre / Hectare) 
                   <div style={inputContainer2}>
                   <FormControl style={{position:"relative",left:"-0rem",top:"-0rem",scale:"0.9"}}>
                    {/*<FormLabel id="demo-radio-buttons-group-label">Gender</FormLabel>*/}
                    <RadioGroup  style={{color:"grey",flexDirection:"row"}}
+                   inputProps={{ tabIndex: getTabIndex(7, 0) }}
                      aria-labelledby="demo-radio-buttons-group-label"
                      defaultValue="female"
                      name="radio-buttons-group"
@@ -1023,6 +1041,26 @@ else{
                   </div>
 
             </div>
+
+
+
+
+
+       <TextField
+          key={"promptKey"}
+          label={'Farm Size'}
+          value={farmSize}
+          onChange={(e)=>{setFarmSize(e.target.value)}}
+          sx={{ color: 'black',maxWidth:{xs:"25rem",sm:"70%",md:"80%",lg:"100%"},position:"relative",top:"4rem" }}
+          InputLabelProps={{ shrink: true }}
+          inputProps={{ tabIndex: getTabIndex(8, 0) }}
+          InputProps={{
+            style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
+          }}
+          variant="outlined"
+          fullWidth
+          margin="normal"
+        />
  
 
  
@@ -1061,7 +1099,7 @@ else{
        
     </Select>*/}
 
-       <TextField
+       {/*<TextField OLD GPS TEXTFIELD
           key={"promptKey"}
           label={'Farm Location(GPS)'}
           value={gpsLocation.latitude===null && gpsLocation.longitude===null?'': gpsLocation.latitude + ", " + gpsLocation.longitude}
@@ -1074,7 +1112,63 @@ else{
           variant="outlined"
           fullWidth
           margin="normal"
-        />
+        />*/}
+
+
+
+<TextField
+  key="promptKey"
+  label="Farm Location (GPS)"
+  value={gpsLocation.latitude===null && gpsLocation.longitude===null?'': gpsLocation.latitude + ", " + gpsLocation.longitude}
+  InputLabelProps={{ shrink: true }}
+  inputProps={{ tabIndex: getTabIndex(9, 0) }}
+  variant="outlined"
+  fullWidth
+  margin="normal"
+  InputProps={{
+    style: {
+      height: "3rem",
+      paddingLeft: "1rem",
+      backgroundColor: "#F9FAFB",
+      color: "black",
+    },
+  }}
+  onChange={(e) => {
+    const value = e.target.value;
+    
+
+    // Allow typing freely, parse only when it looks complete
+    const parts = value.split(",").map((p) => p.trim());
+
+    if (parts.length !== 2) return;
+
+    const latitude = Number(parts[0]);
+    const longitude = Number(parts[1]);
+
+    // Validate coordinates
+    if (
+      Number.isNaN(latitude) ||
+      Number.isNaN(longitude) ||
+      latitude < -90 ||
+      latitude > 90 ||
+      longitude < -180 ||
+      longitude > 180
+    ) {
+      return;
+    }
+
+    setGpsLocation({
+      latitude,
+      longitude,
+    });
+  }}
+/>
+
+
+
+
+
+
     </Grid>
 
     <Grid item xs={2}> 
@@ -1091,7 +1185,7 @@ else{
     
 
 
-            <div style={{marginTop:"3.2rem"}}>
+            <div style={{marginTop:"3.2rem",position:"relative",top:"-2.1rem"}}>
                    Do you have insurance ?
                   <div style={inputContainer2}>
                   <FormControl style={{position:"relative",left:"-0rem",top:"-0rem",scale:"0.9"}}>
@@ -1100,6 +1194,7 @@ else{
                      aria-labelledby="demo-radio-buttons-group-label"
                      defaultValue="female"
                      name="radio-buttons-group"
+                     inputProps={{ tabIndex: getTabIndex(10, 0) }}
                    >
                       <FormControlLabel value={true} control={<Radio onClick={(event) => {  setInsurance(true);}}   style={{color:"grey"}} />}  label={<Typography style={{fontFamily:"Public Sans, sans-serif",position:"relative"}}>Yes </Typography>} />
                      <FormControlLabel  value={false} control={<Radio  onClick={(event) => {  setInsurance(false);}}  style={{color:"grey"}} />} label={<Typography style={{fontFamily:"Public Sans, sans-serif",position:"relative",}}>No</Typography>}  />
@@ -1119,8 +1214,9 @@ else{
           label={'Previous Production'}
           value={previousProduction}
           onChange={(event) => {  setPreviousProduction(event.target.value);}} 
-          sx={{ color: 'black',maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"} }}
+          sx={{ color: 'black',maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"},position:"relative",top:"-2.5rem" }}
           InputLabelProps={{ shrink: true }}
+          inputProps={{ tabIndex: getTabIndex(11, 0) }}
           InputProps={{
             style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
           }}
@@ -1133,6 +1229,7 @@ else{
  {       
 <FormControl
   sx={{
+    position:"relative",top:"-2.5rem",
     width: "100%",
     maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" },
   }}
@@ -1151,6 +1248,7 @@ else{
       color: 'black',
       backgroundColor: "#F9FAFB",
     }}
+    inputProps={{ tabIndex: getTabIndex(12, 0) }}
     labelId="hi-label"  // Match with InputLabel's `id`
     id="hi"
     value={whereDoYouSell}
@@ -1178,9 +1276,11 @@ else{
   <FormControl
   sx={{
     width: "100%",
+    position:"relative",top:"-2.5rem",
     marginLeft: { xs: "50%", sm: "0%" },
     maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" },
   }}
+  
   variant="outlined"
 >
   {/* Label for Select */}
@@ -1196,6 +1296,7 @@ else{
       color: 'black',
       backgroundColor: "#F9FAFB",
     }}
+    inputProps={{ tabIndex: getTabIndex(13, 0) }}
     labelId="his-label"  // Match with InputLabel's `id`
     id="his"
     value={farmingExperience}
@@ -1245,7 +1346,7 @@ else{
           label={'Crops/Livestock'}
           value={currentCrops}
           placeholder={"Press Enter to add a new produce"}
-        
+          inputProps={{ tabIndex: getTabIndex(6, 1) }}
 
 
          onChange={(e)=>{
@@ -1265,6 +1366,8 @@ else{
       }}
           sx={{ color: 'black',maxWidth:{xs:"30rem",sm:"70%",md:"80%",lg:"100%"} }}
           InputLabelProps={{ shrink: true }}
+          //inputProps={{ tabIndex: getTabIndex(7, 1) }}
+
           InputProps={{
             style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
           }}
@@ -1276,7 +1379,8 @@ else{
 
     <Grid item xs={12} style={{width:"100%"}}>
       {
-     <Box sx={{maxWidth:{xs:"25rem",sm:"70%",md:"80%",lg:"100%"},padding: '10px', border: '1px solid #00000033' }}>
+     <Box sx={{maxWidth:{xs:"25rem",sm:"70%",md:"80%",lg:"100%"},padding: '10px', border: '1px solid #00000033' }}  inputProps={{ tabIndex: getTabIndex(8, 1) }}
+     >
               <> 
                  &nbsp; 
                {  cropsLivestock.map((chipItem,index)=>(
@@ -1291,20 +1395,6 @@ else{
 
 
 
-   <TextField
-          key={"promptKey"}
-          label={'Farm Size'}
-          value={farmSize}
-          onChange={(e)=>{setFarmSize(e.target.value)}}
-          sx={{ color: 'black',maxWidth:{xs:"25rem",sm:"70%",md:"80%",lg:"100%"} }}
-          InputLabelProps={{ shrink: true }}
-          InputProps={{
-            style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
-          }}
-          variant="outlined"
-          fullWidth
-          margin="normal"
-        />
 
 
 
@@ -1317,6 +1407,7 @@ else{
                      aria-labelledby="demo-radio-buttons-group-label"
                      defaultValue="female"
                      name="radio-buttons-group"
+                     inputProps={{ tabIndex: getTabIndex(9, 1) }}
                    >
                       <FormControlLabel value="Entry Level(3yrs or less)" control={<Radio onClick={(e)=>{setIrrigation(true)}} style={{color:"grey"}} />}  label={<Typography style={{fontFamily:"Public Sans, sans-serif",position:"relative"}}>Yes </Typography>} />
                      <FormControlLabel  value="Mid-level (3yrs - 5yrs)" control={<Radio onClick={(e)=>{setIrrigation(false)}}  style={{color:"grey"}} />} label={<Typography style={{fontFamily:"Public Sans, sans-serif",position:"relative",}}>No</Typography>}  />
@@ -1340,6 +1431,8 @@ else{
                      aria-labelledby="demo-radio-buttons-group-label"
                      defaultValue="female"
                      name="radio-buttons-group"
+                     inputProps={{ tabIndex: getTabIndex(10, 1) }}
+
                    >
                       <FormControlLabel value="Entry Level(3yrs or less)" control={<Radio onClick={(e)=>{setOrganicFarming(true)}}  style={{color:"grey"}} />}  label={<Typography style={{fontFamily:"Public Sans, sans-serif",position:"relative"}}>Yes </Typography>} />
                      <FormControlLabel  value="Mid-level (3yrs - 5yrs)" control={<Radio onClick={(e)=>{setOrganicFarming(false)}}  style={{color:"grey"}} />} label={<Typography style={{fontFamily:"Public Sans, sans-serif",position:"relative",}}>No</Typography>}  />
@@ -1376,6 +1469,8 @@ else{
       color: 'black',
       backgroundColor: "#F9FAFB",
     }}
+    inputProps={{ tabIndex: getTabIndex(10, 1) }}
+
     labelId="hi-label"  // Match with InputLabel's `id`
     id="hi"
     value={previousChemicals}
@@ -1429,6 +1524,7 @@ else{
     value={input}
     label="Input"
     displayEmpty
+    inputProps={{ tabIndex: getTabIndex(11, 1) }}
     renderValue={(selected) => {
       if (selected.length === 0) {
         return <em style={{ color: "lightgray" }}></em>;
@@ -1462,6 +1558,8 @@ else{
           variant="outlined"
           fullWidth
           margin="normal"
+          inputProps={{ tabIndex: getTabIndex(12, 1) }}
+
         />
 
 
@@ -1513,6 +1611,8 @@ else{
         }}
           sx={{ color:'black',position:"relative",left:"0.5rem",maxWidth:{xs:"20rem",sm:"70%",md:"90%",lg:"93.5%"} }}
           InputLabelProps={{ shrink: true }}
+          inputProps={{ tabIndex: getTabIndex(13, 0) }}
+
           InputProps={{
             style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
           }}
@@ -1525,7 +1625,7 @@ else{
 
 <Grid item sm={10} xs={10} style={{width:"100%"}}>
       {
-     <Box sx={{position:"relative",left:"0.5rem",width:{xs:"20rem",sm:"70%",md:"90%",lg:"93.5%"},padding: '10px', border: '1px solid #00000033',marginLeft:{xs:"20.5rem",sm:"9rem",md:"3rem",lg:"0rem"} }}>
+     <Box  inputProps={{ tabIndex: getTabIndex(13, 1) }} sx={{position:"relative",left:"0.5rem",width:{xs:"20rem",sm:"70%",md:"90%",lg:"93.5%"},padding: '10px', border: '1px solid #00000033',marginLeft:{xs:"20.5rem",sm:"9rem",md:"3rem",lg:"0rem"} }}>
               <> 
                  &nbsp; 
                {  challenges.map((chipItem,index)=>(
@@ -1544,7 +1644,7 @@ else{
       <Grid item xs={12} sm={5} > 
       <Stack spacing={3} sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:{xs:"center",sm:"flex-start"},justifyContent:"center",position:"relative",left:"1rem"}} >
       
-               <div style={{marginTop:"0.7rem"}}>
+               <div style={{marginTop:"0.7rem",position:"relative",top:"0.1rem"}}>
                    Education / Training
                    <p style={{display:"block",fontWeight:"400"}}>
                     Select all applicable eduction and training
@@ -1562,7 +1662,7 @@ else{
     scale: "0.9",
   }}
 >
-  <FormGroup style={{ color: "grey", flexDirection: "column" }}>
+  <FormGroup style={{ color: "grey", flexDirection: "column" }} inputProps={{ tabIndex: getTabIndex(14, 0) }}>
     <FormControlLabel
       control={
         <Checkbox
@@ -1603,19 +1703,20 @@ else{
 
 
 
-        <div style={{marginTop:"3rem",position:"relative",top:"0.5rem"}}>
+        <div style={{marginTop:"3rem",position:"relative",top:"-2.5rem"}}>
 
           <p style={{fontWeight:"500"}}> 
          Land Ownership
          </p>
 
         <div style={inputContainer3}>
-        <FormControl style={{position:"relative",left:"-0rem",top:"-0rem",scale:"0.9"}}>
+        <FormControl style={{position:"relative",left:"-0rem",scale:"0.9",position:"relative",top:"0.5rem"}}>
          {/*<FormLabel id="demo-radio-buttons-group-label">Gender</FormLabel>*/}
-         <RadioGroup  style={{color:"grey",flexDirection:"column"}}
+         <RadioGroup  style={{color:"grey",flexDirection:"column",gap:"0.9rem"}}
            aria-labelledby="demo-radio-buttons-group-label"
            defaultValue="female"
            name="radio-buttons-group"
+           inputProps={{ tabIndex: getTabIndex(15, 0) }}
          >
             <FormControlLabel value={"Owns"} control={<Radio onClick={(event) => {  setLandOwnership("Owns");}}   style={{color:"grey"}} />}  label={<Typography style={{fontFamily:"Public Sans, sans-serif",position:"relative"}}>Owns </Typography>} />
            <FormControlLabel  value={"Long Term Lease"} control={<Radio  onClick={(event) => {  setLandOwnership("Long Term Lease");}}  style={{color:"grey"}} />} label={<Typography style={{fontFamily:"Public Sans, sans-serif",position:"relative",}}>Long Term Lease</Typography>}  />
@@ -1633,7 +1734,11 @@ else{
 
 
 
-       {
+       {    
+            <div style={{position:"relative",top:"-3.5rem"}}>
+             <p style={{marginTop:"0.5rem"}}>
+               Select the primary sales channel for this farmer
+              </p>
              <FormControl
              sx={{
                width: "100%",
@@ -1655,6 +1760,7 @@ else{
                  color: 'black',
                  backgroundColor: "#F9FAFB",
                }}
+               inputProps={{ tabIndex: getTabIndex(16, 0) }}
                labelId="hi-label"  // Match with InputLabel's `id`
                id="hi"
                value={salesChannel}
@@ -1676,11 +1782,10 @@ else{
                <MenuItem value={"Local/occasional market only"}>Local/occasional market only</MenuItem>
              </Select>
            </FormControl>
+          </div>
            
     }
-        <p style={{marginTop:"0.5rem"}}>
-         Select the primary sales channel for this farmer
-        </p>
+       
 
       </Stack>
       </Grid>
@@ -1731,6 +1836,7 @@ else{
                  <TextField
                        key={"promptKey"}
                        label={'Describe secondary trade or job'}
+                       inputProps={{ tabIndex: getTabIndex(14, 1) }}
                        value={offFarmIncomeDetails}
                        onChange={(e)=>{setOffFarmIncomeDetails(e.target.value)}}
                          sx={{ color:'black' ,width:"28rem",maxWidth:{xs:"28rem",sm:"70%",md:"80%",lg:"100%"}}}
@@ -1801,6 +1907,7 @@ else{
                        key={"promptKey"}
                        label={'Name of groups or cooperatives'}
                        value={farmerGroupMembershipDetails}
+                       inputProps={{ tabIndex: getTabIndex(16, 1) }}
                        onChange={(e)=>{setFarmerGroupMembershipDetails(e.target.value)}}
                          sx={{ width:"30rem",color:'black' ,maxWidth:{xs:"28rem",sm:"70%",md:"80%",lg:"100%"}}}
                          
