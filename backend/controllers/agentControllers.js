@@ -219,7 +219,7 @@ const createAgent = asyncHandler(async (req, res) => {
     const user = new User({
       firstName,
       lastName,
-      agentId,
+      agentId, 
       image,
       is_active: true,
       email,
