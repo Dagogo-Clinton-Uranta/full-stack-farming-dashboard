@@ -57,8 +57,10 @@ import horse from 'src/assets/images/horse.jpeg'
 import noimage from 'src/assets/images/no-image.jpg'
 import CropDepositStatsLong from 'src/components/home/crop-deposit-stats-long';
 import AgentCard from 'src/components/home/agent-card';
+import RetailerCard from 'src/components/home/retailer-card';
 import { fetchAgentById } from 'src/redux/actions/group.action';
 import InputStats from 'src/components/home/input-stats';
+import { map } from 'lodash';
 
 
 const CHART_HEIGHT = 392;
@@ -100,11 +102,11 @@ export default function FarmerProfilePage() {
   };
 
 
-  const { myGroups, isLoading,farmerInFocus,agentInFocus,currentDepositsToDisplay } = useSelector((state) => state.group);
+  const { myGroups, allRetailers,farmerInFocus,agentInFocus,currentDepositsToDisplay } = useSelector((state) => state.group);
   //const { students } = useSelector((state) => state.student);
   
   console.log("farmer in focus is PROFILE PAGE INPUTS-->",farmerInFocus.inputs)
-
+console.log('allRetailers==========>>>>>>>>', allRetailers)
 
 
   const [updatedInputs,setUpdatedInputs] = useState([])
@@ -475,6 +477,26 @@ export default function FarmerProfilePage() {
           <Grid item xs={12} md={12} lg={12}>
             <div style={{ background: '#FFFFFF', padding: '10px',width:"100%",margin:"0 auto",position:"relative",left:"-1rem" }}>
               <AgentCard params={agentInFocus} headerOne={'Statistics'} headerTwo={'Agent'} value={''} type={'two'}  farmName={'Jenkins Farm'} farmerName={agentInFocus && agentInFocus.firstName && agentInFocus.lastName?agentInFocus.firstName + " " + agentInFocus.lastName :"Djibril Cisse"} city={agentInFocus && agentInFocus.location?agentInFocus.location:"Dakar, Senegal"} email={agentInFocus && agentInFocus.email? agentInFocus.email:"-"} phoneNumber={agentInFocus &&  agentInFocus.phoneNumber?agentInFocus &&  agentInFocus.phoneNumber:agentInFocus && agentInFocus.phone_number? agentInFocus.phone_number:"+221 555-123-1000"}  image={noimage}/>
+            </div>
+          </Grid>
+          <Grid item xs={12} md={12} lg={12}>
+            <div style={{ background: '#FFFFFF', padding: '10px',width:"100%",margin:"0 auto",position:"relative",left:"-1rem" }}>
+              {allRetailers.slice(0,1).map((retailer, index) => (
+                <RetailerCard 
+                  key={index} 
+                  params={retailer} 
+                  headerOne={'Statistics'} 
+                  headerTwo={'Retailer'} 
+                  value={''} 
+                  type={'two'}  
+                  farmName={'Jenkins Farm'} 
+                  farmerName={retailer?.companyName} 
+                  city={retailer?.companyAddress || "Dakar, Senegal"} 
+                  email={retailer?.companyEmail || "-"} 
+                  phoneNumber={retailer?.phoneNumber || retailer?.phone_number || "+221 555-123-1000"}  
+                  image={noimage}
+                />
+              ))}
             </div>
           </Grid>
 
