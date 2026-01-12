@@ -3,6 +3,7 @@ import asyncHandler from 'express-async-handler'
 //const Farmer = require('../models/farmerModel.js')
 //const asyncHandler = require('express-async-handler')
 import mongoose from 'mongoose'
+import RetailerFarmer from '../models/retailerFarmerModel.js'
 //const mongoose = require('mongoose')
 
 //@desc  Fetch all farmers in pages
@@ -259,8 +260,26 @@ const updateFarmer = asyncHandler(async (req,res)=>{
         farmer.brand = brand
         farmer.countInStock = countInStock
         farmer.image = image
-        farmer.retailerId =retailerId
-  
+        farmer.retailerId =new mongoose.Types.ObjectId(retailerId)
+        farmer.retailer_id = new mongoose.Types.ObjectId(retailerId)
+
+          //updating coresponding retailerFarmer
+   // 1. Use findOne to get a single object
+        const retailerFarmer = await RetailerFarmer.findOne({ farmerId: req.params.farmerId && req.params.farmerId});
+
+        if (retailerFarmer) { 
+          console.log("THE RETAILER FARMER WAS FOUND ======>>>>>>>>>>>>>",retailerFarmer)
+          // 2. Update the property
+          retailerFarmer.retailer_id = new mongoose.Types.ObjectId(retailerId);
+          
+          // 3. Save the document
+          await retailerFarmer.save();
+        } else {
+          // Optional: Handle if the record doesn't exist
+          console.log("No record found to update");
+          // throw new Error('No corresponding RetailerFarmer record found to update')
+        }
+          //updating coresponding retailerFarmer_end
        const updatedFarmer = await farmer.save()
        res.status(201).json(updatedFarmer)
      }

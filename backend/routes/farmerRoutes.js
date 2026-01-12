@@ -18,7 +18,7 @@ router.route('/ordermade').put(/*protect,admin,*/updateFarmerStockCount)
 router.route('/oneagent').get(getFarmersForOneAgent)
 router.route('/').get(getFarmers).post(/*protect,*/createFarmer)
 
-router.route('/update-farmer/:id').put(updateFarmer)
+router.route('/update-farmer/:id/:farmerId').put(updateFarmer)
 
 router.route('/all').get(getAllFarmers)
 

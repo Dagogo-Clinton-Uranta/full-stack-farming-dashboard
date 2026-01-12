@@ -33,6 +33,8 @@ export default function RetailerCard({params,headerOne, headerTwo, value, type,i
   const navigate = useNavigate()
   const dispatch = useDispatch()
 
+const modifyNumber = (num) => num.replace(/\D/g, "");
+
   const [loading,setLoading] = useState(false)
   //console.log("farmer id is -->",farmerId)
   return (
@@ -113,43 +115,43 @@ export default function RetailerCard({params,headerOne, headerTwo, value, type,i
         
 
 
-           <div> 
+          <div style={{ flex: "1 1 150px", maxWidth: "150px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
           {farmerName}
            </div>
 
 
            {agentAddedId &&
-           <div> 
+           <div style={{ flex: "1 1 100px", maxWidth: "100px" }}>
           {agentAddedId}
            </div>
          }
 
 
            {farmerId &&
-           <div> 
+           <div style={{ flex: "1 1 180px", maxWidth: "180px" }}>
            {agentId}&nbsp;&nbsp;{farmerId}
            </div>
         }
       
         {type==="one" &&
-           <div>
+           <div style={{ flex: "1 1 120px", maxWidth: "120px" }}>
           {farmName}
            </div>
         }
           
 
-           <div>
+           <div style={{ flex: "1 1 120px", maxWidth: "100px" }}>
            {city/*email*/}
            </div>
 
 
-           <div>
-           {phoneNumber}
+           <div style={{ flex: "1 1 120px", maxWidth: "120px" }}>
+           {modifyNumber(phoneNumber)}
            </div>
 
 
        {type==="one" &&
-           <div>
+           <div style={{ flex: "1 1 100px", maxWidth: "100px" }}>
            {city}
            </div>
          }

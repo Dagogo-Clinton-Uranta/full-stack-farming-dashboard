@@ -1625,11 +1625,11 @@ export const fetchAllResponsesForOneAgentAdminModule = (agentId) => async (dispa
   }
 
     export const updateFarmer = (fields) => async (dispatch) => {
-     
+     const testUrl = process.env.REACT_APP_API_URL || 'http://localhost:8000';
       const id = fields._id; 
-
+      const farmerId = fields.farmerId;
       try {
-        const results = await axios.put(`${baseUrl}/api/farmers/update-farmer/${id}`, fields);
+        const results = await axios.put(`${testUrl}/api/farmers/update-farmer/${id}/${farmerId}`, fields);
         
         console.log("RESULTS DATA:", results.data);
         dispatch(saveFarmerInFocus(results.data));

@@ -62,6 +62,8 @@ const retailerFarmersSchema =  mongoose.Schema({
         chemical_organic: {type:String ,required:false },
         interest:{type:String ,required:false },
 
+        retailer_id:{type:mongoose.Schema.Types.ObjectId ,required:false },
+
        farmingCrop:{type:String ,required:false },
         productSoldTo:{type:String ,required:false },
         typeOfChemical:{type:String ,required:false },
