@@ -58,6 +58,7 @@ const farmersSchema =  mongoose.Schema({
         agentAddedId:{type:String ,required:false },
         familySize:{type:String ,required:false },
         phone:{type:String ,required:false },
+        retailerId:{type:String ,required:false },
 
         chemical_organic: {type:String ,required:false },
         interest:{type:String ,required:false },
