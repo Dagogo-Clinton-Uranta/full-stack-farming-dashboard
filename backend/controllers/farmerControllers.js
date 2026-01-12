@@ -3,6 +3,7 @@ import asyncHandler from 'express-async-handler'
 //const Farmer = require('../models/farmerModel.js')
 //const asyncHandler = require('express-async-handler')
 import mongoose from 'mongoose'
+import RetailerFarmer from '../models/retailerFarmerModel.js'
 //const mongoose = require('mongoose')
 
 //@desc  Fetch all farmers in pages
@@ -238,33 +239,58 @@ const createFarmer = asyncHandler(async (req,res)=>{
 //@access Private/Admin
 const updateFarmer = asyncHandler(async (req,res)=>{
   res.header("Access-Control-Allow-Origin","*")
-  const {name,stageName,outsidePrice,agreedPrice,price,description,brand,image,size,countInStock,vendor,vendorId,vendorAddress, vendorAccountNumber} = req.body
+  const {name,stageName,outsidePrice,agreedPrice,price,description,brand,image,size,countInStock,vendor,vendorId,vendorAddress, vendorAccountNumber, retailerId} = req.body
+  try {
+    
+    const objectId = new mongoose.Types.ObjectId(req.params.id)
+    const farmer= await Farmer.findById(objectId)
+  
+     if(farmer){
+        farmer.name = name
+        farmer.stageName = stageName
+        farmer.outsidePrice = outsidePrice
+        farmer.agreedPrice = agreedPrice
+        farmer.price  = (price*1).toFixed(2)
+        farmer.description=description
+        farmer.vendor= vendor
+        farmer.vendorId= vendorId
+        farmer.vendorAddress = vendorAddress
+        farmer.vendorAccountNumber = vendorAccountNumber
+        farmer.size = size
+        farmer.brand = brand
+        farmer.countInStock = countInStock
+        farmer.image = image
+        farmer.retailerId =new mongoose.Types.ObjectId(retailerId)
+        farmer.retailer_id = new mongoose.Types.ObjectId(retailerId)
 
-  const objectId = new mongoose.Types.ObjectId(req.params.id)
-  const farmer= await Farmer.findById(objectId)
+          //updating coresponding retailerFarmer
+   // 1. Use findOne to get a single object
+        const retailerFarmer = await RetailerFarmer.findOne({ farmerId: req.params.farmerId && req.params.farmerId});
 
-   if(farmer){
-      farmer.name = name
-      farmer.stageName = stageName
-      farmer.outsidePrice = outsidePrice
-      farmer.agreedPrice = agreedPrice
-      farmer.price  = (price*1).toFixed(2)
-      farmer.description=description
-      farmer.vendor= vendor
-      farmer.vendorId= vendorId
-      farmer.vendorAddress = vendorAddress
-      farmer.vendorAccountNumber = vendorAccountNumber
-      farmer.size = size
-      farmer.brand = brand
-      farmer.countInStock = countInStock
-      farmer.image = image
-
-     const updatedFarmer = await farmer.save()
-     res.status(201).json(updatedFarmer)
-   }else{
+        if (retailerFarmer) { 
+          console.log("THE RETAILER FARMER WAS FOUND ======>>>>>>>>>>>>>",retailerFarmer)
+          // 2. Update the property
+          retailerFarmer.retailer_id = new mongoose.Types.ObjectId(retailerId);
+          
+          // 3. Save the document
+          await retailerFarmer.save();
+        } else {
+          // Optional: Handle if the record doesn't exist
+          console.log("No record found to update");
+          // throw new Error('No corresponding RetailerFarmer record found to update')
+        }
+          //updating coresponding retailerFarmer_end
+       const updatedFarmer = await farmer.save()
+       res.status(201).json(updatedFarmer)
+     }
+  } catch (error) {
      res.status(404)
      throw new Error('Farmer not found')
-   }
+  }
+  //  }else{
+    //  res.status(404)
+    //  throw new Error('Farmer not found')
+  //  }
 
 })
 

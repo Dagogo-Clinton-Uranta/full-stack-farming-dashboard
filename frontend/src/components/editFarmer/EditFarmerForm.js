@@ -9,7 +9,7 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { useDispatch, useSelector } from 'react-redux';
 import { signup, uploadImage } from 'src/redux/actions/auth.action';
-import { updateResponse } from 'src/redux/actions/group.action';
+import { updateFarmer } from 'src/redux/actions/group.action';
 import { notifySuccessFxn } from 'src/utils/toast-fxn';
 import { makeStyles } from '@mui/styles/node';
 import { saveResponseInFocus } from 'src/redux/reducers/group.slice';
@@ -77,10 +77,10 @@ export default function EditFarmerForm() {
   
   const [loading, setLoading] = useState(false);
 
-  const {responseInFocus,currentAgentsToDisplay} =useSelector((state) => state.group);
+  const {responseInFocus,currentAgentsToDisplay, allRetailers} =useSelector((state) => state.group);
 const [selectedAgent, setSelectedAgent] = useState(responseInFocus && responseInFocus.agent_user_id ? responseInFocus.agent_user_id:"");
-  //console.log("RESPONSE IN FOCUS---->",responseInFocus)
-
+  // console.log("RESPONSE IN FOCUS---->",responseInFocus)
+console.log('allRetailers=========>', allRetailers)
   const [age, setAge] = useState('');
 
   /*
@@ -188,7 +188,7 @@ const handleChange = (e) => {
      <Grid item xs={12} sm={5}> 
        <Stack spacing={3} sx={{minHeight:"100%", paddingTop:"0rem", display:"flex", alignItems:"flex-start", justifyContent:"flex-start",marginTop:"5rem"}}>
        
-       {Object.keys(responseInFocus).filter((key) => key !== "agent_user_id").slice(0,Math.floor(Object.keys(responseInFocus).length/2)).map((key) => (
+       {Object.keys(responseInFocus).filter((key) => key !== "agent_user_id" || "retailerName" || "agentName").slice(0,Math.floor(Object.keys(responseInFocus).length/2)).map((key) => (
         <TextField 
           sx={{minWidth: "100%", color:"black"}}
           InputLabelProps={{ shrink: true }} 
@@ -237,22 +237,60 @@ const handleChange = (e) => {
       
     
       <Grid item xs={12} sm={5} mt={1.3}> 
-       <Stack spacing={3}>
+       <Stack spacing={3} mb={3.3}>
        
-       {Object.keys(responseInFocus && responseInFocus).filter((key) => key !== "agentName").slice((Math.ceil((Object.keys((responseInFocus &&responseInFocus)).length)/2) ), (Object.keys(responseInFocus)).length ).map((key) => (
-        <TextField 
-          sx={{color:"black", width: "100%"}}
-          InputLabelProps={{ shrink: true }} 
-          InputProps={{ sx: {height:"3rem", paddingLeft:"1rem", color:"black"}}}
-          onChange={(e)=>{dispatch(saveResponseInFocus({...responseInFocus,responseInFocus,[key]:e.target.value  } ))  }}
-          key={key}
-          label={key}
-          value={responseInFocus && responseInFocus[key]}
-          variant="outlined"
-        />
-      ))}
+      {(() => {
+        // Filters d keys
+        const filteredKeys = Object.keys(responseInFocus || {}).filter(
+          (key) => key !== "agentName" && key !== "retailerName" && key !== "agent_user_id" && key !== "retailerId" && key !== "retailer_id"
+        );
+        return filteredKeys
+          .slice(Math.ceil(filteredKeys.length / 2)) 
+          .map((key) => (
+            <TextField
+              key={key}
+              label={key}
+              sx={{ color: "black", width: "100%", mb: 2 }}
+              InputLabelProps={{ shrink: true }}
+              InputProps={{ sx: { height: "3rem", paddingLeft: "1rem", color: "black" } }}
+              value={responseInFocus[key] || ""}
+              onChange={(e) => {
+                dispatch(saveResponseInFocus({...responseInFocus, [key]: e.target.value
+                }));
+              }}
+              variant="outlined"
+            />
+          ));
+      })()}
    
       </Stack>
+                <Grid xs={12} sm={12} item sx={{marginBottom: "0rem", marginRight:"1rem"}}>
+             <FormControl sx={{ minWidth: {xs: "100%", sm: 440}, width:"100%" , background: 'transparent' }}>
+              <InputLabel id="retailer-label" sx={{color:"black", height: '100%'}}>Retailer Name</InputLabel>
+                  <Select
+                    labelId="retailer-label"
+                    value={responseInFocus && responseInFocus.retailer_user_id}
+                    onChange={(e)=>{ dispatch(saveResponseInFocus({...responseInFocus,retailer_id:e.target.value, retailerId:e.target.value } ))  }}
+                    displayEmpty
+                    label="Retailer Name"
+                    sx={{
+                      height: 45,
+                      minWidth: {xs: "100%", sm: 440},
+                      p: 1,
+                    }}
+                  >
+                    <MenuItem value="" disabled={true}>
+                      Select From
+                    </MenuItem>
+                  
+                {
+                  allRetailers &&  allRetailers.map( (item,index)=>(  
+                    <MenuItem key={index} value={item._id || item.retailer_user_id}>{item.companyName }</MenuItem>
+                  ))
+                  }
+                  </Select>
+                </FormControl>
+              </Grid>
       </Grid> 
 
    </>   
@@ -342,6 +380,10 @@ const handleChange = (e) => {
 
       <LoadingButton 
         onClick={()=>{
+          console.log("UPDATED RESPONSE IN FOCUS--->",responseInFocus)
+          // updateFarmer(responseInFocus._id, responseInFocus)(dispatch);
+          dispatch(updateFarmer(responseInFocus));
+          // notifySuccessFxn("Farmer Updated Successfully")
          // dispatch(updateResponse(responseInFocus)); DONT DO ANYTHING FOR NOW, ITS QUITE RISKY - U MUST START WITH ONLY UPDATING TH FARMER  - OCT 23
           setTimeout( () => {
             navigate(-1);

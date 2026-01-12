@@ -58,7 +58,7 @@ import noimage from 'src/assets/images/no-image.jpg'
 import CropDepositStatsLong from 'src/components/home/crop-deposit-stats-long';
 import AgentCard from 'src/components/home/agent-card';
 import RetailerCard from 'src/components/home/retailer-card';
-import { fetchAgentById } from 'src/redux/actions/group.action';
+import { fetchAgentById, fetchRetailerById } from 'src/redux/actions/group.action';
 import InputStats from 'src/components/home/input-stats';
 import { map } from 'lodash';
 
@@ -102,7 +102,7 @@ export default function FarmerProfilePage() {
   };
 
 
-  const { myGroups, allRetailers,farmerInFocus,agentInFocus,currentDepositsToDisplay } = useSelector((state) => state.group);
+  const { retailerInFocus, allRetailers,farmerInFocus,agentInFocus,currentDepositsToDisplay } = useSelector((state) => state.group);
   //const { students } = useSelector((state) => state.student);
   
   console.log("farmer in focus is PROFILE PAGE INPUTS-->",farmerInFocus.inputs)
@@ -272,6 +272,12 @@ console.log('allRetailers==========>>>>>>>>', allRetailers)
   console.log("AGENT IN FOCUS IS-->",agentInFocus)
 
   },[farmerInFocus])
+
+  useEffect(()=>{ 
+    dispatch(fetchRetailerById(farmerInFocus && farmerInFocus.retailer_id || farmerInFocus && farmerInFocus.retailerId )) 
+    console.log("RETAILER IN FOCUS IS-->", retailerInFocus )
+    console.log("FARMER IN FOCUS IS-->", farmerInFocus )
+    },[farmerInFocus])
 
   useEffect(()=>{
    
@@ -481,22 +487,22 @@ console.log('allRetailers==========>>>>>>>>', allRetailers)
           </Grid>
           <Grid item xs={12} md={12} lg={12}>
             <div style={{ background: '#FFFFFF', padding: '10px',width:"100%",margin:"0 auto",position:"relative",left:"-1rem" }}>
-              {allRetailers.slice(0,1).map((retailer, index) => (
+              {/* {retailerInFocus.slice(0,1).map((retailer, index) => ( */}
                 <RetailerCard 
-                  key={index} 
-                  params={retailer} 
+                  // key={index} 
+                  params={retailerInFocus} 
                   headerOne={'Statistics'} 
                   headerTwo={'Retailer'} 
                   value={''} 
                   type={'two'}  
                   farmName={'Jenkins Farm'} 
-                  farmerName={retailer?.companyName} 
-                  city={retailer?.companyAddress || "Dakar, Senegal"} 
-                  email={retailer?.companyEmail || "-"} 
-                  phoneNumber={retailer?.phoneNumber || retailer?.phone_number || "+221 555-123-1000"}  
+                  farmerName={retailerInFocus?.companyName} 
+                  city={retailerInFocus?.companyAddress || "Dakar, Senegal"} 
+                  email={retailerInFocus?.companyEmail || "-"} 
+                  phoneNumber={retailerInFocus?.phoneNumber || retailerInFocus?.phone_number || "+221 555-123-1000"}  
                   image={noimage}
                 />
-              ))}
+              {/* ))} */}
             </div>
           </Grid>
 
