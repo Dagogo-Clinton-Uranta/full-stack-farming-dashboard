@@ -63,6 +63,8 @@ const retailerFarmersSchema =  mongoose.Schema({
         interest:{type:String ,required:false },
 
         retailer_id:{type:mongoose.Schema.Types.ObjectId ,required:false },
+        mongoAgentId:{type:mongoose.Schema.Types.ObjectId ,required:false },
+        agentId:{type:String ,required:false },
 
        farmingCrop:{type:String ,required:false },
         productSoldTo:{type:String ,required:false },

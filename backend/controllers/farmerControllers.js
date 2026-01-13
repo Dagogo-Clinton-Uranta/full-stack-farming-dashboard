@@ -239,27 +239,17 @@ const createFarmer = asyncHandler(async (req,res)=>{
 //@access Private/Admin
 const updateFarmer = asyncHandler(async (req,res)=>{
   res.header("Access-Control-Allow-Origin","*")
-  const {/*name,stageName,outsidePrice,agreedPrice,price,description,brand,image,size,countInStock,vendor,vendorId,vendorAddress, vendorAccountNumber,*/ retailerId} = req.body
+  const { retailerId,agentId,mongoAgentId} = req.body
   try {
     
     const objectId = new mongoose.Types.ObjectId(req.params.id)
     const farmer= await Farmer.findById(objectId)
   
      if(farmer){
-       // farmer.name = name
-       // farmer.stageName = stageName
-       // farmer.outsidePrice = outsidePrice
-       // farmer.agreedPrice = agreedPrice
-       // farmer.price  = (price*1).toFixed(2)
-       // farmer.description=description
-       // farmer.vendor= vendor
-       // farmer.vendorId= vendorId
-       // farmer.vendorAddress = vendorAddress
-       // farmer.vendorAccountNumber = vendorAccountNumber
-       // farmer.size = size
-       // farmer.brand = brand
-       // farmer.countInStock = countInStock
-       // farmer.image = image
+        farmer.agentId = agentId //updatedAgent
+
+        farmer.mongoAgentId = new mongoose.Types.ObjectId(mongoAgentId)
+
         farmer.retailerId =new mongoose.Types.ObjectId(retailerId)
         farmer.retailer_id = new mongoose.Types.ObjectId(retailerId)
 
@@ -271,7 +261,8 @@ const updateFarmer = asyncHandler(async (req,res)=>{
           console.log("THE RETAILER FARMER WAS FOUND ======>>>>>>>>>>>>>",retailerFarmer)
           // 2. Update the property
           retailerFarmer.retailer_id = new mongoose.Types.ObjectId(retailerId);
-          
+          retailerFarmer.agentId = agentId
+          retailerFarmer.mongoAgentId = new mongoose.Types.ObjectId(mongoAgentId)
           // 3. Save the document
           await retailerFarmer.save();
         } else {

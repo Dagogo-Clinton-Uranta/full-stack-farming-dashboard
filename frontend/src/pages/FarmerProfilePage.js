@@ -268,7 +268,7 @@ console.log('allRetailers==========>>>>>>>>', allRetailers)
 
   useEffect(()=>{
    
-  dispatch(fetchAgentById(farmerInFocus && farmerInFocus.agent_user_id))
+  dispatch(fetchAgentById(farmerInFocus && farmerInFocus.agentId))
   console.log("AGENT IN FOCUS IS-->",agentInFocus)
 
   },[farmerInFocus])

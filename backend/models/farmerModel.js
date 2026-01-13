@@ -60,6 +60,8 @@ const farmersSchema =  mongoose.Schema({
         phone:{type:String ,required:false },
         retailerId:{type:mongoose.Schema.Types.ObjectId ,required:false },
         retailer_id:{type:mongoose.Schema.Types.ObjectId ,required:false },
+        mongoAgentId:{type:mongoose.Schema.Types.ObjectId ,required:false },
+        agentId:{type:String ,required:false },
 
         chemical_organic: {type:String ,required:false },
         interest:{type:String ,required:false },

@@ -79,7 +79,7 @@ export default function EditFarmerForm() {
 
   const {responseInFocus,currentAgentsToDisplay, allRetailers} =useSelector((state) => state.group);
 const [selectedAgent, setSelectedAgent] = useState(responseInFocus && responseInFocus.agent_user_id ? responseInFocus.agent_user_id:"");
-  // console.log("RESPONSE IN FOCUS---->",responseInFocus)
+  console.log("WHO ARE OUR AGENTS?---->",currentAgentsToDisplay)
 console.log('allRetailers=========>', allRetailers)
   const [age, setAge] = useState('');
 
@@ -208,9 +208,11 @@ const handleChange = (e) => {
               <InputLabel id="agent-label" sx={{color:"black", height: '100%'}}>Agent Name</InputLabel>
                   <Select
                     labelId="agent-label"
-                    value={responseInFocus && responseInFocus.agent_user_id}
-                    onChange={(e)=>{ dispatch(saveResponseInFocus({...responseInFocus,agent_user_id:e.target.value,agentName:`${currentAgentsToDisplay.filter((item)=>(item.user_id === e.target.value))[0].firstName} ${currentAgentsToDisplay.filter((item)=>(item.user_id === e.target.value))[0].lastName}`  } ))  }}
+                    //value={responseInFocus && responseInFocus.agent_user_id}
+                    value={responseInFocus?.agentId ||responseInFocus?.addedById || responseInFocus?.agent_user_id ||""}
+                    onChange={(e)=>{ dispatch(saveResponseInFocus({...responseInFocus,agentId:e.target.value,agentName:`${currentAgentsToDisplay.filter((item)=>(item.agentId === e.target.value))[0].firstName} ${currentAgentsToDisplay.filter((item)=>(item.agentId === e.target.value))[0].lastName}`  } ))  }}
                     displayEmpty
+                    shrink
                     label=""
                     sx={{
                       height: 45,
@@ -224,7 +226,7 @@ const handleChange = (e) => {
                   
                 {
                   currentAgentsToDisplay &&  currentAgentsToDisplay.map( (item,index)=>(  
-                    <MenuItem value={item.user_id}>{item.firstName + " " + item.lastName }</MenuItem>
+                    <MenuItem value={item.agentId||item._id }>{item.firstName + " " + item.lastName }</MenuItem>
                   ))
                   }
                   </Select>
@@ -269,9 +271,10 @@ const handleChange = (e) => {
               <InputLabel id="retailer-label" sx={{color:"black", height: '100%'}}>Retailer Name</InputLabel>
                   <Select
                     labelId="retailer-label"
-                    value={responseInFocus && responseInFocus.retailer_user_id}
+                    value={responseInFocus?.retailer_id ||responseInFocus?.retailerId || ""}
                     onChange={(e)=>{ dispatch(saveResponseInFocus({...responseInFocus,retailer_id:e.target.value, retailerId:e.target.value } ))  }}
                     displayEmpty
+                    
                     label="Retailer Name"
                     sx={{
                       height: 45,
