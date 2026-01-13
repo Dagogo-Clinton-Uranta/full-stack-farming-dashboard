@@ -489,35 +489,35 @@ useEffect(() => {
 
 
 
-  const prepareApiData = () => {
+  const prepareApiData = (farmerToGenerateFor) => {
     const allResponses = { ...formValues1, ...formValues2 };
     
-    const rawFarmSize = farmerInFocus?.size_of_farm || "";
-    const farmSizeValue = rawFarmSize.split(" ")[0] || "0";
-    const farmUnitValue = rawFarmSize.split(" ")[1] || "acres";
+    const rawFarmSize = farmerToGenerateFor?.farmSize|| "";
+    const farmSizeValue = farmerToGenerateFor?.farmSize || "0";
+    const farmUnitValue = farmerToGenerateFor?.farmSizeUnit || "acres";
 
     return {
-      identification: farmerInFocus?.do_you_have_identification || "no",
-      age: Number(farmerInFocus?.age) || 0,
-      educationLevel: allResponses["educationLevel"] || "no",
-      familySize: String(farmerInFocus?.family_size || "1"),
-      farmingCrop: farmerInFocus?.what_crop_are_you_farming || "maize",
-      landOwnership: allResponses["landOwnership"] || "owned", 
+      identification: farmerToGenerateFor?.hasID || "no",
+      age: Number(farmerToGenerateFor?.age) || 0,
+      educationLevel: farmerToGenerateFor?.educationLevel || "no",
+      familySize: String(farmerToGenerateFor?.onOfChildren || "1"),
+      farmingCrop: farmerToGenerateFor?.farmingCrop || "maize",
+      landOwnership: farmerToGenerateFor?.landOwnership || "owned", 
       farmSize: farmSizeValue,
       farmUnit: farmUnitValue,
-      hasInsurance: allResponses["hasInsurance"] || "no",
-      hasIrrigation: allResponses["hasIrrigation"] || "no",
-      offFarmIncome: String(allResponses["offFarmIncome"] || "false"),
-      farmerGroups: String(allResponses["farmerGroups"] || "false"),
+      hasInsurance: farmerToGenerateFor?.hasInsurance || "no",
+      hasIrrigation: farmerToGenerateFor?.hasIrrigation || "no",
+      offFarmIncome: farmerToGenerateFor?.offFarmIncome || "false",
+      farmerGroups: String(farmerToGenerateFor?.farmerGroups || "false"),
     };
   };
 
 
   const calculateCreditScoreAndRedirect = (farmerToGenerateFor) => {
-    if (!farmerToGenerateFor) {
-      alert("Please select a farmer first");
-      return;
-    }
+   // if (!farmerToGenerateFor) {
+   //   alert("Please select a farmer first");
+   //   return;
+   // }
   
     setLoading(true);
   
@@ -557,7 +557,7 @@ useEffect(() => {
   };
 
 
-  
+
   const submitResponse = (updatedFields/*,photo*/) =>{
     console.log("UPDATED FIELDS --->",updatedFields)
     setLoading(true)
