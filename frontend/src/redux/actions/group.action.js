@@ -2038,20 +2038,20 @@ export const submitNewResponseIntakeNoPhoto = (response,setStep1,setStep2,setSte
 
   const farmerDetailsObject = {
 
-    hasID:response.responseObject.hasID,
-    age:response.responseObject.age,
-    educationLevel:response.responseObject.educationLevel,
-    farmingExperience:response.responseObject.farmingExperience,
-    familySize:response.responseObject && response.responseObject.noOfChildren && response.responseObject.noOfSpouse?(Number(response.responseObject.noOfChildren)?Number(response.responseObject.noOfChildren):0 )+ (Number(response.responseObject.noOfSpouse)?Number(response.responseObject.noOfSpouse):0  ) :0,
-    farmingCrop:response.responseObject.farmingCrop,
-    landOwnership: response.responseObject.landOwnership,
-    farmSize:response.responseObject.farmSize ,
-     farmSizeUnit:response.responseObject.farmSizeUnit,
-    insurance:response.responseObject.insurance,
-    irrigation:response.responseObject.irrigation,
-    offFarmIncome:response.responseObject.offFarmIncome,
-    salesChannel:response.responseObject.salesChannel,
-    farmerGroups:response.responseObject.farmerGroups
+    hasID:response./*responseObject.*/hasID,
+    age:response./*responseObject.*/age,
+    educationLevel:response./*responseObject.*/educationLevel,
+    farmingExperience:response./*responseObject.*/farmingExperience,
+    familySize:response.responseObject && response./*responseObject.*/noOfChildren && response./*responseObject.*/noOfSpouse?(Number(response./*responseObject.*/noOfChildren)?Number(response./*responseObject.*/noOfChildren):0 )+ (Number(response./*responseObject.*/noOfSpouse)?Number(response./*responseObject.*/noOfSpouse):0  ) :0,
+    farmingCrop:response./*responseObject.*/farmingCrop,
+    landOwnership: response./*responseObject.*/landOwnership,
+    farmSize:response./*responseObject.*/farmSize ,
+     farmSizeUnit:response./*responseObject.*/farmSizeUnit,
+    insurance:response./*responseObject.*/insurance,
+    irrigation:response./*responseObject.*/irrigation,
+    offFarmIncome:response./*responseObject.*/offFarmIncome,
+    salesChannel:response./*responseObject.*/salesChannel,
+    farmerGroups:response./*responseObject.*/farmerGroups
     
     }
 

@@ -478,7 +478,7 @@ useEffect(() => {
           console.log("Submission failed", err);
         });
   }
-  const submitResponse = (updatedFields,photo) =>{
+  const submitResponse = (updatedFields/*,photo*/) =>{
     console.log("UPDATED FIELDS --->",updatedFields)
     setLoading(true)
    
@@ -486,7 +486,7 @@ if(gpsLocation.longitude === null ||gpsLocation.latitude === null ){
  notifyErrorFxn("Please Fetch Co-ordinates, before Submitting!")
  setTimeout( ()=>{setLoading(false) },2500)
 }
-/*else if(!photo){ //we may still use photos , but we're not using them for now - jan 13 2025
+/*else if(!photo){ //we may still use photos , but we're not using them for now - jan 13 2026 dagogo
   notifyErrorFxn("Please Upload a photo before submitting!")
   setTimeout( ()=>{setLoading(false) },2500)
 }*/
@@ -675,7 +675,7 @@ else{
                    {/*<FormLabel id="demo-radio-buttons-group-label">Gender</FormLabel>*/}
                    <RadioGroup  style={{color:"grey",flexDirection:"row"}}
                      aria-labelledby="demo-radio-buttons-group-label"
-                     defaultValue="female"
+                     defaultValue={true}
                      name="radio-buttons-group"
                    >
                       <FormControlLabel value={true}  control={<Radio  onChange={(e)=>{setHasID(true)}}  style={{color:"grey"}} />}  label={<Typography style={{fontFamily:"Public Sans, sans-serif",position:"relative"}}>Yes </Typography>} />
@@ -2215,7 +2215,7 @@ else{
 
 <LoadingButton 
  
- onClick={()=>{ submitResponse(finalObject,selectedFile && selectedFile.selectedFile)  }}
+ onClick={()=>{ submitResponse(finalObject/*,selectedFile && selectedFile.selectedFile*/)  }}
  size="large" type="button" variant="contained" disabled={loading} sx={{ width:"100%",maxWidth:{xs:"20rem",sm:"29rem"},fontWeight:"500",color: 'white',backgroundColor: '#0A6054',borderRadius:"0.5rem"}}>
 
  {loading ? "Loading..." : "Submit"}
