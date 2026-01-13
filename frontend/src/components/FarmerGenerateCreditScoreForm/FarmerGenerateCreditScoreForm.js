@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // @mui
-import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox, Grid, Button, Avatar, FormControl, MenuItem, Select, Typography, Divider, CardMedia, FormControlLabel, RadioGroup, Radio, Chip, Paper, Box, FormGroup, InputLabel } from '@mui/material';
+import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox, Grid, Button, Avatar, FormControl, MenuItem, Select, Typography, Divider, CardMedia, FormControlLabel, RadioGroup, Radio, Chip, Paper, Box, FormGroup, InputLabel, Container } from '@mui/material';
 import { LoadingButton } from '@mui/lab';
 // components
 // /import Iconify from '../iconify';
@@ -24,11 +24,38 @@ import PhoneInput from 'react-phone-input-2';
 import DEFAULTIMG from 'src/assets/images/rec.png';
 import agentConfig from 'src/layouts/dashboard/nav/farmerConfig';
 
+import { styled } from '@mui/material/styles';
+
 const schema = Yup.object().shape({
     name: Yup.string().required('Required'),
     email: Yup.string().email('Invalid email address').required('Required'),
     password: Yup.string().required('Required')
   });
+
+
+  const StyledRoot = styled('div')(({ theme }) => ({
+    backgroundColor: 'white',
+    [theme.breakpoints.up('md')]: {
+      display: 'flex',
+    },
+  }));
+  
+
+  
+  const StyledContent = styled('div')(({ theme }) => ({
+    maxWidth: 480,
+    margin: 'auto',
+    minHeight: '100vh',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems:"center",
+    flexDirection: 'column',
+    padding: theme.spacing(12, 0),
+    //scale:"1.2"
+  }));
+
+  
+
 
   const useStyles = makeStyles((theme) => ({
     root: {
@@ -510,7 +537,13 @@ else{
  
 
   return (
-    <>
+    <StyledRoot style={{ flexDirection: 'row' }}>
+
+    <Container maxWidth="sm" style={{ border: '0px solid red', flex: 2 }}>
+          
+    
+    <StyledContent>
+          <div style={{minWidth:"1200px",maxWidth:"1100px",display:"flex",alignItems:"flex-start",justifyContent:"center",marginTop:"-5rem"}}>
     {step1 &&
 
       <form >
@@ -1055,20 +1088,54 @@ else{
        
     </Select>*/}
 
-       <TextField
-          key={"promptKey"}
-          label={'Farm Location(GPS)'}
-          value={gpsLocation.latitude===null && gpsLocation.longitude===null?'': gpsLocation.latitude + ", " + gpsLocation.longitude}
-         
-          style={{ color: 'black' }}
-          InputLabelProps={{ shrink: true }}
-          InputProps={{
-            style: { height: '3rem', paddingLeft: '1rem', color: 'black',backgroundColor:"#F9FAFB" },
-          }}
-          variant="outlined"
-          fullWidth
-          margin="normal"
-        />
+<TextField
+  key="promptKey"
+  label="Farm Location (GPS)"
+  value={gpsLocation.latitude===null && gpsLocation.longitude===null?'': gpsLocation.latitude + ", " + gpsLocation.longitude}
+  InputLabelProps={{ shrink: true }}
+ 
+  variant="outlined"
+  fullWidth
+  margin="normal"
+  InputProps={{
+    style: {
+      height: "3rem",
+      paddingLeft: "1rem",
+      backgroundColor: "#F9FAFB",
+      color: "black",
+    },
+  }}
+  onChange={(e) => {
+    const value = e.target.value;
+    
+
+    // Allow typing freely, parse only when it looks complete
+    const parts = value.split(",").map((p) => p.trim());
+
+    if (parts.length !== 2) return;
+
+    const latitude = Number(parts[0]);
+    const longitude = Number(parts[1]);
+
+    // Validate coordinates
+    if (
+      Number.isNaN(latitude) ||
+      Number.isNaN(longitude) ||
+      latitude < -90 ||
+      latitude > 90 ||
+      longitude < -180 ||
+      longitude > 180
+    ) {
+      return;
+    }
+
+    setGpsLocation({
+      latitude,
+      longitude,
+    });
+  }}
+/>
+
     </Grid>
 
     <Grid item xs={2}> 
@@ -1538,7 +1605,7 @@ else{
       <Grid item xs={12} sm={5} > 
       <Stack spacing={3} sx={{minHeight:"100%",paddingTop:"0rem", display:"flex", alignItems:{xs:"center",sm:"flex-start"},justifyContent:"center",position:"relative",left:"1rem"}} >
       
-               <div style={{marginTop:"0.7rem"}}>
+               <div style={{marginTop:"0.7rem",position:"relative",top:"0.1rem"}}>
                    Education / Training
                    <p style={{display:"block",fontWeight:"400"}}>
                     Select all applicable eduction and training
@@ -1556,7 +1623,7 @@ else{
     scale: "0.9",
   }}
 >
-  <FormGroup style={{ color: "grey", flexDirection: "column" }}>
+  <FormGroup style={{ color: "grey", flexDirection: "column" }} /*inputProps={{ tabIndex: getTabIndex(14, 0) }}*/>
     <FormControlLabel
       control={
         <Checkbox
@@ -1597,19 +1664,20 @@ else{
 
 
 
-        <div style={{marginTop:"3rem",position:"relative",top:"0.5rem"}}>
+        <div style={{marginTop:"3rem",position:"relative",top:"-2.5rem"}}>
 
           <p style={{fontWeight:"500"}}> 
          Land Ownership
          </p>
 
         <div style={inputContainer3}>
-        <FormControl style={{position:"relative",left:"-0rem",top:"-0rem",scale:"0.9"}}>
+        <FormControl style={{position:"relative",left:"-0rem",scale:"0.9",position:"relative",top:"0.5rem"}}>
          {/*<FormLabel id="demo-radio-buttons-group-label">Gender</FormLabel>*/}
-         <RadioGroup  style={{color:"grey",flexDirection:"column"}}
+         <RadioGroup  style={{color:"grey",flexDirection:"column",gap:"0.9rem"}}
            aria-labelledby="demo-radio-buttons-group-label"
            defaultValue="female"
            name="radio-buttons-group"
+           //inputProps={{ tabIndex: getTabIndex(15, 0) }}
          >
             <FormControlLabel value={"Owns"} control={<Radio onClick={(event) => {  setLandOwnership("Owns");}}   style={{color:"grey"}} />}  label={<Typography style={{fontFamily:"Public Sans, sans-serif",position:"relative"}}>Owns </Typography>} />
            <FormControlLabel  value={"Long Term Lease"} control={<Radio  onClick={(event) => {  setLandOwnership("Long Term Lease");}}  style={{color:"grey"}} />} label={<Typography style={{fontFamily:"Public Sans, sans-serif",position:"relative",}}>Long Term Lease</Typography>}  />
@@ -1627,7 +1695,11 @@ else{
 
 
 
-       {
+       {    
+            <div style={{position:"relative",top:"-3.5rem"}}>
+             <p style={{marginTop:"0.5rem"}}>
+               Select the primary sales channel for this farmer
+              </p>
              <FormControl
              sx={{
                width: "100%",
@@ -1649,6 +1721,7 @@ else{
                  color: 'black',
                  backgroundColor: "#F9FAFB",
                }}
+               //inputProps={{ tabIndex: getTabIndex(16, 0) }}
                labelId="hi-label"  // Match with InputLabel's `id`
                id="hi"
                value={salesChannel}
@@ -1670,11 +1743,10 @@ else{
                <MenuItem value={"Local/occasional market only"}>Local/occasional market only</MenuItem>
              </Select>
            </FormControl>
+          </div>
            
     }
-        <p style={{marginTop:"0.5rem"}}>
-         Select the primary sales channel for this farmer
-        </p>
+       
 
       </Stack>
       </Grid>
@@ -1725,6 +1797,7 @@ else{
                  <TextField
                        key={"promptKey"}
                        label={'Describe secondary trade or job'}
+                       //inputProps={{ tabIndex: getTabIndex(14, 1) }}
                        value={offFarmIncomeDetails}
                        onChange={(e)=>{setOffFarmIncomeDetails(e.target.value)}}
                          sx={{ color:'black' ,width:"28rem",maxWidth:{xs:"28rem",sm:"70%",md:"80%",lg:"100%"}}}
@@ -1795,6 +1868,7 @@ else{
                        key={"promptKey"}
                        label={'Name of groups or cooperatives'}
                        value={farmerGroupMembershipDetails}
+                       //inputProps={{ tabIndex: getTabIndex(16, 1) }}
                        onChange={(e)=>{setFarmerGroupMembershipDetails(e.target.value)}}
                          sx={{ width:"30rem",color:'black' ,maxWidth:{xs:"28rem",sm:"70%",md:"80%",lg:"100%"}}}
                          
@@ -2214,5 +2288,13 @@ else{
 
 
 
-    </>  );
+</div>
+</StyledContent>
+</Container>
+</StyledRoot>
+    
+    
+    
+    
+    );
 }

@@ -110,7 +110,8 @@ setTimeout(()=>{
   useEffect(() => {
     /*THIS USE EFFECT IS IMPORTANT TO ASSGIN AN ID SO MUI DATA GRID WILL ACCEPT THE DATA */
   const forcedId =  []
-    allForms.forEach((item,index)=>{
+  const formsCopy =  [...allForms];
+    [...allForms].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).forEach((item,index)=>{
   
     forcedId.push({
       ...item,

@@ -26,6 +26,10 @@ import FarmersCreditAnalysisForm from 'src/components/farmerCreditAnalysisForm/F
 
 const StyledRoot = styled('div')(({ theme }) => ({
   backgroundColor: 'white',
+  width:"90%",
+  margin:"0 auto",
+  padding:"1rem",
+  
   [theme.breakpoints.up('md')]: {
     display: 'flex',
   },
@@ -76,7 +80,7 @@ export default function FarmerRepaymentFormsPage() {
         <title> UfarmX</title>
       </Helmet>
 
-      <StyledRoot style={{ flexDirection: 'row-reverse' }}>
+      <StyledRoot style={{ flexDirection: 'row' }}>
       
 
         <Container maxWidth="sm" style={{ border: '0px solid red', flex: 2 }}>
