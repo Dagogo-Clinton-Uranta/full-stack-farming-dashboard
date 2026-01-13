@@ -90,8 +90,8 @@ export default function EditFarmerPage() {
       */}   
           
           
-          <StyledContent>
-         
+          <StyledContent> 
+          
           
              <div style={{minWidth:{md:"1200px", xs:'100%'},maxWidth:"1200px",display:"flex",alignItems:"flex-start",justifyContent:"center",marginTop:"-5rem"}}>
             
