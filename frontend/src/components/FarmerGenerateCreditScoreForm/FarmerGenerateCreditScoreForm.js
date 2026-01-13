@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // @mui
 import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox, Grid, Button, Avatar, FormControl, MenuItem, Select, Typography, Divider, CardMedia, FormControlLabel, RadioGroup, Radio, Chip, Paper, Box, FormGroup, InputLabel, Container } from '@mui/material';
@@ -9,7 +9,7 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { useDispatch, useSelector } from 'react-redux';
 import { signup, uploadImage } from 'src/redux/actions/auth.action';
-import { addNewDeposit, submitNewResponse, submitNewResponseIntake ,calculateFarmerScore } from 'src/redux/actions/group.action';
+import { addNewDeposit, submitNewResponse, submitNewResponseIntake ,calculateFarmerScore, submitNewResponseIntakeNoPhoto } from 'src/redux/actions/group.action';
 import { notifyErrorFxn, notifySuccessFxn } from 'src/utils/toast-fxn';
 import { makeStyles } from '@mui/styles/node';
 import { FaCamera, FaRegCheckCircle } from 'react-icons/fa';
@@ -135,6 +135,8 @@ export default function FarmerGenerateCreditScoreForm() {
   const [loading, setLoading] = useState(false);
 
   const [imageUrl, setImageUrl] = useState('');
+
+  const [gpsInput, setGpsInput] = useState('');
 
   const {formInFocus, farmerInFocus} =useSelector((state) => state.group);
   //console.log("Form IN FOCUS------->",formInFocus)
@@ -307,6 +309,12 @@ const getGeolocation = () =>{
 }
 
 
+useEffect(() => {
+  if (gpsLocation.latitude !== null && gpsLocation.longitude !== null) {
+    setGpsInput(`${gpsLocation.latitude}, ${gpsLocation.longitude}`);
+  }
+}, [gpsLocation]);
+
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [selectedFile, setSelectedFile] = useState({selectedFile: [], selectedFileName: []});
@@ -478,17 +486,17 @@ if(gpsLocation.longitude === null ||gpsLocation.latitude === null ){
  notifyErrorFxn("Please Fetch Co-ordinates, before Submitting!")
  setTimeout( ()=>{setLoading(false) },2500)
 }
-else if(!photo){
+/*else if(!photo){ //we may still use photos , but we're not using them for now - jan 13 2025
   notifyErrorFxn("Please Upload a photo before submitting!")
   setTimeout( ()=>{setLoading(false) },2500)
-}
+}*/
 else if(updatedFields && updatedFields.responseObject &&  !updatedFields.responseObject.farmSize){
   notifyErrorFxn("Please fill in all fields before submitting!")
   setTimeout( ()=>{setLoading(false) },2500)
 }
 
 else{
-   dispatch(submitNewResponseIntake(updatedFields,photo,setStep1,setStep2,setStep3,stateSetters))
+   dispatch(submitNewResponseIntakeNoPhoto(updatedFields,setStep1,setStep2,setStep3,stateSetters))
 }
   setTimeout( ()=>{setLoading(false) },2500)
  
@@ -573,7 +581,7 @@ else{
            
           
           
-            
+          {/*  
            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'center' }}>
               <CardMedia
                 style={{ border: '0px solid black', backgroundColor: '#F2F4F7', width: '150px',borderRadius:"50%" }}
@@ -592,6 +600,7 @@ else{
                 />
               </Button>
             </div>
+         */}
     
     
     
@@ -1091,7 +1100,8 @@ else{
 <TextField
   key="promptKey"
   label="Farm Location (GPS)"
-  value={gpsLocation.latitude===null && gpsLocation.longitude===null?'': gpsLocation.latitude + ", " + gpsLocation.longitude}
+  value={gpsInput} 
+  //value={gpsLocation.latitude===null && gpsLocation.longitude===null?'': gpsLocation.latitude + ", " + gpsLocation.longitude}
   InputLabelProps={{ shrink: true }}
  
   variant="outlined"
@@ -1108,7 +1118,8 @@ else{
   onChange={(e) => {
     const value = e.target.value;
     
-
+  // 1️⃣ Always allow typing
+  setGpsInput(value);
     // Allow typing freely, parse only when it looks complete
     const parts = value.split(",").map((p) => p.trim());
 

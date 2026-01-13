@@ -2005,6 +2005,153 @@ export const submitNewResponseIntakeTesting= (response,photo,setStep1,setStep2,s
 
 
 
+
+export const submitNewResponseIntakeNoPhoto = (response,setStep1,setStep2,setStep3,stateSetters) => async (dispatch) => {
+  const uploadToS3 = async (file) => {
+
+    console.log("PABOUT TO SEND TO S3--->",file)
+
+
+    const params = {
+      Body: file, // Blob
+      Bucket:process.env.REACT_APP_S3_BUCKET,
+      Key: file.name, // Unique filename
+      ContentType: 'image/png', // Ensure correct MIME type
+    };
+
+
+
+     
+    
+    const data = await s3.upload( {
+      Body: file, // Blob
+      Bucket:process.env.REACT_APP_S3_BUCKET,
+      Key: file.name, // Unique filename
+      ContentType: 'image/png', // Ensure correct MIME type
+    }).promise();
+    return data.Location; // S3 file URL 
+  };
+
+
+
+  /*CALCULATION OF CREDIT SCORE*/
+
+  const farmerDetailsObject = {
+
+    hasID:response.responseObject.hasID,
+    age:response.responseObject.age,
+    educationLevel:response.responseObject.educationLevel,
+    farmingExperience:response.responseObject.farmingExperience,
+    familySize:response.responseObject && response.responseObject.noOfChildren && response.responseObject.noOfSpouse?(Number(response.responseObject.noOfChildren)?Number(response.responseObject.noOfChildren):0 )+ (Number(response.responseObject.noOfSpouse)?Number(response.responseObject.noOfSpouse):0  ) :0,
+    farmingCrop:response.responseObject.farmingCrop,
+    landOwnership: response.responseObject.landOwnership,
+    farmSize:response.responseObject.farmSize ,
+     farmSizeUnit:response.responseObject.farmSizeUnit,
+    insurance:response.responseObject.insurance,
+    irrigation:response.responseObject.irrigation,
+    offFarmIncome:response.responseObject.offFarmIncome,
+    salesChannel:response.responseObject.salesChannel,
+    farmerGroups:response.responseObject.farmerGroups
+    
+    }
+
+  const creditScoreObject = await axios.post('https://ufarmx-credit-server.vercel.app/calculate-score',farmerDetailsObject)
+
+
+
+  
+  console.log("credit score object is ---->",creditScoreObject)
+
+ /*CALCULATION OF CREDIT SCORE - END*/
+
+if(creditScoreObject && creditScoreObject.data && creditScoreObject.data.riskScore){
+
+  await axios.post(`${baseUrl}/api/responses/`,{
+    ...response,responseObject:{
+      ...response.responseObject,
+      photo:"none",
+     riskScore:creditScoreObject && creditScoreObject.data && creditScoreObject.data.riskScore
+    }
+  }).then((results)=>{
+      console.log("AXIOS REQUEST FOR ADDING NEW RESPONSE HAS BEGUN")
+
+   if(results.data.message === "success"){
+    notifySuccessFxn("Response Successfully Added!")
+    setStep1(false)
+    setStep2(false)
+    setStep3(true)
+
+      // Reset all states to their default values:
+  const resetValues = {
+    phone: '',
+    firstName: '',
+    lastName: '',
+    otherNames: '',
+    gender: '',
+    age: '',
+    maritalStatus: '',
+    noOfSpouse: '',
+    noOfChildren: '',
+    hasID: false,
+    idTpye: '',
+    hasSmartphone: false,
+    farmingType: '',
+    cropsLivestock: [],
+    currentCrops: '',
+    farmSize: '',
+    farmSizeUnit: '',
+    farmLocation: '',
+    gpsLocation: { latitude: null, longitude: null },
+    whereDoYouSell: '',
+    irrigation: false,
+    insurance: false,
+    organicFarming: false,
+    farmingExperience: '',
+    previousProduction: '',
+    previousChemicals: '',
+    input: '',
+    previousCost: '',
+    challenges: [],
+    educationLevel: '',
+    offFarmIncome: '',
+    offFarmIncomeDetails: '',
+    landOwnership: '',
+    farmerGroups: '',
+    farmerGroupMembershipDetails: '',
+    salesChannel: ''
+  };
+
+  // Reset all states to default
+  for (const [key, setFunction] of Object.entries(stateSetters)) {
+    setFunction(resetValues[key]);
+  }
+
+
+    dispatch(fetchAllFarmers())
+    dispatch(fetchAllResponses())
+   }
+   else{
+
+    notifyErrorFxn("Error submitting response, please try again")
+
+   }
+    
+   }).catch((err)=>{
+    console.log("Error getting document:", err);
+   })
+
+  }
+   else{  notifyErrorFxn("Could not calculate farmer's risk score, please try again")
+   return
+  }
+
+  
+
+}
+
+
+
+
 export const submitNewResponseIntake= (response,photo,setStep1,setStep2,setStep3,stateSetters) => async (dispatch) => {
   const uploadToS3 = async (file) => {
 

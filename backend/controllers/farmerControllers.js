@@ -239,27 +239,27 @@ const createFarmer = asyncHandler(async (req,res)=>{
 //@access Private/Admin
 const updateFarmer = asyncHandler(async (req,res)=>{
   res.header("Access-Control-Allow-Origin","*")
-  const {name,stageName,outsidePrice,agreedPrice,price,description,brand,image,size,countInStock,vendor,vendorId,vendorAddress, vendorAccountNumber, retailerId} = req.body
+  const {/*name,stageName,outsidePrice,agreedPrice,price,description,brand,image,size,countInStock,vendor,vendorId,vendorAddress, vendorAccountNumber,*/ retailerId} = req.body
   try {
     
     const objectId = new mongoose.Types.ObjectId(req.params.id)
     const farmer= await Farmer.findById(objectId)
   
      if(farmer){
-        farmer.name = name
-        farmer.stageName = stageName
-        farmer.outsidePrice = outsidePrice
-        farmer.agreedPrice = agreedPrice
-        farmer.price  = (price*1).toFixed(2)
-        farmer.description=description
-        farmer.vendor= vendor
-        farmer.vendorId= vendorId
-        farmer.vendorAddress = vendorAddress
-        farmer.vendorAccountNumber = vendorAccountNumber
-        farmer.size = size
-        farmer.brand = brand
-        farmer.countInStock = countInStock
-        farmer.image = image
+       // farmer.name = name
+       // farmer.stageName = stageName
+       // farmer.outsidePrice = outsidePrice
+       // farmer.agreedPrice = agreedPrice
+       // farmer.price  = (price*1).toFixed(2)
+       // farmer.description=description
+       // farmer.vendor= vendor
+       // farmer.vendorId= vendorId
+       // farmer.vendorAddress = vendorAddress
+       // farmer.vendorAccountNumber = vendorAccountNumber
+       // farmer.size = size
+       // farmer.brand = brand
+       // farmer.countInStock = countInStock
+       // farmer.image = image
         farmer.retailerId =new mongoose.Types.ObjectId(retailerId)
         farmer.retailer_id = new mongoose.Types.ObjectId(retailerId)
 
