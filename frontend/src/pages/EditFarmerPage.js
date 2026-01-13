@@ -84,14 +84,14 @@ export default function EditFarmerPage() {
       { /*
         <div  onClick ={()=>{navigate('/')}} style={{fontSize:"2rem",color:"white",fontWeight:"900",color:"#21712E",position:"absolute",top:"1rem",left:"1rem",cursor:"pointer"}}>
         <FaArrowCircleLeft/>
-
+ 
      
           </div>
       */}   
           
           
-          <StyledContent>
-         
+          <StyledContent> 
+          
           
              <div style={{minWidth:{md:"1200px", xs:'100%'},maxWidth:"1200px",display:"flex",alignItems:"flex-start",justifyContent:"center",marginTop:"-5rem"}}>
             
