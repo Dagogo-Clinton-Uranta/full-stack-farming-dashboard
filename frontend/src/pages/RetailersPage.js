@@ -215,13 +215,14 @@ setTimeout(()=>{
      <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-start",alignItems:"flex-start"}}>
      
      <h1 style={{fontWeight:"500",marginBottom:"0rem"}}>Retailers</h1>
-     <div>Create, edit and manage retailers</div>
+     <div>View and manage all retailers</div>
      
      </div>
      
      
         <Button
-        onClick={()=>{navigate('/dashboard/add-retailer')}}
+        onClick={()=>{navigate('/dashboard/new-add-new-retailer')}}
+        // onClick={()=>{navigate('/dashboard/add-retailer')}}
               variant={'contained'}
               style={{
                 minHeight: '50px',
@@ -245,53 +246,6 @@ setTimeout(()=>{
      </Grid>
      
      
-            {/*
-               <Button
-                   onClick={()=>{navigate('/dashboard/add-farmer')}}
-                     variant={'contained'}
-                     style={{
-                       minHeight: '50px',
-                       minWidth: '180px',
-                       backgroundColor: '#2DA840',
-                       color: '#fff',
-                       border: 'none',
-                       borderRadius: '20px',
-                       marginRight: '4px',
-                       position:"relative",
-                       bottom:"4px"
-                     }}
-                    
-                   >
-                    Add Farmer
-                   </Button>
-           
-     
-            <Grid item  style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "1.5rem", marginBottom: "2rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
-                 <Box sx={{ width: '100%'}}>
-                  
-     
-                   <Button
-                     variant={'contained'}
-                     style={{
-                       minHeight: '50px',
-                       minWidth: '180px',
-                       backgroundColor: '#21712E',
-                       color: '#fff',
-                       border: 'none',
-                       borderRadius: '20px',
-                       marginRight: '4px',
-                     }}
-                     
-                   >
-                    Filter
-                   </Button>
-     
-                 </Box>
-     
-              
-               </Grid>
-          
-           */}
                </Grid>
         
          
@@ -344,46 +298,6 @@ setTimeout(()=>{
     
 
       <Grid item /*xs={6}*/ style={{width:"max-content",display: 'flex',justifyContent:"flex-start", alignItems: 'flex-start', marginTop: "0rem", marginBottom: "0rem",backgroundColor:"#F9F9F9",borderRadius:"2rem",padding:"0.5rem" }}>
-         {/*   <Box sx={{ width: '100%'}}>
-       
-         //     <Button
-         //     onClick={()=>{navigate('/dashboard/add-agent')}}
-         //       variant={'contained'}
-         //       style={{
-         //         minHeight: '50px',
-         //         minWidth: '180px',
-         //         backgroundColor: '#2DA840',
-         //         color: '#fff',
-         //         border: 'none',
-         //         borderRadius: '20px',
-         //         marginRight: '4px',
-         //       }}
-         //       onClick={handleOne}
-         //     >
-         //      Add Agent
-         //     </Button>
-
-
-         //     <Button
-         //       variant={'contained'}
-         //       style={{
-         //         minHeight: '50px',
-         //         minWidth: '180px',
-         //         backgroundColor: '#21712E',
-         //         color: '#fff',
-         //         border: 'none',
-         //         borderRadius: '20px',
-         //         marginRight: '4px',
-         //       }}
-         //       // onClick={handleOne}
-         //     >
-         //      Filter
-         //     </Button>
-
-
-
-            </Box> 
-                */}
 
          
           </Grid>
@@ -396,122 +310,141 @@ setTimeout(()=>{
 
 
           <Grid item xs={12} md={12} lg={12} >
-           <div style={{background: 'white',  padding: '0px',marginTop:"-2.5rem"}}>
+           <div style={{ padding: '0px',}}>
 
-           
-              
-                {/**here 2
-                  <Grid container spacing={2} sx={{ padding: '10px'}}>
-                 
-
-                 <Grid xs={2} item style={{marginBottom: "0rem",marginRight:"1rem"}}>
-             <FormControl sx={{ minWidth: 140,width:"80%" ,background: 'white' }}>
-                  <Select
-                    value={selectedForm}
-                onChange={(e) => {setSelectedForm(e.target.value); dispatch(filterResponsesByForm(e.target.value,allResponses,filteredResponses,page,selectedAgent ))  }}
-                    displayEmpty
-                    label=""
-                    sx={{
-                      height: 45,
-                      minWidth: 140,
-                      p: 1,
-                    }}
-                  >
-                    <MenuItem value={.} disabled={true} >
-                      Select From
-                    </MenuItem>
-
-                    <MenuItem value={"Questionnaire d'Utilisation du Conteneur UFarmX"}>Questionnaire d'Utilisation du Conteneur UFarmX</MenuItem>
-                   
-                    <MenuItem value={"Formulaire d'Arrivée des Cultures UFarmX"}> Formulaire d'Arrivée des Cultures UFarmX</MenuItem>
-                    <MenuItem value={"Velingara"}>Velingara (Français) 2</MenuItem>
-                    <MenuItem value={"February Senegal Field Data"}> February Senegal Field Data</MenuItem>
-                   
-                    <MenuItem value={"Farmer Intake Form"}> Farmer Intake Form (english)</MenuItem>
-
-                    <MenuItem value={"Nigeria Data"}>Nigeria Data</MenuItem>
-                    <MenuItem value={"Intake Aug 2024"}>Intake Aug 2024 English</MenuItem>
-                    <MenuItem value={. }>Clear Filter</MenuItem>
-                   
-                   
-                   
-                  </Select>
-                </FormControl>
-              </Grid>
-
-
-              <Grid xs={2} item style={{marginBottom: "0rem",marginRight:"1rem"}}>
-             <FormControl sx={{ minWidth: 140,width:"80%" ,background: 'white' }}>
-                  <Select
-                    value={selectedAgent}
-                onChange={(e) => {setSelectedAgent(e.target.value); dispatch(filterResponsesByAgent(e.target.value,page,allResponses,filteredResponses,selectedForm));}}
-                    displayEmpty
-                    label=""
-                    sx={{
-                      height: 45,
-                      minWidth: 140,
-                      p: 1,
-                    }}
-                  >
-                    <MenuItem value="" disabled={true}>
-                      Select From
-                    </MenuItem>
-                    <MenuItem value={.}>
-                     Clear FIlter
-                    </MenuItem>
-                {
-                  currentAgentsToDisplay &&  currentAgentsToDisplay.map( (item,index)=>(  
-
-                    <MenuItem value={item.user_id}>{item.firstName + " " + item.lastName }</MenuItem>
-                   
-                  ))
-                  }
-                   
-                   
-                  </Select>
-                </FormControl>
-              </Grid>
-               
-               
-               
-           
-
-          
-
-              &nbsp; &nbsp;
-           
-         
-              <Grid item sx={{mb: 0}}>
-             <FormControl sx={{ minWidth: 140, background: 'white' }}>
-                  <Select
-                    value={selectedFilter}
-                    onChange={(e) => {setSelectedFilter(e.target.value); dispatch(sortResponsesByDate(e.target.value,page,allResponses,filteredResponses)) }}
-                    displayEmpty
-                    
-                    label=""
-                    sx={{
-                      height: 45,
-                      minWidth: 120,
-                      p: 1,
-                    }}
-                  >
-                    <MenuItem value="">
-                      Filter Response Date
-                    </MenuItem>
-                    <MenuItem value={"Ascending"}>Ascending</MenuItem>
-                    <MenuItem value={"Descending"}>Descending</MenuItem>
-                   
-                  </Select>
-                </FormControl>
-              </Grid>
-            </Grid>
-            here */}
-
-
+          {/* <Grid sx={{display: 'flex', flexDirection: 'row', gap: '1rem', padding:' 1rem', }}>
+            <div 
+              style={{
+                borderRadius: 20, 
+                padding: '2rem', 
+                width: '18rem', 
+                height: '10rem',
+                display: 'flex',
+                flexDirection: 'column', 
+                justifyContent: 'space-between',
+                border: '1.5px solid #E0E0E0',  
+              }}
+            >
+                <Typography variant="subtitle1" sx={{  }}>
+                  Total Retailers
+                </Typography>
+                
+                <Grid container direction="column">
+                    <Typography variant="h4" sx={{ fontWeight: 'bold' }}>
+                      {allRetailers.length}
+                    </Typography>
+                    <Typography variant="body2" sx={{ opacity: 0.8 }}>
+                      Registered
+                    </Typography>
+                </Grid>
+            </div>
+            <div 
+              style={{
+                borderRadius: 20, 
+                padding: '2rem', 
+                width: '18rem', 
+                height: '10rem',
+                display: 'flex',
+                flexDirection: 'column', 
+                justifyContent: 'space-between',
+                border: '1.5px solid #E0E0E0',  
+              }}
+            >
+                <Typography variant="subtitle1" sx={{  }}>
+                  Active Retailers
+                </Typography>
+                
+                <Grid container direction="column">
+                    <Typography variant="h4" sx={{ fontWeight: 'bold' }}>
+                      {allRetailers?.active?.length || 0}
+                    </Typography>
+                    <Typography variant="body2" sx={{ opacity: 0.8 }}>
+                      0%
+                    </Typography>
+                </Grid>
+            </div>
+            <div 
+              style={{
+                borderRadius: 20, 
+                padding: '2rem', 
+                width: '18rem', 
+                height: '10rem',
+                display: 'flex',
+                flexDirection: 'column', 
+                justifyContent: 'space-between',
+                border: '1.5px solid #E0E0E0',  
+              }}
+            >
+                <Typography variant="subtitle1" sx={{  }}>
+                  Loans Generated
+                </Typography>
+                
+                <Grid container direction="column">
+                    <Typography variant="h4" sx={{ fontWeight: 'bold' }}>
+                      {allRetailers.length}
+                    </Typography>
+                    <Typography variant="body2" sx={{ opacity: 0.8 }}>
+                      Registered
+                    </Typography>
+                </Grid>
+            </div>
+            <div 
+              style={{
+                borderRadius: 20, 
+                padding: '2rem', 
+                width: '18rem', 
+                height: '10rem',
+                display: 'flex',
+                flexDirection: 'column', 
+                justifyContent: 'space-between',
+                border: '1.5px solid #E0E0E0',  
+              }}
+            >
+                <Typography variant="subtitle1" sx={{  }}>
+                  Total Retailers
+                </Typography>
+                
+                <Grid container direction="column">
+                    <Typography variant="h4" sx={{ fontWeight: 'bold' }}>
+                      {allRetailers.length}
+                    </Typography>
+                    <Typography variant="body2" sx={{ opacity: 0.8 }}>
+                      Registered
+                    </Typography>
+                </Grid>
+            </div>
+            <div 
+              style={{
+                borderRadius: 20, 
+                padding: '2rem', 
+                width: '18rem', 
+                height: '10rem',
+                display: 'flex',
+                flexDirection: 'column', 
+                justifyContent: 'space-between',
+                border: '1.5px solid #E0E0E0',  
+              }}
+            >
+                <Typography variant="subtitle1" sx={{  }}>
+                  Total Retailers
+                </Typography>
+                
+                <Grid container direction="column">
+                    <Typography variant="h4" sx={{ fontWeight: 'bold' }}>
+                      {allRetailers.length}
+                    </Typography>
+                    <Typography variant="body2" sx={{ opacity: 0.8 }}>
+                      Registered
+                    </Typography>
+                </Grid>
+            </div>
+          </Grid> */}
 
         { 
         
-       responsesFromDB.length > 0 ?  <RetailerStatsLong  forms={responsesFromDB}/> 
+       responsesFromDB.length > 0 ?  
+      //  <></>
+       <RetailerStatsLong  forms={responsesFromDB}/> 
        :
        <center style={{marginTop:"2rem",marginBottom:"2rem"}}>
           No Retailers yet.
@@ -521,46 +454,7 @@ setTimeout(()=>{
            </div>
            </Grid>
  
-           {/*<PaginateResponses style={{position:"relative"}} pages={totalPagesResponses} page={page} isAdmin={true} allResponses={allResponses} filteredResponses={filteredResponses}/>*/}
-
-{/* OLD FARMER DISPLAY
-
-           <Grid container spacing={2}>
-<Grid item xs={8} md={12} lg={12}>
-  <div style={{background: 'white',  padding: '10px',display:"flex",flexDirection:"column",gap:"1rem"}}>
-   
-
-{  
-currentFarmersToDisplay && currentFarmersToDisplay.map((item,index)=>(
-
-   <PitchCard pic={item.photo != null && item.photo != undefined && item.photo.trim() != ''?item.photo:
-   index===0?redboy:index===1?greenboy:index===2?athlete:index===3?amfootball:index===4?redboy:index===5?greenboy:index===6?athlete:index===7?amfootball:index===8?redboy:index===9?greenboy:amfootball}
- 
-    data={item}
-    collection={item.name?(item.name).toUpperCase(): item.firstName && item.lastName? (item.firstName + " " + item.lastName).toUpperCase():" "}
-     name={'Dakar, Senegal'}
-      uni={ item.produce?item.produce:item.what_crop_are_you_farming?item.what_crop_are_you_farming:item.farmingCrop?item.farmingCrop:" "}
-      />
-
-  ))
-
-}   
-  
-
-
-    </div>
-
- 
-
-</Grid>
-
-
-</Grid>
-
-<Paginate style={{position:"relative"}} pages={totalPagesFarmers} page={page} isAdmin={true}/>
-
-
-*/}
+           
 
 
 
