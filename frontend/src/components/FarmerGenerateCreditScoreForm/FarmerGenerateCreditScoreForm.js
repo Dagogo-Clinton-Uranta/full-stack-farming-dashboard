@@ -481,7 +481,83 @@ useEffect(() => {
           setLoading(false);
           console.log("Submission failed", err);
         });
+
+
+
   }
+
+
+
+
+  const prepareApiData = () => {
+    const allResponses = { ...formValues1, ...formValues2 };
+    
+    const rawFarmSize = farmerInFocus?.size_of_farm || "";
+    const farmSizeValue = rawFarmSize.split(" ")[0] || "0";
+    const farmUnitValue = rawFarmSize.split(" ")[1] || "acres";
+
+    return {
+      identification: farmerInFocus?.do_you_have_identification || "no",
+      age: Number(farmerInFocus?.age) || 0,
+      educationLevel: allResponses["educationLevel"] || "no",
+      familySize: String(farmerInFocus?.family_size || "1"),
+      farmingCrop: farmerInFocus?.what_crop_are_you_farming || "maize",
+      landOwnership: allResponses["landOwnership"] || "owned", 
+      farmSize: farmSizeValue,
+      farmUnit: farmUnitValue,
+      hasInsurance: allResponses["hasInsurance"] || "no",
+      hasIrrigation: allResponses["hasIrrigation"] || "no",
+      offFarmIncome: String(allResponses["offFarmIncome"] || "false"),
+      farmerGroups: String(allResponses["farmerGroups"] || "false"),
+    };
+  };
+
+
+  const calculateCreditScoreAndRedirect = (farmerToGenerateFor) => {
+    if (!farmerToGenerateFor) {
+      alert("Please select a farmer first");
+      return;
+    }
+  
+    setLoading(true);
+  
+    // 1. Prepare the data for the API
+    const apiData = prepareApiData();
+  
+  console.log('apiData===========>>>>>>>>>>>', apiData)
+  
+    // 2. Dispatch the action you defined earlier
+    dispatch(calculateFarmerScore(apiData))
+      .then((res) => {
+        // Access the data here!
+        const score = res.data.riskScore;
+        const isSuccess = res.data.success;
+        // dispatch(farmerInFocus && farmerInFocus.riskScore(score))
+        console.log("The actual risk score is========>>>>>>>>>>", score);
+        
+        // setRandomVal(score); 
+        
+      setTimeout(() => {
+        setLoading(false);
+  
+        const updatedFarmer = {
+          ...farmerToGenerateFor,
+          creditScore: score 
+        };
+  
+        dispatch(saveFarmerInFocus(updatedFarmer));
+  
+        navigate('/dashboard/credit-score');
+      }, 2000);
+      })
+      .catch((err) => {
+        setLoading(false);
+        console.log("Submission failed", err);
+      });
+  };
+
+
+  
   const submitResponse = (updatedFields/*,photo*/) =>{
     console.log("UPDATED FIELDS --->",updatedFields)
     setLoading(true)
@@ -500,7 +576,10 @@ else if(updatedFields && updatedFields/*.responseObject*/ &&  !updatedFields./*r
 }
 
 else{
-   dispatch(submitNewResponseIntakeNoPhoto(updatedFields,setStep1,setStep2,setStep3,stateSetters))
+   //dispatch(submitNewResponseIntakeNoPhoto(updatedFields,setStep1,setStep2,setStep3,stateSetters))
+   calculateCreditScoreAndRedirect(updatedFields)
+
+     
 }
   setTimeout( ()=>{setLoading(false) },2500)
  

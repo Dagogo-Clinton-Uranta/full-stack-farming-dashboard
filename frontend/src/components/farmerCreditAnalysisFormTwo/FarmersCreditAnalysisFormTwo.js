@@ -409,7 +409,7 @@ console.log('farmerInFocus======>>>>>>>>', farmerInFocus)
   //   }, delay);
   // }
 
-const storeRandomNumber = () => {
+const calculateCreditScoreAndRedirect = () => {
   if (!farmerInFocus) {
     alert("Please select a farmer first");
     return;
@@ -847,7 +847,7 @@ Object.keys(formValues2).map((promptKey) => (
 
       {<LoadingButton 
         
-        onClick={ storeRandomNumber }
+        onClick={ calculateCreditScoreAndRedirect }
         size="large" type="button" variant="contained" disabled={loading} sx={{
           marginRight: {xs: "0rem", sm: "0rem", md: "0rem"},
           color: 'white',
