@@ -1625,7 +1625,7 @@ export const fetchAllResponsesForOneAgentAdminModule = (agentId) => async (dispa
   }
 
     export const updateFarmer = (fields) => async (dispatch) => {
-     const testUrl = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+     //const testUrl = process.env.REACT_APP_API_URL || 'http://localhost:8000';
       const id = fields._id; 
       const farmerId = fields.farmerId;
       try {

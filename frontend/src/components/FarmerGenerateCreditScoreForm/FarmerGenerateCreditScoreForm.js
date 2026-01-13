@@ -310,9 +310,13 @@ const getGeolocation = () =>{
 
 
 useEffect(() => {
-  if (gpsLocation.latitude !== null && gpsLocation.longitude !== null) {
+ 
+ 
+  if (gpsLocation && gpsLocation.latitude !== null && gpsLocation && gpsLocation.longitude !== null) {
     setGpsInput(`${gpsLocation.latitude}, ${gpsLocation.longitude}`);
   }
+
+
 }, [gpsLocation]);
 
   const [password, setPassword] = useState('');
@@ -482,7 +486,7 @@ useEffect(() => {
     console.log("UPDATED FIELDS --->",updatedFields)
     setLoading(true)
    
-if(gpsLocation.longitude === null ||gpsLocation.latitude === null ){
+if(gpsLocation && gpsLocation.longitude === null || gpsLocation && gpsLocation.latitude === null ){
  notifyErrorFxn("Please Fetch Co-ordinates, before Submitting!")
  setTimeout( ()=>{setLoading(false) },2500)
 }
@@ -490,7 +494,7 @@ if(gpsLocation.longitude === null ||gpsLocation.latitude === null ){
   notifyErrorFxn("Please Upload a photo before submitting!")
   setTimeout( ()=>{setLoading(false) },2500)
 }*/
-else if(updatedFields && updatedFields.responseObject &&  !updatedFields.responseObject.farmSize){
+else if(updatedFields && updatedFields/*.responseObject*/ &&  !updatedFields./*responseObject.*/farmSize){
   notifyErrorFxn("Please fill in all fields before submitting!")
   setTimeout( ()=>{setLoading(false) },2500)
 }
