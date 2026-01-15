@@ -266,7 +266,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
     );
 
    const filteredRequest = allRequests.filter((request)=>(
-    request._id ===(farmer.requests && farmer.requests.length && farmer.requests[0] )/* || 
+    (farmer.requests && farmer.requests.length && farmer.requests.includes(request._id)) && request.status?.toLowerCase() === "activated" /* || 
     request.farmerId === farmer.farmerId  || 
    request.retailer_farmer_id ===(farmer._id||farmer.id ) 
    //request.farmer === (farmer._id||farmer.id ) FOR THIS PARTICULAR CONDITION, WE DONT HAVE REQUEST.FARMER SO I COMMENTED IT OUT*/
@@ -278,7 +278,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
   
    allRequests.filter((request)=>(
     // request.farmer === (farmer._id||farmer.id ) FOR THIS PARTICULAR CONDITION, WE DONT HAVE REQUEST.FARMER SO I COMMENTED IT OUT
-    request._id ===(farmer.requests && farmer.requests.length && farmer.requests[0] ) /*||  //this condition takes the first item of the farmers request array, later we will 
+    (farmer.requests && farmer.requests.length && farmer.requests.includes(request._id)) && request.status?.toLowerCase() === "activated"  /*||  //this condition takes the first item of the farmers request array, later we will 
     request.farmerId === farmer.farmerId  || 
     request.retailer_farmer_id ===(farmer._id||farmer.id ) */
 
