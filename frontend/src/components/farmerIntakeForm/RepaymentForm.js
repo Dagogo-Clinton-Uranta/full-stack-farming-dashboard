@@ -266,20 +266,25 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
     );
 
    const filteredRequest = allRequests.filter((request)=>(
-   request.farmerId === farmer.farmerId  || 
-   request.retailer_farmer_id ===(farmer._id||farmer.id ) ||
-   request.farmer === (farmer._id||farmer.id )
+    request._id ===(farmer.requests && farmer.requests.length && farmer.requests[0] )/* || 
+    request.farmerId === farmer.farmerId  || 
+   request.retailer_farmer_id ===(farmer._id||farmer.id ) 
+   //request.farmer === (farmer._id||farmer.id ) FOR THIS PARTICULAR CONDITION, WE DONT HAVE REQUEST.FARMER SO I COMMENTED IT OUT*/
   
    )).length > 0
    
    ?
 
+  
    allRequests.filter((request)=>(
+    // request.farmer === (farmer._id||farmer.id ) FOR THIS PARTICULAR CONDITION, WE DONT HAVE REQUEST.FARMER SO I COMMENTED IT OUT
+    request._id ===(farmer.requests && farmer.requests.length && farmer.requests[0] ) /*||  //this condition takes the first item of the farmers request array, later we will 
     request.farmerId === farmer.farmerId  || 
-    request.retailer_farmer_id ===(farmer._id||farmer.id ) ||
-    request.farmer === (farmer._id||farmer.id )
+    request.retailer_farmer_id ===(farmer._id||farmer.id ) */
+
    
-    ))[0]:
+   
+    ))[0]: //consider taking aLL REQUESTS FROM A FARMERS REQUEST ARRAY
     []
 
     console.log("WHAT IS FILTERED REQUEST, BEFORE PASSING IT IN --->", filteredRequest)
@@ -581,7 +586,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
 
 
 
-{
+{  //THIS IS ONE OF THE ONES WE NEED TO MAP
   <Grid xs={12} item sx={{marginBottom: "0rem", marginRight: {xs: "0rem", sm: "1rem"}, marginBottom: "0rem", width: "100%"}}>
      <Box sx={{ position: "relative", width: "100%", minWidth: {xs: "auto", sm: "27.2rem"} }}>
      <TextField
@@ -607,7 +612,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
 
 
 
-{modifiedFirstHalf.map((promptKey) => (
+{/*modifiedFirstHalf.map((promptKey) => (
       
     
 promptKey === "What is Your Phone Number?"?
@@ -647,7 +652,8 @@ promptKey === "What is Your Phone Number?"?
           margin="normal"
         />
 
-      ))}
+      ))
+      */}
 
         
   
@@ -698,7 +704,7 @@ promptKey === "What is Your Phone Number?"?
 
 
 
-{
+{ //THIS IS ONE OF THE ONES YOU NEED TO MAP PER REQUEST
   <Grid xs={12} item sx={{marginBottom: "0rem", marginRight: {xs: "0rem", sm: "1rem"}, marginBottom: "0rem", width: "100%"}}>
      <Box sx={{ position: "relative", width: "100%", minWidth: {xs: "auto", sm: "27.2rem"} }}>
      <TextField
@@ -722,7 +728,7 @@ promptKey === "What is Your Phone Number?"?
 
 
 
-{
+{//THIS IS ONE OF THE ONES YOU NEED TO MAP PER REQUEST
   <Grid xs={12} item sx={{marginBottom: "0rem", marginRight: {xs: "0rem", sm: "1rem"}, marginBottom: "0rem", width: "100%"}}>
      <Box sx={{ position: "relative", width: "100%", minWidth: {xs: "auto", sm: "27.2rem"} }}>
      <TextField
@@ -852,9 +858,12 @@ promptKey === "What is Your Phone Number?"?
 
 
 
-      {<LoadingButton 
+      { //THIS IS ONE OF THE ONES YOU NEED TO MAP PER REQUEST
+        <LoadingButton 
         
         onClick={ ()=>{
+
+          //WE NEED TO MODIFY FARMER REQUEST OBJECT BEFORE PASSING IT IN..AS IT WILL BE AN ARRAY OF REQUESTS, MAK AN OBJECT, BUT PASS IN ONE REQUEST, FOR THE MODIFICATION
           dispatch(payOffRequest(farmerInFocus))  
            
           setTimeout(()=>{
