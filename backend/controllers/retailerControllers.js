@@ -366,7 +366,7 @@ const addNewRetailer = asyncHandler(async (req,res)=>{
     firstName: req.body.firstName,
     lastName: req.body.lastName,
     middleName: req.body.middleName,
-    gender: req.body.gender,
+    gender: req.body.gender, 
     email: req.body.email,
     countryCode: '+234',
     phoneNumber: req.body.phoneNumber,
