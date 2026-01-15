@@ -465,6 +465,7 @@ else{
     });
     setFile(URL.createObjectURL(event.target.files[0]));
     setPicture(event.target.files[0].name);
+    console.log("selected file is ===>",event.target.files[0])
 };
 
  

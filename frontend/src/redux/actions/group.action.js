@@ -83,6 +83,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
 import axios from 'axios';
 import baseUrl from './baseUrl';
 import creditScoreBaseUrl from './creditScoreUrl';
+import retailerBaseUrl from './retailerScoreUrl';
 import { useSelector } from 'react-redux';
 
 
@@ -151,6 +152,20 @@ export const calculateFarmerScore = (farmerInfo) => async (dispatch) => {
     })
     .then((res) => {
       notifySuccessFxn('Farmer Score Calculated!');
+      return res;
+    });
+
+}
+export const calculateRetailerScore = (retailerInfo) => async (dispatch) => {
+  console.log("GENERATING RETAILER SCORE============>>>>>>>>")
+  const res = axios.post(`${retailerBaseUrl}`,retailerInfo)
+  return res
+  .then((res) => {
+    console.log('RETAILER SCORE============>>>>>>>>>>>', res.data)
+      return res;
+    })
+    .then((res) => {
+      notifySuccessFxn('retailer Score Calculated!');
       return res;
     });
 

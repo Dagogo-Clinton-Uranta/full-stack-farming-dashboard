@@ -216,7 +216,7 @@ const addNewRetailer = asyncHandler(async (req,res)=>{
   const user = req.body.businessType && req.body.businessType === 'individual'?  new User({
   
     
-    email:req.body.email,
+    // email:req.body.email,
     is_active:true,
     role:"Retailer",
    
@@ -258,7 +258,7 @@ const addNewRetailer = asyncHandler(async (req,res)=>{
   : 
 
   new User({
-    email:req.body.email,
+    // email:req.body.email,
     is_active:true,
     role:"Retailer",
     businessName: req.body.businessName,
@@ -270,8 +270,8 @@ const addNewRetailer = asyncHandler(async (req,res)=>{
     localGovernment: req.body.localGovernmen,
     city: req.body. city,
     countryCode: '+234',
-    phoneNumber: req.body.phoneNumber,
-    businessName: req.body.businessName,
+    // phoneNumber: req.body.phoneNumber,
+    // businessName: req.body.businessName,
     storeName: req.body.storeName,
     businessAddress: req.body.businessAddress,
     state: req.body.state,
@@ -286,7 +286,7 @@ const addNewRetailer = asyncHandler(async (req,res)=>{
     gender: req.body.gender,
     email: req.body.email,
     countryCode: '+234',
-    phoneNumber: req.body.phoneNumbe,
+    phoneNumber: req.body.phoneNumber,
     nationality: req.body.nationality,
     stateOfOrigin: req.body.stateOfOrigin,
     localGovernmentOrigin: req.body.localGovernmentOrigin,
