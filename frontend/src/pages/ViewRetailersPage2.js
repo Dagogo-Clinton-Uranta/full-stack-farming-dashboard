@@ -347,7 +347,7 @@ console.log("ALL REQUESTS FOR ONE RETAILER--->",allRequestsForOneRetailer)
 
         { 
         
-       responsesFromDB.length > 0 ?  <RetailerRequestsStatsLong  forms={responsesFromDB}/> 
+       responsesFromDB.length > 0 ? <RetailerRequestsStatsLong  forms={responsesFromDB}/> 
        :
        <center style={{marginTop:"2rem",marginBottom:"2rem"}}>
           No  requests from this retailer.
