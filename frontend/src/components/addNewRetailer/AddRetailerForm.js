@@ -266,7 +266,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
     // Personal & Contact Information
     firstName: '',
     lastName: '',
-    otherNames: '',
+    //otherNames: '',
     email: '',
     phone: '',
     gender: '',
@@ -275,14 +275,14 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
     // Address & Location
     address: '',
     businessAddress: '',
-    city: '',
+   // city: '',
     state: '',
     lga: '',
     // gpsLocation: { latitude: null, longitude: null },
 
     // Business & Legal
     businessName: '',
-    cacNumber: '',
+    //cacNumber: '',
     tin: '',
     nin: '',
     idType: '',
@@ -290,98 +290,107 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
     meter: '',
     businessState: '',
     businessLga: '',
-    businessCity: '',
-    businessPhoneNumber: '',
+    //businessCity: '',
+   // businessPhoneNumber: '',
     shopOwnership: '',
     shopSize: '',
+    stockValue:'',
     cac: '',
     businessDate: '',
     landmark: '',
     businessTenure: '',
     businessType: '',
-    idDocument: docs.idDocument.file || null,
-    utilityBill: docs.utilityBill.file || null,
-    shopPhotos: docs.shopPhotos.file || null,
-    proofOfAddress: docs.proofOfAddress.file || null,
-    cacCertificate: docs.cacCertificate.file || null,
-    statusReport: docs.statusReport.file || null,
-    memart: docs.memart.file || null,
+    completeAndAccurateApplication:false,
+
+  //THESE ITEMS IN FORM DATA ARE NOT COMPULSORY
+    idDocument:docs.idDocument &&  docs.idDocument.file || null,
+    utilityBill:docs.utilityBill &&   docs.utilityBill.file || null,
+    shopPhotos: docs.shopPhotos && docs.shopPhotos.file || null,
+    proofOfAddress:docs.proofOfAddress && docs.proofOfAddress.file || null,
+    cacCertificate:docs.cacCertificate &&  docs.cacCertificate.file || null,
+    statusReport: docs.statusReport &&  docs.statusReport.file || null,
+    memart:  docs.memart && docs.memart.file || null,
+   
   });
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-  };
+
+    if(name === "shopSize"){
+      if(value === "small"){
+
+
+        setFormData((prev) => ({ ...prev, ["stockValue"]: "below250k" }));
+        console.log('SMALL SHOP SIZE')
+
+
+      }else if(value === "medium"){
+       
+        setFormData((prev) => ({ ...prev, ["stockValue"]: "above250k" }));
+        console.log('MEDIUM SHOP SIZE')
+
+
+      }
+      else{
+ 
+        setFormData((prev) => ({ ...prev, ["stockValue"]: "above500k" }));
+        console.log('LARGE SHOP SIZE')
+
+      }
+     
+    }
+
+
+    const optionalFields = [
+      'idDocument',
+      'utilityBill',
+      'shopPhotos',
+      'proofOfAddress',
+      'cacCertificate',
+      'statusReport',
+      'memart',,
+      "completeAndAccurateApplication"
+    ];
+    
+    //ONCE I HAVE SEEN THAT ALL FIELDS ARE FILLED OUT (EXCEPT PICS,  I FILL THE COMPLETE CHECKBOX)
+    const missingFields = Object.entries(formData)
+      .filter(([key, value]) => {
+        // skip optional fields
+        if (optionalFields.includes(key)) return false;
+    
+        // treat empty strings, null, undefined, false as missing
+        return (
+          value === '' ||
+          value === null ||
+          value === undefined
+        );
+      })
+      .map(([key]) => key);
+
+
+
+  if (missingFields.length === 0) {
+
+    setFormData((prev) => ({ ...prev, ["completeAndAccurateApplication"]: "yes" }));
+
+
+  }
+};
 
   const riskScoreObject = {
-    verifiedThreeMonthPosData: true,
-    avgMonthlyNetProfit: 'above150k',
-    crc: 'high',
-    stockValue: 'above500k',
-    yearsInBusiness: formData.businessTenure,
-    digitallyTrackSales: true,
-    cleanBankStatements: true,
-    physicalStoreOwnership: formData.shopOwnership === 'yes' ? true : false,
-    completeAndAccurateApplication: true,
+    //verifiedThreeMonthPosData: true,   //false data
+   // avgMonthlyNetProfit: 'above150k',   //false data
+   // crc: 'high',                        //false data
+   // stockValue: 'above500k',            //false data
+    yearsInBusiness: formData.businessTenure,   //true data
+  //  digitallyTrackSales: true,              //false data
+   // cleanBankStatements: true,              //false data
+    stockValue:formData.stockValue,              //false data
+    physicalStoreOwnership: formData.shopOwnership === 'yes' ? true : false, //true data
+    completeAndAccurateApplication: formData.completeAndAccurateApplication?formData.completeAndAccurateApplication:true,     //true data
   };
-  // const finalObject = {
-  //   form_id: formInFocus && formInFocus._id,
-  //   agent_user_id: null,
-  //   admin_user_id: formInFocus && formInFocus.user_id,
-  //   last_updated_by: formInFocus && formInFocus.user_id,
-  //   farmerId: generateRandomSixNumbers(),
-  //   is_deleted: false,
-  //   responseObject: {
-  //     firstName: formData.firstName,
-  //     lastName: formData.lastName,
-  //     otherNames: formData.otherNames,
-  //     email: formData.email,
-  //     phone: formData.phone,
-  //     nationality: formData.nationality,
-  //     address: formData.address,
-  //     gender: formData.gender,
-  //     idType: formData.idType,
-  //     age: formData.age,
-  //     nin: formData.nin,
-  //     utilityType: formData.utilityType,
-  //     meter: formData.meter,
-  //     // id
-  //     // new business fields
-  //     businessName: formData.businessName,
-  //     cacNumber: formData.cacNumber,
-  //     tin: formData.tin,
-  //     registrationDate: formData.registrationDate,
-  //     nin: formData.nin,
-  //     utilityType: formData.utilityType,
-  //     meter: formData.meter,
-  //     businessAddress: formData.businessAddress,
-  //     businessState: formData.businessState,
-  //     businessLga: formData.businessLga,
-  //     businessCity: formData.businessCity,
-  //     businessPhoneNumber: formData.businessPhoneNumber,
-  //     shopOwnership: formData.shopOwnership,
-  //     shopSize: formData.shopSize,
-  //     cac: formData.cac,
-  //     businessDate: formData.businessDate,
-  //     landmark: formData.landmark,
-  //     businessTenure: formData.businessTenure,
-  //     //file uploads
-  //     idDocument: formData.idDocument,
-  //     utilityBill: formData.utilityBill,
-  //     shopPhotos: formData.shopPhotos,
-  //     proofOfAddress: formData.proofOfAddress,
-  //     cacCertificate: formData.cacCertificate,
-  //     statusReport: formData.statusReport,
-  //     memart: formData.memart,
-  //     // idDocument: null,
-  //     // utilityBill: null,
-  //     // shopPhotos: null,
-  //     // proofOfAddress: null,
-  //     // cacCertificate: null,
-  //     // statusReport: null,
-  //     // memart: null,
-  //   },
-  // };
+  
 
   const finalObject = {
     form_id: formInFocus && formInFocus._id,
@@ -393,7 +402,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
     ...riskScoreObject, // Merged risk data
     // responseObject: {
     ...formData,
-    riskScore: retailerScore,
+    retailerRiskScore: retailerScore,
     idDocument: formData.idDocument,
     utilityBill: formData.utilityBill,
     shopPhotos: formData.shopPhotos,
@@ -496,7 +505,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
     console.log('file===========>>>>>>>>>>>', file);
 
     // 2. Dispatch the action you defined earlier
-    dispatch(calculateRetailerScore(apiData && file))
+    dispatch(calculateRetailerScore(/*apiData && */file))
       .then((res) => {
         // Access the data here!
         const score = res.data.riskScore;
@@ -521,6 +530,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
         console.log('Submission failed', err);
       });
   };
+
   const resetForm = () => {
     setFormData({
       firstName: '',
@@ -534,10 +544,61 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
     // e.preventDefault();
     setLoading(true);
     const agentInfo = {
-      finalObject,
+      ...finalObject,
     };
 
+
+    const optionalFields = [
+      'idDocument',
+      'utilityBill',
+      'shopPhotos',
+      'proofOfAddress',
+      'cacCertificate',
+      'statusReport',
+      'memart',
+    ];
+    
+    const missingFields = Object.entries(formData)
+      .filter(([key, value]) => {
+        // skip optional fields
+        if (optionalFields.includes(key)) return false;
+    
+        // treat empty strings, null, undefined, false as missing
+        return (
+          value === '' ||
+          value === null ||
+          value === undefined
+        );
+      })
+      .map(([key]) => key);
+
+
+
+  if (missingFields.length > 0) {
+
+    const formattedFields = missingFields
+    .map(field =>
+      field
+        .replace(/([A-Z])/g, ' $1') // camelCase → words
+        .replace(/^./, str => str.toUpperCase()) // capitalize first letter
+    )
+    .join(', ');
+
+
+    //chat gpt fill in the if statememnt
+    notifyErrorFxn(`The following fields should be filled out: ${formattedFields}`)
+   
+    setTimeout(() => {
+      setLoading(false);
+    }, 2000);
+
+    return
+   }
+    else{
     dispatch(addNewRetailer(agentInfo, navigate, setLoading, resetForm));
+  }
+
+
     setTimeout(() => {
       setLoading(false);
     }, 2000);
@@ -1153,7 +1214,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
                   component="p"
                   style={{ color: '#000000', position: 'relative', top: '0rem' }}
                 >
-                  Buisness Information
+                  Business Information
                 </Typography>
 
                 <Divider sx={{ width: '100%', backgroundColor: '#90C434', marginBottom: '1rem' }} />
@@ -1524,7 +1585,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
                 </Grid>
                 <Grid item xs={8}>
                   <div style={{ marginTop: '0.5rem' }}>
-                    Businesss Type
+                    Business Type
                     <div style={inputContainer2}>
                       <FormControl
                         style={{ position: 'relative', left: '-0rem', top: '-0rem', scale: '0.9', width: '90%' }}
@@ -1595,6 +1656,46 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
                     </Typography>
                   </Grid>
                 </Grid>
+
+
+               
+
+                <Grid item xs={8}>
+                  <div style={{ marginTop: '0.5rem' }}>
+                    Information Declaration
+                    <div style={inputContainer2}>
+                      <FormControl
+                        style={{ position: 'relative', left: '-0rem', top: '-0rem', scale: '0.9', width: '90%' }}
+                      >
+                        <RadioGroup
+                          row
+                          name="completeAndAccurateApplication"
+                          value={formData.completeAndAccurateApplication}
+                          onChange={handleChange}
+                          style={{ color: 'grey' }}
+                        >
+                          <FormControlLabel
+                            value="yes"
+                            control={<Radio style={{ color: 'grey' }} />}
+                            label={
+                              <Typography style={{ fontFamily: 'Public Sans, sans-serif' }}>
+                                I confirm that all information provided are verified and accurate
+                              </Typography>
+                            }
+                          />
+                          
+                        </RadioGroup>
+                      </FormControl>
+                    </div>
+                  </div>
+                </Grid>
+
+
+
+
+
+
+
               </Grid>
             </Grid>
             <Stack

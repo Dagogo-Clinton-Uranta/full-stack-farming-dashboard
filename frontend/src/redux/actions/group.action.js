@@ -156,6 +156,9 @@ export const calculateFarmerScore = (farmerInfo) => async (dispatch) => {
     });
 
 }
+
+
+
 export const calculateRetailerScore = (retailerInfo) => async (dispatch) => {
   console.log("GENERATING RETAILER SCORE============>>>>>>>>")
   const res = axios.post(`${retailerBaseUrl}`,retailerInfo)
@@ -165,7 +168,7 @@ export const calculateRetailerScore = (retailerInfo) => async (dispatch) => {
       return res;
     })
     .then((res) => {
-      notifySuccessFxn('retailer Score Calculated!');
+      //notifySuccessFxn('retailer Score Calculated!');
       return res;
     });
 
@@ -261,7 +264,7 @@ console.log("AGENTS RES IS --->",res)
 
 
 
-export const addNewRetailerWithImage = (farmerInfo,
+export const addNewRetailerWithImage = (farmerInfo,navigate,
   setCountry,
 setPhone,
 setCompanyName,
@@ -318,7 +321,7 @@ console.log("RETAILERS RES IS --->",res)
     setCountry('')
     setPhone('')
     setCompanyName('')
-    setAddress('')
+    //setAddress('')
     setFirstName('')
     setLastName('')
     setEmail('')
@@ -343,7 +346,7 @@ console.log("RETAILERS RES IS --->",res)
 
 
 
-export const addNewRetailer = (farmerInfo,
+export const addNewRetailer = (farmerInfo,navigate,
   setCountry,
 setPhone,
 setCompanyName,
@@ -364,19 +367,24 @@ setPicture
     console.log("we have refetched all retailers")
    dispatch(fetchAllRetailers())
 
- 
-  }).then(()=>{
+ return res
+  }).then((response)=>{
     notifySuccessFxn('Retailer Successfully Added!')
-    setCountry('')
-    setPhone('')
-    setCompanyName('')
-    setAddress('')
-    setFirstName('')
-    setLastName('')
-    setEmail('')
-    setSelectedFile({selectedFile: null, selectedFileName: null})
-    setFile(null)
-    setPicture(null)
+    //setCountry('')
+    //setPhone('')
+    //setCompanyName('')
+    //setAddress('')
+    //setFirstName('')
+    //setLastName('')
+    //setEmail('')
+    //setSelectedFile({selectedFile: null, selectedFileName: null})
+    //setFile(null)
+    //setPicture(null)("(
+
+    console.log("WHAT IS OUR REST AFTER ADDING A RETAILER-->",response.data)
+
+    dispatch(saveRetailerInFocus({...response.data}))  //res.data contains a property called message success ..its not a big deal if u dont remove it though
+    setTimeout(()=>{ navigate('/dashboard/view-retailer-2')},1000)
   })
   .catch((error) => {
     console.error("Error adding retailer:", error);
@@ -1640,14 +1648,13 @@ export const fetchAllResponsesForOneAgentAdminModule = (agentId) => async (dispa
   }
 
     export const updateFarmer = (fields) => async (dispatch) => {
-    //  const testUrl = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+     //const testUrl = process.env.REACT_APP_API_URL || 'http://localhost:8000';
       const id = fields._id; 
       const farmerId = fields.farmerId;
       try {
         const results = await axios.put(`${baseUrl}/api/farmers/update-farmer/${id}/${farmerId}`, fields);
         
         console.log("RESULTS DATA:", results.data);
-        console.log('RETAILER RESULTS AFTER UPDATING FARMER-->',results)
         dispatch(saveFarmerInFocus(results.data));
         notifySuccessFxn("Farmer Successfully Updated!");
       } catch (err) {

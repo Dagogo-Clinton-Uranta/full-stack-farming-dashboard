@@ -4,6 +4,7 @@ import RetailerProduct from '../models/retailerProductModel.js'
 import Retailer from '../models/retailerModel.js'
 import asyncHandler from 'express-async-handler'
 import mongoose from 'mongoose'
+import { v4 as uuidv4 } from 'uuid';
 
 import { SESClient, SendEmailCommand } from "@aws-sdk/client-ses";
 
@@ -82,52 +83,127 @@ const createRetailerByAdmin = asyncHandler(async (req,res)=>{
   
   try{
     console.log("WE HAVE REACHED CREATE NEW RETAILER BY ADMIN!--->",req.body)
-  const user = new User({
-    firstName:req.body.firstName,
-    lastName:req.body.lastName,
-   // agentId:req.body.agentId,
-   companyName:req.body.companyName,
-    photoUrl:req.body.photoUrl,
-    is_active:true,
-    email:req.body.email,
-   // photo:,
-    phone:req.body.phone,
-    role:"Retailer",
-    password:req.body && req.body.password?req.body.password:"123456",
-    location:req.body.country,
-    country:req.body.country,
-    address:req.body.address,
-    
-   })
+
+  //WE USED TO USE TH CODE BELOW BUT HAVE MORE COMPREHENSIVE FORM NOW  
+  //const user = new User({
+  //  firstName:req.body.firstName,
+  //  lastName:req.body.lastName,
+  // // agentId:req.body.agentId,
+  // companyName:req.body.companyName,
+  //  photoUrl:req.body.photoUrl,
+  //  is_active:true,
+  //  email:req.body.email,
+  // // photo:,
+  //  phone:req.body.phone,
+  //  role:"Retailer",
+  //  password:req.body && req.body.password?req.body.password:"123456",
+  //  location:req.body.country,
+  //  country:req.body.country,
+  //  address:req.body.address,
+  //  
+  // })
 
   
 
-   const createdUser =  await user.save()
+  // const createdUser =  await user.save()
   
   
   
-  const retailer = new Retailer({
-      firstName:req.body.firstName,
-    lastName:req.body.lastName,
-   
-   companyName:req.body.companyName,
-    photoUrl:req.body.photoUrl,
-    is_active:true,
-    email:req.body.email,
-  
-    phone:req.body.phone,
+  //const retailer = new Retailer({
+  //    firstName:req.body.firstName,
+  //  lastName:req.body.lastName,
+  // 
+  // companyName:req.body.companyName,
+  //  photoUrl:req.body.photoUrl,
+  //  is_active:true,
+  //  email:req.body.email,
+  //
+  //  phone:req.body.phone,
  
-    location:req.body.country,
-    country:req.body.country,
-    address:req.body.address,
-    retailer_user_id:createdUser._id
-   
-   })
+  //  location:req.body.country,
+  //  country:req.body.country,
+  //  address:req.body.address,
+  //  retailer_user_id:createdUser._id
+  // 
+  // })
 
-   console.log("WE HAVE ADDED A NEW RETAILER BY ADMIN!--->")
+  // console.log("WE HAVE ADDED A NEW RETAILER BY ADMIN!--->")
 
-   const createdRetailer = await retailer.save()
-    //res.status(201).json(createdRetailer)
+  // const createdRetailer = await retailer.save()
+
+//WE USED TO USE THE CODE ABOVE BUT WE HAVE A MORE COMPREHENSIVE FORM NOW - END
+
+
+const passwordRandom = uuidv4();
+
+//creating in the users collection
+const user =  new User({
+  
+   email:req.body.email,
+  is_active:true,
+  role:"Retailer",
+  password:passwordRandom && passwordRandom.slice(0,8), //use random figure generator here
+  firstName: req.body.firstName,
+  lastName: req.body.lastName,
+ 
+ 
+})
+
+const createdUser = await user.save()
+
+//creating in the users collection end
+
+
+//creating in the retailers collection
+
+const retailer = new Retailer({
+  address: req.body.address ?? " ", //checked
+  businessAddress: req.body.businessAddress ?? " ", //checked
+  businessName: req.body.businessName ?? " ", //checked
+  cacCertificateUrl: req.body.cacCertificate ?? " ", //checked
+  companyEmail: req.body.email ?? " ", //checked
+  completeAndAccurateApplication: req.body.completeAndAccurateApplication ?? " ",//checked
+ 
+  currentState: req.body.state ?? " ", //checked
+  //dateOfBirth: req.body.dateOfBirth ?? " ",
+  email: req.body.email ?? " ", //done
+  firstName: req.body.firstName ?? " ", //done
+  gender: req.body.gender ?? " ", //done
+  idDocument: " ", //checked
+  idDocumentUrl: req.body.idDocument ?? " ", //checked
+  lastName: req.body.lastName ?? " ", //done
+  localGovernment: req.body.lga ?? " ", //done
+  meansOfId: req.body.idType ?? " ", //checked
+  memartUrl: req.body.memart ?? " ", //checked
+  meterNumber: req.body.meter ?? " ", //checked
+  middleName: req.body.otherNames ?? " ", //done
+  nationality: req.body.nationality ?? " ", //done
+  nearestLandmark: req.body.landmark ?? " ", //checked
+  nin: req.body.nin ?? " ", //checked
+  phoneNumber: req.body.phone ?? " ", //done
+  proofOfAddressUrl: req.body.proofOfAddress ?? " ", //checked
+  retailer_user_id: new mongoose.Types.ObjectId(createdUser._id),
+  retailerRiskScore:req.body.retailerRiskScore ?? " ",
+  shopOwnership: req.body.shopOwnership ?? " ", //checked
+  shopPhotosUrl: req.body.shopPhotos ?? " ", //checked
+  shopSize: req.body.shopSize ?? " ", //checked
+  stockValue: req.body.stockValue ?? " ", //checked
+  state: req.body.state ?? " ", //checked
+  stateOfOrigin: req.body.state ?? " ", //done
+  statusReportUrl: req.body.statusReport ?? " ", //checked
+  storeName: req.body.businessName ?? " ", //checked
+  tin: req.body.tin ?? " ", //checked
+  utilityBill: " ", //checked
+  utilityBillUrl: req.body.utilityBill ?? " ", //checked
+  utilityType: req.body.utilityType ?? " ", //checked
+  yearsInBusiness: req.body.businessTenure ?? " ", //checked
+});
+
+
+const createdRetailer = await retailer.save()
+
+
+//creating in the retailers collection end
 
 
 
@@ -161,7 +237,7 @@ const sesClient = new SESClient({
                      <p>Dear <strong>${req.body.firstName &&req.body.firstName||req.body.lastName &&req.body.lastName }</strong>,</p>
                      <br/>
                      <br/>
-                      <p>You have been registered as ${req.body.role && req.body.role === "Admin"?"an":"a"} ${req.body.role && req.body.role} on the platform.</p>
+                      <p>You have been registered as ${req.body.role && req.body.role === "Retailer"?"a":"a"} ${req.body.role && req.body.role} on the platform.</p>
                       <br/>
                       <p>Your account has been created. And your password is ${req.body.password &&req.body.password}.</p>
                       <br/>
@@ -182,8 +258,9 @@ const sesClient = new SESClient({
         Source: 'info@ufarmx.com'//process.env.SES_FROM_EMAIL, // must be a verified SES sender
       };
   
-      const command = new SendEmailCommand(params);
-      /*const response =*/ await sesClient.send(command);
+      //WE PAUSE ON SENDING EMAILS FOR NOW
+      // const command = new SendEmailCommand(params);
+     //  /*const response =*/ await sesClient.send(command);
   
      // console.log("✅ Email sent successfully:", response.MessageId);
       //res.status(201).json(createdRetailer)
