@@ -342,10 +342,10 @@ const updateRequestDetails = asyncHandler(async (req,res)=>{
 
    const loans = new Loan({
 
-     loanNumber:uuidv4().slice(0.6),
+     loanNumber:(uuidv4()).slice(0.6),
      totalAmount:request.amount||request.totalAmount,
      status:req.body.status && req.body.status,
-     policyNumber:uuidv4().slice(0.6),
+     policyNumber:(uuidv4()).slice(0.6),
      farmerId:request.farmerId,
      paymentTerms:req.body.paymentTerms && req.body.paymentTerms,
      farmerName:req.body.farmerName && req.body.farmerName,
