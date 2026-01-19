@@ -8,6 +8,10 @@ import mongoose from 'mongoose'
 import RetailerFarmer from '../models/retailerFarmerModel.js'
 import RetailerProduct from '../models/retailerProductModel.js'
 import Retailer from '../models/retailerModel.js'
+import Loans from '../models/loanModel.js'
+
+import { v4 as uuidv4 } from 'uuid';
+import Loan from '../models/loanModel.js'
 //const mongoose = require('mongoose')
 
 //@desc  Fetch all requests in pages
@@ -332,6 +336,29 @@ const updateRequestDetails = asyncHandler(async (req,res)=>{
       req.body.status === "Activated" ||
       req.body.status === "activated"
     ) {
+
+   //CREATE A NEW LOAN IN THE LOANS TABLE - END
+   
+
+   const loans = new Loan({
+
+     loanNumber:uuidv4().slice(0.6),
+     totalAmount:request.amount||request.totalAmount,
+     status:req.body.status && req.body.status,
+     policyNumber:uuidv4().slice(0.6),
+     farmerId:request.farmerId,
+     paymentTerms:req.body.paymentTerms && req.body.paymentTerms,
+     farmerName:req.body.farmerName && req.body.farmerName,
+     retailerId:new mongoose.Types.ObjectId(req.body.retailer_id),
+   })
+
+
+
+    await loans.save()
+
+//ADDING A NEW LOAN TO THE LOANS TABLE  -END
+
+
       // Find retailer
       const retailerObjectId = new mongoose.Types.ObjectId(req.body.retailer_id);
       const retailerFound = await Retailer.findById(retailerObjectId); 
@@ -444,6 +471,10 @@ const updateRequestDetails = asyncHandler(async (req,res)=>{
 
     //UPDATING RETAILER PRODUCT QUANTITIES  - END
     
+
+
+    
+
 
     
     
