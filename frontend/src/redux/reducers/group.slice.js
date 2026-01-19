@@ -80,6 +80,7 @@ const initialState = {
        currentAgentsToDisplay:[],
        totalPagesAgents:1,
        agentInFocus:{},
+       retailerScoreRedux:{},
 
        loggedInAgent:{},
 
@@ -233,6 +234,10 @@ clearFarmerInFocus: (state, action) => {
 
 saveAgentInFocus: (state, action) => {
   state.agentInFocus = action.payload;
+},
+
+saveRetailerScoreRedux: (state, action) => {
+  state.retailerScoreRedux = action.payload;
 },
     saveAllGroup: (state, action) => {
         state.allGroups = action.payload;
@@ -502,6 +507,7 @@ export const {
  saveCurrentAgentsToDisplay,
  saveProductsForRequestInFocus,
  saveAgentInFocus,
+ saveRetailerScoreRedux,
  saveResponseInFocus,
  saveRetailerInFocus,
  clearResponseInFocus,

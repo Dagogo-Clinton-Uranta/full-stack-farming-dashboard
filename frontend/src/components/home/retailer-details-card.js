@@ -29,7 +29,7 @@ import farmer10 from 'src/assets/images/farmer10.jpeg';
 import noimage from 'src/assets/images/no-image.jpg';
 
 
-import { FaChevronDown, FaEnvelope, FaIdCard, FaMapMarker, FaMapMarkerAlt } from 'react-icons/fa';
+import { FaChevronDown, FaEnvelope, FaIdCard, FaMapMarker, FaMapMarkerAlt, FaTachometerAlt } from 'react-icons/fa';
 import { MdOutlineMultilineChart, MdOutlineScoreboard } from "react-icons/md";
 import { MdSmartphone } from 'react-icons/md';
 import axios from 'axios';
@@ -266,12 +266,12 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
               }
       
              
-              <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+              {/*<div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                 <FaIdCard style={{ fontSize: "0.9rem", cursor: "pointer" }}/>
                 <span style={{ wordBreak: "break-all",fontSize: "0.9rem" }}>
-                  {agentId}&nbsp;&nbsp;{data && data.gps ? data.gps:" "/*"14.4831° , 20.9592°"*/}
+                  {agentId}&nbsp;&nbsp;{data && data.gps ? data.gps:" "}
                 </span>
-              </div>
+              </div>*/}
 
               {type === "one" &&
                 <div style={{ 
@@ -284,17 +284,30 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
                 }}>
                   <FaMapMarker style={{ fontSize: "0.9rem", position: "relative", top: "0.3rem", cursor: "pointer" }}/>
                   &nbsp;&nbsp;
-                  <div style={{ maxWidth: "16rem", wordBreak: "break-word" }}>
+                  <div style={{ maxWidth: "16rem", wordBreak: "break-word",color:"black" }}>
                     {data && data.address ? (data.address.length > 25 ? `${data.address.slice(0,25)}...`:data.address ) : " "}
                   </div>
                 </div>
               }
 
-              <div style={{ fontSize: "0.9rem"}}>
+              <div style={{ fontSize: "0.9rem",color:"black"}}>
                 <FaEnvelope className="iconHover" style={{ fontSize: "0.9rem", cursor: "pointer" }} />
                 &nbsp;&nbsp;- {data && data.email? data.email:" "}
               </div>
             </div>
+
+
+
+
+            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                <FaTachometerAlt style={{ fontSize: "0.9rem", cursor: "pointer", color:"gray" }}/>
+                
+                <span style={{ wordBreak: "break-all",fontSize: "0.9rem",color:"black" }}>
+                  {data && data.retailerRiskScore ? data.retailerRiskScore:" "}
+                </span>
+              </div>
+
+
 
             {type !== "one" &&
               <Button

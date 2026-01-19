@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // @mui
 import {
@@ -50,6 +50,7 @@ import 'react-phone-input-2/lib/style.css'; // Import the library's styles
 import PhoneInput from 'react-phone-input-2';
 import nigeriaData from 'src/components/utils/nigeriaData';
 import { S3 } from 'aws-sdk';
+import { saveRetailerScoreRedux } from 'src/redux/reducers/group.slice';
 
 const schema = Yup.object().shape({
   name: Yup.string().required('Required'),
@@ -132,7 +133,7 @@ export default function AddNewRetailerForm() {
 
   const [imageUrl, setImageUrl] = useState('');
 
-  const { formInFocus } = useSelector((state) => state.group);
+  const { formInFocus,retailerScoreRedux } = useSelector((state) => state.group);
   //console.log("Form IN FOCUS------->",formInFocus)
   const [retailerScore, setRetailerScore] = useState('');
   const getTabIndex = (row, col) => row * 2 + col + 1;
@@ -313,6 +314,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
    
   });
 
+// FAILSAFE HANDLE CHANGE
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -342,15 +344,16 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
     }
 
 
+    if(name === "completeAndAccurateApplication"){ 
     const optionalFields = [
-      'idDocument',
+     /* 'idDocument',
       'utilityBill',
       'shopPhotos',
       'proofOfAddress',
       'cacCertificate',
       'statusReport',
       'memart',,
-      "completeAndAccurateApplication"
+      "completeAndAccurateApplication"*/
     ];
     
     //ONCE I HAVE SEEN THAT ALL FIELDS ARE FILLED OUT (EXCEPT PICS,  I FILL THE COMPLETE CHECKBOX)
@@ -372,11 +375,68 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
 
   if (missingFields.length === 0) {
 
-    setFormData((prev) => ({ ...prev, ["completeAndAccurateApplication"]: "yes" }));
+    setFormData((prev) => ({ ...prev, completeAndAccurateApplication: "yes" }));
 
 
+  }else{
+    setFormData((prev) => ({ ...prev, completeAndAccurateApplication: " " }));
+    notifyErrorFxn("Fill in all missing fields before declaring!")
   }
+
+}
 };
+
+
+//EXPERIMENTAL HANDLE CHANGE
+//const handleChange = (e) => {
+//  const { name, value } = e.target;
+//
+//  setFormData((prev) => {
+//    // 1️⃣ build next state
+//    const nextState = {
+//      ...prev,
+//      [name]: value,
+//    };
+//
+//    // 2️⃣ handle shopSize → stockValue mapping
+//    if (name === "shopSize") {
+//      if (value === "small") {
+//        nextState.stockValue = "below250k";
+//      } else if (value === "medium") {
+//        nextState.stockValue = "above250k";
+//      } else {
+//        nextState.stockValue = "above500k";
+//      }
+//    }
+//
+//    // 3️⃣ validate completeness
+//    const optionalFields = [
+//      // add optional keys here if needed
+//    ];
+//
+//    const missingFields = Object.entries(nextState)
+//      .filter(([key, val]) => {
+//        if (optionalFields.includes(key)) return false;
+//        return val === '' || val === null || val === undefined;
+//      });
+//
+//    // 4️⃣ set checkbox only when valid
+//    if (missingFields.length === 0) {
+//      nextState.completeAndAccurateApplication = "yes";
+//    } else {
+//      notifyErrorFxn("Make Sure to fill in all fields before confirming.")
+//      nextState.completeAndAccurateApplication = "";
+//    }
+//
+//    return nextState;
+//  });
+//};
+
+
+
+
+
+
 
   const riskScoreObject = {
     //verifiedThreeMonthPosData: true,   //false data
@@ -388,7 +448,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
    // cleanBankStatements: true,              //false data
     stockValue:formData.stockValue,              //false data
     physicalStoreOwnership: formData.shopOwnership === 'yes' ? true : false, //true data
-    completeAndAccurateApplication: formData.completeAndAccurateApplication?formData.completeAndAccurateApplication:true,     //true data
+    completeAndAccurateApplication: formData.completeAndAccurateApplication?formData.completeAndAccurateApplication:"no",     //true data
   };
   
 
@@ -402,7 +462,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
     ...riskScoreObject, // Merged risk data
     // responseObject: {
     ...formData,
-    retailerRiskScore: retailerScore,
+    retailerRiskScore: retailerScoreRedux,
     idDocument: formData.idDocument,
     utilityBill: formData.utilityBill,
     shopPhotos: formData.shopPhotos,
@@ -510,7 +570,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
         // Access the data here!
         const score = res.data.riskScore;
         console.log('The actual risk score is========>>>>>>>>>>', score);
-        setRetailerScore(score);
+        dispatch(saveRetailerScoreRedux(score && score));
         // // setRandomVal(score);
         //     setTimeout(() => {
         //       setLoading(false);
@@ -549,13 +609,13 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
 
 
     const optionalFields = [
-      'idDocument',
+      /*'idDocument',
       'utilityBill',
       'shopPhotos',
       'proofOfAddress',
       'cacCertificate',
       'statusReport',
-      'memart',
+      'memart',*/
     ];
     
     const missingFields = Object.entries(formData)
@@ -586,7 +646,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
 
 
     //chat gpt fill in the if statememnt
-    notifyErrorFxn(`The following fields should be filled out: ${formattedFields}`)
+    notifyErrorFxn(`The following fields should be filled out/uploaded: ${formattedFields}`)
    
     setTimeout(() => {
       setLoading(false);
@@ -1426,7 +1486,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
                       <MenuItem value="">Less than a year</MenuItem>
                       {businessTenureOptions.map((tenure) => (
                         <MenuItem key={tenure} value={tenure}>
-                          {tenure} years
+                          {tenure} {tenure === 1 ?`year`:`years`}
                         </MenuItem>
                       ))}
                     </Select>
