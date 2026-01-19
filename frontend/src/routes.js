@@ -83,6 +83,9 @@ import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import FarmerCreditAnalysisFormsTwoPage from './pages/FarmeCreditAnalysisFormsTwoPage';
 import FarmerGenerateCreditScoreForm from './components/FarmerGenerateCreditScoreForm/FarmerGenerateCreditScoreForm';
 import AddNewRetailerPage from './pages/AddNewRetailerPage';
+import ViewRetailersPage3 from './pages/ViewRetailersPage3';
+import FarmerLoanDetailView from './pages/FarmerLoanDetailView';
+import RetailersPage2 from './pages/RetailersPage2';
 
 export default function Router() {
   const routes = useRoutes([
@@ -131,7 +134,8 @@ export default function Router() {
 
         { path: 'requests', element: <RequestsPage /> },
         { path: 'farmer-request', element: <FarmerRequestPage/> },
-        { path: 'retailers', element: <RetailersPage /> },
+        { path: 'retailers', element: <RetailersPage2 /> },
+        // { path: 'retailers', element: <RetailersPage /> },
 
         { path: 'market-insights', element: <MarketInsightsPage /> },  
         
@@ -184,6 +188,8 @@ export default function Router() {
    { path: 'edit-farmer', element: <EditFarmerPage /> },
    { path: 'view-retailer', element: <ViewRetailersPage /> },
    { path: 'view-retailer-2', element: <ViewRetailersPage2 /> },
+   { path: 'view-retailer-3', element: <ViewRetailersPage3 /> },
+   { path: 'view-retailer-loan', element: <FarmerLoanDetailView /> },
    { path: 'view-form', element: <ViewFormsPage /> },
    { path: 'fill-form', element: <FillFormsPage /> },
    { path: 'farmer-follow-up-fill-form', element: <FarmerFollowUpFillFormsPage /> },
