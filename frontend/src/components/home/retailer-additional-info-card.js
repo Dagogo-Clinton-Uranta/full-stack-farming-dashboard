@@ -208,7 +208,7 @@ export default function RetailerAdditionalInfoCard({data,type,image,agentId,agen
                         {/* FIX: Use optional chaining to ensure data.gps exists before calling .split() */}
                         {data?.gps?.split(',').map((item, index, arr) => (
                             <span key={index} style={{ marginRight: "0rem" }}> {item}{index !== arr.length - 1 ? ',' : ''} </span>
-                        )) || 'N/A'}
+                        )) || ''}
                     </Box>
                 </Box>
 

@@ -201,7 +201,7 @@ twoMonthsFromNow.setMonth(twoMonthsFromNow.getMonth() + 5);
            
 
               <div style={{maxWidth:"16rem"}}>
-             {data.locationName?data.locationName:"N/A"}
+             {data.locationName?data.locationName:" "}
              </div>
            </div>
          }
