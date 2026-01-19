@@ -263,6 +263,9 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
     proofOfAddress: { file: null, preview: null, name: '' },
     shopPhotos: { file: null, preview: null, name: '' },
   });
+
+  const [allRequiredFieldsAreSet,setAllRequiredFieldsAreSet] = useState(false)
+
   const [formData, setFormData] = useState({
     // Personal & Contact Information
     firstName: '',
@@ -344,47 +347,94 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
     }
 
 
-    if(name === "completeAndAccurateApplication"){ 
-    const optionalFields = [
-     /* 'idDocument',
-      'utilityBill',
-      'shopPhotos',
-      'proofOfAddress',
-      'cacCertificate',
-      'statusReport',
-      'memart',,
-      "completeAndAccurateApplication"*/
-    ];
+//    if(name === "completeAndAccurateApplication"){ 
+//    const optionalFields = [
+//      'idDocument',
+//      'utilityBill',
+//      'shopPhotos',
+//      'proofOfAddress',
+//      'cacCertificate',
+//      'statusReport',
+//      'memart',,
+//      
+//    ];
+//    
+//    //ONCE I HAVE SEEN THAT ALL FIELDS ARE FILLED OUT (EXCEPT PICS,  I FILL THE COMPLETE CHECKBOX)
+//    const missingFields = Object.entries(formData)
+//      .filter(([key, value]) => {
+//        // skip optional fields
+//        if (optionalFields.includes(key)) return false;
+//    
+//        // treat empty strings, null, undefined, false as missing
+//        return (
+//          value === '' ||
+//          value === null ||
+//          value === undefined
+//        );
+//      })
+//      .map(([key]) => key);
+//
+//
+//
+//  if (missingFields.length === 0) {
+//     
+//    //setFormData((prev) => ({ ...prev, completeAndAccurateApplication: "yes" }));
+//    //we want to block continue
+//   setAllRequiredFieldsAreSet(true)
+//
+//  }
+//  //else{
+//  //  setFormData((prev) => ({ ...prev, completeAndAccurateApplication: " " }));
+//  //  notifyErrorFxn("Fill in all missing fields before declaring!")
+//  //}
+//
+//}
+
+
+
+};
+
+useEffect(()=>{
+
+  const optionalFields = [
+    'idDocument',
+    'utilityBill',
+    'shopPhotos',
+    'proofOfAddress',
+    'cacCertificate',
+    'statusReport',
+    'memart',,
     
-    //ONCE I HAVE SEEN THAT ALL FIELDS ARE FILLED OUT (EXCEPT PICS,  I FILL THE COMPLETE CHECKBOX)
-    const missingFields = Object.entries(formData)
-      .filter(([key, value]) => {
-        // skip optional fields
-        if (optionalFields.includes(key)) return false;
-    
-        // treat empty strings, null, undefined, false as missing
-        return (
-          value === '' ||
-          value === null ||
-          value === undefined
-        );
-      })
-      .map(([key]) => key);
+  ];
+  
+  //ONCE I HAVE SEEN THAT ALL FIELDS ARE FILLED OUT (EXCEPT PICS,  I FILL THE COMPLETE CHECKBOX)
+  const missingFields = Object.entries(formData)
+    .filter(([key, value]) => {
+      // skip optional fields
+      if (optionalFields.includes(key)) return false;
+  
+      // treat empty strings, null, undefined, false as missing
+      return (
+        value === '' ||
+        value === null ||
+        value === undefined
+      );
+    })
+    .map(([key]) => key);
 
 
 
-  if (missingFields.length === 0) {
-
-    setFormData((prev) => ({ ...prev, completeAndAccurateApplication: "yes" }));
-
-
-  }else{
-    setFormData((prev) => ({ ...prev, completeAndAccurateApplication: " " }));
-    notifyErrorFxn("Fill in all missing fields before declaring!")
-  }
+if (missingFields.length === 0) {
+   
+  //setFormData((prev) => ({ ...prev, completeAndAccurateApplication: "yes" }));
+  //we want to block continue
+ setAllRequiredFieldsAreSet(true)
 
 }
-};
+
+
+
+},[formData])
 
 
 //EXPERIMENTAL HANDLE CHANGE
@@ -609,13 +659,13 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
 
 
     const optionalFields = [
-      /*'idDocument',
+      'idDocument',
       'utilityBill',
       'shopPhotos',
       'proofOfAddress',
       'cacCertificate',
       'statusReport',
-      'memart',*/
+      'memart',
     ];
     
     const missingFields = Object.entries(formData)
@@ -1794,10 +1844,16 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
 
               <LoadingButton
                 onClick={() => {
+                 if(allRequiredFieldsAreSet){ 
                   setStep1(false);
                   setStep2(true);
                   setStep3(false);
+
+
                   handleGenerateCreditScore();
+                 }else{
+                  notifyErrorFxn("Please make sure all fields are filled in")
+                 }
                 }}
                 // onClick={() => handleGenerateCreditScore()}
                 size="large"
