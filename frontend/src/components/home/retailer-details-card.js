@@ -292,7 +292,7 @@ export default function RetailerDetailsCard({data,type,image,agentId,agentAddedI
 
               <div style={{ fontSize: "0.9rem",color:"black"}}>
                 <FaEnvelope className="iconHover" style={{ fontSize: "0.9rem", cursor: "pointer" }} />
-                &nbsp;&nbsp;- {data && data.email? data.email:" "}
+                &nbsp;&nbsp; {data && data.email? data.email:" "}
               </div>
             </div>
 
