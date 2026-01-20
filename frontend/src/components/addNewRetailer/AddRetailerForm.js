@@ -265,6 +265,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
   });
 
   const [allRequiredFieldsAreSet,setAllRequiredFieldsAreSet] = useState(false)
+  const [continueClicked,setContinueClicked] = useState(false)
 
   const [formData, setFormData] = useState({
     // Personal & Contact Information
@@ -304,7 +305,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
     landmark: '',
     businessTenure: '',
     businessType: '',
-    completeAndAccurateApplication:false,
+    completeAndAccurateApplication:"no",
 
   //THESE ITEMS IN FORM DATA ARE NOT COMPULSORY
     idDocument:docs.idDocument &&  docs.idDocument.file || null,
@@ -397,13 +398,17 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
 useEffect(()=>{
 
   const optionalFields = [
-    'idDocument',
+    
+
     'utilityBill',
-    'shopPhotos',
     'proofOfAddress',
+       //complete and accurate application has a default of no, so is techinally still filled out
+   
+       /*'idDocument',
+    'shopPhotos',
     'cacCertificate',
     'statusReport',
-    'memart',,
+    'memart',*/
     
   ];
   
@@ -424,67 +429,67 @@ useEffect(()=>{
 
 
 
-if (missingFields.length === 0) {
-   
-  //setFormData((prev) => ({ ...prev, completeAndAccurateApplication: "yes" }));
-  //we want to block continue
+if (missingFields.length === 0) { //complete and accurate application has a default of no, so is techinally still filled out
+  
+  //we want to block continue until all fields are set, except optional field...then we will set complete and accurate here
+
+ 
  setAllRequiredFieldsAreSet(true)
 
 }
 
 
 
+
 },[formData])
 
 
-//EXPERIMENTAL HANDLE CHANGE
-//const handleChange = (e) => {
-//  const { name, value } = e.target;
-//
-//  setFormData((prev) => {
-//    // 1️⃣ build next state
-//    const nextState = {
-//      ...prev,
-//      [name]: value,
-//    };
-//
-//    // 2️⃣ handle shopSize → stockValue mapping
-//    if (name === "shopSize") {
-//      if (value === "small") {
-//        nextState.stockValue = "below250k";
-//      } else if (value === "medium") {
-//        nextState.stockValue = "above250k";
-//      } else {
-//        nextState.stockValue = "above500k";
-//      }
-//    }
-//
-//    // 3️⃣ validate completeness
-//    const optionalFields = [
-//      // add optional keys here if needed
-//    ];
-//
-//    const missingFields = Object.entries(nextState)
-//      .filter(([key, val]) => {
-//        if (optionalFields.includes(key)) return false;
-//        return val === '' || val === null || val === undefined;
-//      });
-//
-//    // 4️⃣ set checkbox only when valid
-//    if (missingFields.length === 0) {
-//      nextState.completeAndAccurateApplication = "yes";
-//    } else {
-//      notifyErrorFxn("Make Sure to fill in all fields before confirming.")
-//      nextState.completeAndAccurateApplication = "";
-//    }
-//
-//    return nextState;
-//  });
-//};
+
+
+useEffect(()=>{
+
+
+  const optionalFields = [
+    
+
+    'utilityBill',
+    'proofOfAddress',
+       //complete and accurate application has a default of no, so is techinally still filled out
+ 
+  ];
+  
+  //ONCE I HAVE SEEN THAT ALL FIELDS ARE FILLED OUT (EXCEPT PICS,  I FILL THE COMPLETE CHECKBOX)
+  const missingFields = Object.entries(formData)
+    .filter(([key, value]) => {
+      // skip optional fields
+      if (optionalFields.includes(key)) return false;
+  
+      // treat empty strings, null, undefined, false as missing
+      return (
+        value === '' ||
+        value === null ||
+        value === undefined
+      );
+    })
+    .map(([key]) => key);
 
 
 
+const allOptionalFieldsFilled = optionalFields.every((field) => {
+  const value = formData[field];
+  return value !== '' && value !== null && value !== undefined;
+});
 
+
+if(allOptionalFieldsFilled && missingFields.length === 0){ //ALL FIELDS INCLUDING OPTIONALS ARE FILLED
+  setFormData((prev) => ({ ...prev, completeAndAccurateApplication: "yes" }));
+}
+
+console.log("SEE FORM DATA FOR COMPLETE AND ACCURATE====>",formData)
+
+
+
+},[allRequiredFieldsAreSet])
 
 
 
@@ -1780,8 +1785,8 @@ if (missingFields.length === 0) {
                         <RadioGroup
                           row
                           name="completeAndAccurateApplication"
-                          value={formData.completeAndAccurateApplication}
-                          onChange={handleChange}
+                          //value={formData.completeAndAccurateApplication}
+                          //onChange={handleChange}
                           style={{ color: 'grey' }}
                         >
                           <FormControlLabel
