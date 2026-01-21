@@ -36,7 +36,7 @@ export default function RetailerCard({params,headerOne, headerTwo, value, type,i
 const modifyNumber = (num) => num.replace(/\D/g, "");
 
   const [loading,setLoading] = useState(false)
-  //console.log("farmer id is -->",farmerId)
+  console.log("inside retailer card! RETAILER PARAMS is -->",params)
   return (
     <>
       <Grid container alignItems="center" style={{ padding: '10px',color:"#4B0082" }}>
@@ -116,7 +116,7 @@ const modifyNumber = (num) => num.replace(/\D/g, "");
 
 
           <div style={{ flex: "1 1 150px", maxWidth: "150px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-          {farmerName}
+          {(params && params.name)||(params && params.businessName)}
            </div>
 
 
@@ -135,7 +135,7 @@ const modifyNumber = (num) => num.replace(/\D/g, "");
       
         {type==="one" &&
            <div style={{ flex: "1 1 120px", maxWidth: "120px" }}>
-          {farmName}
+          {farmName|| (params && params.name)||(params && params.businessName)}
            </div>
         }
           

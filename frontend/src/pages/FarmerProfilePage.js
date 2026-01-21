@@ -268,7 +268,7 @@ console.log('allRetailers==========>>>>>>>>', allRetailers)
 
   useEffect(()=>{
    
-  dispatch(fetchAgentById(farmerInFocus && farmerInFocus.agentId))
+  dispatch(fetchAgentById(farmerInFocus && farmerInFocus.agentId||(farmerInFocus && farmerInFocus.addedById) ))
   console.log("AGENT IN FOCUS IS-->",agentInFocus)
 
   },[farmerInFocus])
@@ -480,11 +480,17 @@ console.log('allRetailers==========>>>>>>>>', allRetailers)
 
         <br />
 
+       {agentInFocus && agentInFocus._id &&
           <Grid item xs={12} md={12} lg={12}>
             <div style={{ background: '#FFFFFF', padding: '10px',width:"100%",margin:"0 auto",position:"relative",left:"-1rem" }}>
-              <AgentCard params={agentInFocus} headerOne={'Statistics'} headerTwo={'Agent'} value={''} type={'two'}  farmName={'Jenkins Farm'} farmerName={agentInFocus && agentInFocus.firstName && agentInFocus.lastName?agentInFocus.firstName + " " + agentInFocus.lastName :"Djibril Cisse"} city={agentInFocus && agentInFocus.location?agentInFocus.location:"Dakar, Senegal"} email={agentInFocus && agentInFocus.email? agentInFocus.email:"-"} phoneNumber={agentInFocus &&  agentInFocus.phoneNumber?agentInFocus &&  agentInFocus.phoneNumber:agentInFocus && agentInFocus.phone_number? agentInFocus.phone_number:"+221 555-123-1000"}  image={noimage}/>
+              <AgentCard params={agentInFocus} headerOne={'Statistics'} headerTwo={'Agent'} value={''} type={'two'}  farmName={'Jenkins Farm'} farmerName={agentInFocus && agentInFocus.firstName && agentInFocus.lastName && (agentInFocus.firstName + " " + agentInFocus.lastName) } city={agentInFocus && agentInFocus.location && (agentInFocus.location) } email={agentInFocus && agentInFocus.email? agentInFocus.email:" "} phoneNumber={agentInFocus &&  agentInFocus.phoneNumber?agentInFocus &&  agentInFocus.phoneNumber:agentInFocus && agentInFocus.phone_number? agentInFocus.phone_number:" "}  image={noimage}/>
             </div>
           </Grid>
+      }
+
+
+         
+         {retailerInFocus && retailerInFocus._id &&
           <Grid item xs={12} md={12} lg={12}>
             <div style={{ background: '#FFFFFF', padding: '10px',width:"100%",margin:"0 auto",position:"relative",left:"-1rem" }}>
               {/* {retailerInFocus.slice(0,1).map((retailer, index) => ( */}
@@ -505,6 +511,7 @@ console.log('allRetailers==========>>>>>>>>', allRetailers)
               {/* ))} */}
             </div>
           </Grid>
+           }
 
 
 
