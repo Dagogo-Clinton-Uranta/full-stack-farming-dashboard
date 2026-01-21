@@ -2767,6 +2767,115 @@ let requestsFromDBArray = [...pageRequests]
 
 
 
+//this one doesnt return
+//export const fetchProductsForLoanInFocus = (productIdArray/*token*/) => {
+// 
+//  //console.log("WHAT IS BEINGG PASSED IN, IN THE PRODUCTS ID ARRAY-->",productIdArray)
+//  ////console.log("WE ARE FETCHING ALL FARMERS FOR ONE RETAILER, DO WE HAVE A TOKEN?-->",token)
+//  //const config = {
+//  //  headers:{
+//  //    'Content-type':"application/json",
+//  //    Authorization:`Bearer ${token}`
+//  //  }
+//  // }
+//
+//  let requestsFromDBArray = []
+//
+//  const normalizedProductIdArray = productIdArray && productIdArray.map(item => {
+//    // Case 1: already an ID (string or ObjectId-like)
+//    if (typeof item === 'string') {
+//      return item;
+//    }
+//
+//    // Case 2: object with a product field
+//    if (typeof item === 'object' && item.product) {
+//      return item.product;
+//    }
+//
+//    return null;
+//  }).filter(Boolean); // remove null/undefined values
+//
+//  // Optional: guard against empty arrays
+//  if (normalizedProductIdArray && !normalizedProductIdArray.length) {
+//    console.warn('No valid product IDs found');
+//    return;
+//  }
+//
+//
+//
+//
+// axios.post(`https://ufarmx-business-server.vercel.app/api/retailer-products/requestinfocus`,{productIdArray:normalizedProductIdArray}/*,config*/)
+//   .then((results) => {
+//     const pageRequests = results.data
+//  
+//      //console.log("results from ALLLLLLLLLL of products for request in focus-->",pageRequests)
+//
+//requestsFromDBArray = [...pageRequests]
+//
+//
+//
+//   if (requestsFromDBArray.length > 0) {
+//    
+//    console.log("SEXY DIRTY BASTARDS 2==", requestsFromDBArray);
+//  
+//    requestsFromDBArray = [...pageRequests]
+//  
+//   } else {
+//      
+//      return []
+//     
+//      
+//   }
+// }).catch((error) => {
+//   console.log("Error fetching products for the loan in focus:", error);
+//  
+// });
+//
+//
+//
+// return requestsFromDBArray
+//
+//}
+
+
+export const fetchProductsForLoanInFocus = async (productIdArray) => {
+  const normalizedProductIdArray = productIdArray
+    ?.map(item => {
+      if (typeof item === 'string') return item;
+      if (typeof item === 'object' && item.product) return item.product;
+      return null;
+    })
+    .filter(Boolean);
+
+  if (!normalizedProductIdArray?.length) {
+    console.warn('No valid product IDs found');
+    return [];
+  }
+
+  try {
+    const results = await axios.post(
+      `https://ufarmx-business-server.vercel.app/api/retailer-products/requestinfocus`,
+      { productIdArray: normalizedProductIdArray }
+    );
+
+    const requestsFromDBArray = results.data || [];
+    console.log("SEXY DIRTY BASTARDS 2==", requestsFromDBArray);
+
+    return requestsFromDBArray;
+  } catch (error) {
+    console.log("Error fetching products for the loan in focus:", error);
+    throw error;
+  }
+};
+
+
+
+
+
+
+
+
+
 export const fetchAllRetailerProducts = (id) => async (dispatch,getState) => {
  
 

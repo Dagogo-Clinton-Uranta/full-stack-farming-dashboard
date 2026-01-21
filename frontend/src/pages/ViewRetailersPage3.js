@@ -41,6 +41,8 @@ import RetailerRequestsStatsLong from 'src/components/home/retailer-requests-sta
 import RetailerProductsStatsLong from 'src/components/home/retailer-products-stats-long';
 import {
   fetchAllRequests,
+  fetchProductsForLoanInFocus,
+  fetchProductsForRequestInFocus,
   fetchRequestsForOneRetailer,
   fetchRetailerProductsForOneRetailer,
 } from 'src/redux/actions/group.action';
@@ -148,12 +150,47 @@ export default function ViewRetailersPage3() {
   const [retailerProductsFromDB, setRetailerProductsFromDB] = useState([]);
 
   const [loansByThisRetailer,setLoansByThisRetailer]  = useState(allLoans.filter((item) => (item.retailerId === retailerInFocus._id))?allLoans.filter((item) => (item.retailerId === retailerInFocus._id)).length:[])
+  const [productsForloansByThisRetailer,setProductsForloansByThisRetailer] = useState([])
+
+
 
   useEffect(()=>{
     setLoansByThisRetailer(
       allLoans.filter((item) => (item.retailerId === retailerInFocus._id))?allLoans.filter((item) => (item.retailerId === retailerInFocus._id)):[]
     )
   },[allLoans])
+
+
+
+
+  useEffect(() => {
+    const run = async () => {
+      if (loansByThisRetailer?.length) {
+        for (const loan of loansByThisRetailer) {
+          const returnedProductsArray = await fetchProductsForLoanInFocus(loan.productsForRequest)
+         
+         
+
+          setProductsForloansByThisRetailer((prev) => [
+            ...prev,
+            returnedProductsArray,
+          ]);
+        }
+      }
+    };
+  
+    run();
+  }, [loansByThisRetailer]);
+  
+ 
+    
+  
+  console.log("OLD DIRTY BASTARDS===>", productsForloansByThisRetailer)
+
+   
+   //console.log("PRODUCTS GOTTEN BACK FOR REQUEST IN FOCUS--->",productsForRequestInFocus)
+   
+   
 
 
 
@@ -251,7 +288,7 @@ export default function ViewRetailersPage3() {
                   <Chip label="Active" size="small" sx={{ bgcolor: '#ECFDF3', color: '#027A48', fontWeight: 600 }} />
                 </Box>
                 <Typography variant="body2" color="text.secondary">
-                  {retailerInFocus.companyAddress.split(',').slice(-2).join(',') || 'Lagos, Ng'}
+                  {retailerInFocus && retailerInFocus.companyAddress && retailerInFocus.companyAddress.split(',').slice(-2).join(',') || 'Lagos, Ng'}
                 </Typography>
                 <Box sx={{ display: 'flex', gap: 3, mt: 1 }}>
                   <Typography variant="caption" color="text.secondary">
@@ -363,7 +400,7 @@ export default function ViewRetailersPage3() {
                   <TableCell sx={{ fontWeight: 600, color: '#667085' }}>Farmer</TableCell>
                   <TableCell sx={{ fontWeight: 600, color: '#667085' }}>Amount</TableCell>
                   <TableCell sx={{ fontWeight: 600, color: '#667085' }}>Purpose</TableCell>
-                  <TableCell sx={{ fontWeight: 600, color: '#667085' }}>Crop</TableCell>
+                  <TableCell sx={{ fontWeight: 600, color: '#667085' }}>Product</TableCell>
                   <TableCell sx={{ fontWeight: 600, color: '#667085' }}>Date</TableCell>
                   <TableCell sx={{ fontWeight: 600, color: '#667085' }}>Status</TableCell>
                 </TableRow>
@@ -373,7 +410,7 @@ export default function ViewRetailersPage3() {
               {
               loansByThisRetailer && loansByThisRetailer.length?
               <TableBody>
-                {loansByThisRetailer && loansByThisRetailer.map((row) => (
+                {loansByThisRetailer   && loansByThisRetailer.map((row,index) => (
                   <TableRow key={row.id} onClick={()=>{dispatch(saveLoanInFocus(row));setTimeout(function(){ navigate('/dashboard/view-retailer-loan') }, 1500) }}
 
                      sx={{cursor: 'pointer'}}
@@ -381,8 +418,8 @@ export default function ViewRetailersPage3() {
                     <TableCell sx={{ fontWeight: 600 }}>{row.loanNumber.slice(0,6)}</TableCell>
                     <TableCell>{row.farmerName && row.farmerName}</TableCell>
                     <TableCell sx={{ fontWeight: 600 }}>{row.totalAmount && row.totalAmount}</TableCell>
-                    <TableCell>{row.purpose}</TableCell>
-                    <TableCell>{row.crop}</TableCell>
+                    <TableCell>{productsForloansByThisRetailer && productsForloansByThisRetailer[index] && productsForloansByThisRetailer[index][0] && productsForloansByThisRetailer[index][0].category}</TableCell>
+                    <TableCell>{productsForloansByThisRetailer && productsForloansByThisRetailer[index] && productsForloansByThisRetailer[index][0] && productsForloansByThisRetailer[index][0].name}</TableCell>
                     <TableCell>{row.createdAt && new Date(row.createdAt).toLocaleDateString()}</TableCell>
                     <TableCell>
                       <Chip
