@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -13,6 +13,13 @@ import {
   CheckCircleOutline
 } from '@mui/icons-material';
 
+import {
+  fetchAllRequests,
+  fetchRequestsForOneRetailer,
+  fetchRetailerProductsForOneRetailer
+} from 'src/redux/actions/group.action';
+import { useSelector } from 'react-redux';
+
 const DetailMetric = ({ label, value, color = 'inherit' }) => (
   <Box>
     <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 0.5 }}>
@@ -23,6 +30,9 @@ const DetailMetric = ({ label, value, color = 'inherit' }) => (
     </Typography>
   </Box>
 );
+
+
+
 
 const ScheduleItem = ({ paymentNumber, dueDate, amount, status }) => (
   <Paper variant="outlined" sx={{ p: 2, mb: 1.5, borderRadius: 2 }}>
@@ -53,9 +63,47 @@ const ScheduleItem = ({ paymentNumber, dueDate, amount, status }) => (
 export default function FarmerLoanDetailView() {
   const navigate = useNavigate();
 
+  
+  const {
+    allRequests,
+    allFarmers,
+    allLoans,
+    loanInFocus,
+    allRetailerFarmers
+    } = useSelector((state) => state.group);
+
+
+    console.log("SO WHAT IS ALL RETAILER FARMERS --->",allRetailerFarmers)
+
+    
+
+ const [allLoansForThisFarmer,setAllLoansForThisFarmer] =useState(allLoans.filter((loan)=>(loan.farmerId === loanInFocus.farmerId))? allLoans.filter((loan)=>(loan.farmerId === loanInFocus.farmerId)):0)
+ const [ourCurrentRetailerFarmer,setOurCurrentRetailerFarmer] = useState(allRetailerFarmers.filter((retailerFarmer)=>(retailerFarmer.farmerId === loanInFocus.farmerId))? allRetailerFarmers.filter((retailerFarmer)=>(retailerFarmer.farmerId === loanInFocus.farmerId))[0]:{})
+ 
+ 
+ const totalMoneyInLoansForThisFarmer = allLoansForThisFarmer?.reduce(
+  (sum, loan) => sum + Number(loan.totalAmount || 0),
+  0
+);
+
+
+
+
+
+
+useEffect(()=>{
+
+setAllLoansForThisFarmer(allLoans.filter((loan)=>(loan.farmerId === loanInFocus.farmerId))? allLoans.filter((loan)=>(loan.farmerId === loanInFocus.farmerId)):0)
+
+
+
+setOurCurrentRetailerFarmer(allRetailerFarmers.filter((retailerFarmer)=>(retailerFarmer.farmerId === loanInFocus.farmerId))? allRetailerFarmers.filter((retailerFarmer)=>(retailerFarmer.farmerId === loanInFocus.farmerId))[0]:{})
+}
+,[allLoans,loanInFocus])
+  
   return (
     <Container maxWidth="xl" sx={{ py: 4, bgcolor: '#FDFDFD' }}>
-      <Helmet><title>Loan Details | John Kamau</title></Helmet>
+      <Helmet><title>Loan Details </title></Helmet>
 
       <Button 
         startIcon={<ArrowBack />} 
@@ -70,26 +118,26 @@ export default function FarmerLoanDetailView() {
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 4 }}>
           <Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1 }}>
-              <Typography variant="h4" sx={{ fontWeight: 700 }}>John Kamau</Typography>
+              <Typography variant="h4" sx={{ fontWeight: 700 }}>{loanInFocus && loanInFocus.farmerName}</Typography>
               <Chip label="Good Standing" size="small" sx={{ bgcolor: '#ECFDF3', color: '#027A48', fontWeight: 600 }} />
             </Box>
             <Box sx={{ display: 'flex', gap: 3 }}>
-              <Typography variant="body2" color="text.secondary">ID: F001</Typography>
+              <Typography variant="body2" color="text.secondary">ID: {ourCurrentRetailerFarmer.farmerId && ourCurrentRetailerFarmer.farmerId}</Typography>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                 <LocalPhoneOutlined sx={{ fontSize: 16, color: '#667085' }} />
-                <Typography variant="body2" color="text.secondary">+234712345678</Typography>
+                <Typography variant="body2" color="text.secondary">{ourCurrentRetailerFarmer.phoneNumber && ourCurrentRetailerFarmer.phoneNumber}</Typography>
               </Box>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                 <PlaceOutlined sx={{ fontSize: 16, color: '#667085' }} />
-                <Typography variant="body2" color="text.secondary">Abuja</Typography>
+                <Typography variant="body2" color="text.secondary">{ourCurrentRetailerFarmer.locationName && ourCurrentRetailerFarmer.locationName}</Typography>
               </Box>
             </Box>
           </Box>
         </Box>
 
         <Grid container spacing={4}>
-          <Grid item xs={3}><DetailMetric label="Loans from Retailer" value="1" /></Grid>
-          <Grid item xs={3}><DetailMetric label="Total Disbursed" value="₦ 50,000" /></Grid>
+          <Grid item xs={3}><DetailMetric label="Loans from Retailer" value={allLoansForThisFarmer?allLoansForThisFarmer.length:0} /></Grid>
+          <Grid item xs={3}><DetailMetric label="Loans from Retailer" value={allLoansForThisFarmer?`₦ ${totalMoneyInLoansForThisFarmer.toLocaleString()}`:"₦ 0"} /></Grid>
           <Grid item xs={3}><DetailMetric label="Total Repaid" value="₦ 0" color="success" /></Grid>
           <Grid item xs={3}><DetailMetric label="Outstanding" value="₦50,000" color="warning" /></Grid>
         </Grid>

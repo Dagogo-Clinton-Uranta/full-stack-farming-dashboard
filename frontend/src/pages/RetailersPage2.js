@@ -39,8 +39,8 @@ export default function RetailersPage2() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
-  const { allRetailers, totalPagesForms, currentAgentsToDisplay } = useSelector((state) => state.group);
-  console.log('All agents-->', currentAgentsToDisplay);
+  const { allRetailers,allLoans,totalPagesForms, currentAgentsToDisplay } = useSelector((state) => state.group);
+  console.log('All LOANS---->',allLoans);
 
   const [selectedAgent, setSelectedAgent] = useState(/.*/);
   const [loadingPage, setLoadingPage] = useState(false);
@@ -210,14 +210,14 @@ export default function RetailersPage2() {
             <Grid item xs={12} sm={6} md={2.4}>
               <StatCard
                 title="Loans Generated"
-                value={allRetailers.reduce((acc, retailer) => acc + (retailer.loansGenerated?.length || 0), 0)}
-                subtext={allRetailers.reduce((acc, retailer) => acc + (retailer.loansAmount?.length || 0), 0)}
+                value={allLoans && allLoans.length >0 ? allLoans.length:" "  }
+                subtext={allLoans && allLoans.length >0 ? allLoans.length:" "  }
               />
             </Grid>
             <Grid item xs={12} sm={6} md={2.4}>
               <StatCard
                 title="Repayments Processed"
-                value={allRetailers.reduce((acc, retailer) => acc + (retailer.repayment?.length || 0), 0)}
+                value={"0" }
                 subtext="Total collected"
               />
             </Grid>
@@ -298,8 +298,8 @@ export default function RetailersPage2() {
                     sx={{ bgcolor: COLORS.risk, color: COLORS.riskText, fontWeight: 600 }}
                   />
                 </Box>
-                {allRetailers?.atRisk?.length > 0 ? (
-                  allRetailers.atRisk.map((retailer, index) => (
+                {allRetailers?.length > 0 ? (
+                  allRetailers.slice(0,2).map((retailer, index) => (
                     <Box key={retailer._id || index} sx={{ mb: 2 }}>
                       <RiskCard
                         name={retailer.companyName}
@@ -374,7 +374,8 @@ export default function RetailersPage2() {
                       </Typography>
                     </TableCell>
                     <TableCell>
-                      <Typography variant="body2">0</Typography>
+                      {console.log("THIS RETAILER IS--->",retailer)}
+                      <Typography variant="body2">{allLoans.filter((item) => (item.retailerId === retailer._id))?allLoans.filter((item) => (item.retailerId === retailer._id)).length:0  }</Typography>
                     </TableCell>
                     <TableCell>
                       <Chip

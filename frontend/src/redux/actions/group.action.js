@@ -70,6 +70,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveChatGptAnswer,
   saveAllRequests,
   saveAllRetailers,
+  saveAllLoans,
   saveAllRetailerProducts,
   saveAllRequestsForOneRetailer,
   saveAllProductsForOneRetailer,
@@ -2529,6 +2530,40 @@ export const fetchAllRequests = (/*token*/) => async (dispatch,getState) => {
     } else {
        
         dispatch(saveAllRetailers(retailersFromDBArray ));
+      
+       
+    }
+  }).catch((error) => {
+    console.log("Error getting document:", error);
+   
+  });
+ 
+ }
+
+
+
+ export const fetchAllLoans = () => async (dispatch) => {
+ 
+
+  axios.get(`${baseUrl}/api/loans/`)
+    .then((results) => {
+      const pageLoans = results.data
+   
+       console.log("results from ALLLLLLLLLL of laons-->",pageLoans)
+ 
+ let loansFromDBArray = [...pageLoans]
+ 
+ 
+ 
+    if (loansFromDBArray.length > 0) {
+     
+      console.log("All loanss Data:", loansFromDBArray);
+   
+      dispatch(saveAllLoans(loansFromDBArray));
+   
+    } else {
+       
+        dispatch(saveAllLoans(loansFromDBArray ));
       
        
     }

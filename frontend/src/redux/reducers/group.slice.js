@@ -19,6 +19,7 @@ const initialState = {
        allProductsForOneRetailer: [],
        productsForRequestInFocus:{},
        allRetailers: [],
+       allLoans: [],
        filteredForms:[],
        allResponses: [],
        allRetailerProducts: [],
@@ -53,6 +54,7 @@ const initialState = {
        totalPagesFilteredResponsesAdmin:1,
        totalPagesFilteredAgents:1,
        farmerInFocus:{},
+       loanInFocus:{},
        adminInFocus:{},
        inputToUpdateInFocus:{},
        productInFocus:'',
@@ -190,6 +192,9 @@ saveRequestInFocus: (state, action) => {
   saveFarmerInFocus: (state, action) => {
     state.farmerInFocus = action.payload;
 },
+saveLoanInFocus: (state, action) => {
+  state.loanInFocus = action.payload;
+},
 saveAdminInFocus: (state, action) => {
   state.adminInFocus = action.payload;
 },
@@ -230,6 +235,10 @@ clearFormInFocus: (state, action) => {
 clearFarmerInFocus: (state, action) => {
   state.farmerInFocus = {}
 },
+clearLoanInFocus: (state, action) => {
+  state.loanInFocus = {}
+},
+
 
 
 saveAgentInFocus: (state, action) => {
@@ -321,6 +330,9 @@ saveAllProductsForOneRetailer: (state, action) => {
 },
 saveAllRetailers: (state, action) => {
   state.allRetailers = action.payload;
+},
+saveAllLoans: (state, action) => {
+  state.allLoans = action.payload;
 },
   saveFilteredFormss: (state, action) => {
     state.filteredFormss = action.payload;
@@ -458,6 +470,7 @@ export const {
  saveAllRequestsForOneRetailer,
  saveAllProductsForOneRetailer,
  saveAllRetailers,
+ saveAllLoans,
  saveFilteredResponses,
  saveFilteredResponsesAdmin,
  clearFilteredResponses,
@@ -478,6 +491,8 @@ export const {
  clearCurrentFormsToDisplay,
  saveFarmerInFocus,
  clearFarmerInFocus,
+ saveLoanInFocus,
+ clearLoanInFocus,
  saveAdminInFocus,
  saveInputToUpdateInFocus,
  saveFirstName,

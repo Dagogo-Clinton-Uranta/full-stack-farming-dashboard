@@ -265,7 +265,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
   });
 
   const [allRequiredFieldsAreSet,setAllRequiredFieldsAreSet] = useState(false)
-  const [continueClicked,setContinueClicked] = useState(false)
+  const [retailerScoreLoading,setRetailerScoreLoading] = useState(false)
 
   const [formData, setFormData] = useState({
     // Personal & Contact Information
@@ -396,6 +396,10 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
 };
 
 useEffect(()=>{
+  dispatch(saveRetailerScoreRedux(''));
+},[])
+
+useEffect(()=>{
 
   const optionalFields = [
     
@@ -487,6 +491,15 @@ if(allOptionalFieldsFilled && missingFields.length === 0){ //ALL FIELDS INCLUDIN
 
 console.log("SEE FORM DATA FOR COMPLETE AND ACCURATE====>",formData)
 
+/*PUTTING A LOADING SIGN OVER THE RETAILER SCORE FOR 3 SECONDS*/
+
+setRetailerScoreLoading(true)
+
+setTimeout(()=>{
+  setRetailerScoreLoading(false)
+},3000)
+
+/*PUTTING A LOADING SIGN OVER THE RETAILER SCORE FOR 3 SECONDS END*/
 
 
 },[allRequiredFieldsAreSet])
@@ -1914,6 +1927,10 @@ console.log("SEE FORM DATA FOR COMPLETE AND ACCURATE====>",formData)
                 </Typography>
                 <Typography variant="body2">
                   Phone: <b>{formData.phone}</b>
+                </Typography>
+
+                <Typography variant="body2">
+                  Retailer Risk Score: <b>{retailerScoreLoading?"loading...":(retailerScoreRedux?retailerScoreRedux:" ")}</b>
                 </Typography>
               </Stack>
             </Grid>

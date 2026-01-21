@@ -44,7 +44,7 @@ import {
   fetchRequestsForOneRetailer,
   fetchRetailerProductsForOneRetailer,
 } from 'src/redux/actions/group.action';
-import { saveAllRequestsForOneRetailer } from 'src/redux/reducers/group.slice';
+import { saveAllRequestsForOneRetailer, saveLoanInFocus } from 'src/redux/reducers/group.slice';
 import RetailerAdditionalInfoCard from 'src/components/home/retailer-additional-info-card';
 
 const MetricCard = ({ title, value, subtext, color = 'inherit' }) => (
@@ -80,6 +80,7 @@ export default function ViewRetailersPage3() {
   const {
     allRequests,
     allFarmers,
+    allLoans,
     allRetailerFarmers,
     retailerInFocus,
     totalPagesForms,
@@ -145,6 +146,16 @@ export default function ViewRetailersPage3() {
 
   const [responsesFromDB, setResponsesFromDB] = useState([]);
   const [retailerProductsFromDB, setRetailerProductsFromDB] = useState([]);
+
+  const [loansByThisRetailer,setLoansByThisRetailer]  = useState(allLoans.filter((item) => (item.retailerId === retailerInFocus._id))?allLoans.filter((item) => (item.retailerId === retailerInFocus._id)).length:[])
+
+  useEffect(()=>{
+    setLoansByThisRetailer(
+      allLoans.filter((item) => (item.retailerId === retailerInFocus._id))?allLoans.filter((item) => (item.retailerId === retailerInFocus._id)):[]
+    )
+  },[allLoans])
+
+
 
   console.log("WHAT'S OUR RETAILER IN FOCUS --->", retailerInFocus);
 
@@ -277,7 +288,7 @@ export default function ViewRetailersPage3() {
           {/* Metrics Row */}
           <Grid container spacing={3} sx={{ mb: 3 }}>
             <Grid item xs={12} md={3}>
-              <MetricCard title="Total Loans Generated" value="8" subtext="Lifetime" />
+              <MetricCard title="Total Loans Generated" value={loansByThisRetailer?loansByThisRetailer.length:0  } subtext="Lifetime" />
             </Grid>
             <Grid item xs={12} md={3}>
               <MetricCard title="Total Disbursed" value="₦ 1.9M" subtext="All time" />
@@ -342,7 +353,7 @@ export default function ViewRetailersPage3() {
                 All Loans Issued
               </Typography>
               <Typography variant="body2" color="text.secondary">
-                4 total loans
+                {loansByThisRetailer? loansByThisRetailer.length:0} total loan(s)
               </Typography>
             </Box>
             <Table>
@@ -357,18 +368,25 @@ export default function ViewRetailersPage3() {
                   <TableCell sx={{ fontWeight: 600, color: '#667085' }}>Status</TableCell>
                 </TableRow>
               </TableHead>
+
+             
+              {
+              loansByThisRetailer && loansByThisRetailer.length?
               <TableBody>
-                {loans.map((row) => (
-                  <TableRow key={row.id} onClick={()=>(navigate('/dashboard/view-retailer-loan'))} sx={{cursor: 'pointer'}}>
-                    <TableCell sx={{ fontWeight: 600 }}>{row.id}</TableCell>
-                    <TableCell>{row.farmer}</TableCell>
-                    <TableCell sx={{ fontWeight: 600 }}>{row.amount}</TableCell>
+                {loansByThisRetailer && loansByThisRetailer.map((row) => (
+                  <TableRow key={row.id} onClick={()=>{dispatch(saveLoanInFocus(row));setTimeout(function(){ navigate('/dashboard/view-retailer-loan') }, 1500) }}
+
+                     sx={{cursor: 'pointer'}}
+                    >
+                    <TableCell sx={{ fontWeight: 600 }}>{row.loanNumber.slice(0,6)}</TableCell>
+                    <TableCell>{row.farmerName && row.farmerName}</TableCell>
+                    <TableCell sx={{ fontWeight: 600 }}>{row.totalAmount && row.totalAmount}</TableCell>
                     <TableCell>{row.purpose}</TableCell>
                     <TableCell>{row.crop}</TableCell>
-                    <TableCell>{row.date}</TableCell>
+                    <TableCell>{row.createdAt && new Date(row.createdAt).toLocaleDateString()}</TableCell>
                     <TableCell>
                       <Chip
-                        label={row.status}
+                        label={row.status && row.status}
                         size="small"
                         sx={{
                           bgcolor: row.status === 'Pending' ? '#F2F4F7' : '#EFF8FF',
@@ -380,6 +398,18 @@ export default function ViewRetailersPage3() {
                   </TableRow>
                 ))}
               </TableBody>
+              
+              :
+              <TableBody>
+               <TableRow style={{display:"flex",justifyContent:"center",alignItems:"center",position:"relative",top:"1rem",left:"20rem",padidngTop:"3rem",paddingBottom:"3rem"}}>
+                <center>
+                No Loans Issued By This Retailer.
+                </center>
+               </TableRow>
+
+              </TableBody>
+
+              }
             </Table>
           </TableContainer>
         </Container>

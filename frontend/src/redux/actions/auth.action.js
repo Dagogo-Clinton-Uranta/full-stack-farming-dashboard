@@ -9,7 +9,8 @@ import { fetchAllFarmers,fetchAllRetailerFarmers, fetchAllResponses,fetchAgentBy
   fetchFarmerByPhone, fetchAllForms, fetchAllAdmins, 
   fetchFarmersForOneAgent, fetchAllResponsesForOneAgent, 
   fetchAllFarmerProduce, fetchAllRequests, 
-  fetchAllRetailers} from './group.action';
+  fetchAllRetailers,
+fetchAllLoans} from './group.action';
 import axios from 'axios';
 import { FaLaptopHouse } from 'react-icons/fa';
 
@@ -51,6 +52,7 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
      dispatch(fetchAllForms());
      dispatch(fetchAllRequests());
      dispatch(fetchAllRetailers());
+     dispatch(fetchAllLoans());
 
 
      dispatch(fetchAllAdmins()).then(()=>{ 
@@ -78,6 +80,7 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
    dispatch(fetchAllForms());
    dispatch(fetchAllRequests());
    dispatch(fetchAllRetailers());
+   dispatch(fetchAllLoans());
    
    dispatch(saveIsSuperAdmin(true))
    dispatch(fetchAllFarmers()).then(()=>{  
