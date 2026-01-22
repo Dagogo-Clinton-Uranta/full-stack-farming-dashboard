@@ -1191,9 +1191,12 @@ setTimeout(()=>{
 
                       {
                         <>
-                          <div style={{}}>
-                            Gender
+                          <div style={{marginBottom:"1.4rem"}}>
+                            
                             <div style={inputContainer2}>
+                              <div style={{}} >
+                              Gender:{" "}
+                              </div>
                               <FormControl 
                                error={missingFieldKeys.includes('gender')}
                               style={{ position: 'relative', left: '-0rem', top: '-0rem', scale: '0.9' }}>
