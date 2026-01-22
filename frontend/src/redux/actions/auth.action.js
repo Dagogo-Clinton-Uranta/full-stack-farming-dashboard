@@ -21,8 +21,6 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
    console.log('users comms triggered!')
    axios.post(`${baseUrl}/api/users/login`,farmerInfo)
    .then((res)=>{
-
-
      //UNCOMMENT OUT THIS WHEN IT'S TIME TO INTEGRATE LOGIN, perhaps consider wrapping the rest of the code in an else block
    // if(res.data.message){
 //

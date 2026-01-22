@@ -265,7 +265,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
   });
 
   const [allRequiredFieldsAreSet,setAllRequiredFieldsAreSet] = useState(false)
-  const [retailerScoreLoading,setRetailerScoreLoading] = useState(false)
+  const [retailerScoreLoading,setRetailerScoreLoading] = useState(true)
 
   const [formData, setFormData] = useState({
     // Personal & Contact Information
@@ -497,7 +497,7 @@ setRetailerScoreLoading(true)
 
 setTimeout(()=>{
   setRetailerScoreLoading(false)
-},3000)
+},5000)
 
 /*PUTTING A LOADING SIGN OVER THE RETAILER SCORE FOR 3 SECONDS END*/
 
@@ -713,7 +713,7 @@ setTimeout(()=>{
     .join(', ');
 
 
-    //chat gpt fill in the if statememnt
+    
     notifyErrorFxn(`The following fields should be filled out/uploaded: ${formattedFields}`)
    
     setTimeout(() => {
@@ -1870,9 +1870,55 @@ setTimeout(()=>{
 
                   handleGenerateCreditScore();
                  }else{
-                  notifyErrorFxn("Please make sure all fields are filled in")
+                 // notifyErrorFxn("Please make sure all fields are filled in")
+
+                  const optionalFields = [
+                    //'idDocument',
+                    'utilityBill',
+                   // 'shopPhotos',
+                    'proofOfAddress',
+                   // 'cacCertificate',
+                    //'statusReport',
+                    //'memart',
+                  ];
+                  
+                  const missingFields = Object.entries(formData)
+                    .filter(([key, value]) => {
+                      // skip optional fields
+                      if (optionalFields.includes(key)) return false;
+                  
+                      // treat empty strings, null, undefined, false as missing
+                      return (
+                        value === '' ||
+                        value === null ||
+                        value === undefined
+                      );
+                    })
+                    .map(([key]) => key);
+              
+              
+              
+                if (missingFields.length > 0) {
+              
+                  const formattedFields = missingFields
+                  .map(field =>
+                    field
+                      .replace(/([A-Z])/g, ' $1') // camelCase → words
+                      .replace(/^./, str => str.toUpperCase()) // capitalize first letter
+                  )
+                  .join(', ');
+              
+              
+                  
+                  console.log(`The following fields should be filled out/uploaded: ${formattedFields}`)
+                 
+                  setTimeout(() => {
+                    setLoading(false);
+                  }, 2000);
+              
                  }
                 }}
+              }
                 // onClick={() => handleGenerateCreditScore()}
                 size="large"
                 type="button"

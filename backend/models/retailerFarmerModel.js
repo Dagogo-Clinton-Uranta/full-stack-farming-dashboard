@@ -78,9 +78,9 @@ const retailerFarmersSchema =  mongoose.Schema({
         
         firstName:{type:String ,required:false },
         lastName:{type:String ,required:false },
-        username:{type:String ,required:false,default:0},
-        password:{type:String ,required:false,default:0},
-        OriginalResponseId:{type:mongoose.Schema.Types.ObjectId,required:false, ref:'responsesdbs'},
+       // username:{type:String ,required:false,default:0},
+        //password:{type:String ,required:false,default:0},
+        //OriginalResponseId:{type:mongoose.Schema.Types.ObjectId,required:false, ref:'responsesdbs'},
 
 },{timestamps:true,strict:false /*you want a createdAt? you add timestamps:true*/})
 
