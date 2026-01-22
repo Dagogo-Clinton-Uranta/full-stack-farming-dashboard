@@ -11,6 +11,7 @@ import { AiOutlineForm } from "react-icons/ai";
 import { RiAdminFill } from 'react-icons/ri';
 import { GiCorn } from 'react-icons/gi';
 import { CiShop } from 'react-icons/ci';
+import { TbLogs } from "react-icons/tb";
 
 
 
@@ -84,6 +85,12 @@ const navConfig = [
      path: '/dashboard/market-insights',
     //path: '#',
     icon:<FaChartBar /> /*icon('settings')*/,
+  },
+  {
+    title: 'Logs',
+     path: '/dashboard/logs',
+    //path: '#',
+    icon:<TbLogs />/*icon('settings')*/,
   },
   {
     title: 'Settings',
