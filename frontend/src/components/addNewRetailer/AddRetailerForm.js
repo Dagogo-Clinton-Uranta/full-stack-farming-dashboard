@@ -25,6 +25,7 @@ import {
   Box,
   FormGroup,
   InputLabel,
+  FormHelperText,
 } from '@mui/material';
 import CloudUploadOutlinedIcon from '@mui/icons-material/CloudUploadOutlined';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
@@ -267,6 +268,9 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
   const [allRequiredFieldsAreSet,setAllRequiredFieldsAreSet] = useState(false)
   const [retailerScoreLoading,setRetailerScoreLoading] = useState(true)
 
+
+  const [missingFieldKeys, setMissingFieldKeys] = useState([]);
+
   const [formData, setFormData] = useState({
     // Personal & Contact Information
     firstName: '',
@@ -322,6 +326,12 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+
+
+       // 🔹 Clear validation error for this field
+       setMissingFieldKeys((prev) =>
+        prev.filter((field) => field !== name)
+      );
 
     if(name === "shopSize"){
       if(value === "small"){
@@ -560,6 +570,14 @@ setTimeout(()=>{
         },
       }));
 
+
+       // 🔹 Clear validation error for this field
+    setMissingFieldKeys((prev) =>
+      prev.filter((field) => field !== docType)
+    );
+
+
+
       try {
         const url = await uploadToS3(selectedFile);
         console.log(`${docType} uploaded successfully:`, url);
@@ -585,45 +603,82 @@ setTimeout(()=>{
   const selectedStateData = nigeriaData.find((item) => item.state === selectedState);
   const selectedBusinessStateData = nigeriaData.find((item) => item.state === selectedBuisnessState);
 
-  const UploadBox = ({ title, docType, currentFile }) => (
-    <Box
-      component="label" // Allows clicking the box to trigger the input
-      sx={{
-        border: currentFile?.name ? '2px solid #90C434' : '1px dashed #ccc',
-        borderRadius: '8px',
-        p: 5,
-        textAlign: 'center',
-        backgroundColor: currentFile?.name ? '#F0F7E6' : '#F9FAFB',
-        cursor: 'pointer',
-        width: '100%',
-        minHeight: '120px',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        transition: 'all 0.3s ease',
-        '&:hover': { backgroundColor: '#F2F4F7', borderColor: '#90C434' },
-      }}
-    >
-      <input type="file" hidden onChange={(e) => handleFileChange(e, docType)} />
-      <CloudUploadOutlinedIcon sx={{ fontSize: 32, mb: 1, color: currentFile?.name ? '#689F38' : 'text.secondary' }} />
-
-      <Typography variant="body2" sx={{}}>
-        {currentFile?.name ? `Selected: ${currentFile.name}` : title}
-      </Typography>
-
-      {!currentFile?.name && (
-        <>
-          <Typography variant="caption" color="textSecondary">
-            Drag and drop file here to upload or choose file
-          </Typography>
-          <Typography variant="caption" color="textSecondary">
-            Format: JPG, PNG, PDF (Max 5MB)
-          </Typography>
-        </>
+  const UploadBox = ({
+    title,
+    docType,
+    currentFile,
+    error,
+    helperText,
+  }) => (
+    <>
+      <Box
+        component="label"
+        sx={{
+          border: error
+            ? '2px solid #E53935' // 🔴 red when missing
+            : currentFile?.name
+            ? '2px solid #90C434'
+            : '1px dashed #ccc',
+          borderRadius: '8px',
+          p: 5,
+          textAlign: 'center',
+          backgroundColor: error
+            ? '#FDECEA'
+            : currentFile?.name
+            ? '#F0F7E6'
+            : '#F9FAFB',
+          cursor: 'pointer',
+          width: '100%',
+          minHeight: '120px',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          transition: 'all 0.3s ease',
+          '&:hover': {
+            backgroundColor: error ? '#FADBD8' : '#F2F4F7',
+            borderColor: error ? '#D32F2F' : '#90C434',
+          },
+        }}
+      >
+        <input type="file" hidden onChange={(e) => handleFileChange(e, docType)} />
+  
+        <CloudUploadOutlinedIcon
+          sx={{
+            fontSize: 32,
+            mb: 1,
+            color: error
+              ? '#D32F2F'
+              : currentFile?.name
+              ? '#689F38'
+              : 'text.secondary',
+          }}
+        />
+  
+        <Typography variant="body2">
+          {currentFile?.name ? `Selected: ${currentFile.name}` : title}
+        </Typography>
+  
+        {!currentFile?.name && (
+          <>
+            <Typography variant="caption" color="textSecondary">
+              Drag and drop file here to upload or choose file
+            </Typography>
+            <Typography variant="caption" color="textSecondary">
+              Format: JPG, PNG, PDF (Max 5MB)
+            </Typography>
+          </>
+        )}
+      </Box>
+  
+      {error && (
+        <Typography variant="caption" sx={{ color: '#D32F2F', mt: 0.5 }}>
+          {helperText}
+        </Typography>
       )}
-    </Box>
+    </>
   );
+  
 
   const handleGenerateCreditScore = () => {
     const apiData = finalObject;
@@ -806,6 +861,10 @@ setTimeout(()=>{
                         value={formData.firstName}
                         onChange={handleChange}
                         name="firstName"
+                        error={missingFieldKeys.includes('firstName')}
+                         helperText={
+                           missingFieldKeys.includes('firstName') ? 'This field is required' : ''
+                         }
                         sx={{ color: 'black', maxWidth: { xs: '20rem', sm: '70%', md: '80%', lg: '100%' } }}
                         InputLabelProps={{ shrink: true }}
                         InputProps={{
@@ -820,6 +879,10 @@ setTimeout(()=>{
                         key={'promptKey'}
                         label={'Email'}
                         name="email"
+                        error={missingFieldKeys.includes('email')}
+                        helperText={
+                          missingFieldKeys.includes('email') ? 'This field is required' : ''
+                        }
                         value={formData.email}
                         type={'email'}
                         onChange={handleChange}
@@ -843,6 +906,10 @@ setTimeout(()=>{
                         key={'promptKey'}
                         label={'Address'}
                         name="address"
+                        error={missingFieldKeys.includes('address')}
+                        helperText={
+                          missingFieldKeys.includes('address') ? 'This field is required' : ''
+                        }
                         inputProps={{ tabIndex: getTabIndex(1, 0) }}
                         value={formData.address}
                         onChange={handleChange}
@@ -885,6 +952,10 @@ setTimeout(()=>{
                           label=""
                           displayEmpty
                           name="nationality"
+                          error={missingFieldKeys.includes('nationality')}
+                          helperText={
+                            missingFieldKeys.includes('nationality') ? 'This field is required' : ''
+                          }
                           renderValue={(selected) => {
                             if (selected.length === 0) {
                               return <em style={{ color: 'lightgray' }}></em>;
@@ -929,6 +1000,10 @@ setTimeout(()=>{
                           label=""
                           displayEmpty
                           name="lga"
+                          error={missingFieldKeys.includes('lga')}
+                          helperText={
+                            missingFieldKeys.includes('lga') ? 'This field is required' : ''
+                          }
                           renderValue={(selected) => {
                             if (selected.length === 0) {
                               return <em style={{ color: 'lightgray' }}></em>;
@@ -965,6 +1040,10 @@ setTimeout(()=>{
                           onChange={handleChange}
                           label="Age"
                           name="age"
+                          error={missingFieldKeys.includes('age')}
+                          helperText={
+                            missingFieldKeys.includes('age') ? 'This field is required' : ''
+                          }
                           sx={{
                             color: 'black',
                             width: { xs: '20rem', sm: '70%', md: '80%', lg: '100%' },
@@ -1013,6 +1092,10 @@ setTimeout(()=>{
                           value={formData.utilityType}
                           label=""
                           name="utilityType"
+                          error={missingFieldKeys.includes('utilityType')}
+                           helperText={
+                             missingFieldKeys.includes('utilityType') ? 'This field is required' : ''
+                           }
                           displayEmpty
                           renderValue={(selected) => {
                             if (selected.length === 0) {
@@ -1037,6 +1120,10 @@ setTimeout(()=>{
                           title="Upload your Utility Bill"
                           docType="utilityBill"
                           currentFile={docs.utilityBill}
+                          error={missingFieldKeys.includes('utilityBill')}
+                         helperText={
+                           missingFieldKeys.includes('utilityBill') ? 'This field is required' : ''
+                         }
                         />
                       </Grid>
                     </Stack>
@@ -1058,6 +1145,10 @@ setTimeout(()=>{
                         key={'promptKey'}
                         label={'Last Name'}
                         name="lastName"
+                        error={missingFieldKeys.includes('lastName')}
+                          helperText={
+                            missingFieldKeys.includes('lastName') ? 'This field is required' : ''
+                          }
                         value={formData.lastName}
                         onChange={handleChange}
                         sx={{ color: 'black', maxWidth: { xs: '20rem', sm: '70%', md: '80%', lg: '100%' } }}
@@ -1074,6 +1165,10 @@ setTimeout(()=>{
                         key={'promptKey'}
                         label={'Phone Number'}
                         name="phone"
+                        error={missingFieldKeys.includes('phone')}
+                          helperText={
+                            missingFieldKeys.includes('phone') ? 'This field is required' : ''
+                          }
                         value={formData.phone}
                         type={'text'}
                         onChange={handleChange}
@@ -1099,10 +1194,16 @@ setTimeout(()=>{
                           <div style={{}}>
                             Gender
                             <div style={inputContainer2}>
-                              <FormControl style={{ position: 'relative', left: '-0rem', top: '-0rem', scale: '0.9' }}>
+                              <FormControl 
+                               error={missingFieldKeys.includes('gender')}
+                              style={{ position: 'relative', left: '-0rem', top: '-0rem', scale: '0.9' }}>
                                 <RadioGroup
                                   row
                                   name="gender"
+                                  error={missingFieldKeys.includes('gender')}
+                          helperText={
+                            missingFieldKeys.includes('gender') ? 'This field is required' : ''
+                          }
                                   value={formData.gender}
                                   onChange={handleChange}
                                   style={{ color: 'grey' }}
@@ -1122,6 +1223,11 @@ setTimeout(()=>{
                                     }
                                   />
                                 </RadioGroup>
+
+
+                           {missingFieldKeys.includes('gender') && (
+                             <FormHelperText>This field is required</FormHelperText>
+                           )}
                               </FormControl>
                             </div>
                           </div>
@@ -1160,6 +1266,10 @@ setTimeout(()=>{
                           value={formData.state}
                           label=""
                           name="state"
+                          error={missingFieldKeys.includes('state')}
+                          helperText={
+                            missingFieldKeys.includes('state') ? 'This field is required' : ''
+                          }
                           displayEmpty
                           renderValue={(selected) => {
                             if (selected.length === 0) {
@@ -1184,6 +1294,7 @@ setTimeout(()=>{
                       </FormControl>
                       {
                         <FormControl
+                        error={missingFieldKeys.includes('idType')}
                           sx={{
                             width: '100%',
                             maxWidth: { xs: '20rem', sm: '70%', md: '80%', lg: '100%' },
@@ -1220,6 +1331,10 @@ setTimeout(()=>{
                             value={formData.idType}
                             label=""
                             name="idType"
+                            error={missingFieldKeys.includes('idType')}
+                          helperText={
+                            missingFieldKeys.includes('idType') ? 'This field is required' : ''
+                          }
                             displayEmpty
                             renderValue={(selected) => {
                               if (selected.length === 0) {
@@ -1242,6 +1357,11 @@ setTimeout(()=>{
                         key={'promptKey'}
                         label={'NIN'}
                         name="nin"
+                        error={missingFieldKeys.includes('nin')}
+                        helperText={
+                          missingFieldKeys.includes('nin') ? 'This field is required' : ''
+                        }
+                        
                         value={formData.nin}
                         type={'number'}
                         onChange={handleChange}
@@ -1271,6 +1391,10 @@ setTimeout(()=>{
                         type={'number'}
                         onChange={handleChange}
                         name="meter"
+                        error={missingFieldKeys.includes('meter')}
+                          helperText={
+                            missingFieldKeys.includes('meter') ? 'This field is required' : ''
+                          }
                         sx={{
                           color: 'black',
                           maxWidth: { xs: '20rem', sm: '70%', md: '80%', lg: '100%', top: '-0.9rem' },
@@ -1298,6 +1422,10 @@ setTimeout(()=>{
                           title="Upload Clear photo of your ID"
                           docType="idDocument"
                           currentFile={docs.idDocument}
+                          error={missingFieldKeys.includes('idDocument')}
+                          helperText={
+                            missingFieldKeys.includes('idDocument') ? 'This field is required' : ''
+                          }
                         />
                       </Grid>
                     </Stack>
@@ -1355,6 +1483,10 @@ setTimeout(()=>{
                     <TextField
                       fullWidth
                       name="businessName"
+                      error={missingFieldKeys.includes('businessName')}
+                          helperText={
+                            missingFieldKeys.includes('businessName') ? 'This field is required' : ''
+                          }
                       placeholder="e.g afroagro provider limited"
                       variant="outlined"
                       onChange={handleChange}
@@ -1372,10 +1504,14 @@ setTimeout(()=>{
                     <TextField
                       fullWidth
                       name="cac"
+                      error={missingFieldKeys.includes('cac')}
+                          helperText={
+                            missingFieldKeys.includes('cac') ? 'This field is required' : ''
+                          }
                       placeholder="e.g RC123456"
                       variant="outlined"
                       sx={{ backgroundColor: inputBg }}
-                      helperText="Your Corporate Affairs Commission registration number"
+                      
                       InputProps={{
                         style: { height: '3rem', paddingLeft: '1rem', color: 'black', backgroundColor: '#F9FAFB' },
                       }}
@@ -1391,6 +1527,10 @@ setTimeout(()=>{
                     <TextField
                       fullWidth
                       name="tin"
+                      error={missingFieldKeys.includes('tin')}
+                          helperText={
+                            missingFieldKeys.includes('tin') ? 'This field is required' : ''
+                          }
                       placeholder="e.g 123454784589-0001"
                       variant="outlined"
                       sx={{ backgroundColor: inputBg }}
@@ -1411,6 +1551,10 @@ setTimeout(()=>{
                       placeholder="DD/MM/YYYY"
                       variant="outlined"
                       name="businessDate"
+                      error={missingFieldKeys.includes('businessDate')}
+                          helperText={
+                            missingFieldKeys.includes('businessDate') ? 'This field is required' : ''
+                          }
                       sx={{ backgroundColor: inputBg }}
                       InputProps={{
                         style: {
@@ -1433,6 +1577,10 @@ setTimeout(()=>{
                     <TextField
                       fullWidth
                       name="businessAddress"
+                      error={missingFieldKeys.includes('businessAddress')}
+                          helperText={
+                            missingFieldKeys.includes('businessAddress') ? 'This field is required' : ''
+                          }
                       placeholder="e.g 23, unity Avenue"
                       variant="outlined"
                       sx={{ backgroundColor: inputBg }}
@@ -1452,6 +1600,10 @@ setTimeout(()=>{
                       fullWidth
                       displayEmpty
                       name="businessState"
+                      error={missingFieldKeys.includes('businessState')}
+                          helperText={
+                            missingFieldKeys.includes('businessState') ? 'This field is required' : ''
+                          }
                       sx={{
                         backgroundColor: '#FFFFFF',
                         borderRadius: '0.5rem',
@@ -1495,6 +1647,10 @@ setTimeout(()=>{
                       }}
                       fullWidth
                       name="businessLga"
+                      error={missingFieldKeys.includes('businessLga')}
+                          helperText={
+                            missingFieldKeys.includes('businessLga') ? 'This field is required' : ''
+                          }
                       displayEmpty
                       InputProps={{
                         style: { height: '3rem', paddingLeft: '1rem', color: 'black', backgroundColor: '#F9FAFB' },
@@ -1517,6 +1673,10 @@ setTimeout(()=>{
                     <TextField
                       fullWidth
                       name="landmark"
+                      error={missingFieldKeys.includes('landmark')}
+                          helperText={
+                            missingFieldKeys.includes('landmark') ? 'This field is required' : ''
+                          }
                       placeholder="e.g 123454784589-0001"
                       variant="outlined"
                       sx={{ backgroundColor: inputBg }}
@@ -1534,6 +1694,10 @@ setTimeout(()=>{
                     <Select
                       fullWidth
                       name="businessTenure"
+                      error={missingFieldKeys.includes('businessTenure')}
+                          helperText={
+                            missingFieldKeys.includes('businessTenure') ? 'This field is required' : ''
+                          }
                       displayEmpty
                       sx={{
                         backgroundColor: '#FFFFFF',
@@ -1551,7 +1715,7 @@ setTimeout(()=>{
                       value={formData.businessTenure}
                     >
                       <MenuItem value="">Select</MenuItem>
-                      <MenuItem value="">Less than a year</MenuItem>
+                      <MenuItem value="1 year">Less than a year</MenuItem>
                       {businessTenureOptions.map((tenure) => (
                         <MenuItem key={tenure} value={tenure}>
                           {tenure} {tenure === 1 ?`year`:`years`}
@@ -1568,6 +1732,11 @@ setTimeout(()=>{
                     <UploadBox
                       title="Upload your CAC Certificate"
                       name="cacCertificate"
+                      error={missingFieldKeys.includes('cacCertificate')}
+                          helperText={
+                            missingFieldKeys.includes('cacCertificate') ? 'This field is required' : ''
+                          }
+                      
                       docType="cacCertificate"
                       currentFile={docs.cacCertificate}
                     />
@@ -1579,6 +1748,10 @@ setTimeout(()=>{
                     <UploadBox
                       title="Upload your Status Report"
                       name="statusReport"
+                      error={missingFieldKeys.includes('statusReport')}
+                          helperText={
+                            missingFieldKeys.includes('statusReport') ? 'This field is required' : ''
+                          }
                       docType="statusReport"
                       currentFile={docs.statusReport}
                     />
@@ -1592,7 +1765,14 @@ setTimeout(()=>{
                       MEMART
                     </Typography>
 
-                    <UploadBox title="Upload your MEMART" name="memart" docType="memart" currentFile={docs.memart} />
+                    <UploadBox title="Upload your MEMART" name="memart" docType="memart" currentFile={docs.memart}
+                    
+                    error={missingFieldKeys.includes('memart')}
+                    helperText={
+                      missingFieldKeys.includes('memart') ? 'This field is required' : ''
+                    }
+                    
+                    />
                     <Typography variant="body2" sx={{ mb: 1, fontSize: '0.7rem', color: 'gray', marginTop: '0.3rem' }}>
                       Please upload all pages of your MEMART Document
                     </Typography>
@@ -1635,7 +1815,9 @@ setTimeout(()=>{
                   <div style={{ marginTop: '1rem' }}>
                     Is this your shop or rented?
                     <div style={inputContainer2}>
-                      <FormControl style={{ position: 'relative', left: '-0rem', top: '-0rem', scale: '0.9' }}>
+                      <FormControl 
+                       error={missingFieldKeys.includes('shopOwnership')}
+                      style={{ position: 'relative', left: '-0rem', top: '-0rem', scale: '0.9' }}>
                         <RadioGroup
                           row
                           name="shopOwnership"
@@ -1660,6 +1842,11 @@ setTimeout(()=>{
                             }
                           />
                         </RadioGroup>
+
+
+  {missingFieldKeys.includes('shopOwnership') && (
+    <FormHelperText>This field is required</FormHelperText>
+  )}
                       </FormControl>
                     </div>
                   </div>
@@ -1669,6 +1856,7 @@ setTimeout(()=>{
                     Estimate size of your shop
                     <div style={inputContainer2}>
                       <FormControl
+                       error={missingFieldKeys.includes('shopSize')}
                         style={{ position: 'relative', left: '-0rem', top: '-0rem', scale: '0.9', width: '90%' }}
                       >
                         <RadioGroup
@@ -1707,6 +1895,11 @@ setTimeout(()=>{
                             }
                           />
                         </RadioGroup>
+
+
+                       {missingFieldKeys.includes('shopSize') && (
+                         <FormHelperText>This field is required</FormHelperText>
+                       )}
                       </FormControl>
                     </div>
                   </div>
@@ -1716,6 +1909,7 @@ setTimeout(()=>{
                     Business Type
                     <div style={inputContainer2}>
                       <FormControl
+                       error={missingFieldKeys.includes('businessType')}
                         style={{ position: 'relative', left: '-0rem', top: '-0rem', scale: '0.9', width: '90%' }}
                       >
                         <RadioGroup
@@ -1744,6 +1938,11 @@ setTimeout(()=>{
                             }
                           />
                         </RadioGroup>
+
+
+                         {missingFieldKeys.includes('businessType') && (
+                           <FormHelperText>This field is required</FormHelperText>
+                         )}
                       </FormControl>
                     </div>
                   </div>
@@ -1760,6 +1959,10 @@ setTimeout(()=>{
                         docType="shopPhotos"
                         currentFile={docs.shopPhotos}
                         name="shopPhotos"
+                        error={missingFieldKeys.includes('shopPhotos')}
+                          helperText={
+                            missingFieldKeys.includes('shopPhotos') ? 'This field is required' : ''
+                          }
                       />
                     </Box>
                     <Typography variant="body2" sx={{ mb: 1, fontSize: '0.7rem', color: 'gray', mt: 1 }}>
@@ -1777,6 +1980,10 @@ setTimeout(()=>{
                         docType="proofOfAddress"
                         currentFile={docs.proofOfAddress}
                         name="proofOfAddress"
+                        error={missingFieldKeys.includes('proofOfAddress')}
+                          helperText={
+                            missingFieldKeys.includes('proofOfAddress') ? 'This field is required' : ''
+                          }
                       />
                     </Box>
                     <Typography variant="body2" sx={{ mb: 1, fontSize: '0.7rem', color: 'gray', mt: 1 }}>
@@ -1899,7 +2106,7 @@ setTimeout(()=>{
               
               
                 if (missingFields.length > 0) {
-              
+                  setMissingFieldKeys(missingFields)
                   const formattedFields = missingFields
                   .map(field =>
                     field
