@@ -131,6 +131,32 @@ const columns = !isMobile
           );
         },
       },
+            {
+        field: 'status',
+        headerName: 'Status',
+        width: 220,
+        height: 450,
+        renderCell: (params) => {
+          return (
+            <div
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: '2.5rem', width: 220 }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'flex-start',
+                  textAlign: 'left',
+                  width: '40px',
+                  // fontSize: '0.5rem',
+                }}
+              >
+                {params.row.isActive ? 'Active' : 'Inactive'}
+              </div>
+            </div>
+          );
+        },
+      },
       {
         field: 'actions',
         headerName: 'Action',

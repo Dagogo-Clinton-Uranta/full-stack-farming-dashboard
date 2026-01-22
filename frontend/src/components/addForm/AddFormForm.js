@@ -221,11 +221,12 @@ const handleChange = (e) => {
               <>
                 <Grid item xs={12} sm={fields && fields.length < 2 ? 12 : 5} sx={{margin:"0 auto"}}> 
                   <Stack spacing={3} sx={{minHeight:"100%", paddingTop:"0rem", marginLeft: {xs: "0", sm: "0rem"}, width: "100%"}}>
-                    {fields.slice(0,Math.floor(fields.length/2)).map((item) => (
+                    {fields.slice(0,Math.floor(fields.length/2)).map((item, index) => (
                       <TextField 
                         sx={{width: {xs: "100%", sm: "100%"}, maxWidth: {xs: "100%", sm: "100%"}, color:"black"}}
                         InputLabelProps={{ shrink: true }} 
                         InputProps={{ sx: {height:"3rem", paddingLeft:"1rem", color:"black"}}}
+                        inputProps={{ tabIndex: (index * 2) + 1 }} 
                         onChange={(e) => handlePromptChange(item.id, e.target.value)}
                         key={item.name}
                         label={item.prompt}
@@ -238,9 +239,10 @@ const handleChange = (e) => {
                 
                 <Grid item xs={12} sm={5} sx={{margin:"0 auto"}}> 
                   <Stack spacing={3} sx={{minHeight:"100%", paddingTop:"0rem", marginLeft: {xs: "0", sm: "0rem"}, width: "100%"}}>
-                    {fields.slice(Math.floor(fields.length/2), fields.length).map((item) => (
+                    {fields.slice(Math.floor(fields.length/2), fields.length).map((item, index) => (
                       <TextField 
                         sx={{width: {xs: "100%", sm: "100%"}, maxWidth: {xs: "100%", sm: "100%"}, color:"black"}}
+                        inputProps={{ tabIndex: (index * 2) + 2 }}
                         InputLabelProps={{ shrink: true }} 
                         InputProps={{ sx: {height:"3rem", paddingLeft:"1rem", color:"black"}}}
                         onChange={(e) => handlePromptChange(item.id, e.target.value)}

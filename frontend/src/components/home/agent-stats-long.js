@@ -117,6 +117,12 @@ const columns = !isMobile
         },
       },
       {
+        field: 'status',
+        headerName: 'Status',
+        width: 140,
+        height: 250,
+      },
+      {
         field: 'actions',
         headerName: 'Action',
         width: 140,
@@ -268,7 +274,7 @@ export default function AgentStatsLong({ farmers }) {
                       alignItems: 'center',
                       justifyContent: 'flex-start',
                       gap: '2.5rem',
-                      width: 450,
+                      width: 550,
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start' }}>
@@ -287,6 +293,34 @@ export default function AgentStatsLong({ farmers }) {
                       }}
                     >
                       {params.row.fullName}
+                    </span>
+                  </div>
+                ),
+              };
+            }else if (col.field === 'status') {
+              return {
+                ...col,
+                renderCell: (params) => (
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'flex-start',
+                      gap: '2.5rem',
+                      width: 450,
+                    }}
+                  >
+                    <span
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'flex-start',
+                        textAlign: 'left',
+                        width: '40px',
+                        fontsize: '1rem',
+                      }}
+                    >
+                      {params.row.isActive ? 'Active' : 'Inactive' || 'No Status'}
                     </span>
                   </div>
                 ),

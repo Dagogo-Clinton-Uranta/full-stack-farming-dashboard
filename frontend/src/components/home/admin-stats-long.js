@@ -69,7 +69,7 @@ const columns = !isMobile
           );
         },
       },*/
-      
+
       {
         field: 'firstName',
         headerName: 'Admin',
@@ -142,6 +142,32 @@ const columns = !isMobile
                     minute: '2-digit',
                     hour12: true,
                   })}
+              </div>
+            </div>
+          );
+        },
+      },
+      {
+        field: 'status',
+        headerName: 'Status',
+        width: 220,
+        height: 450,
+        renderCell: (params) => {
+          return (
+            <div
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: '2.5rem', width: 220 }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'flex-start',
+                  textAlign: 'left',
+                  width: '40px',
+                  // fontSize: '0.5rem',
+                }}
+              >
+                {params.row.isActive ? 'Active' : 'Inactive'}
               </div>
             </div>
           );
@@ -265,23 +291,20 @@ export default function AdminStatsLong({ farmers }) {
                 ...col,
                 renderCell: (params) => (
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: '5rem' }}>
-                   
                     <div sx={{ display: 'flex', gap: '0.5rem' }}>
-                    
-
                       <span
-                       onClick={() => {
-                        setLoading(true);
-                        dispatch(saveAdminInFocus(params.row))
+                        onClick={() => {
+                          setLoading(true);
+                          dispatch(saveAdminInFocus(params.row));
 
-                        setTimeout(() => {
-                          navigate('/dashboard/admin-profile')
-                        }, 600);
+                          setTimeout(() => {
+                            navigate('/dashboard/admin-profile');
+                          }, 600);
 
-                        setTimeout(() => {
-                          setLoading(false);
-                        }, 1000);
-                      }}
+                          setTimeout(() => {
+                            setLoading(false);
+                          }, 1000);
+                        }}
                         style={{ cursor: 'pointer', color: '#0A6054', fontsize: '1rem' }}
                       >
                         View

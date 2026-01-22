@@ -462,8 +462,7 @@ export default function DepositPage() {
         { agentsFromDB && agentsFromDB.length ?
         
           <AgentStatsLong farmers={agentsFromDB}/> 
-
-              :
+          :
               <center style={{marginTop:"2rem"}}>
               <CircularProgress/>
               </center>

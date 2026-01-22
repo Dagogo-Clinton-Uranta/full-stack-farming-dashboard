@@ -77,6 +77,7 @@ export default function AddAdminForm() {
   const [lastName,setLastName]=  useState(adminInFocus && adminInFocus.lastName);
   const [firstName,setFirstName]=  useState(adminInFocus && adminInFocus.firstName);
   const [role,setRole]=  useState(adminInFocus && adminInFocus.role);
+  const [status,setStatus]=  useState(adminInFocus && adminInFocus.is_active);
 
  
   useEffect(()=>{
@@ -102,7 +103,8 @@ if(adminInFocus && adminInFocus.user_id){
     setCountry,
     setRole,
     setLoading,
-    setEmail
+    setEmail,
+    setStatus ,
    
   };
 
@@ -128,7 +130,7 @@ const generatedString =uuidv4()
       lastName,
       email,
      password:"123456",
-     is_active:true,
+     is_active:status,
       phone,
          };
     dispatch(addNewAdmin(adminInfo, navigate, setLoading,stateSetters)); 
@@ -260,7 +262,25 @@ const generatedString =uuidv4()
             }}
           />
         </div>
-
+                   <FormControl sx={{ minWidth: {xs: "100%", sm: 140}, background: 'white' }}>
+         <Select
+           value={status}
+           onChange={(e) => setStatus(e.target.value)}
+           displayEmpty
+           label=""
+           sx={{
+             height: 45,
+             minWidth: {xs: "100%", sm: 140},
+             p: 1,
+           }}
+         >
+           <MenuItem disabled={true} value="">
+             Status
+           </MenuItem>
+       <MenuItem value={true}>Active</MenuItem>
+       <MenuItem value={false}>Inactive</MenuItem>
+         </Select>
+       </FormControl>
 
           
       </Stack>

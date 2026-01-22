@@ -428,6 +428,7 @@ export const addNewAdmin = (adminInfo,navigate,setLaoding,stateSetters) => async
   
     if(res.data && res.data.message === "successful"){
     notifySuccessFxn('Admin Successfully Added!')
+    console.log('admin data==========>>>>>>>>>>>', res.data)
     }
     else if(res.data && res.data.message !== "successful"){
       notifyErrorFxn(res.data.message)
