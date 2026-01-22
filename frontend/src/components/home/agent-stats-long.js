@@ -320,7 +320,7 @@ export default function AgentStatsLong({ farmers }) {
                         fontsize: '1rem',
                       }}
                     >
-                      {params.row.isActive ? 'Active' : 'Inactive' || 'No Status'}
+                      {params.row.isActive ? 'Active' : 'Inactive' || 'No Status'} 
                     </span>
                   </div>
                 ),
