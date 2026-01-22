@@ -694,6 +694,9 @@ setTimeout(()=>{
         const score = res.data.riskScore;
         console.log('The actual risk score is========>>>>>>>>>>', score);
         dispatch(saveRetailerScoreRedux(score && score));
+        if(score){
+          setRetailerScoreLoading(false)
+        }
         // // setRandomVal(score);
         //     setTimeout(() => {
         //       setLoading(false);
@@ -2076,7 +2079,9 @@ setTimeout(()=>{
                   setStep1(false);
                   setStep2(true);
                   setStep3(false);
-
+                  if(!retailerScoreRedux){
+                  setRetailerScoreLoading(true)
+                  }
 
                   handleGenerateCreditScore();
                  }else{
