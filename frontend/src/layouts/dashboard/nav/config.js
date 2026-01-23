@@ -86,14 +86,14 @@ const navConfig = [
     //path: '#',
     icon:<FaChartBar /> /*icon('settings')*/,
   },
- /* {
+  {
     title: 'Logs',
      path: '/dashboard/logs',
     //path: '#',
     icon:<TbLogs />,
-  },*/
+  },
   {
-    title: 'Settings',
+    title: 'Settings', 
      path: '/dashboard/settings',
     //path: '#',
     icon:icon('settings'),
