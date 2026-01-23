@@ -149,14 +149,14 @@ export default function ViewRetailersPage3() {
   const [responsesFromDB, setResponsesFromDB] = useState([]);
   const [retailerProductsFromDB, setRetailerProductsFromDB] = useState([]);
 
-  const [loansByThisRetailer,setLoansByThisRetailer]  = useState(allLoans.filter((item) => (item.retailerId === retailerInFocus._id))?allLoans.filter((item) => (item.retailerId === retailerInFocus._id)).length:[])
+  const [loansByThisRetailer,setLoansByThisRetailer]  = useState(allLoans?.filter((item) => (item.retailerId === retailerInFocus._id))?allLoans?.filter((item) => (item.retailerId === retailerInFocus._id)).length:[])
   const [productsForloansByThisRetailer,setProductsForloansByThisRetailer] = useState([])
 
 
 
   useEffect(()=>{
     setLoansByThisRetailer(
-      allLoans.filter((item) => (item.retailerId === retailerInFocus._id))?allLoans.filter((item) => (item.retailerId === retailerInFocus._id)):[]
+      allLoans?.filter((item) => (item.retailerId === retailerInFocus._id))?allLoans?.filter((item) => (item.retailerId === retailerInFocus._id)):[]
     )
   },[allLoans])
 
@@ -219,9 +219,9 @@ export default function ViewRetailersPage3() {
           ...item,
           id: item._id,
           riskScore:
-            allRetailerFarmers.filter((farmer) => farmer.farmerId === item.farmerId) &&
-            allRetailerFarmers.filter((farmer) => farmer.farmerId === item.farmerId)[0]
-              ? allRetailerFarmers.filter((farmer) => farmer.farmerId === item.farmerId)[0].riskScore
+            allRetailerFarmers?.filter((farmer) => farmer.farmerId === item.farmerId) &&
+            allRetailerFarmers?.filter((farmer) => farmer.farmerId === item.farmerId)[0]
+              ? allRetailerFarmers?.filter((farmer) => farmer.farmerId === item.farmerId)[0].riskScore
               : '7.5',
         });
       });

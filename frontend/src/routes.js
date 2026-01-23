@@ -86,6 +86,7 @@ import AddNewRetailerPage from './pages/AddNewRetailerPage';
 import ViewRetailersPage3 from './pages/ViewRetailersPage3';
 import FarmerLoanDetailView from './pages/FarmerLoanDetailView';
 import RetailersPage2 from './pages/RetailersPage2';
+import LogsPage from './pages/LogsPage';
 
 export default function Router() {
   const routes = useRoutes([
@@ -111,6 +112,7 @@ export default function Router() {
         { path: 'add-admin', element: <AddAdminPage /> },
         { path: 'add-superadmin', element: <AddSuperAdminPage /> },
         { path: 'admin-profile', element: <ViewSuperAdminPage /> },
+        { path: 'logs', element: <LogsPage /> },
         
         { path: 'crop-profile', element: <CropProfilePage /> },
         { path: 'farmer-profile', element: <FarmerProfilePage /> },
