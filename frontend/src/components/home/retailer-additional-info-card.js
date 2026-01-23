@@ -75,8 +75,9 @@ export default function RetailerAdditionalInfoCard({data,type,image,agentId,agen
     // If it's null, undefined, or empty, return as is
     if (!ageValue) return ageValue;
   
-    // If it's already a number, assume it's an age in years
-    if (typeof ageValue === "number") return ageValue;
+    // If it's already a number, or a string that can be coerced to a number, assume it's an age in years
+    if (typeof ageValue === "number" || !isNaN(Number(ageValue)) ) return ageValue;
+
   
     // If it's a string that contains the word "year", just return it as is
     if (typeof ageValue === "string" && ageValue.toLowerCase().includes("year")) {
