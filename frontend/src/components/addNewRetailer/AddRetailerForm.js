@@ -266,7 +266,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
   });
 
   const [allRequiredFieldsAreSet,setAllRequiredFieldsAreSet] = useState(false)
-  const [retailerScoreLoading,setRetailerScoreLoading] = useState(true)
+  const [retailerScoreLoading,setRetailerScoreLoading] = useState(false)
 
 
   const [missingFieldKeys, setMissingFieldKeys] = useState([]);
@@ -296,7 +296,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
     nin: '',
     idType: '',
     utilityType: '',
-    meter: '',
+    meter:'',
     businessState: '',
     businessLga: '',
     //businessCity: '',
@@ -503,11 +503,11 @@ console.log("SEE FORM DATA FOR COMPLETE AND ACCURATE====>",formData)
 
 /*PUTTING A LOADING SIGN OVER THE RETAILER SCORE FOR 3 SECONDS*/
 
-setRetailerScoreLoading(true)
-
-setTimeout(()=>{
-  setRetailerScoreLoading(false)
-},5000)
+//setRetailerScoreLoading(true)
+//                                      //WE ARENT USING THIS FOR NOW
+//setTimeout(()=>{ 
+//  setRetailerScoreLoading(false)
+//},5000)
 
 /*PUTTING A LOADING SIGN OVER THE RETAILER SCORE FOR 3 SECONDS END*/
 
@@ -976,6 +976,9 @@ setTimeout(()=>{
                           </MenuItem>
                           <MenuItem value={'Nigeria'}>Nigeria</MenuItem>
                         </Select>
+                        {missingFieldKeys.includes('nationality') && (
+                        <FormHelperText style={{color:"red"}}>This field is required</FormHelperText>
+                      )}
                       </FormControl>
 
                       <FormControl
@@ -1028,6 +1031,9 @@ setTimeout(()=>{
                             </MenuItem>
                           ))}
                         </Select>
+                        {missingFieldKeys.includes('lga') && (
+                        <FormHelperText style={{color:"red"}}>This field is required</FormHelperText>
+                      )}
                       </FormControl>
                       <FormControl
                         sx={{
@@ -1067,6 +1073,10 @@ setTimeout(()=>{
                             </MenuItem>
                           ))}
                         </Select>
+
+                        {missingFieldKeys.includes('age') && (
+                        <FormHelperText style={{color:"red"}}>This field is required</FormHelperText>
+                      )}
                       </FormControl>
                       <FormControl
                         sx={{
@@ -1118,6 +1128,9 @@ setTimeout(()=>{
                           <MenuItem value={'Prepaid'}>Prepaid</MenuItem>
                           <MenuItem value={'Postpaid'}>Postpaid</MenuItem>
                         </Select>
+                        {missingFieldKeys.includes('utilityType') && (
+                        <FormHelperText style={{color:"red"}}>This field is required</FormHelperText>
+                      )}
                       </FormControl>
                       <Grid item xs={12} sm={6} sx={{ minWidth: '100%' }}>
                         <Typography variant="body2" sx={{ mb: 1 }}>
@@ -1301,6 +1314,9 @@ setTimeout(()=>{
                             </MenuItem>
                           ))}
                         </Select>
+                        {missingFieldKeys.includes('state') && (
+                        <FormHelperText style={{color:"red"}}>This field is required</FormHelperText>
+                      )}
                       </FormControl>
                       {
                         <FormControl
@@ -1361,6 +1377,10 @@ setTimeout(()=>{
                             <MenuItem value={'national Identification'}>National Identification</MenuItem>
                             <MenuItem value={'drivers License'}>Drivers License</MenuItem>
                           </Select>
+
+                      {missingFieldKeys.includes('idType') && (
+                        <FormHelperText style={{color:"red"}}>This field is required</FormHelperText>
+                      )}
                         </FormControl>
                       }
                       <TextField
@@ -1373,7 +1393,7 @@ setTimeout(()=>{
                         }
                         
                         value={formData.nin}
-                        type={'number'}
+                        type={'string'}
                         onChange={handleChange}
                         sx={{
                           color: 'black',
@@ -1398,7 +1418,7 @@ setTimeout(()=>{
                         key={'promptKey'}
                         label={'Meter Number'}
                         value={formData.meter}
-                        type={'number'}
+                        type={'string'}
                         onChange={handleChange}
                         name="meter"
                         error={missingFieldKeys.includes('meter')}
@@ -1640,6 +1660,9 @@ setTimeout(()=>{
                         </MenuItem>
                       ))}
                     </Select>
+                    {missingFieldKeys.includes('businessState') && (
+                        <FormHelperText style={{color:"red"}}>This field is required</FormHelperText>
+                      )}
                   </Grid>
                   <Grid item xs={12} sm={6}>
                     <Typography variant="body2" sx={{ mb: 1 }}>
@@ -1675,6 +1698,11 @@ setTimeout(()=>{
                       ))}
                       <MenuItem value="">Select</MenuItem>
                     </Select>
+
+                    {missingFieldKeys.includes('businessLga') && (
+                        <FormHelperText style={{color:"red"}}>This field is required</FormHelperText>
+                      )}
+
                   </Grid>
                   <Grid item xs={12} sm={6}>
                     <Typography variant="body2" sx={{ mb: 1 }}>
@@ -1732,6 +1760,9 @@ setTimeout(()=>{
                         </MenuItem>
                       ))}
                     </Select>
+                    {missingFieldKeys.includes('businessTenure') && (
+                        <FormHelperText style={{color:"red"}}>This field is required</FormHelperText>
+                      )}
                   </Grid>
 
                   {/* File Uploads Section */}
@@ -2092,7 +2123,7 @@ setTimeout(()=>{
 
                   handleGenerateCreditScore();
                  }else{
-                 // notifyErrorFxn("Please make sure all fields are filled in")
+                  notifyErrorFxn("Please make sure all fields are filled in")
 
                   const optionalFields = [
                     //'idDocument',
