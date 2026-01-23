@@ -171,7 +171,7 @@ export default function RetailerAdditionalInfoCard({data,type,image,agentId,agen
 
                 <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
                     <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.8rem", sm: "1rem" }, fontWeight: 500,color: '#101828' }}>Age</Box>
-                    <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.8rem", sm: "1rem" },  color: '#101828' }}>{data && data.age && normalizeAge(data.age)}</Box>
+                    <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.8rem", sm: "1rem" },  color: '#101828' }}>{data && data.age?normalizeAge(data.age):data.Age &&normalizeAge(data.Age) }</Box>
                 </Box>
 
                 <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
@@ -199,7 +199,7 @@ export default function RetailerAdditionalInfoCard({data,type,image,agentId,agen
                 
                 <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
                     <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.8rem", sm: "1rem" }, fontWeight: 500, color: '#101828' }}>Shop Address</Box>
-                    <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.8rem", sm: "1rem" }, color: '#101828' }}>{data?.shopAddress || " "}</Box>
+                    <Box sx={{ width: "50%", textAlign: "left", fontSize: { xs: "0.8rem", sm: "1rem" }, color: '#101828' }}>{data?.shopAddress ||data?.businessAddress ||data?.address || " "}</Box>
                 </Box>
 
                 <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 

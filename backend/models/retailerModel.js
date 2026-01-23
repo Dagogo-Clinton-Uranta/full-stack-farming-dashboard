@@ -15,7 +15,7 @@ const nameSchema = mongoose.Schema({
 
 const RetailerSchema =  mongoose.Schema({
       
-     
+       age:{type:String ,required:false },
         companyName:{type:String ,required:false },
         companyEmail:{type:String,required:false ,default:"default@gmail.com"},
         phoneNumber:{type:String,required:false ,default:"023456789"},
