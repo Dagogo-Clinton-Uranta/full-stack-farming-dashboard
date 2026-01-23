@@ -375,7 +375,7 @@ export default function RetailersPage2() {
                     </TableCell>
                     <TableCell>
                       {console.log("THIS RETAILER IS--->",retailer)}
-                      <Typography variant="body2">{allLoans.filter((item) => (item.retailerId === retailer._id))?allLoans.filter((item) => (item.retailerId === retailer._id)).length:0  }</Typography>
+                      <Typography variant="body2">{allLoans?.filter((item) => (item.retailerId === retailer._id))?allLoans?.filter((item) => (item.retailerId === retailer._id)).length:0  }</Typography>
                     </TableCell>
                     <TableCell>
                       <Chip

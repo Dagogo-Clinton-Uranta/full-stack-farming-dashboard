@@ -77,7 +77,7 @@ export default function AddFormForm() {
   const [loading, setLoading] = useState(false);
 
   const {formInFocus} =useSelector((state) => state.group);
- // console.log("Form IN FOCUS------->",formInFocus)
+ console.log("Form IN FOCUS------->",formInFocus.fields)
  
 
   const [age, setAge] = useState('');
@@ -208,7 +208,7 @@ const handleChange = (e) => {
     <>
       <form onSubmit={userSignup}>
         <>
-          <Grid container spacing={2} sx={{width: {xs: "100%", sm: "1100px"}, display:"flex", alignItems:"center", justifyContent:"center", gap: {xs: "1rem", sm: "4rem"}}}>  
+          <Grid container spacing={2} sx={{width: {xs: "100%", sm: "1100px"}, display:"flex",  justifyContent:"center", gap: {xs: "1rem", sm: "4rem"}}}>  
             
             {/* <Grid item xs={10}style={{width:"900px",display:"flex",alignItems:"flex-end", justifyContent:"flex-start"}}>
                   <Typography color="textPrimary" variant="h4" component="p" style={{ color: '#0A6054',position:"relative" }}>
@@ -221,7 +221,7 @@ const handleChange = (e) => {
               <>
                 <Grid item xs={12} sm={fields && fields.length < 2 ? 12 : 5} sx={{margin:"0 auto"}}> 
                   <Stack spacing={3} sx={{minHeight:"100%", paddingTop:"0rem", marginLeft: {xs: "0", sm: "0rem"}, width: "100%"}}>
-                    {fields.slice(0,Math.floor(fields.length/2)).map((item, index) => (
+                    {fields.slice(0,Math.ceil(fields.length/2)).map((item, index) => (
                       <TextField 
                         sx={{width: {xs: "100%", sm: "100%"}, maxWidth: {xs: "100%", sm: "100%"}, color:"black"}}
                         InputLabelProps={{ shrink: true }} 
@@ -239,7 +239,7 @@ const handleChange = (e) => {
                 
                 <Grid item xs={12} sm={5} sx={{margin:"0 auto"}}> 
                   <Stack spacing={3} sx={{minHeight:"100%", paddingTop:"0rem", marginLeft: {xs: "0", sm: "0rem"}, width: "100%"}}>
-                    {fields.slice(Math.floor(fields.length/2), fields.length).map((item, index) => (
+                    {fields.slice(Math.ceil(fields.length/2), fields.length).map((item, index) => (
                       <TextField 
                         sx={{width: {xs: "100%", sm: "100%"}, maxWidth: {xs: "100%", sm: "100%"}, color:"black"}}
                         inputProps={{ tabIndex: (index * 2) + 2 }}
