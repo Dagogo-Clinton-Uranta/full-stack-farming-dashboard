@@ -683,6 +683,7 @@ setTimeout(()=>{
   const handleGenerateCreditScore = () => {
     const apiData = finalObject;
     const file = riskScoreObject && riskScoreObject;
+    setRetailerScoreLoading(true)
 
     console.log('apiData===========>>>>>>>>>>>', apiData);
     console.log('file===========>>>>>>>>>>>', file);
@@ -696,20 +697,23 @@ setTimeout(()=>{
         dispatch(saveRetailerScoreRedux(score && score));
         if(score){
           setRetailerScoreLoading(false)
+
+            setStep1(false);
+            setStep2(true);
+            setStep3(false);
+  
+
         }
-        // // setRandomVal(score);
-        //     setTimeout(() => {
-        //       setLoading(false);
 
-        //       const updatedFarmer = {
-        //         ...farmerInFocus,
-        //         creditScore: score
-        //       };
+        setTimeout(()=>{
+          setRetailerScoreLoading(false)
+          setStep1(false);
+          setStep2(true);
+          setStep3(false);
 
-        //       dispatch(saveFarmerInFocus(updatedFarmer));
 
-        //       navigate('/dashboard/credit-score');
-        //     }, 2000);
+        },5000)
+        
       })
       .catch((err) => {
         setLoading(false);
@@ -2020,7 +2024,7 @@ setTimeout(()=>{
                             control={<Radio style={{ color: 'grey' }} />}
                             label={
                               <Typography style={{ fontFamily: 'Public Sans, sans-serif' }}>
-                                I confirm that all information provided are verified and accurate
+                                I confirm that all information provided is verified and accurate
                               </Typography>
                             }
                           />
@@ -2076,12 +2080,15 @@ setTimeout(()=>{
               <LoadingButton
                 onClick={() => {
                  if(allRequiredFieldsAreSet){ 
+                  setRetailerScoreLoading(true)
+                  if(retailerScoreRedux){
                   setStep1(false);
                   setStep2(true);
                   setStep3(false);
-                  if(!retailerScoreRedux){
-                  setRetailerScoreLoading(true)
+                  
                   }
+
+                  
 
                   handleGenerateCreditScore();
                  }else{
@@ -2148,7 +2155,7 @@ setTimeout(()=>{
                   borderRadius: '0.5rem',
                 }}
               >
-                {loading ? 'Loading...' : 'Continue'}
+                {(loading || retailerScoreLoading) ? 'Loading...' : 'Continue'}
               </LoadingButton>
             </Stack>
           </>
