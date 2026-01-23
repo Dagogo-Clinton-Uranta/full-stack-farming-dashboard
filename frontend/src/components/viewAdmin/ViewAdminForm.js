@@ -1,7 +1,7 @@
 import { useCallback, useState,useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 // @mui
-import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox, Grid, Button, Avatar, FormControl, MenuItem, Select } from '@mui/material';
+import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox, Grid, Button, InputLabel, FormControl, MenuItem, Select } from '@mui/material';
 import { LoadingButton } from '@mui/lab';
 // components
 import Iconify from '../iconify';
@@ -156,7 +156,7 @@ const generatedString =uuidv4()
      <Grid container spacing={2} sx={{
        width: {xs: "100%", sm: "1100px"},
        display: "flex", 
-       alignItems: "center",
+      //  alignItems: "center",
        justifyContent: "center",
        gap: {xs: "1rem", sm: "4rem"},
        margin: "0 auto",
@@ -262,25 +262,23 @@ const generatedString =uuidv4()
             }}
           />
         </div>
-                   <FormControl sx={{ minWidth: {xs: "100%", sm: 140}, background: 'white' }}>
-         <Select
-           value={status}
-           onChange={(e) => setStatus(e.target.value)}
-           displayEmpty
-           label=""
-           sx={{
-             height: 45,
-             minWidth: {xs: "100%", sm: 140},
-             p: 1,
-           }}
-         >
-           <MenuItem disabled={true} value="">
-             Status
-           </MenuItem>
-       <MenuItem value={true}>Active</MenuItem>
-       <MenuItem value={false}>Inactive</MenuItem>
-         </Select>
-       </FormControl>
+          <FormControl sx={{ minWidth: { xs: "100%", sm: 140 }, background: 'white' }}>
+            <InputLabel id="status-select-label">Status</InputLabel>
+            
+            <Select
+              labelId="status-select-label" 
+              value={status}
+              onChange={(e) => setStatus(e.target.value)}
+              label="Status"
+              sx={{
+                height: 45,
+                minWidth: { xs: "100%", sm: 140 },
+              }}
+            >
+              <MenuItem value={true}>Active</MenuItem>
+              <MenuItem value={false}>Inactive</MenuItem>
+            </Select>
+          </FormControl>
 
           
       </Stack>
