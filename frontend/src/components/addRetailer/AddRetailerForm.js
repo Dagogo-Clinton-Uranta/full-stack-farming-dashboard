@@ -151,7 +151,7 @@ const handleChange = (e) => {
 
 }
   
-const generatedString =uuidv4()
+
 
   const addRetailer = (e) => {
     e.preventDefault();

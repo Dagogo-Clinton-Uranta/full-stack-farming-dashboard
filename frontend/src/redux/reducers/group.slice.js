@@ -12,6 +12,7 @@ const initialState = {
        allSuperAdmins: [], 
        allFarmersForThisAgent: [], 
        filteredFarmers:[],
+       filteredRetailers:[],
        filteredFarmersForThisAgent:[],
        allForms: [], 
        allRequests: [],
@@ -109,6 +110,13 @@ const groupSlice = createSlice({
 },
 clearCurrentRetailerFarmersToDisplay: (state, action) => {
   state.currentRetailerFarmersToDisplay = [];
+},
+
+saveCurrentRetailersToDisplay: (state, action) => {
+  state.currentRetailersToDisplay = action.payload;
+},
+clearCurrentRetailersToDisplay: (state, action) => {
+state.currentRetailersToDisplay = [];
 },
 
 
@@ -285,6 +293,14 @@ saveAllSuperAdmins: (state, action) => {
     state.filteredFarmers = action.payload;
 },
 
+saveFilteredRetailers: (state, action) => {
+  state.filteredRetailers = action.payload;
+},
+
+clearFilteredRetailers: (state, action) => {
+  state.filteredRetailers = initialState.filteredRetailers;
+},
+
 clearFilteredFarmers: (state, action) => {
   state.filteredFarmers = initialState.filteredFarmers;
 },
@@ -459,6 +475,8 @@ export const {
  saveChatGptAnswer,
  saveAllSuperAdmins,
  saveAllFarmersForThisAgent,
+ saveFilteredRetailers,
+ clearFilteredRetailers,
  saveFilteredFarmers,
  clearFilteredFarmers,
  saveFilteredFarmersForThisAgent,
@@ -481,6 +499,10 @@ export const {
  saveCurrentRetailerFarmersToDisplay,
  clearCurrentRetailerFarmersToDisplay,
  clearCurrentFarmersToDisplay,
+
+ saveCurrentRetailersToDisplay,
+ clearCurrentRetailersToDisplay,
+
  saveCurrentFarmersForThisAgent,
  clearCurrentFarmersForThisAgent,
  saveCurrentResponsesToDisplay,

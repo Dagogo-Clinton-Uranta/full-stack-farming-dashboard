@@ -10,6 +10,10 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveCurrentRetailerFarmersToDisplay,
   clearCurrentFarmersToDisplay,
 
+  saveCurrentRetailersToDisplay,
+
+  clearCurrentRetailersToDisplay,
+
   saveTotalPagesFarmers,
   saveSpecificResponseToDisplay,
   saveResponseInFocus,
@@ -37,6 +41,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveAllAgents,
 
   saveFilteredFarmers,
+  saveFilteredRetailers,
   saveFilteredForms,
   clearFilteredFarmers,
 
@@ -78,6 +83,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   clearCurrentRetailerFarmersToDisplay,
   saveRetailerInFocus,
   saveAllUsers,
+  clearFilteredRetailers,
 
 
 } from '../reducers/group.slice';
@@ -962,8 +968,8 @@ admins && admins.forEach(admin => {
 console.log("admins LOOK HERE-->",adminsWithRoles)
 
 // Step 2: Separate adminsWithRoles into superAdminsFinal and adminsFinal based on role
- superAdminsFinal = adminsWithRoles.filter((admin) => (admin.role === "SuperAdmin"));
- adminsFinal = adminsWithRoles.filter((admin) =>( admin.role === "Admin"));
+ superAdminsFinal = adminsWithRoles.filter((admin) => (admin.role.toLowerCase() === "superadmin"));
+ adminsFinal = adminsWithRoles.filter((admin) =>( admin.role.toLowerCase() === "admin"));
 
 
 
@@ -1679,6 +1685,31 @@ export const fetchAllResponsesForOneAgentAdminModule = (agentId) => async (dispa
      else{
   
       notifyErrorFxn("Error updating Response, please try again")
+  
+     }
+      
+     }).catch((err)=>{
+      console.log("Error updating response:", err);
+     })
+  
+  }
+
+
+
+  export const updateRetailerPassword = (fields) => async (dispatch) => {
+    
+ 
+
+    await  axios.post(`${baseUrl}/api/retailers/update-retailer-password`,{fields:fields}).then((results)=>{
+        console.log("AXIOS REQUEST FOR UPDATING RETAILER PASSWORD HAS BEGUN")
+  
+     if(results.data.message === "success"){
+      notifySuccessFxn("Retailer's Password Successfully Updated!")
+      dispatch(fetchAllRetailers())
+     }
+     else{
+  
+      notifyErrorFxn("Error updating Retailer Password, please try again")
   
      }
       
@@ -2527,11 +2558,11 @@ export const fetchAllRequests = (/*token*/) => async (dispatch,getState) => {
       console.log("All retailers Data:", retailersFromDBArray);
    
       dispatch(saveAllRetailers(retailersFromDBArray));
-   
+      dispatch(saveCurrentRetailersToDisplay(retailersFromDBArray))
     } else {
        
         dispatch(saveAllRetailers(retailersFromDBArray ));
-      
+        dispatch(saveCurrentRetailersToDisplay(retailersFromDBArray))
        
     }
   }).catch((error) => {
@@ -3371,6 +3402,45 @@ farmersFilteredByName = farmersFilteredByName
     }
 
 }
+
+
+
+export const filterRetailersByName = (nameCharacters,allRetailers) => async (dispatch) => {
+
+  //  const selectedFormFilterRegex = selectedForm ? new RegExp(/.*/ , 'i') : null;
+    // const selectedSectionRegex = selectedSection ? new RegExp(selectedSection, 'i') : null;
+     const currentLocationFilterRegex = new RegExp(/.*/ , 'i');
+     const currentCropFilterRegex = new RegExp(/.*/ , 'i');
+  
+    let farmersFilteredByName = [...allRetailers]
+  
+  farmersFilteredByName = farmersFilteredByName
+   .filter((item)=>(
+    item.name &&  item.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(nameCharacters) || 
+    item.firstName &&   item.firstName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(nameCharacters) ||
+    item.lastName && item.lastName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(nameCharacters) ||
+    item.Name &&  item.Name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(nameCharacters) ||
+    item["Name First & Last"] &&  item["Name First & Last"].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(nameCharacters) 
+  
+    ))
+  
+  
+    if(farmersFilteredByName.length){
+      dispatch(saveFilteredRetailers(farmersFilteredByName));
+     // dispatch(sectionFarmersFromPage(page,Retailers,farmersFilteredByName))
+    dispatch(saveCurrentRetailersToDisplay(farmersFilteredByName/*.slice(10 * (page - 1), (10 * (page - 1)) + 10)*/  ));
+     // dispatch(saveTotalPagesFarmers(Math.ceil(farmersFilteredByName.length / 10)));
+    }
+    
+      else {
+    
+        dispatch(clearFilteredRetailers(farmersFilteredByName));
+      //  dispatch(sectionFarmersFromPage(page,[],[]))
+      dispatch(clearCurrentRetailersToDisplay(farmersFilteredByName/*.slice(10 * (page - 1), (10 * (page - 1)) + 10)*/ ));
+        dispatch(saveTotalPagesFarmers(0));
+      }
+  
+  }
 
 
 export const filterProductsByName = (nameCharacters,allFarmers) => async (dispatch) => {

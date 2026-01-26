@@ -1,7 +1,7 @@
 import express from 'express'
 //const express= require('express')
 
-import {getProducts, getProductById,deleteRetailer, updateProduct,updateRetailer,getTopProducts,getAllRetailerProducts,createProductReview, updateProductStockCount,updateProduce,addProduce,getRetailers, createRetailerByAdmin, getRetailerById} from '../controllers/retailerControllers.js'
+import {getProducts, getProductById,deleteRetailer, updateProduct,updateRetailer,getTopProducts,getAllRetailerProducts,createProductReview, updateProductStockCount,updateProduce,addProduce,getRetailers, createRetailerByAdmin, getRetailerById, updateRetailerPassword} from '../controllers/retailerControllers.js'
 //const {getProducts, getProductById,deleteProduct,createProduct, updateProduct,getTopProducts,createProductReview, updateProductStockCount}= require('../controllers/productControllers.js')
 
 import {protect,admin} from '../Middleware/authMiddleware.js'
@@ -25,6 +25,7 @@ router.get('/top',getTopProducts)
 router.get('/all',getAllRetailerProducts)
 router.route('/updateProduce').post(updateProduce)
 router.route('/update-retailer').post(updateRetailer)
+router.route('/update-retailer-password').post(updateRetailerPassword)
 router.route('/addProduce').post(addProduce)
 
 //TEMPORARILY DISABLING ALL ADMIN TOKENS

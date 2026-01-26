@@ -12,6 +12,7 @@ const userSchema =  mongoose.Schema({
         phone:{type:String, required:false},
         is_active:{type:String, required:false},
         passWord:{type:String, required:false},
+        password:{type:String, required:false},
         role:{type:String, required:false},
 
 
@@ -31,16 +32,16 @@ userSchema.methods.matchPassword = async function(enteredPassword){
 //})
 
 
-userSchema.pre("save", async function (next) {
-  if (!this.isModified("passWord")) {
-    return next();
-  }
-
-  const salt = await bcrypt.genSalt(12);
-  this.passWord = await bcrypt.hash(this.passWord, salt);
-
-  next();
-});
+//userSchema.pre("save", async function (next) {
+//  if (!this.isModified("passWord")) {
+//    return next();
+//  }
+//
+//  const salt = await bcrypt.genSalt(12);
+//  this.passWord = await bcrypt.hash(this.passWord, salt);
+//
+//  next();
+//});
 
 const User = mongoose.model('Userdbs',userSchema)
 

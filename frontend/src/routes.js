@@ -87,6 +87,7 @@ import ViewRetailersPage3 from './pages/ViewRetailersPage3';
 import FarmerLoanDetailView from './pages/FarmerLoanDetailView';
 import RetailersPage2 from './pages/RetailersPage2';
 import LogsPage from './pages/LogsPage';
+import RetailerResetPasswordFormPage from './pages/RetailerResetPasswordFormPage';
 
 export default function Router() {
   const routes = useRoutes([
@@ -200,6 +201,9 @@ export default function Router() {
    { path: 'farmer-harvest-cycle-form', element: <FarmerHarvestCycleFormsPage /> },
 
    { path: 'farmer-credit-analysis-form-2', element: <FarmerCreditAnalysisFormsTwoPage /> },
+
+   { path: 'retailer-reset-password-form', element: <RetailerResetPasswordFormPage /> },
+
 
    { path: 'farmer-repayment-form', element: <FarmerRepaymentFormsPage /> },
 

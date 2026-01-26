@@ -77,9 +77,9 @@ export default function AddAdminForm() {
   const [lastName,setLastName]=  useState(adminInFocus && adminInFocus.lastName);
   const [firstName,setFirstName]=  useState(adminInFocus && adminInFocus.firstName);
   const [role,setRole]=  useState(adminInFocus && adminInFocus.role);
-  const [status,setStatus]=  useState(adminInFocus && adminInFocus.is_active);
+  const [status,setStatus]=  useState(adminInFocus && adminInFocus.isActive?adminInFocus.isActive:false);
 
- 
+  console.log("ADMIN IN  FOCUS IS-->",adminInFocus)
   useEffect(()=>{
 
 if(adminInFocus && adminInFocus.user_id){

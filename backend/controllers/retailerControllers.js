@@ -143,6 +143,7 @@ const user =  new User({
   is_active:true,
   role:"Retailer",
   password:passwordRandom && passwordRandom.slice(0,8), //use random figure generator here
+  passWord:passwordRandom && passwordRandom.slice(0,8), //use random figure generator here
   firstName: req.body.firstName,
   lastName: req.body.lastName,
  
@@ -544,6 +545,47 @@ else{
 })
 
 
+
+//@desc  update a retailer
+//@route POST /api/retailers/update-retailer
+//@access Public
+const updateRetailerPassword = asyncHandler(async (req,res)=>{
+ 
+
+  res.header("Access-Control-Allow-Origin","*")
+  const {fields} = req.body
+ 
+  const objectId = new mongoose.Types.ObjectId(fields.retailer_user_id);
+
+  const user = await User.findOne({
+    _id: objectId,
+  });
+
+  console.log('BACKEND FOR UPDATING RETAILERS PASSWORD HAS BEEN REACHED--->',fields)
+ // console.log('THE user TO UPDATE HAS BEEN FOUND',user)
+ if (user) {
+  console.log('THERE IS A RESPONSE PRESENT WHEN UPDATING RETAILER--->',user)
+  // Spread the fields into the existing user object
+  user.passWord = fields.newPassword
+  user.password = fields.newPassword
+   
+    await user.save()
+  
+  }
+else{
+    console.log('THE RETAILER PASSWORD  FAILED TO UPDATE')
+     //res.status(304)
+    // throw new Error('Response not found')
+   return  res.status(200).json({message:"failure"})
+   }
+
+  
+
+  return res.status(200).json({message:"success"})
+
+})
+
+
 //const  oldaddProduce = asyncHandler(async (req,res)=>{
 //  res.header("Access-Control-Allow-Origin","*")
 //  const {newFarmer} = req.body
@@ -835,7 +877,7 @@ const getAllRetailerProducts = asyncHandler(async (req,res)=>{
 
 
 
-export {getRetailers,getRetailerById,createRetailerByAdmin,addNewRetailer,getProducts,updateRetailer, getProductById,deleteRetailer, createProduct,addProduce,updateProduce, updateProduct, updateProductStockCount, createProductReview ,getTopProducts,getAllRetailerProducts}
+export {getRetailers,getRetailerById,createRetailerByAdmin,addNewRetailer,getProducts,updateRetailer,updateRetailerPassword, getProductById,deleteRetailer, createProduct,addProduce,updateProduce, updateProduct, updateProductStockCount, createProductReview ,getTopProducts,getAllRetailerProducts}
 //exports.getProducts = getProducts
 //exports.getProductById = getProductById
 //exports.deleteProduct = deleteProduct

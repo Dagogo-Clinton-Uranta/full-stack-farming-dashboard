@@ -14,7 +14,7 @@ import { signup, uploadImage } from 'src/redux/actions/auth.action';
 import {  filterFarmersByName,  updateFarmerInput, calculateFarmerScore, } from 'src/redux/actions/group.action';
 import { notifySuccessFxn } from 'src/utils/toast-fxn';
 import { makeStyles } from '@mui/styles/node';
-import { saveFarmerInFocus } from 'src/redux/reducers/group.slice';
+import { saveFarmerInFocus,clearFarmerInFocus } from 'src/redux/reducers/group.slice';
 // import uuidv4 from 'src/chat-src/utils/uuidv4';
 
 
@@ -89,6 +89,15 @@ export default function AddRequestsForm() {
    }
 
   },[user])
+
+
+
+  useEffect(()=>{
+
+    dispatch(clearFarmerInFocus(''))
+   
+ 
+   },[])
 
   
   const [loading, setLoading] = useState(false);
@@ -410,7 +419,7 @@ console.log('farmerInFocus======>>>>>>>>', farmerInFocus)
   // }
 
 const calculateCreditScoreAndRedirect = () => {
-  if (!farmerInFocus) {
+  if (!farmerInFocus||farmerInFocus._id  ) {
     alert("Please select a farmer first");
     return;
   }
@@ -574,7 +583,7 @@ console.log('apiData===========>>>>>>>>>>>', apiData)
      <TextField
         fullWidth
         variant="outlined"
-        value={farmerInFocus && farmerInFocus.farmerId}
+        value={farmerInFocus&& farmerInFocus.farmerId?farmerInFocus.farmerId:""}
       
         placeholder="Farmer ID"
         sx={{ color: "black", width: "100%" }}
@@ -601,7 +610,11 @@ promptKey === "What is Your Phone Number?"?
 <TextField
           key={promptKey}
           label={promptKey}
-          value={farmerInFocus && farmerInFocus.phone?farmerInFocus.phone:farmerInFocus && farmerInFocus.phone_number?farmerInFocus.phone_number:farmerInFocus && farmerInFocus.phoneNumber?farmerInFocus.phoneNumber:formValues1[promptKey]}
+          value={farmerInFocus && farmerInFocus.phone?( farmerInFocus && farmerInFocus.phone?farmerInFocus.phone:" "):
+          
+          farmerInFocus && farmerInFocus.phoneNumber?(farmerInFocus &&  farmerInFocus.phoneNumber?farmerInFocus.phoneNumber:" "):
+          " "
+        }
           onChange={handleChange1(promptKey)}
           sx={{ color: 'black', width: "100%" }}
           InputLabelProps={{ shrink: true }}
@@ -702,7 +715,7 @@ promptKey === "What is Your Phone Number?"?
      <TextField
         fullWidth
         variant="outlined"
-        value={farmerInFocus && farmerInFocus.locationName? farmerInFocus.locationName:farmerInFocus && farmerInFocus.location &&  farmerInFocus.location}
+        value={farmerInFocus && farmerInFocus.locationName? (farmerInFocus.locationName?farmerInFocus.locationName:""):farmerInFocus && farmerInFocus.location ?(farmerInFocus.location?farmerInFocus.location:" "):" "}
       
         placeholder="Location"
         sx={{ color: "black", width: "100%" }}

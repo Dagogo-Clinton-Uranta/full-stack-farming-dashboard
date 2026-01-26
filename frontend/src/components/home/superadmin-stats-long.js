@@ -199,7 +199,7 @@ export default function SuperAdminStatsLong({ farmers }) {
   const [loading, setLoading] = React.useState(false);
 
   return (
-    <div style={{ height: 650, width: '100%' }}>
+    <div style={{ height: 820, width: '100%' }}>
       {!classes.row ? (
         <CircularProgress />
       ) : (
