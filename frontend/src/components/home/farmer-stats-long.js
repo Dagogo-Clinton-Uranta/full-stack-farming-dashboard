@@ -160,7 +160,7 @@ const columns = !isMobile
         renderCell: (params) => {
           return (
             <div style={{ fontSize: '1rem' }}>
-              {params.row.locationName && params.row.locationName.slice(0, 35) + '...'}
+              {params.row.locationName? params.row.locationName.slice(0, 35) + '...':params.row.location? params.row.location.slice(0, 35) + '...': ''}
             </div>
           );
         },

@@ -85,7 +85,7 @@ const columns = !isMobile?[
   },
  
   { field: 'location', headerName: 'Location',  width: 380,height:450, renderCell: (params) => {
-    return <div sx={{fontSize:"1.2rem",display:"none"}}> {params.row.locationName ? params.row.locationName.slice(0,35)+"...":"n/a"}</div>;
+    return <div sx={{fontSize:"1.2rem",display:"none"}}> {params.row.locationName ? params.row.locationName.slice(0,35)+"...":params.row.location ? params.row.location.slice(0,35)+"..." :"n/a"}</div>;
   }, },
 
   

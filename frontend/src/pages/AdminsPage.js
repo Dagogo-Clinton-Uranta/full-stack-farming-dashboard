@@ -144,7 +144,7 @@ export default function AdminsPage() {
 
  
 
-  }, [currentFarmersToDisplay])
+  }, [currentFarmersToDisplay,allAdmins])
 
 
 

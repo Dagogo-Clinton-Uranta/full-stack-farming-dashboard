@@ -9,7 +9,7 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { useDispatch, useSelector } from 'react-redux';
 import { signup, uploadImage } from 'src/redux/actions/auth.action';
-import { addNewAgent,addNewAdmin, addNewDeposit,addNewFarmer } from 'src/redux/actions/group.action';
+import { addNewAgent,addNewAdmin, addNewDeposit,addNewFarmer, updateAdmin } from 'src/redux/actions/group.action';
 import { notifySuccessFxn } from 'src/utils/toast-fxn';
 import { makeStyles } from '@mui/styles/node';
 import { v4 as uuidv4 } from 'uuid';
@@ -119,21 +119,20 @@ const handleChange = (e) => {
   
 const generatedString =uuidv4()
 
-  const addAdmin = (e) => {
+  const updateThisAdmin = (e) => {
     e.preventDefault();
     setLoading(true);
     const adminInfo = {
-     
+     ...adminInFocus,
      role,
      country,
      firstName,
       lastName,
       email,
-     password:"123456",
-     is_active:status,
+     isActive:status,
       phone,
          };
-    dispatch(addNewAdmin(adminInfo, navigate, setLoading,stateSetters)); 
+    dispatch(updateAdmin(adminInfo, navigate, setLoading,stateSetters)); 
 
     setTimeout(()=>{setLoading(false)},4000)
   }
@@ -148,7 +147,7 @@ const generatedString =uuidv4()
 
   return (
     <>
-      <form onSubmit={addAdmin}>
+      <form onSubmit={updateThisAdmin}>
 
 { 
 <>

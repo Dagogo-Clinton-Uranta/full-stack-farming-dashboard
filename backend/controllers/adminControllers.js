@@ -803,19 +803,26 @@ const updateAdmin = asyncHandler(async (req, res) => {
   const {fields} = req.body
   try {
   
+    //console.log("WHAT IS FIELDS IN ADMIN--->",fields)
   const objectId = new mongoose.Types.ObjectId(fields._id)
   
+
+
   const admin = await Admin.findById(objectId)
   
   if (admin) {
     Object.keys(fields).forEach((key) => {
       if (key !== "_id") {
-        admin[key] = fields[key];
+        admin.set(key, fields[key]); // <-- important
       }
     });
   
+    admin.markModified("*"); // force Mongoose to track changes
     await admin.save();
+  
+    console.log("UPDATED ADMIN:", admin);
   }
+  
 
 
 
