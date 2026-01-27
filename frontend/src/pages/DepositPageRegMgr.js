@@ -18,7 +18,7 @@ import  noimage from 'src/assets/images/no-image.jpg';
 
 
 
-import FarmerStatsLong from 'src/components/home/farmer-stats-long';
+
 import Paginate from 'src/components/buttons/Paginate';
 import AgentStatsLong from 'src/components/home/agent-stats-long';
 import PaginateAgents from 'src/components/buttons/PaginateAgents';

@@ -32,7 +32,7 @@ import noimage from 'src/assets/images/no-image.jpg';
 
 
 
-import FarmerStatsLong from 'src/components/home/farmer-stats-long';
+
 import FarmerProduceStatsLong from 'src/components/home/farmer-produce-stats-long';
 import SmallCustomSearchBar from 'src/components/global/SmalllCustomSearchBar';
 import FarmerStatsGpsLong from 'src/components/home/farmer-stats-gps-long';

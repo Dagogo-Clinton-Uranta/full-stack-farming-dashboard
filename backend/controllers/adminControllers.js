@@ -795,36 +795,40 @@ const getAdminById = asyncHandler(async (req, res) => {
 
 
 //@desc  update admin
-//@route PUT /api/admins/:id
+//@route PUT /api/admins/update
 //@access Private/Admin
 const updateAdmin = asyncHandler(async (req, res) => {
   res.header("Access-Control-Allow-Origin","*")
-  const objectId = new mongoose.Types.ObjectId(req.params.id)
+  
+  const {fields} = req.body
+  try {
+  
+  const objectId = new mongoose.Types.ObjectId(fields._id)
   
   const admin = await Admin.findById(objectId)
-  /*the way he names every variable admin, he is aware of function scope and he uses it well*/
+  
   if (admin) {
-    admin.name = req.body.name || admin.name
-    admin.email = req.body.email || admin.email
-    admin.isAdmin = req.body.isAdmin
+    Object.keys(fields).forEach((key) => {
+      if (key !== "_id") {
+        admin[key] = fields[key];
+      }
+    });
+  
+    await admin.save();
+  }
 
-    const updatedadmin = await Admin.save()
-    res.json({
-      _id: updatedadmin._id,
-      name: updatedadmin.name,
-      email: updatedadmin.email,
-      adminMessage: updatedadmin.adminMessage,
-      adminMessage: updatedadmin.adminMessage,
-      isAdmin: updatedadmin.isAdmin,
-      isMerchant: updatedadmin.isMerchant,
-      isTeller:admin.isTeller,
-      notes:updatedadmin.notes
-    })
-  }
-  else {
-    res.status(404)
-    throw new Error('admin not found')
-  }
+
+
+  return res.status(201).json({ message: "successful" });
+  /* return response;*/
+ 
+} catch (error) {
+   console.error("❌ Error sending email:", error);
+   return res.status(200).json({ message: "Server error, email not sent" });
+ }
+
+
+
 })
 
 

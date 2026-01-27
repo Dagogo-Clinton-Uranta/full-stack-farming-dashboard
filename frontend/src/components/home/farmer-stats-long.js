@@ -16,6 +16,8 @@ import farmer8 from 'src/assets/images/farmer8.jpeg';
 import farmer9 from 'src/assets/images/farmer9.jpeg';
 import farmer10 from 'src/assets/images/farmer10.jpeg';
 
+import noFarmerImage from 'src/assets/images/no-image.jpg'
+
 import { saveFarmerInFocus } from 'src/redux/reducers/group.slice';
 import { useDispatch } from 'react-redux';
 import { makeStyles } from '@mui/styles';
@@ -88,8 +90,8 @@ const columns = !isMobile
                   loading="lazy"
                   onError={({ currentTarget }) => {
                     currentTarget.onerror = null;
-                    currentTarget.src =
-                      params.row.index === 0
+                    currentTarget.src = noFarmerImage
+                      /*params.row.index === 0
                         ? farmer1
                         : params.row.index === 1
                         ? farmer2
@@ -109,7 +111,7 @@ const columns = !isMobile
                         ? farmer9
                         : params.row.index === 9
                         ? farmer10
-                        : farmer10;
+                        : farmer10;*/
                   }}
                   style={{ height: '40px', width: '40px', borderRadius: '50%' }}
                 />
@@ -355,8 +357,8 @@ export default function FarmerStatsLong({ farmers }) {
                         loading="lazy"
                         onError={({ currentTarget }) => {
                           currentTarget.onerror = null;
-                          currentTarget.src =
-                            params.row.index === 0
+                          currentTarget.src = noFarmerImage
+                           /* params.row.index === 0
                               ? farmer1
                               : params.row.index === 1
                               ? farmer2
@@ -376,7 +378,7 @@ export default function FarmerStatsLong({ farmers }) {
                               ? farmer9
                               : params.row.index === 9
                               ? farmer10
-                              : farmer10;
+                              : farmer10;*/
                         }}
                         style={{ height: '50px', width: '50px', borderRadius: '50%' }}
                       />

@@ -445,6 +445,35 @@ export const addNewAdmin = (adminInfo,navigate,setLaoding,stateSetters) => async
 }
 
 
+
+export const updateAdmin = (adminInfo,navigate,setLaoding,stateSetters) => async (dispatch) => {
+  
+  console.log("UPDATING A CURRENT Admin")
+  axios.post(`${baseUrl}/api/admins/update`,{fields:adminInfo})
+  .then((res)=>{
+    console.log("we have refetched all admins")
+   dispatch(fetchAllAdmins())
+
+   return res
+  }).then((res)=>{
+
+
+
+    dispatch(fetchAllAdmins())
+  
+    if(res.data && res.data.message === "successful"){
+    notifySuccessFxn('Admin Successfully Updated!')
+    console.log('admin data==========>>>>>>>>>>>', res.data)
+    }
+    else if(res.data && res.data.message !== "successful"){
+      notifyErrorFxn(res.data.message)
+    }
+
+  })
+
+}
+
+
 export const fetchAllDeposits = () => async (dispatch) => {
   
 

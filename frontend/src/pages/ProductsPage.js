@@ -66,9 +66,8 @@ import noimage from 'src/assets/images/no-image.jpg';
 
 
 
-import FarmerStatsLong from 'src/components/home/farmer-stats-long';
 import SmallCustomSearchBar from 'src/components/global/SmalllCustomSearchBar';
-import FarmerStatsGpsLong from 'src/components/home/farmer-stats-gps-long';
+
 import { FaPlus } from 'react-icons/fa6';
 import ProduceStatsLong from 'src/components/home/produce-stats-long';
 import ProduceStatsDetailedLong from 'src/components/home/produce-detailed-stats-long';

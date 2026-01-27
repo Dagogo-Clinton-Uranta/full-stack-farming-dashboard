@@ -173,6 +173,7 @@ const generatedString =uuidv4()
          value={firstName} 
          onChange={(e) => setFirstName(e.target.value)} 
          InputProps={{ style:{height:"3rem",paddingLeft:"1rem"}}}
+         sx={{paddingLeft:"10px"}}
          fullWidth
        />
 
@@ -248,7 +249,7 @@ const generatedString =uuidv4()
                 height:"3rem",
                 backgroundColor:"white",
                 border:"0px solid white",
-                paddingLeft:"20px",
+                paddingLeft:"10px",
                 color: "#000",
               }
 
@@ -273,10 +274,11 @@ const generatedString =uuidv4()
               sx={{
                 height: 45,
                 minWidth: { xs: "100%", sm: 140 },
+                paddingLeft:"10px"
               }}
             >
-              <MenuItem value={true}>Active</MenuItem>
-              <MenuItem value={false}>Inactive</MenuItem>
+              <MenuItem  sx={{paddingLeft:"10px"}} value={true}>Active</MenuItem>
+              <MenuItem sx={{paddingLeft:"10px"}} value={false}>Inactive</MenuItem>
             </Select>
           </FormControl>
 

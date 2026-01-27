@@ -26,6 +26,9 @@ import farmer7 from 'src/assets/images/farmer7.jpeg';
 import farmer8 from 'src/assets/images/farmer8.jpeg';
 import farmer9 from 'src/assets/images/farmer9.jpeg';
 import farmer10 from 'src/assets/images/farmer10.jpeg';
+
+import farmerNoImage from 'src/assets/images/no-image.jpg';
+
 import { FaChevronDown, FaEnvelope, FaIdCard, FaMapMarker, FaMapMarkerAlt } from 'react-icons/fa';
 import { MdOutlineMultilineChart, MdOutlineScoreboard } from "react-icons/md";
 import { MdSmartphone } from 'react-icons/md';
@@ -224,13 +227,13 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
           <img src={image && image}
             onError={({ currentTarget }) => {
               currentTarget.onerror = null; 
-              currentTarget.src = index === 0 ? farmer1 : index === 1 ? farmer2 : index === 2 ? farmer3 : index === 3 ? farmer4 : index === 4 ? farmer5 : index === 5 ? farmer6 : index === 6 ? farmer7 : index === 7 ? farmer8 : index === 8 ? farmer9 : index === 9 ? farmer10 : farmer10;
+              currentTarget.src =farmerNoImage /*index === 0 ? farmer1 : index === 1 ? farmer2 : index === 2 ? farmer3 : index === 3 ? farmer4 : index === 4 ? farmer5 : index === 5 ? farmer6 : index === 6 ? farmer7 : index === 7 ? farmer8 : index === 8 ? farmer9 : index === 9 ? farmer10 : farmer10;*/
             }} 
             style={{ 
               position: "relative",
               top: { xs: "0", sm: "1.3rem" },
               marginLeft: { xs: "0", sm: "2rem" },
-              marginBottom: { xs: "1.5rem", sm: "1rem" },
+              marginBottom: { xs: "1.5rem", sm: "0rem" },
               height: "8rem",
               width: "8rem",
               borderRadius: "50%" 
@@ -567,12 +570,12 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
               <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" }  }}>Wife </Box>
-              <Box sx={{ width: "50%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" } }}>{data && data.noOfSpouse ? data.noOfSpouse : " "}</Box>
+              <Box sx={{ width: "50%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" } }}>{data && data.noOfSpouse ?data.noOfSpouse :(data && data.noOfSpouses ? data.noOfSpouses :" ")} </Box>
             </Box>
 
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
               <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" }  }}>Children </Box>
-              <Box sx={{ width: "50%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" } }}>{data && data.noOfSpouse ? data.noOfSpouse : " "} </Box>
+              <Box sx={{ width: "50%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" } }}>{data && data.noOfChildren ? data.noOfChildren : " "} </Box>
             </Box>
 
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
@@ -585,13 +588,13 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
             </Box>
 
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" ,gap:"1rem"}}> 
-              <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" }  }}>FarmingType </Box>
-              <Box sx={{ width: "50%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" } }}>  {data.organicFarmingInterest ? data.organicFarmingInterest /*"Organic"*/ :" "} </Box>
+              <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" }  }}>Farming Type </Box>
+              <Box sx={{ width: "50%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" } }}>  {data.farmingType ? data.farmingType /*"Organic"*/ :" "} </Box>
             </Box>
 
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%",gap:"1rem" }}> 
               <Box sx={{ width: "50%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" } }}>Distribution Method </Box>
-              <Box sx={{ width: "50%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" } }}>{data.productSoldTo ? data.productSoldTo : " "}</Box>
+              <Box sx={{ width: "50%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" } }}>{data.productSoldTo ? data.productSoldTo :data.salesChannel ? data.salesChannel: data.market ? data.market: " "}</Box>
             </Box>
 
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
@@ -601,7 +604,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
               <Box sx={{ width: "50%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" }  }}>ID Type </Box>
-              <Box sx={{ width: "50%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" } }}>-</Box>
+              <Box sx={{ width: "50%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" } }}>{data.idType ? data.idType : " "}</Box>
             </Box>
           </Box>
       
@@ -623,7 +626,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%",gap:"0.3rem" }}> 
               <Box sx={{ width: "60%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" },whiteSpace: { xs: "normal", sm: "nowrap" },wordBreak: { xs: "break-word", sm: "normal" }  }}><span>Crops {'/'}Livestock</span> </Box>
               <Box sx={{ width: "40%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" },whiteSpace: { xs: "normal", sm: "nowrap" },wordBreak: { xs: "break-word", sm: "normal" }    }}>
-                {data && data.produce ? data.produce : data && data.crop_types ? data.crop_types : data && data.what_crop_are_you_farming ? data.what_crop_are_you_farming : data.farmingCrop ? data.farmingCrop : data.cropType ? data.cropType : ''}
+                {data && data.produce ? data.produce : data && data.crop_types ? data.crop_types : data && data.what_crop_are_you_farming ? data.what_crop_are_you_farming : data.farmingCrop ? data.farmingCrop : data.cropType ? data.cropType :data.cropsLivestock?data.cropsLivestock: ''}
               </Box>
             </Box>
 
@@ -639,17 +642,17 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
               <Box sx={{ width: "60%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" },whiteSpace: { xs: "normal", sm: "nowrap" },wordBreak: { xs: "break-word", sm: "normal" } }}>Pre Production </Box>
-              <Box sx={{ width: "40%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" },whiteSpace: { xs: "normal", sm: "nowrap" },wordBreak: { xs: "break-word", sm: "normal" }   }}>{data.production_level ? data.production_level : data.productionSize ? data.productionSize : "No value"} </Box>
+              <Box sx={{ width: "40%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" },whiteSpace: { xs: "normal", sm: "nowrap" },wordBreak: { xs: "break-word", sm: "normal" }   }}>{data.production_level ? data.production_level : data.productionSize ? data.productionSize :(data.previousProduction?data.previousProduction: "No value")} </Box>
             </Box>
 
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%",gap:"0.3rem"  }}> 
-              <Box sx={{ width: "60%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" },whiteSpace: { xs: "normal", sm: "nowrap" },wordBreak: { xs: "break-word", sm: "normal" }  }}>Prev. Chemicals Used</Box>
+              <Box sx={{ width: "60%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" },whiteSpace: { xs: "normal", sm: "nowrap" },wordBreak: { xs: "break-word", sm: "normal" }  }}>Prev. Chemicals</Box>
               <Box sx={{ width: "40%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" },whiteSpace: { xs: "normal", sm: "nowrap" },wordBreak: { xs: "break-word", sm: "normal" }   }}>{data && data.chemicals && data.chemicals !== 'yes' && data.chemicals !== 'no' ? data.chemicals : ' '} </Box>
             </Box>
 
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}> 
               <Box sx={{ width: "60%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" },whiteSpace: { xs: "normal", sm: "nowrap" },wordBreak: { xs: "break-word", sm: "normal" }  }}>Prev. Costs </Box>
-              <Box sx={{ width: "40%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" },whiteSpace: { xs: "normal", sm: "nowrap" },wordBreak: { xs: "break-word", sm: "normal" }   }}>{data.cost ? data.cost.toLocaleString() : " "} </Box>
+              <Box sx={{ width: "40%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" },whiteSpace: { xs: "normal", sm: "nowrap" },wordBreak: { xs: "break-word", sm: "normal" }   }}>{data.cost ? data.cost.toLocaleString():(data.previousCost ? data.previousCost.toLocaleString():" ")} </Box>
             </Box>
 
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%",gap:"0.3rem" }}> 

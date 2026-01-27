@@ -9,7 +9,7 @@ import athlete from 'src/assets/images/farmer3.jpeg';
 import amfootball from 'src/assets/images/farmer4.jpeg';
 import { BrowserView, MobileView, isBrowser, isMobile } from 'react-device-detect';
 
-import noimage from 'src/assets/images/no-image.jpg';
+import noFarmerImage from 'src/assets/images/no-image.jpg';
 
 import farmer1 from 'src/assets/images/jeansfarmer.jpeg';
 import farmer2 from 'src/assets/images/farmer2.jpeg';
@@ -21,6 +21,8 @@ import farmer7 from 'src/assets/images/farmer7.jpeg';
 import farmer8 from 'src/assets/images/farmer8.jpeg';
 import farmer9 from 'src/assets/images/farmer9.jpeg';
 import farmer10 from 'src/assets/images/farmer10.jpeg';
+
+
 import { saveFarmerInFocus } from 'src/redux/reducers/group.slice';
 import { useDispatch } from 'react-redux';
 import { makeStyles } from '@mui/styles';
@@ -252,8 +254,8 @@ export default function FarmerStats({ farmers }) {
                       loading="lazy"
                       onError={({ currentTarget }) => {
                         currentTarget.onerror = null;
-                        currentTarget.src =
-                          params.row.index === 0
+                        currentTarget.src = noFarmerImage
+                          /*params.row.index === 0
                             ? farmer1
                             : params.row.index === 1
                             ? farmer2
@@ -273,7 +275,7 @@ export default function FarmerStats({ farmers }) {
                             ? farmer9
                             : params.row.index === 9
                             ? farmer10
-                            : farmer10;
+                            : farmer10;*/
                       }}
                       style={{ height: '50px', width: '50px', borderRadius: '50%' }}
                     />
