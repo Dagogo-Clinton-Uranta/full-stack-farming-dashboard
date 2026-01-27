@@ -66,6 +66,9 @@ import retailerRoutes from './routes/retailerRoutes.js'
 import loanRoutes from './routes/loanRoutes.js'
 //const loanRoutes =require('./routes/loanRoutes.js')
 
+import logRoutes from './routes/logRoutes.js'
+//const logRoutes =require('./routes/logRoutes.js')
+
 
 import retailerProductRoutes from './routes/retailerProductRoutes.js'
 //const reatilerProductRoutes =require('./routes/retailerProductRoutes.js')
@@ -113,6 +116,7 @@ app.use('/api/responses',responsesRoutes)
 app.use('/api/requests',requestRoutes)
 app.use('/api/retailers',retailerRoutes)
 app.use('/api/loans',loanRoutes)
+app.use('/api/logs',logRoutes)
 
 app.use('/api/agents',agentRoutes)
 

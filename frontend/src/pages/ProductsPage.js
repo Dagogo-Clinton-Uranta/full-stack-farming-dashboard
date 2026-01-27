@@ -73,7 +73,7 @@ import ProduceStatsLong from 'src/components/home/produce-stats-long';
 import ProduceStatsDetailedLong from 'src/components/home/produce-detailed-stats-long';
 
 
-export default function ProductsPage() {
+export default function CropsPage() {
   const theme = useTheme();
   const { page } = useParams();
     
@@ -477,8 +477,8 @@ useEffect(()=>{
 
 <h1 style={{fontWeight:"500",marginBottom:"0rem", 
   "@media (max-width: 768px)": { fontSize: "1.5rem" }
-}}>Products</h1>
-<div>View all products</div>
+}}>Crops</h1>
+<div>View all crops</div>
 
 </div>
 
@@ -503,7 +503,7 @@ useEffect(()=>{
          
        >
         <FaPlus   style={{marginRight:"0.1rem"}}/>
-        New Product
+        New Crop
        </Button>
       
 
@@ -571,7 +571,7 @@ useEffect(()=>{
           }}>
          
               <Box sx={{ width: '100%', marginTop: '0%'}}>
-                <SmallCustomSearchBar   title={"Search Products"} />
+                <SmallCustomSearchBar   title={"Search Crops"} />
               </Box>
            </Grid>
 
@@ -768,7 +768,7 @@ useEffect(()=>{
           <ProduceStatsLong  farmers={farmersFromDB}/> 
           :
           <center style={{marginTop:"6rem"}}>
-           No Products To Display
+           No Crops To Display
           </center>
           }
            </div>

@@ -255,8 +255,8 @@ export default function EditProductForm() {
 
  const [productName,setProductName] = useState('')
  const [price,setPrice] = useState('')
- const [nextHarvestDate,setNextHarvestDate] = useState('')
- const [nextHarvestQuantity,setNextHarvestQuantity] = useState('')
+ const [type,setType] = useState('')
+ const [harvestCycle,setHarvestCycle] = useState('')
  const [unitQuantity,setUnitQuantity] = useState('')
 
  const [teacherPassportFile,setTeacherPassportFile] = useState('')
@@ -274,8 +274,8 @@ export default function EditProductForm() {
  useEffect(()=>{
   setProductName(productInFocus.name)
   setPrice(productInFocus.localPrice)
- setNextHarvestDate(productInFocus.nextHarvestDate)
-setNextHarvestQuantity(productInFocus.nextHarvestQuantity)
+ setType(productInFocus.type)
+setHarvestCycle(productInFocus.harvestcycle)
 setUnitQuantity(productInFocus.unitQuantity)
 
 
@@ -287,7 +287,7 @@ setUnitQuantity(productInFocus.unitQuantity)
 // useEffect(()=>{
 //
 //  setPrice()
-// setNextHarvestDate()
+// setType()
 //setNextHarvestQuantity()
 //setUnitQuantity()
 //
@@ -302,9 +302,10 @@ setUnitQuantity(productInFocus.unitQuantity)
    name:productName,
    unitQuantity:unitQuantity/*formValues1['Unit Quantity']*/,
    localPrice:price/*formValues1['Price']*/,
-    nextHarvestDate:nextHarvestDate/*formValues2['Price(Base)']*/,
-    nextHarvestQuantity:nextHarvestQuantity/*formValues2['Price(High)']*/,
-
+   // nextHarvestDate:nextHarvestDate/*formValues2['Price(Base)']*/,
+    type:type,
+    harvestCycle:harvestCycle,
+     
    }
 
 
@@ -478,7 +479,7 @@ setUnitQuantity(productInFocus.unitQuantity)
     
 <>
 
-<TextField
+    <TextField
           key={"price"}
           label={"Price"}
           value={price}
@@ -579,10 +580,10 @@ setUnitQuantity(productInFocus.unitQuantity)
       
 <>
 <TextField
-          key={"next Harvest Date"}
-          label={"Next Harvest Date"}
-          value={nextHarvestDate}
-          onChange={(e)=>{setNextHarvestDate(e.target.value);console.log("NEXT HARVEST DATE-->",e.target.value) } /*handleChange1(promptKey)*/}
+          key={"Type"}
+          label={"Type"}
+          value={type}
+          onChange={(e)=>{setType(e.target.value);console.log("NEXT HARVEST DATE-->",e.target.value) } /*handleChange1(promptKey)*/}
           sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
@@ -594,10 +595,10 @@ setUnitQuantity(productInFocus.unitQuantity)
         />
 
 <TextField
-          key={"next Harvest Quantity"}
-          label={"Next Harvest Quantity"}
-          value={nextHarvestQuantity}
-          onChange={(e)=>{setNextHarvestQuantity(e.target.value);console.log("NEXT HARVEST QUANTITY-->",e.target.value)} /*handleChange1(promptKey)*/}
+          key={"Harvest Cycle"}
+          label={"Harvest Cycle"}
+          value={harvestCycle}
+          onChange={(e)=>{setHarvestCycle(e.target.value);console.log("NEXT HARVEST QUANTITY-->",e.target.value)} /*handleChange1(promptKey)*/}
           sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{

@@ -95,7 +95,7 @@ const columns = !isMobile
       },
       {
         field: 'image',
-        headerName: 'Products',
+        headerName: 'Crops',
         width: 250,
         height: 250,
         renderCell: (params) => {
@@ -125,6 +125,16 @@ const columns = !isMobile
         },
       },
       {
+        field: 'type',
+        headerName: 'Type',
+        width: 130,
+        height: 450,
+        renderCell: (params) => {
+          return <div style={{ fontsize: '1rem' }}>{params.row.type && params.row.type}</div>;
+        },
+      },
+
+      {
         field: 'quantity',
         headerName: 'Quantity',
         width: 130,
@@ -134,12 +144,12 @@ const columns = !isMobile
         },
       },
       {
-        field: 'lifecycle',
-        headerName: 'Life Cycle',
+        field: 'harvestcycle',
+        headerName: 'Harvest Cycle',
         width: 130,
         height: 450,
         renderCell: (params) => {
-          return <div style={{ fontsize: '1rem' }}>{params.row.lifecycle && params.row.lifecycle}</div>;
+          return <div style={{ fontsize: '1rem' }}>{params.row.harvestcycle && params.row.harvestcycle}</div>;
         },
       },
       {

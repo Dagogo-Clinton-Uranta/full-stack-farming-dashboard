@@ -56,7 +56,7 @@ const navConfig = [
 
  
     {
-    title: 'Prices',
+    title: 'Crops',
     path: '/dashboard/products',
     icon: <GiCorn />,
   },
