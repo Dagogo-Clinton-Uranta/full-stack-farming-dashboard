@@ -1,7 +1,7 @@
 import express from 'express'
 //const express = require('express')
 
-import {authAdmin,presentClientMessage,presentAdminMessage, getAdminProfile, registerAdmin,updateAdmin,updateAdminProfile,updateAdminNotes,getAdmins, deleteAdmin,getAdminById, updateAdmin,verifyAdmin, createAdmin} from '../controllers/adminControllers.js'
+import {authAdmin,presentClientMessage,presentAdminMessage, getAdminProfile, registerAdmin,updateAdmin,updateAdminProfile,updateAdminNotes,getAdmins, deleteAdmin,getAdminById,verifyAdmin, createAdmin} from '../controllers/adminControllers.js'
 //const {authAdmin,presentClientMessage,presentAdminMessage, getAdminProfile, registerAdmin,updateAdminProfile,updateAdminNotes,getAdmins, deleteAdmin,getAdminById, updateAdmin,verifyAdmin} =require('../controllers/adminControllers.js')
 
 import {protect,admin} from '../Middleware/authMiddleware.js'
