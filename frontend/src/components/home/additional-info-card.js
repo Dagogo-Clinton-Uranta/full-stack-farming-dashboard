@@ -657,7 +657,7 @@ export default function AdditionalInfoCard({data,type,image,agentId,agentAddedId
 
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%",gap:"0.3rem" }}> 
               <Box sx={{ width: "60%", textAlign: "left" ,fontSize: { xs: "0.7rem", sm: "1rem" },whiteSpace: { xs: "normal", sm: "nowrap" },wordBreak: { xs: "break-word", sm: "normal" }  }}>Farming Experience </Box>
-              <Box sx={{ width: "40%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" },whiteSpace: { xs: "normal", sm: "nowrap" },wordBreak: { xs: "break-word", sm: "normal" }    }}>{data && data.experience ? data.experience : " "} </Box>
+              <Box sx={{ width: "40%", textAlign: "left",fontSize: { xs: "0.7rem", sm: "1rem" },whiteSpace: { xs: "normal", sm: "nowrap" },wordBreak: { xs: "break-word", sm: "normal" }    }}>{data && data.farmingExperience ? data.farmingExperience : " "} </Box>
             </Box>
 
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%",gap:"0.3rem"  }}> 
