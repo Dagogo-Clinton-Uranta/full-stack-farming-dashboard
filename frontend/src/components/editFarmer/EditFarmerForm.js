@@ -205,7 +205,7 @@ const handleChange = (e) => {
        {/**JOSHUA DO NOT MAKE CHANGES */}
           <Grid xs={12} sm={12} item sx={{marginBottom: "0rem", marginRight:"1rem"}}>
              <FormControl sx={{ minWidth: {xs: "100%", sm: 440}, width:"100%" , background: 'transparent' }}>
-              <InputLabel id="agent-label" sx={{color:"black", height: '100%'}}>Agent Name</InputLabel>
+              <InputLabel shrink id="agent-label" sx={{color:"black", height: '100%'}}>Agent Name</InputLabel>
                   <Select
                     labelId="agent-label"
                     //value={responseInFocus && responseInFocus.agent_user_id}
@@ -268,7 +268,7 @@ const handleChange = (e) => {
       </Stack>
                 <Grid xs={12} sm={12} item sx={{marginBottom: "0rem", marginRight:"1rem"}}>
              <FormControl sx={{ minWidth: {xs: "100%", sm: 440}, width:"100%" , background: 'transparent' }}>
-              <InputLabel id="retailer-label" sx={{color:"black", height: '100%'}}>Retailer Name</InputLabel>
+              <InputLabel  shrink  id="retailer-label" sx={{color:"black", height: '100%'}}>Retailer Name</InputLabel>
                   <Select
                     labelId="retailer-label"
                     value={responseInFocus?.retailer_id ||responseInFocus?.retailerId || ""}
