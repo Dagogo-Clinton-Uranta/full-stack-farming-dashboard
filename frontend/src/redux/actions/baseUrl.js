@@ -1,6 +1,6 @@
 
-//const baseUrl = 'https://ufarmx-combined-server.vercel.app'
+const baseUrl = 'https://ufarmx-combined-server.vercel.app'
 
- const baseUrl = 'http://localhost:8000'
+ //const baseUrl = 'http://localhost:8000'
 
  export default baseUrl 
