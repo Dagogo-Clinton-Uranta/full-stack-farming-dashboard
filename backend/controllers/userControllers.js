@@ -223,7 +223,7 @@ const authUser = asyncHandler(async (req, res) => {
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
     return emailRegex.test(email);
   }
-
+ 
 
   function isValidPhoneNumber(phoneNumber) {
     const phoneRegex = /^(?:\+234|234|0)?[789]\d{9}$|^(?:\+221|221)?7\d{8}$|^(?:\+237|237)?6\d{8}$/;
