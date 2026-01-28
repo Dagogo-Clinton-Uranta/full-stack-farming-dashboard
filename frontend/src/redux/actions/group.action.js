@@ -3,6 +3,7 @@ import { clearUser, loginFailed, loginSuccess, logoutFxn, signupFailed, storeUse
 import { v4 as uuidv4 } from 'uuid';
 import { notifyErrorFxn, notifySuccessFxn } from 'src/utils/toast-fxn';
 import {S3} from 'aws-sdk'
+import farmerNoImage from 'src/assets/images/no-image.jpg'
 import { isItLoading, saveAllGroup, saveEmployeer,
    saveGroupMembers, saveMyGroup, 
   savePrivateGroup, savePublicGroup,
@@ -756,7 +757,7 @@ export const fetchAllFarmers = () => async (dispatch,getState) => {
   const farmer9 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724866573/farmer4_mp8ffo.png"
   const farmer10 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724866573/farmer6_fnwxhj.png"
   
-
+ const farmerImagesArray = [farmer1,farmer2,farmer3,farmer4,farmer5,farmer6,farmer7,farmer8,farmer9,farmer10]
 
   //dispatch(clearCurrentFarmersToDisplay());
   //dispatch(saveTotalPagesFarmers(0))
@@ -797,7 +798,26 @@ let farmersFromDBArray = []
 
        id:item._id?item._id:item.OriginalResponseId? item.OriginalResponseId: "8Gnbs3WPwJ7ZzzvHgORs",
 
-       photo:item.photo?item.photo:item.take_a_picture?item.take_a_picture :index === 0?farmer1:index=== 1?farmer2:index === 2?farmer3:index === 3?farmer4:index === 4?farmer5:index === 5?farmer6:index === 6?farmer7:index === 7?farmer8:index === 8?farmer9:index === 9?farmer10:farmer10 ,
+       photo:item.photo?
+       
+       (typeof item.photo === "string" &&
+        farmerImagesArray.includes(item.photo)
+         ? farmerNoImage
+         : item.photo)
+     
+         :
+         item.take_a_picture?
+        
+         (
+         typeof item.take_a_picture === "string" &&
+          farmerImagesArray.includes(item.take_a_picture)
+           ? farmerNoImage
+           : item.take_a_picture
+        )
+        :
+         farmerNoImage
+       
+       /*index === 0?farmer1:index=== 1?farmer2:index === 2?farmer3:index === 3?farmer4:index === 4?farmer5:index === 5?farmer6:index === 6?farmer7:index === 7?farmer8:index === 8?farmer9:index === 9?farmer10:farmer10*/ ,
        onboardDate:item.createdAt && new Date(item.createdAt) ?
        
        `${String(new Date(item.createdAt).getDate()).padStart(2, '0')}-${String(new Date(item.createdAt).getMonth() + 1).padStart(2, '0')}-${new Date(item.createdAt).getFullYear()}`
@@ -862,7 +882,8 @@ export const fetchAllRetailerFarmers = () => async (dispatch,getState) => {
     const farmer9 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724866573/farmer4_mp8ffo.png"
     const farmer10 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724866573/farmer6_fnwxhj.png"
     
-  
+    const farmerImagesArray = [farmer1,farmer2,farmer3,farmer4,farmer5,farmer6,farmer7,farmer8,farmer9,farmer10]
+
   
     //dispatch(clearCurrentFarmersToDisplay());
     //dispatch(saveTotalPagesFarmers(0))
@@ -888,6 +909,8 @@ export const fetchAllRetailerFarmers = () => async (dispatch,getState) => {
       
           return  farmersFromDBArray.push({
          ...item,
+         photo: typeof(item.photo) === 'string' && farmerImagesArray.includes(item.photo) ?farmerNoImage:item.photo,
+
         // id:item._id?item._id:item.OriginalResponseId? item.OriginalResponseId: "8Gnbs3WPwJ7ZzzvHgORs",
         // farmerName:item.name?item.name:item.nom_de_lagriculteur?item.nom_de_lagriculteur:item.name_first__last?item.name_first__last:item.what_is_your_name?item.what_is_your_name :item.firstName && item.lastName?item.firstName + " " + item.lastName: "No Name",
         // cropType:"Cash Crops",
@@ -1260,7 +1283,7 @@ let farmersFromDBArray = []
 
        id:item._id?item._id:item.OriginalResponseId? item.OriginalResponseId: "8Gnbs3WPwJ7ZzzvHgORs",
 
-       photo:item.photo?item.photo :index === 0?farmer1:index=== 1?farmer2:index === 2?farmer3:index === 3?farmer4:index === 4?farmer5:index === 5?farmer6:index === 6?farmer7:index === 7?farmer8:index === 8?farmer9:index === 9?farmer10:farmer10 ,
+       photo:item.photo?item.photo :null/*index === 0?farmer1:index=== 1?farmer2:index === 2?farmer3:index === 3?farmer4:index === 4?farmer5:index === 5?farmer6:index === 6?farmer7:index === 7?farmer8:index === 8?farmer9:index === 9?farmer10:farmer10*/ ,
        onboardDate:item.createdAt && new Date(item.createdAt) ?
        
        `${String(new Date(item.createdAt).getDate()).padStart(2, '0')}-${String(new Date(item.createdAt).getMonth() + 1).padStart(2, '0')}-${new Date(item.createdAt).getFullYear()}`
