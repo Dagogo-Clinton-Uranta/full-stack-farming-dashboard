@@ -357,6 +357,8 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
      
     }
 
+    console.log("SEE FORM DATA HERE====>",formData)
+
 
 //    if(name === "completeAndAccurateApplication"){ 
 //    const optionalFields = [
@@ -499,7 +501,7 @@ if(allOptionalFieldsFilled && missingFields.length === 0){ //ALL FIELDS INCLUDIN
   setFormData((prev) => ({ ...prev, completeAndAccurateApplication: "yes" }));
 }
 
-console.log("SEE FORM DATA FOR COMPLETE AND ACCURATE====>",formData)
+
 
 /*PUTTING A LOADING SIGN OVER THE RETAILER SCORE FOR 3 SECONDS*/
 
@@ -688,6 +690,15 @@ console.log("SEE FORM DATA FOR COMPLETE AND ACCURATE====>",formData)
     console.log('apiData===========>>>>>>>>>>>', apiData);
     console.log('file===========>>>>>>>>>>>', file);
 
+
+   //IN CASE THE SCORE DOES NOT CALCULATE
+    setTimeout(()=>{
+      setRetailerScoreLoading(false)
+
+    },5000)
+    
+    
+
     // 2. Dispatch the action you defined earlier
     dispatch(calculateRetailerScore(/*apiData && */file))
       .then((res) => {
@@ -695,15 +706,16 @@ console.log("SEE FORM DATA FOR COMPLETE AND ACCURATE====>",formData)
         const score = res.data.riskScore;
         console.log('The actual risk score is========>>>>>>>>>>', score);
         dispatch(saveRetailerScoreRedux(score && score));
-        if(score){
-          setRetailerScoreLoading(false)
-
-            setStep1(false);
-            setStep2(true);
-            setStep3(false);
+        //if(score){
+        //  setRetailerScoreLoading(false)
   
+        //    setStep1(false);
+        //    setStep2(true);
+        //    setStep3(false);
 
-        }
+        //}
+
+        if(score){
 
         setTimeout(()=>{
           setRetailerScoreLoading(false)
@@ -712,7 +724,8 @@ console.log("SEE FORM DATA FOR COMPLETE AND ACCURATE====>",formData)
           setStep3(false);
 
 
-        },5000)
+        },3500)
+      }
         
       })
       .catch((err) => {
@@ -1753,9 +1766,9 @@ console.log("SEE FORM DATA FOR COMPLETE AND ACCURATE====>",formData)
                       value={formData.businessTenure}
                     >
                       <MenuItem value="">Select</MenuItem>
-                      <MenuItem value="1 year">Less than a year</MenuItem>
+                      <MenuItem value="lessThan1Year">Less than a year</MenuItem>
                       {businessTenureOptions.map((tenure) => (
-                        <MenuItem key={tenure} value={tenure}>
+                        <MenuItem key={tenure} value={`${tenure} ${tenure === 1 ?`year`:`years`}`}>
                           {tenure} {tenure === 1 ?`year`:`years`}
                         </MenuItem>
                       ))}
@@ -2112,12 +2125,12 @@ console.log("SEE FORM DATA FOR COMPLETE AND ACCURATE====>",formData)
                 onClick={() => {
                  if(allRequiredFieldsAreSet){ 
                   setRetailerScoreLoading(true)
-                  if(retailerScoreRedux){
-                  setStep1(false);
-                  setStep2(true);
-                  setStep3(false);
-                  
-                  }
+                //  if(retailerScoreRedux){
+                //  setStep1(false);
+                //  setStep2(true);
+                //  setStep3(false);
+                //  
+                //  }
 
                   
 
