@@ -65,8 +65,14 @@ export default function RetailersPage2() {
   useEffect(() => {
     /*THIS USE EFFECT IS IMPORTANT TO ASSGIN AN ID SO MUI DATA GRID WILL ACCEPT THE DATA */
     const forcedId = [];
-    allRetailers &&
-      allRetailers.forEach((item, index) => {
+  
+  const sortedRetailers = allRetailers && [...allRetailers].sort(
+    (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+  );
+
+    sortedRetailers &&
+
+      sortedRetailers.forEach((item, index) => {
         forcedId.push({
           ...item,
           id: item._id,
@@ -75,8 +81,8 @@ export default function RetailersPage2() {
 
     setResponsesFromDB(forcedId);
 
-    console.log('WHAT WE ARE PRESENTING FOR RETAILERS-->', allRetailers);
-    console.log('ALL Retailers-->', allRetailers);
+    console.log('WHAT WE ARE PRESENTING FOR RETAILERS-->', sortedRetailers);
+    console.log('ALL Retailers-->', sortedRetailers);
   }, [allRetailers]);
 
   const chartData = [

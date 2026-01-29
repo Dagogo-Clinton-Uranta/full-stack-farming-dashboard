@@ -392,7 +392,7 @@ setPicture
     console.log("WHAT IS OUR REST AFTER ADDING A RETAILER-->",response.data)
 
     dispatch(saveRetailerInFocus({...response.data}))  //res.data contains a property called message success ..its not a big deal if u dont remove it though
-    setTimeout(()=>{ navigate('/dashboard/view-retailer-2')},1000)
+    setTimeout(()=>{ navigate('/dashboard/view-retailer-3')},1000)
   })
   .catch((error) => {
     console.error("Error adding retailer:", error);

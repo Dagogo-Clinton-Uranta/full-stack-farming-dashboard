@@ -20,6 +20,7 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
    const farmerInfo = user
    console.log('users comms triggered!')
    axios.post(`${baseUrl}/api/users/login`,farmerInfo)
+
    .then((res)=>{
      //UNCOMMENT OUT THIS WHEN IT'S TIME TO INTEGRATE LOGIN, perhaps consider wrapping the rest of the code in an else block
    // if(res.data.message){
@@ -33,6 +34,15 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
 
     //UNCOMMENT OUT THIS WHEN IT'S TIME TO INTEGRATE LOGIN
    // localStorage.setItem('userInfo',JSON.stringify({...res.data.user._doc,token:res.data.user.token}))
+        
+   if(res.data && res.data.user && res.data.user.is_active === "false" ){
+     
+    setLoading(false)
+    return notifyErrorFxn("This user is Inactive")
+    
+   }
+
+
       
     if(res.data && res.data.user && res.data.user.role &&  res.data.user.role.includes("SuperAdmin") ){
        dispatch(fetchAdminById(res.data.user && res.data.user._id))
@@ -117,11 +127,15 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
     
  }
      
- 
+ return res
      //dispatch(fetchUserData(user.uid, "sigin", navigate, setLoading));
  
-   }).then(()=>{
+   }).then((resp)=>{
+
+    if(resp.data && resp.data.user && resp.data.user.is_active === "true" ){
+
     setTimeout(()=>{notifySuccessFxn("Logged In")},3000)
+    }
     ;
    })
    .catch((error) => {

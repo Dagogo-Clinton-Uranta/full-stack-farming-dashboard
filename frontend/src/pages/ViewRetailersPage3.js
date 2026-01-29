@@ -49,6 +49,8 @@ import {
 import { saveAllRequestsForOneRetailer, saveLoanInFocus } from 'src/redux/reducers/group.slice';
 import RetailerAdditionalInfoCard from 'src/components/home/retailer-additional-info-card';
 
+import retailerNoImage from 'src/assets/images/no-image.jpg'
+
 const MetricCard = ({ title, value, subtext, color = 'inherit' }) => (
   <Card variant="outlined" sx={{ p: 2.5, borderRadius: 3, height: '100%' }}>
     <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 500 }}>
@@ -274,9 +276,9 @@ export default function ViewRetailersPage3() {
           <Card variant="outlined" sx={{ p: 3, borderRadius: 3, mb: 3 }}>
             <Grid container alignItems="center" spacing={2}>
               <Grid item>
-                <Avatar sx={{ bgcolor: '#0A6054', width: 56, height: 56, borderRadius: 50 }}>
-                  <Box component="img" src="/store-icon.svg" sx={{ width: 28 }} />
-                </Avatar>
+                <Avatar sx={{ bgcolor: '#0A6054', width: 56, height: 56, borderRadius: 50 }} src={retailerInFocus && retailerInFocus.photoUrl?retailerInFocus.photoUrl:retailerNoImage}/>
+                 {/* <Box component="img"  sx={{ width: 28 }} />
+                </Avatar>*/}
               </Grid>
               <Grid item xs>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
