@@ -704,6 +704,7 @@ if(allOptionalFieldsFilled && missingFields.length === 0){ //ALL FIELDS INCLUDIN
       .then((res) => {
         // Access the data here!
         const score = res.data.riskScore;
+        console.log('The res containing the risk score is========>>>>>>>>>>', res);
         console.log('The actual risk score is========>>>>>>>>>>', score);
         dispatch(saveRetailerScoreRedux(score && score));
         //if(score){
