@@ -8,7 +8,8 @@ import mongoose from 'mongoose'
 import RetailerFarmer from '../models/retailerFarmerModel.js'
 import RetailerProduct from '../models/retailerProductModel.js'
 import Retailer from '../models/retailerModel.js'
-import Loans from '../models/loanModel.js'
+import Product from '../models/productModel.js'
+
 
 import { v4 as uuidv4 } from 'uuid';
 import Loan from '../models/loanModel.js'
@@ -337,8 +338,40 @@ const updateRequestDetails = asyncHandler(async (req,res)=>{
       req.body.status === "activated"
     ) {
 
-   //CREATE A NEW LOAN IN THE LOANS TABLE - END
+   //CREATE A NEW LOAN IN THE LOANS TABLE - START
    
+   let loanDueDate = new Date();
+   loanDueDate.setDate(loanDueDate.getDate() + 90);
+  
+    //FIND THE CROP FROM ITS ID , GET THE HARVEST CYCLE, WHICH IS A STRING (E.G 30 DAYS), THEN CONVERT THE NUMBER OF DAYS AND ADD TO THE NEW DEW DATE
+  if(req.body.cropIdInvolvedInRequest){
+     
+    const cropObjectId = new mongoose.Types.ObjectId(req.body.cropIdInvolvedInRequest)
+    let cropProduct= await Product.findById(cropObjectId)
+    console.log('BACKEND FOR UPDATING cropProduct DETAILS HAS BEEN REACHED--->',req.body)
+    
+    if (cropProduct && cropProduct.harvestcycle) {
+      /**
+       * harvestcycle examples:
+       * "30 Days"
+       * "60 days"
+       * "90 DAYS"
+       */
+  
+      // 🔹 Extract number from string
+      const harvestCycleDays = parseInt(cropProduct.harvestcycle, 10);
+  
+      if (!isNaN(harvestCycleDays)) {
+        loanDueDate = new Date();
+        loanDueDate.setDate(loanDueDate.getDate() + harvestCycleDays);
+      }
+    }
+  }
+
+
+  
+
+
 
    const loans = new Loan({
 
@@ -351,7 +384,8 @@ const updateRequestDetails = asyncHandler(async (req,res)=>{
      farmerName:req.body.farmerName && req.body.farmerName,
      retailerId:new mongoose.Types.ObjectId(req.body.retailer_id),
      requestId:new mongoose.Types.ObjectId(req.body._id),
-     productsForRequest:request.products
+     productsForRequest:request.products,
+     paymentDueDate:loanDueDate
    })
 
 
