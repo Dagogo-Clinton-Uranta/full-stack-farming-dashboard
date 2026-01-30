@@ -199,6 +199,8 @@ const retailer = new Retailer({
   utilityBillUrl: req.body.utilityBill ?? " ", //checked
   utilityType: req.body.utilityType ?? " ", //checked
   yearsInBusiness: req.body.businessTenure ?? " ", //checked
+  totalCollected:0,
+  totaDisbursed:0
 });
 
 
@@ -289,6 +291,7 @@ const sesClient = new SESClient({
 //@desc  Create a retailerProduct
 //@route POST /api/retailer-product/add
 //@access Public
+//THIS IS NOT IN USE ANYMORE - JAN 30 2026  -DAGOGO
 const addNewRetailer = asyncHandler(async (req,res)=>{
   res.header("Access-Control-Allow-Origin","*")
 

@@ -374,13 +374,20 @@ const updateRequestDetails = asyncHandler(async (req,res)=>{
       const extractedAmount = Number(
         amountString.replace(/[^0-9.]/g, "")
       );
+
+
+      const currentDisbursed = Number(retailerFound.totalDisbursed || 0);
+      const  newDisbursed = currentDisbursed + extractedAmount
+
+      
     
       const currentBalance = Number(retailerFound.availableBalance || 0);
     
       // Subtract and prevent negative balance
       const newBalance = currentBalance - extractedAmount;
       retailerFound.availableBalance = newBalance /*< 0 ? 0 : newBalance*/;
-    
+      retailerFound.totalDisbursed = newDisbursed
+      
       retailerFound.updatedAt = new Date();
     
       await retailerFound.save();
@@ -548,13 +555,22 @@ const payOffRequest = asyncHandler(async (req,res)=>{
       );
     
       const currentBalance = Number(retailerFound.availableBalance || 0);
+
+      const currentCollected = Number(retailerFound.totalCollected || 0);
+      const currentProfit = Number(retailerFound.currentProfit || 0);
     
       // Subtract and prevent negative balance
       const newBalance = currentBalance + (extractedAmount);
+      const  newCollected = currentCollected + extractedAmount
+
       retailerFound.availableBalance = newBalance /*< 0 ? 0 : newBalance;*/
-    
+      retailerFound.totalCollected = newCollected
+
+     
+
+
       retailerFound.updatedAt = new Date();
-      retailerFound.profit = (extractedAmount*0.2)
+      retailerFound.profit = currentProfit+ (extractedAmount*0.2)  //is this cumulative profit or just a one tim
 
       await retailerFound.save();
     }
