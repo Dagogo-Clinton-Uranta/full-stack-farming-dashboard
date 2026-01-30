@@ -330,10 +330,10 @@ export default function ViewRetailersPage3() {
               <MetricCard title="Total Loans Generated" value={loansByThisRetailer?loansByThisRetailer.length:0  } subtext="Lifetime" />
             </Grid>
             <Grid item xs={12} md={3}>
-              <MetricCard title="Total Disbursed" value="₦ 1.9M" subtext="All time" />
+              <MetricCard title="Total Disbursed" value={`₦${retailerInFocus?.totalDisbursed || 0}`} subtext="All time" />
             </Grid>
             <Grid item xs={12} md={3}>
-              <MetricCard title="Total Collected" value="₦1.6M" subtext="84% collection rate" color="success" />
+              <MetricCard title="Total Collected" value={`₦${retailerInFocus?.totalCollected || 0}`} subtext="84% collection rate" color="success" />
             </Grid>
             <Grid item xs={12} md={3}>
               <MetricCard title="Default Rate" value="3.8%" subtext="Healthy" color="success" />
