@@ -293,6 +293,13 @@ export default function FormsStatsLong({ forms }) {
 
                                 navigate('/dashboard/farmer-credit-analysis-form-2')
                               }
+                              else if (
+                                params.row.title.includes('Retailer Reset Password') ||
+                                params.row.title.includes('retailer reset')|| params.row.title.toLowerCase().includes('retailer reset')
+                              ) {
+
+                                navigate('/dashboard/retailer-reset-password-form')
+                              }
                               else if( params.row.title.includes('Generate Farmers Score Form')||params.row.title.toLowerCase().includes('generate farmers score form') ){
                               navigate('/dashboard/generate-credit-score-form')
                             }
@@ -341,7 +348,15 @@ export default function FormsStatsLong({ forms }) {
                             ) {
 
                               navigate('/dashboard/farmer-credit-analysis-form-2')
-                            } 
+                            }
+                            else if (
+                              params.row.title.includes('Retailer Reset Password') ||
+                              params.row.title.includes('retailer reset')|| params.row.title.toLowerCase().includes('retailer reset')
+                            ) {
+
+                              navigate('/dashboard/retailer-reset-password-form')
+                            }
+                             
                             else if( params.row.title.includes('Generate Farmers Score Form')||params.row.title.toLowerCase().includes('generate Farmers score form') ){
                               navigate('/dashboard/generate-credit-score-form')
                             }
