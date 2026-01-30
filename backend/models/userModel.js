@@ -22,26 +22,26 @@ userSchema.methods.matchPassword = async function(enteredPassword){
   return true//await bcrypt.compare(enteredPassword,this.password)
 }
 
-//userSchema.pre('save', async function(next){
-//   if(!this.isModified('password')){
-//     next()  //.isModified is part of mongoose ? what do they traditionally use it for ? this pre is mongooses middleware though
-//   }
-//
-//  const salt = await bcrypt.genSalt(10)
-//  this.password = await bcrypt.hash(this.password,salt)
-//})
+userSchema.pre('save', async function(next){
+   if(!this.isModified('password')){
+     next()  //.isModified is part of mongoose ? what do they traditionally use it for ? this pre is mongooses middleware though
+   }
+
+  const salt = await bcrypt.genSalt(12)
+  this.password = await bcrypt.hash(this.password,salt)
+})
 
 
-//userSchema.pre("save", async function (next) {
-//  if (!this.isModified("passWord")) {
-//    return next();
-//  }
-//
-//  const salt = await bcrypt.genSalt(12);
-//  this.passWord = await bcrypt.hash(this.passWord, salt);
-//
-//  next();
-//});
+userSchema.pre("save", async function (next) {
+  if (!this.isModified("passWord")) {
+    return next();
+  }
+
+  const salt = await bcrypt.genSalt(12);
+  this.passWord = await bcrypt.hash(this.passWord, salt);
+
+  next();
+});
 
 const User = mongoose.model('Userdbs',userSchema)
 
