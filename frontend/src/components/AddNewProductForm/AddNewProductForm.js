@@ -274,8 +274,8 @@ export default function AddNewProductForm() {
 
  const [productName,setProductName] = useState('')
  const [price,setPrice] = useState('')
- const [nextHarvestDate,setNextHarvestDate] = useState('')
- const [nextHarvestQuantity,setNextHarvestQuantity] = useState('')
+ const [type,setType] = useState('')
+ const [harvestCycle,setHarvestCycle] = useState('')
  const [unitQuantity,setUnitQuantity] = useState('')
 
  const [image,setImage] = useState({
@@ -288,8 +288,8 @@ export default function AddNewProductForm() {
 const stateSetters = {
   setProductName,
   setPrice,
-  setNextHarvestDate,
-  setNextHarvestQuantity,
+  setType,
+  setHarvestCycle,
   setUnitQuantity,
   setImage
   };
@@ -320,8 +320,8 @@ const stateSetters = {
  useEffect(()=>{
 
   setPrice()
- setNextHarvestDate()
-setNextHarvestQuantity()
+ setType()
+setHarvestCycle()
 setUnitQuantity()
 
 
@@ -334,8 +334,8 @@ setUnitQuantity()
    name:productName,
    unitQuantity:unitQuantity/*formValues1['Unit Quantity']*/,
    localPrice:price/*formValues1['Price']*/,
-    nextHarvestDate:nextHarvestDate/*formValues2['Price(Base)']*/,
-    nextHarvestQuantity:nextHarvestQuantity/*formValues2['Price(High)']*/,
+    type:type/*formValues2['Price(Base)']*/,
+    harvestcycle:harvestCycle/*formValues2['Price(High)']*/,
    image:image.selectedFile
    }
 
@@ -640,10 +640,10 @@ if(productFound){
       
 <>
 <TextField
-          key={"next Harvest Date"}
-          label={"Next Harvest Date"}
-          value={nextHarvestDate}
-          onChange={(e)=>{setNextHarvestDate(e.target.value);console.log("NEXT HARVEST DATE-->",e.target.value) } /*handleChange1(promptKey)*/}
+          key={"type"}
+          label={"Type"}
+          value={type}
+          onChange={(e)=>{setType(e.target.value);console.log("NEXT HARVEST DATE-->",e.target.value) } /*handleChange1(promptKey)*/}
           sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
@@ -655,10 +655,10 @@ if(productFound){
         />
 
 <TextField
-          key={"next Harvest Quantity"}
-          label={"Next Harvest Quantity"}
-          value={nextHarvestQuantity}
-          onChange={(e)=>{setNextHarvestQuantity(e.target.value);console.log("NEXT HARVEST QUANTITY-->",e.target.value)} /*handleChange1(promptKey)*/}
+          key={"harvest Cycle"}
+          label={"Harvest Cycle"}
+          value={harvestCycle}
+          onChange={(e)=>{setHarvestCycle(e.target.value);console.log("NEXT HARVEST QUANTITY-->",e.target.value)} /*handleChange1(promptKey)*/}
           sx={{ color: 'black',maxWidth:{xs:"16rem",sm:"100%"} }}
           InputLabelProps={{ shrink: true }}
           InputProps={{
