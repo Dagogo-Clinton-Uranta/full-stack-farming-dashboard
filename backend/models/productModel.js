@@ -39,13 +39,13 @@ const productSchema =  mongoose.Schema({
         basePrice:{type:String ,required:false ,default:"0"},
         image:{type:String ,required:false ,default:"0"},
         highPrice:{type:String ,required:false ,default:"0"},
-        nextHarvestDate:{type:String ,required:false ,default:"0"},
-        nextHarvestQuantity:{type:String ,required:false ,default:"0"},
+        harvestcycle:{type:String ,required:false },
+        type:{type:String ,required:false},
         otherNames:[nameSchema]
 
 
 
-},{timestamps:true,strict:false /*you want a createdAt? you add timestamps:true*/})
+},{timestamps:true,strict:false })
 
 
 const Product = mongoose.model('Products',productSchema)

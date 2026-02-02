@@ -52,8 +52,8 @@ const updateProduce = asyncHandler(async (req,res)=>{
    if(product){
     product.name = req.body.name?req.body.name:product.name
      product.localPrice = req.body.localPrice?req.body.localPrice:product.localPrice
-     product.nextHarvestDate = req.body.nextHarvestDate?req.body.nextHarvestDate:product.nextHarvestDate
-     product.nextHarvestQuantity =  req.body.nextHarvestQuantity?req.body.nextHarvestQuantity:product.nextHarvestQuantity
+     product.harvestcycle = req.body.harvestcycle?req.body.harvestcycle:product.harvestcycle
+     product.type =  req.body.type?req.body.type:product.type
      product.unitQuantity  = req.body.unitQuantity?req.body.unitQuantity:product.unitQuantity
 
      console.log('FOR THE product WE FOUND TO UPDATE INPUTS, INPUTS ARE-->',product)

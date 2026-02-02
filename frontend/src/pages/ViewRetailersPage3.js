@@ -336,7 +336,7 @@ export default function ViewRetailersPage3() {
               <MetricCard title="Total Collected" value={`₦${retailerInFocus?.totalCollected || 0}`} subtext="84% collection rate" color="success" />
             </Grid>
             <Grid item xs={12} md={3}>
-              <MetricCard title="Default Rate" value="3.8%" subtext="Healthy" color="success" />
+              <MetricCard title="Default Rate" value="0%" subtext="Healthy" color="success" />
             </Grid>
           </Grid>
 

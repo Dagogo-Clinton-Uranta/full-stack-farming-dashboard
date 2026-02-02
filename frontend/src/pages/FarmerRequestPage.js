@@ -107,7 +107,7 @@ setActiveButton('Credit');
   const { myGroups, isLoading,farmerInFocus,agentInFocus,currentDepositsToDisplay,productsForRequestInFocus,requestInFocus} = useSelector((state) => state.group);
   //const { students } = useSelector((state) => state.student);
   
-  console.log("farmer in focus is PROFILE PAGE INPUTS-->",farmerInFocus)
+  console.log("REQUEST in focus is PROFILE PAGE INPUTS-->",requestInFocus)
 
 
 useEffect(()=>{
@@ -125,7 +125,10 @@ useEffect(()=>{
 let productsRequestedWithUpdatedQuantities = productsForRequestInFocus && productsForRequestInFocus.length > 0? productsForRequestInFocus.map((product)=>(
 {
   ...product,
-  quantityRequested:requestInFocus && requestInFocus.quantities && requestInFocus.quantities.filter((item)=>(item.productId === product._id)) && (requestInFocus.quantities && requestInFocus.quantities.filter((item)=>(item.productId === product._id)))[0] && (requestInFocus.quantities && requestInFocus.quantities.filter((item)=>(item.productId === product._id)))[0].quantity ? (requestInFocus.quantities.filter((item)=>(item.productId === product._id)))[0].quantity:"1"
+  quantityRequested:requestInFocus && requestInFocus.quantities  && requestInFocus.quantities.length> 0 && requestInFocus.quantities.filter((item)=>(item.productId === product._id)) && (requestInFocus.quantities && requestInFocus.quantities.filter((item)=>(item.productId === product._id)))[0] && (requestInFocus.quantities && requestInFocus.quantities.filter((item)=>(item.productId === product._id)))[0].quantity ? (requestInFocus.quantities.filter((item)=>(item.productId === product._id)))[0].quantity:
+  requestInFocus && requestInFocus.products && requestInFocus.products.length > 0 &&  requestInFocus.products.filter((item)=>(item.productId === product._id)) && (requestInFocus.products && requestInFocus.products.filter((item)=>(item.productId === product.product)))[0] && (requestInFocus.products && requestInFocus.products.filter((item)=>(item.productId === product.product)))[0].quantity ? (requestInFocus.products.filter((item)=>(item.productId === product.product)))[0].quantity
+  :
+  "1"
 }
 )):[]
 

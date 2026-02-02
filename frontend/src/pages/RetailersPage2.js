@@ -228,7 +228,7 @@ export default function RetailersPage2() {
               />
             </Grid>
             <Grid item xs={12} sm={6} md={2.4}>
-              <StatCard title="Default Rate" value="3.9" subtext=">10% default rate" />
+              <StatCard title="Default Rate" value="0" subtext=">10% default rate" />
             </Grid>
           </Grid>
 

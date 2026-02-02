@@ -18,6 +18,7 @@ const requestsSchema =  mongoose.Schema({
         form_id:{type:mongoose.Schema.Types.ObjectId,required:false},
         retailer_id:{type:mongoose.Schema.Types.ObjectId,required:false},
        retailer_farmer_id:{type:mongoose.Schema.Types.ObjectId,required:false},
+       cropRequestedId:{type:mongoose.Schema.Types.ObjectId,required:false},
       
         totalAmount:{type:String,required:false},
         status:{type:String,required:false},

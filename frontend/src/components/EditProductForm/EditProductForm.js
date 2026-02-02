@@ -304,7 +304,7 @@ setUnitQuantity(productInFocus.unitQuantity)
    localPrice:price/*formValues1['Price']*/,
    // nextHarvestDate:nextHarvestDate/*formValues2['Price(Base)']*/,
     type:type,
-    harvestCycle:harvestCycle,
+    harvestcycle:harvestCycle,
      
    }
 

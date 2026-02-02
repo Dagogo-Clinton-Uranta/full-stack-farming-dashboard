@@ -344,9 +344,9 @@ const updateRequestDetails = asyncHandler(async (req,res)=>{
    loanDueDate.setDate(loanDueDate.getDate() + 90);
   
     //FIND THE CROP FROM ITS ID , GET THE HARVEST CYCLE, WHICH IS A STRING (E.G 30 DAYS), THEN CONVERT THE NUMBER OF DAYS AND ADD TO THE NEW DEW DATE
-  if(req.body.cropIdInvolvedInRequest){
+  if(req.body.cropRequestedId){
      
-    const cropObjectId = new mongoose.Types.ObjectId(req.body.cropIdInvolvedInRequest)
+    const cropObjectId = new mongoose.Types.ObjectId(req.body.cropRequestedId)
     let cropProduct= await Product.findById(cropObjectId)
     console.log('BACKEND FOR UPDATING cropProduct DETAILS HAS BEEN REACHED--->',req.body)
     
