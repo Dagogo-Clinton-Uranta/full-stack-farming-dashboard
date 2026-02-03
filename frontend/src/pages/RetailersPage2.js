@@ -266,7 +266,7 @@ export default function RetailersPage2() {
 
           {/* Charts and At Risk Section */}
           <Grid container spacing={3} sx={{ mb: 4 }}>
-            <Grid item xs={12} md={8}>
+            <Grid item xs={12} md={8} sx={{height:"20rem"}}>
               <Card variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
                 <Typography variant="h6" sx={{ mb: 3, fontWeight: 600 }}>
                   Retailer Activity Trend
@@ -292,7 +292,7 @@ export default function RetailersPage2() {
                 </Box>
               </Card>
             </Grid>
-            <Grid item xs={12} md={4}>
+            <Grid item xs={12} md={4} sx={{height:"26.6rem"}}>
               <Card variant="outlined" sx={{ p: 3, borderRadius: 3, bgcolor: '#FDFDFD', height: '100%' }}>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 3 }}>
                   <Typography variant="h6" sx={{ fontWeight: 600 }}>
