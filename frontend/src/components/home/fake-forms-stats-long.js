@@ -340,7 +340,17 @@ const columns =
         width: 90,
         height: 450,
         renderCell: (params) => {
-          return <div style={{ fontsize: '1rem' }}>₦{params.row.totalAmount || '48,602'}</div>;
+          return <div style={{ fontsize: '1rem' }}>₦{
+            params.row.products
+           ? params.row.products
+               .reduce(
+                 (sum, product) =>
+                   sum + (product.price && product.quantity ?Number(product.price)*Number(product.quantity): 0),
+                 0
+               )
+               .toLocaleString()
+  : params.row.totalAmount || '48,602'
+            }</div>;
         },
       },
       // { field: 'invoice', headerName: ' Invoice', width: 170,height:450, renderCell: (params) => {
