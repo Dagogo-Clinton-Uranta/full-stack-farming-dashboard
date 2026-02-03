@@ -125,8 +125,9 @@ useEffect(()=>{
 let productsRequestedWithUpdatedQuantities = productsForRequestInFocus && productsForRequestInFocus.length > 0? productsForRequestInFocus.map((product)=>(
 {
   ...product,
-  quantityRequested:requestInFocus && requestInFocus.quantities  && requestInFocus.quantities.length> 0 && requestInFocus.quantities.filter((item)=>(item.productId === product._id)) && (requestInFocus.quantities && requestInFocus.quantities.filter((item)=>(item.productId === product._id)))[0] && (requestInFocus.quantities && requestInFocus.quantities.filter((item)=>(item.productId === product._id)))[0].quantity ? (requestInFocus.quantities.filter((item)=>(item.productId === product._id)))[0].quantity:
-  requestInFocus && requestInFocus.products && requestInFocus.products.length > 0 &&  requestInFocus.products.filter((item)=>(item.productId === product._id)) && (requestInFocus.products && requestInFocus.products.filter((item)=>(item.productId === product.product)))[0] && (requestInFocus.products && requestInFocus.products.filter((item)=>(item.productId === product.product)))[0].quantity ? (requestInFocus.products.filter((item)=>(item.productId === product.product)))[0].quantity
+  quantityRequested:requestInFocus && requestInFocus.products && requestInFocus.products.length > 0 &&  requestInFocus.products.filter((item)=>(item.product === product._id)) && (requestInFocus.products && requestInFocus.products.filter((item)=>(item.product === product._id)))[0] && (requestInFocus.products && requestInFocus.products.filter((item)=>(item.product === product._id)))[0].quantity ? (requestInFocus.products.filter((item)=>(item.product === product._id)))[0].quantity
+  :
+  requestInFocus && requestInFocus.quantities  && requestInFocus.quantities.length> 0 && requestInFocus.quantities.filter((item)=>(item.productId === product._id)) && (requestInFocus.quantities && requestInFocus.quantities.filter((item)=>(item.productId === product._id)))[0] && (requestInFocus.quantities && requestInFocus.quantities.filter((item)=>(item.productId === product._id)))[0].quantity ? (requestInFocus.quantities.filter((item)=>(item.productId === product._id)))[0].quantity
   :
   "1"
 }
