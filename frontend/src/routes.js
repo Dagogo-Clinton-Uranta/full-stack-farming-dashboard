@@ -191,7 +191,7 @@ export default function Router() {
    { path: 'edit-farmer', element: <EditFarmerPage /> },
    { path: 'view-retailer', element: <ViewRetailersPage /> },
    { path: 'view-retailer-2', element: <ViewRetailersPage2 /> },
-   /*{ path: 'view-retailer-3', element: <ViewRetailersPage3 /> },*/
+   { path: 'view-retailer-3', element: <ViewRetailersPage3 /> },
    { path: 'view-retailer-loan', element: <FarmerLoanDetailView /> },
    { path: 'view-form', element: <ViewFormsPage /> },
    { path: 'fill-form', element: <FillFormsPage /> },
