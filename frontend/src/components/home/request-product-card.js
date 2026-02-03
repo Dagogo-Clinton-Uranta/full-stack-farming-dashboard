@@ -94,7 +94,9 @@ const RequestProductCard = ({requestProducts}) => {
               
 
               {/* Price next to description, 2rem to the right */}
-              <Box sx={{ml:"80%",position:"relative",top:"-2.2rem",display:"flex", justifyContent:"center",alignItems:"center",gap:"1.5rem"}}>
+              <Box sx={{ml:"80%",position:"relative",top:"-2.2rem",display:"flex", justifyContent:"space-between",alignItems:"center",gap:"1.5rem",width:"20rem"}}>
+                  
+              <Box sx={{display:"flex", justifyContent:"space-between",alignItems:"center",width:"14rem" }}>
                   <Typography
                       variant="subtitle1"
                       fontWeight={500}
@@ -121,11 +123,13 @@ const RequestProductCard = ({requestProducts}) => {
                       {item.quantityRequested}
                     </Typography>
 
+                </Box>
+
 
                     <Typography
                       variant="subtitle1"
                       fontWeight={500}
-                      sx={{ whiteSpace: 'nowrap',marginLeft:"6rem" }}
+                      sx={{ whiteSpace: 'nowrap',marginLeft:"6rem",textAlign:"right"}}
                     >
                       {(parseCurrency(item.price) * item.quantityRequested).toLocaleString()}
 
@@ -207,9 +211,9 @@ const RequestProductCard = ({requestProducts}) => {
             bgcolor: '#f9f9f9',
           }}
         >
-          <Grid container alignItems="center" justifyContent="space-between" spacing={2}>
+          <Grid container alignItems="center" justifyContent="space-between" spacing={2} >
             {/* Left Section: Image + Text */}
-            <Grid item container xs={12} sm={9}>
+            <Grid item container xs={12} sm={9}  sx={{width:"25rem"}}>
               <Box display="flex" alignItems="center">
                 {/* Image Placeholder */}
                 <Box
@@ -246,7 +250,7 @@ const RequestProductCard = ({requestProducts}) => {
               
 
               {/* Price next to description, 2rem to the right */}
-              <Box sx={{ml:"80%",position:"relative",top:"-2.2rem",display:"flex", justifyContent:"center",alignItems:"center",gap:"1.5rem"}}>
+              <Box sx={{ml:"80%",position:"relative",top:"-2.2rem",display:"flex", justifyContent:"space-between",alignItems:"center",gap:"1.5rem"}}>
                   <Typography
                       variant="subtitle1"
                       fontWeight={500}
@@ -277,7 +281,7 @@ const RequestProductCard = ({requestProducts}) => {
                     <Typography
                       variant="subtitle1"
                       fontWeight={500}
-                      sx={{ whiteSpace: 'nowrap',marginLeft:"6.5rem" }}
+                      sx={{ whiteSpace: 'nowrap',marginLeft:"8rem",textAlign:"right"}}
                     >
                       {
                        requestProducts &&
