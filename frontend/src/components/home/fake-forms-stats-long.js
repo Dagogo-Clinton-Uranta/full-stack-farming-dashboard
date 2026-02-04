@@ -425,7 +425,8 @@ export default function FakeFormsStatsLong({ forms }) {
           }}
           //getRowClassName={(params) =>(classes.row)}
           onCellClick={handleCellClick}
-          rows={forms}
+          // rows={forms}
+          rows={[...(forms || [])].sort((a, b) => new Date(a.updatedAt || a.approvedDate) - new Date(b.updatedAt || b.approvedDate))}
           rowHeight={80}
           disableSelectionOnClick
           columns={columns.map((col, index) => {
@@ -621,6 +622,9 @@ export default function FakeFormsStatsLong({ forms }) {
           initialState={{
             pagination: {
               paginationModel: { page: 0, pageSize: 10 },
+            },
+            sorting: {
+              sortModel: [{ field: 'approvedDate', sort: 'desc' }],
             },
           }}
           pageSizeOptions={[10]}
