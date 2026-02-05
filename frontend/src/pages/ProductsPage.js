@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import { Grid, Container, Typography, FormControl, Box, Select, MenuItem, Button, CircularProgress } from '@mui/material';
+import { Grid, Container, InputLabel, FormControl, Box, Select, MenuItem, Button, CircularProgress } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { useNavigate,useParams } from 'react-router-dom';
 
@@ -111,10 +111,10 @@ export default function CropsPage() {
   const { students } = useSelector((state) => state.student);
 
 
-  const [selectedClass, setSelectedClass] = useState(/.*/ );
-  const [selectedSection, setSelectedSection] = useState(/.*/ );
+  const [selectedClass, setSelectedClass] = useState('');
+  const [selectedSection, setSelectedSection] = useState('');
   const [selectedFilter, setSelectedFilter] = useState(''); /**not using regular expressions here */
-  const [selectedLocation, setSelectedLocation] = useState(/.*/ );
+  const [selectedLocation, setSelectedLocation] = useState('');
   const [loadingPage,setLoadingPage] = useState(false)
 
   useEffect(()=>{
@@ -637,14 +637,31 @@ useEffect(()=>{
                  <Grid xs={12} sm={6} md={2} item sx={{mb: 0, 
                    "@media (max-width: 768px)": { width: "100%" }
                  }}>
-             <FormControl sx={{ minWidth: 140, background: 'white', 
+             <FormControl sx={{ minWidth: 140, background: 'white',
                "@media (max-width: 768px)": { minWidth: "100%", width: "100%" }
              }}>
+              {/* <InputLabel id="select-location-label">Select Location</InputLabel> */}
                   <Select
                     value={selectedLocation}
-                    onChange={(e) => {setSelectedLocation(e.target.value); dispatch(filterFarmersByLocation(e.target.value,allFarmers,filteredFarmers,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter ))  }}
+                    onChange={(e) => {
+                      const nextValue = e.target.value;
+                      setSelectedLocation(nextValue);
+                      const locationFilter = nextValue === '' ? '' : nextValue;
+                      dispatch(
+                        filterFarmersByLocation(
+                          locationFilter,
+                          allFarmers,
+                          filteredFarmers,
+                          page,
+                          currentLocationFilter,
+                          currentCropFilter,
+                          currentCropTypeFilter
+                        )
+                      );
+                    }}
+                    labelId="select-location-label"
+                    label="Select Location"
                     displayEmpty
-                    label=""
                     sx={{
                       height: 45,
                       minWidth: 140,
@@ -652,14 +669,13 @@ useEffect(()=>{
                       "@media (max-width: 768px)": { minWidth: "100%", width: "100%" }
                     }}
                   >
-                    <MenuItem value="">
+                    <MenuItem value="" disabled>
                       Select Location
                     </MenuItem>
-            
                     <MenuItem value={"Sénégal"}>Sénégal</MenuItem>
                     <MenuItem value={"Nigeria"}>Nigeria</MenuItem>
                     <MenuItem value={"Cameroon"}>Cameroon</MenuItem>
-                    <MenuItem value={/.*/ }>Clear Filter</MenuItem>
+                     {/* <MenuItem value=""> Clear Filter </MenuItem> */}
                    
                   </Select>
                 </FormControl>
@@ -674,11 +690,28 @@ useEffect(()=>{
              <FormControl sx={{ minWidth: 140, background: 'white', 
                "@media (max-width: 768px)": { minWidth: "100%", width: "100%" }
              }}>
+                  {/* <InputLabel id="select-crop-type-label">Select Crop Type</InputLabel> */}
                   <Select
                     value={selectedClass}
-                    onChange={(e) => {setSelectedClass(e.target.value);dispatch(filterFarmersByCropType(e.target.value,allFarmers,filteredFarmers,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter)) }  }
+                    onChange={(e) => {
+                      const nextValue = e.target.value;
+                      setSelectedClass(nextValue);
+                      const cropTypeFilter = nextValue === '' ? '' : nextValue;
+                      dispatch(
+                        filterFarmersByCropType(
+                          cropTypeFilter,
+                          allFarmers,
+                          filteredFarmers,
+                          page,
+                          currentLocationFilter,
+                          currentCropFilter,
+                          currentCropTypeFilter
+                        )
+                      );
+                    }}
+                    labelId="select-crop-type-label"
+                    label="Select Crop Type"
                     displayEmpty
-                    label=""
                     sx={{
                       height: 45,
                       minWidth: 140,
@@ -686,16 +719,16 @@ useEffect(()=>{
                       "@media (max-width: 768px)": { minWidth: "100%", width: "100%" }
                     }}
                   >
-                    <MenuItem value="">
+                    <MenuItem value="" disabled>
                       Select Crop Type
                     </MenuItem>
                 <MenuItem value={'Cash Crops'}>Cash Crops</MenuItem>
                 <MenuItem value={'Forage Crops'}>Forage Crops</MenuItem>
                 <MenuItem value={'Fibre Crops'}>Fibre Crops</MenuItem>
                 <MenuItem value={'Oil Crops'}>Oil Crops</MenuItem>
-                <MenuItem value={/.*/ }>
+                {/* <MenuItem value="">
                       Clear Filter
-                    </MenuItem>
+                    </MenuItem> */}
                
                   </Select>
                 </FormControl>
@@ -712,9 +745,25 @@ useEffect(()=>{
             }}>
                  <Select
                    value={selectedSection}
-                   onChange={(e) => {setSelectedSection(e.target.value) ; dispatch(filterFarmersByCrop(e.target.value,allFarmers,filteredFarmers,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter))  } }
+                   onChange={(e) => {
+                     const nextValue = e.target.value;
+                     setSelectedSection(nextValue);
+                     const cropFilter = nextValue === '' ? '' : nextValue;
+                     dispatch(
+                       filterFarmersByCrop(
+                         cropFilter,
+                         allFarmers,
+                         filteredFarmers,
+                         page,
+                         currentLocationFilter,
+                         currentCropFilter,
+                         currentCropTypeFilter
+                       )
+                     );
+                   }}
+                   labelId="select-crop-label"
+                   label="Select Crop"
                    displayEmpty
-                   label=""
                    sx={{
                      height: 45,
                      minWidth: 140,
@@ -725,9 +774,9 @@ useEffect(()=>{
                    <MenuItem value="" disabled={true}>
                      Select Crop
                    </MenuItem>
-                   <MenuItem value={/.*/ }>
+                   {/* <MenuItem value="">
                      Clear Filter
-                   </MenuItem>
+                   </MenuItem> */}
                    <MenuItem value={"Mai"}>Maize</MenuItem>
                    <MenuItem value={"Tomat"}>Tomato</MenuItem>
                    <MenuItem value={"Potato"}>Potato</MenuItem>

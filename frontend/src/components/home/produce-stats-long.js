@@ -283,7 +283,7 @@ export default function ProduceStatsLong({ farmers }) {
           }}
           //getRowClassName={(params) =>(classes.row)}
           onCellClick={handleCellClick}
-          rows={farmers}
+          rows={[...(farmers || [])].sort((a, b) => new Date(a.updatedAt) - new Date(b.updatedAt))}
           rowHeight={80}
           disableSelectionOnClick
           columns={columns.map((col, index) => {
@@ -406,6 +406,9 @@ export default function ProduceStatsLong({ farmers }) {
             return col;
           })}
           initialState={{
+            sorting: {
+              sortModel: [{ field: 'updatedAt', sort: 'desc' }],
+            },
             pagination: {
               paginationModel: { page: 0, pageSize: 10 },
             },

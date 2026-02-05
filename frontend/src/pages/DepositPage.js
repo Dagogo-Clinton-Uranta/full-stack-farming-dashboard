@@ -352,9 +352,9 @@ export default function DepositPage() {
                     <MenuItem value={"Sénégal"}>Sénégal</MenuItem>
                     <MenuItem value={"Nigeria"}>Nigeria</MenuItem>
                     <MenuItem value={"Cameroon"}>Cameroon</MenuItem>
-                    <MenuItem value={false}>
+                    {/* <MenuItem value={false}>
                       Clear Filter
-                    </MenuItem>
+                    </MenuItem> */}
                    
                   </Select>
                 </FormControl>

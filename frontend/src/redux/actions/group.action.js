@@ -3169,6 +3169,17 @@ export const filterResponsesByAgent = (agent_user_id,page,allResponses,filteredR
  
   console.log("BY AGENT ID I GOT IS--->",agent_user_id)
   //console.log("ABOUT TO SORT BY AGENT, ALL RESPONSES IS--->",allResponses)
+if(!agent_user_id){
+  if(selectedFormFilterRegex){
+    sortedFilteredResponses = allResponses.filter((item) => (
+      item.formName && selectedFormFilterRegex.test(item.formName)
+    ));
+  } else {
+    sortedFilteredResponses = allResponses;
+  }
+  sortedAllResponses = allResponses;
+}
+else
 if(!selectedForm){  
 
   // Filter agent selected first
@@ -3548,6 +3559,20 @@ export const filterFarmersByAgent = (agent_user_id,allFarmers,filteredFarmers,cu
 
 
 
+if(!agent_user_id){
+  sortedFilteredFarmers = allFarmers
+    .filter(item => (
+      item.locationName && currentLocationFilterRegex.test(item.locationName)
+    ))
+    .filter(item => (
+      (item.farming_crop && currentCropFilterRegex.test(item.farming_crop)) ||
+      (item.crop_types && currentCropFilterRegex.test(item.crop_types)) ||
+      (item.what_crop_are_you_farming && currentCropFilterRegex.test(item.what_crop_are_you_farming)) ||
+      (item.produce && currentCropFilterRegex.test(item.produce))
+    ));
+  sortedAllFarmers = allFarmers;
+}
+else
 if (!selectedForm) {
   // Filter by other saved filters
  sortedFilteredFarmers = allFarmers
