@@ -245,7 +245,7 @@ export default function ProduceStatsLong({ farmers }) {
   const [loading, setLoading] = React.useState(false);
 
   return (
-    <div style={{ height: 700, width: '100%' }}>
+    <div style={{ height: 950, width: '100%' }}>
       {!classes.row ? (
         <CircularProgress />
       ) : (

@@ -222,7 +222,7 @@ export default function RetailersPage2() {
             </Grid>
             <Grid item xs={12} sm={6} md={2.4}>
               <StatCard
-                title="Repayments Processed"
+                title="Repayments"
                 value={"0" }
                 subtext="Total collected"
               />
@@ -343,7 +343,7 @@ export default function RetailersPage2() {
                 </TableRow>
               </TableHead>
               <TableBody>
-                {allRetailers.map((retailer, index) => (
+                {allRetailers && [...allRetailers].sort((a,b)=>(new Date(b.createdAt) - new Date(a.createdAt)) ).map((retailer, index) => (
                   <TableRow key={index} hover>
                     <TableCell>
                       <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
