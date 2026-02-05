@@ -102,7 +102,7 @@ setTimeout(()=>{
   const forcedId =  []
   //sort requests in order of createdAt here
   const sortedRequests = [...allRequests].sort(
-    (a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)
+    (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
   ) 
 
   console.log("ARE THEY IN ORDER OF LATEST ?--->",sortedRequests)

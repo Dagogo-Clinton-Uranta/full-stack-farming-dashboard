@@ -26,12 +26,16 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchRetailerById } from 'src/redux/actions/group.action';
+import { deleteRetailer, fetchAllRetailerProducts, fetchRetailerById, fetchRetailerProductsForOneRetailer } from 'src/redux/actions/group.action';
 
 // @mui
 import { useTheme, styled } from '@mui/material/styles';
 import { Search as SearchIcon, Add as AddIcon, MoreHoriz as MoreIcon } from '@mui/icons-material';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import { BsPencil } from 'react-icons/bs';
+import { IoEyeOutline } from 'react-icons/io5';
+import { CiTrash } from 'react-icons/ci';
+import { clearRetailerInFocus } from 'src/redux/reducers/group.slice';
 export default function RetailersPage2() {
   const theme = useTheme();
   const { page } = useParams();
@@ -44,6 +48,7 @@ export default function RetailersPage2() {
 
   const [selectedAgent, setSelectedAgent] = useState(/.*/);
   const [loadingPage, setLoadingPage] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     setTimeout(() => {
@@ -363,22 +368,27 @@ export default function RetailersPage2() {
                     <TableCell>
                       <Typography variant="body2">{retailer.companyAddress.split(',').slice(-2).join(',')}</Typography>
                     </TableCell>
+                   
                     <TableCell>
                       <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                        {retailer.disbursed || '₦0'}
+                        {retailer.totalDisbursed || '₦0'}
                       </Typography>
                       <Typography variant="caption" color="textSecondary">
                         {retailer.transactions || '0 '} Transactions
                       </Typography>
                     </TableCell>
+                   
+                   
                     <TableCell>
                       <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                        ₦{retailer.profit?.toLocaleString()}
+                        ₦{retailer.totalCollected?.toLocaleString()}
                       </Typography>
                       <Typography variant="caption" color="textSecondary">
                         {retailer.transactions || '0 '}Transactions
                       </Typography>
                     </TableCell>
+
+
                     <TableCell>
                       {console.log("THIS RETAILER IS--->",retailer)}
                       <Typography variant="body2">{allLoans?.filter((item) => (item.retailerId === retailer._id))?allLoans?.filter((item) => (item.retailerId === retailer._id)).length:0  }</Typography>
@@ -403,16 +413,97 @@ export default function RetailersPage2() {
                     </TableCell>
                     <TableCell
                       align="right"
-                      onClick={() => {
-                        dispatch(fetchRetailerById(retailer._id));
-                        setTimeout(() => {
-                          navigate('/dashboard/view-retailer-3');
-                        }, 1200);
-                      }}
+                      style={{ display: 'flex',border:"none"}}
+                     // onClick={() => {
+                     //   dispatch(fetchRetailerById(retailer._id));
+                     //   setTimeout(() => {
+                     //     navigate('/dashboard/view-retailer-3');
+                     //   }, 1200);
+                     // }}
                     >
-                      <IconButton size="small">
+                     {/* <IconButton size="small">
                         <MoreIcon />
-                      </IconButton>
+                      </IconButton> */}
+                       
+
+                      <div style={{ display: 'flex',flexDirection:"row",alignItems:"center",width:"100%", gap: '0.15rem',position:"relative",top:"1.5rem" }}>
+                         
+                         <span
+                             onClick={() => {
+                               setLoading(true);
+                               if (retailer) {
+                                 //dispatch(saveRetailerInFocus(params.row));
+                                 dispatch(fetchRetailerById(retailer._id))
+                                 dispatch(fetchAllRetailerProducts(retailer._id))
+                                 dispatch(fetchRetailerProductsForOneRetailer(retailer && retailer._id))
+                               } else {
+                                 dispatch(clearRetailerInFocus(retailer));
+                               }
+                         
+                               setTimeout(() => {
+                                 navigate('/dashboard/view-retailer');
+                               }, 1700);
+                         
+                               setTimeout(() => {
+                                 setLoading(false);
+                               }, 1500);
+                             }}
+                             style={{ cursor: 'pointer', color: '#90C434', fontsize: '0.8rem' }}
+                           >
+                            <BsPencil />
+                           </span>
+                         
+                         
+                           <span
+                             onClick={() => {
+                               setLoading(true);
+                               if (retailer) {
+                                // dispatch(saveRetailerInFocus(retailer));
+                                dispatch(fetchRetailerById(retailer._id))
+                                 dispatch(fetchAllRetailerProducts(retailer._id))
+                                 dispatch(fetchRetailerProductsForOneRetailer(retailer && retailer._id))
+                               } else {
+                                 dispatch(clearRetailerInFocus(retailer));
+                               }
+                         
+                               setTimeout(() => {
+                                 navigate('/dashboard/view-retailer-3');
+                               }, 1200);
+                         
+                               setTimeout(() => {
+                                 setLoading(false);
+                               }, 1000);
+                             }}
+                             style={{ cursor: 'pointer', color: '#0A6054', fontsize: '0.8rem',marginLeft:"0.5rem"}}
+                           >
+                             <IoEyeOutline />
+                           </span>
+                         
+                         
+                           <span
+                             onClick={() => {
+                               setLoading(true);
+                               if (retailer) {
+                                 if(window.confirm("Are you sure you want to delete this retailer?")){
+                         
+                                    dispatch(deleteRetailer(retailer))
+                                 }
+                                 
+                               } 
+                         
+                               
+                         
+                               setTimeout(() => {
+                                 setLoading(false);
+                               }, 1200);
+                             }}
+                             style={{ cursor: 'pointer', color: 'gray', fontsize: '0.8rem',marginLeft:"0.5rem"}}
+                           >
+                            <CiTrash />
+                           </span>
+                         </div>
+
+
                     </TableCell>
                   </TableRow>
                 ))}

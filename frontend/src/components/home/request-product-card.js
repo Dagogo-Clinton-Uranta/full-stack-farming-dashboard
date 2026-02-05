@@ -96,13 +96,13 @@ const RequestProductCard = ({requestProducts}) => {
               {/* Price next to description, 2rem to the right */}
               <Box sx={{ml:"80%",position:"relative",top:"-2.2rem",display:"flex", justifyContent:"space-between",alignItems:"center",gap:"1.5rem",width:"20rem"}}>
                   
-              <Box sx={{display:"flex", justifyContent:"space-between",alignItems:"center",width:"14rem" }}>
+              <Box sx={{display:"flex", justifyContent:"space-between",alignItems:"center",minWidth:"8rem" }}>
                   <Typography
                       variant="subtitle1"
                       fontWeight={500}
                       sx={{ whiteSpace: 'nowrap' }}
                     >
-                      {item.price}
+                     ₦ {item.price}
                     </Typography>
 
                     <Typography
@@ -129,9 +129,9 @@ const RequestProductCard = ({requestProducts}) => {
                     <Typography
                       variant="subtitle1"
                       fontWeight={500}
-                      sx={{ whiteSpace: 'nowrap',marginLeft:"6rem",textAlign:"right"}}
+                      sx={{ whiteSpace: 'nowrap',marginLeft:"2rem",textAlign:"right",display:"flex",justifyContent:"flex-end",minWidth:"10rem"}}
                     >
-                      {(parseCurrency(item.price) * item.quantityRequested).toLocaleString()}
+                     ₦ {(parseCurrency(item.price) * item.quantityRequested).toLocaleString()}
 
                     </Typography>
               </Box>
@@ -272,7 +272,7 @@ const RequestProductCard = ({requestProducts}) => {
                     <Typography
                       variant="subtitle1"
                       fontWeight={500}
-                      sx={{ whiteSpace: 'nowrap',marginLeft:"1rem" }}
+                      sx={{ whiteSpace: 'nowrap',marginLeft:"2rem" }}
                     >
                       {'Total'}
                     </Typography>
@@ -281,9 +281,9 @@ const RequestProductCard = ({requestProducts}) => {
                     <Typography
                       variant="subtitle1"
                       fontWeight={500}
-                      sx={{ whiteSpace: 'nowrap',marginLeft:"8rem",textAlign:"right"}}
+                      sx={{ whiteSpace: 'nowrap',marginLeft:"10rem",textAlign:"right"}}
                     >
-                      {
+                     ₦ {
                        requestProducts &&
                        requestProducts.length > 0 &&
                        (
