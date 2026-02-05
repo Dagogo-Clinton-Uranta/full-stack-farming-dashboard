@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import { Grid, Container, Typography, FormControl, Box, Select, MenuItem, Button, CircularProgress } from '@mui/material';
+import { Grid, Container, Typography, FormControl, InputLabel, Box, Select, MenuItem, Button, CircularProgress } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { useNavigate,useParams } from 'react-router-dom';
 
@@ -74,11 +74,11 @@ export default function FarmersPage() {
   const { students } = useSelector((state) => state.student);
 
 
-  const [selectedClass, setSelectedClass] = useState(/.*/ );
-const [selectedAgent, setSelectedAgent] = useState(/.*/ );
-  const [selectedSection, setSelectedSection] = useState(/.*/ );
+  const [selectedClass, setSelectedClass] = useState('');
+const [selectedAgent, setSelectedAgent] = useState('');
+  const [selectedSection, setSelectedSection] = useState('');
   const [selectedFilter, setSelectedFilter] = useState(''); /**not using regular expressions here */
-  const [selectedLocation, setSelectedLocation] = useState(/.*/ );
+  const [selectedLocation, setSelectedLocation] = useState('');
   const [loadingPage,setLoadingPage] = useState(false)
 
   useEffect(()=>{
@@ -380,9 +380,25 @@ useEffect(()=>{
              }}>
                   <Select
                     value={selectedLocation}
-                    onChange={(e) => {setSelectedLocation(e.target.value); dispatch(filterFarmersByLocation(e.target.value,allFarmers,filteredFarmers,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter ))  }}
+                    onChange={(e) => {
+                      const nextValue = e.target.value;
+                      const locationFilter = nextValue === '' ? '' : nextValue;
+                      setSelectedLocation(locationFilter);
+                      dispatch(
+                        filterFarmersByLocation(
+                          locationFilter,
+                          allFarmers,
+                          filteredFarmers,
+                          page,
+                          currentLocationFilter,
+                          currentCropFilter,
+                          currentCropTypeFilter
+                        )
+                      );
+                    }}
                     displayEmpty
-                    label=""
+                    label="Select Location"
+                    labelId="select-location-label"
                     sx={{
                       height: 45,
                       minWidth: 140,
@@ -390,14 +406,14 @@ useEffect(()=>{
                       "@media (max-width: 768px)": { minWidth: "100%", width: "100%" }
                     }}
                   >
-                    <MenuItem value="">
+                    <MenuItem value="" disabled>
                       Select Location
                     </MenuItem>
             
                     <MenuItem value={"Sénégal"}>Sénégal</MenuItem>
                     <MenuItem value={"Nigeria"}>Nigeria</MenuItem>
                     <MenuItem value={"Cameroon"}>Cameroon</MenuItem>
-                    <MenuItem value={/.*/ }>Clear Filter</MenuItem>
+                    {/* <MenuItem value="">Clear Filter</MenuItem> */}
                    
                   </Select>
                 </FormControl>
@@ -444,9 +460,24 @@ useEffect(()=>{
              }}>
                   <Select
                     value={selectedAgent}
-                onChange={(e) => {setSelectedAgent(e.target.value); dispatch(filterFarmersByAgent(e.target.value,allFarmers,filteredFarmers,currentLocationFilter,currentCropFilter,currentCropTypeFilter));}}
+                onChange={(e) => {
+                  const nextValue = e.target.value;
+                  const agentFilter = nextValue === '' ? '' : nextValue;
+                  setSelectedAgent(agentFilter);
+                  dispatch(
+                    filterFarmersByAgent(
+                      agentFilter,
+                      allFarmers,
+                      filteredFarmers,
+                      currentLocationFilter,
+                      currentCropFilter,
+                      currentCropTypeFilter
+                    )
+                  );
+                }}
                     displayEmpty
-                    label=""
+                    label="Select Agent"
+                    labelId="select-agent-label"
                     sx={{
                       height: 45,
                       minWidth: 140,
@@ -454,12 +485,12 @@ useEffect(()=>{
                       "@media (max-width: 768px)": { minWidth: "100%", width: "100%" }
                     }}
                   >
-                    <MenuItem value="" disabled={true}>
-                      Select From
+                    <MenuItem value="" disabled>
+                      Select Agent
                     </MenuItem>
-                    <MenuItem value={`/.*/`}>
+                    {/* <MenuItem value="">
                      Clear Filter
-                    </MenuItem>
+                    </MenuItem> */}
                 {
                   currentAgentsToDisplay &&  currentAgentsToDisplay.map( (item,index)=>(  
 
@@ -483,9 +514,25 @@ useEffect(()=>{
             }}>
                  <Select
                    value={selectedSection}
-                   onChange={(e) => {setSelectedSection(e.target.value) ; dispatch(filterFarmersByCrop(e.target.value,allFarmers,filteredFarmers,page,currentLocationFilter,currentCropFilter,currentCropTypeFilter))  } }
+                   onChange={(e) => {
+                     const nextValue = e.target.value;
+                     const cropFilter = nextValue === '' ? '' : nextValue;
+                     setSelectedSection(cropFilter);
+                     dispatch(
+                       filterFarmersByCrop(
+                         cropFilter,
+                         allFarmers,
+                         filteredFarmers,
+                         page,
+                         currentLocationFilter,
+                         currentCropFilter,
+                         currentCropTypeFilter
+                       )
+                     );
+                   }}
                    displayEmpty
-                   label=""
+                   label="Select Crop"
+                   labelId="select-crop-label"
                    sx={{
                      height: 45,
                      minWidth: 140,
@@ -493,12 +540,12 @@ useEffect(()=>{
                      "@media (max-width: 768px)": { minWidth: "100%", width: "100%" }
                    }}
                  >
-                   <MenuItem value="" disabled={true}>
+                   <MenuItem value="" disabled>
                      Select Crop
                    </MenuItem>
-                   <MenuItem value={/.*/ }>
+                   {/* <MenuItem value="">
                      Clear Filter
-                   </MenuItem>
+                   </MenuItem> */}
                    <MenuItem value={"Mai"}>Maize</MenuItem>
                    <MenuItem value={"Tomat"}>Tomato</MenuItem>
                    <MenuItem value={"Potato"}>Potato</MenuItem>

@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import { Grid, Container, Typography, FormControl, Box, Select, MenuItem, Button, CircularProgress, Paper } from '@mui/material';
+import { Grid, Container, Typography, FormControl, InputLabel, Box, Select, MenuItem, Button, CircularProgress, Paper } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { useNavigate,useParams } from 'react-router-dom';
 
@@ -96,8 +96,8 @@ export default function ResponsesPage() {
   const [selectedClass, setSelectedClass] = useState(/.*/ );
   const [selectedSection, setSelectedSection] = useState(/.*/ );
   const [selectedFilter, setSelectedFilter] = useState(''); /**not using regular expressions here */
-  const [selectedForm, setSelectedForm] = useState(/.*/ );
-  const [selectedAgent, setSelectedAgent] = useState(/.*/ );
+  const [selectedForm, setSelectedForm] = useState('');
+  const [selectedAgent, setSelectedAgent] = useState('');
   const [loadingPage,setLoadingPage] = useState(false)
 
   const[farmersAddedPerMonth,setFarmersAddedPerMonth] = useState([])
@@ -452,9 +452,24 @@ useEffect(()=>{
              }}>
                   <Select
                     value={selectedForm}                                                           
-                onChange={(e) => {setSelectedForm(e.target.value); dispatch(filterResponsesByForm(e.target.value,allResponses,filteredResponses,page,selectedAgent/*,currentLocationFilter,currentCropFilter,currentCropTypeFilter*/ ))  }}
+                onChange={(e) => {
+                  const nextValue = e.target.value;
+                  const isClear = nextValue === '__ALL__';
+                  const formFilter = isClear ? '' : nextValue;
+                  setSelectedForm(formFilter);
+                  dispatch(
+                    filterResponsesByForm(
+                      formFilter,
+                      allResponses,
+                      filteredResponses,
+                      page,
+                      selectedAgent
+                    )
+                  );
+                }}
                     displayEmpty
-                    label=""
+                    // label="Select Form"
+                    labelId="select-form-label"
                     sx={{
                       height: 45,
                       minWidth: 140,
@@ -462,8 +477,8 @@ useEffect(()=>{
                       '@media (max-width: 768px)': { minWidth: "100%", width: "100%" }
                     }}
                   >
-                    <MenuItem value={/.*/} disabled={true} >
-                      Select From
+                    <MenuItem value="" disabled>
+                      Select Form
                     </MenuItem>
 
                     <MenuItem value={"Questionnaire d'Utilisation du Conteneur UFarmX"}>Questionnaire d'Utilisation du Conteneur UFarmX</MenuItem>
@@ -476,7 +491,7 @@ useEffect(()=>{
 
                     <MenuItem value={"Nigeria Data"}>Nigeria Data</MenuItem>
                   <MenuItem value={"Intake Aug 2024"}>Intake Aug 2024 English</MenuItem>
-                    <MenuItem value={/.*/ }>Clear Filter</MenuItem>
+                    <MenuItem value="__ALL__">Clear Filter</MenuItem>
                    
                    
                    
@@ -493,9 +508,22 @@ useEffect(()=>{
              }}>
                   <Select
                     value={selectedAgent}
-                onChange={(e) => {setSelectedAgent(e.target.value); dispatch(filterResponsesByAgent(e.target.value,page,allResponses,filteredResponses,selectedForm));}}
+                onChange={(e) => {
+                  const nextValue = e.target.value;
+                  const isClear = nextValue === '__ALL__';
+                  const agentFilter = isClear ? '' : nextValue;
+                  setSelectedAgent(agentFilter);
+                  dispatch(
+                    filterResponsesByAgent(
+                      agentFilter,
+                      page,
+                      allResponses,
+                      filteredResponses,
+                      selectedForm
+                    )
+                  );
+                }}
                     displayEmpty
-                    label=""
                     sx={{
                       height: 45,
                       minWidth: 140,
@@ -503,10 +531,10 @@ useEffect(()=>{
                       '@media (max-width: 768px)': { minWidth: "100%", width: "100%" }
                     }}
                   >
-                    <MenuItem value="" disabled={true}>
-                      Select From
+                    <MenuItem value="" disabled>
+                      Select Agent
                     </MenuItem>
-                    <MenuItem value={`/.*/`}>
+                    <MenuItem value="__ALL__">
                      Clear FIlter
                     </MenuItem>
                 {
