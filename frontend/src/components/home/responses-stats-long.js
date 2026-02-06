@@ -189,6 +189,14 @@ export default function ResponsesStatsLong({ farmers }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const classes = useStyles();
+  const sortedResponses = React.useMemo(() => {
+    const list = Array.isArray(farmers) ? [...farmers] : [];
+    return list.sort((a, b) => {
+      const aDate = new Date(a?.createdAt || a?.updatedAt || 0).getTime();
+      const bDate = new Date(b?.createdAt || b?.updatedAt || 0).getTime();
+      return bDate - aDate;
+    });
+  }, [farmers]);
 
   const handleActionClick = (student) => {
     navigate('/dashboard/edit-student', { state: { student } });
@@ -241,7 +249,7 @@ export default function ResponsesStatsLong({ farmers }) {
           }}
           //getRowClassName={(params) =>(classes.row)}
           onCellClick={handleCellClick}
-          rows={farmers}
+          rows={sortedResponses}
           rowHeight={80}
           disableSelectionOnClick
           columns={columns.map((col, index) => {

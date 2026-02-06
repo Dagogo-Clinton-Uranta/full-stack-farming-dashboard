@@ -4,9 +4,9 @@ import { useEffect, useState } from 'react';
 import { useNavigate,useParams } from 'react-router-dom';
 
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchMyGroups,fetchFarmersFromPage, filterFarmersByCrop, filterFarmersByLocation, filterFarmersByCropType, sectionFarmersFromPage } from 'src/redux/actions/group.action';
+import { fetchMyGroups, fetchFarmersFromPage, sectionFarmersFromPage } from 'src/redux/actions/group.action';
 import { fetchUserData } from 'src/redux/actions/auth.action';
-import { saveCurrentFarmersToDisplay,saveFilteredFarmers,saveCurrentLocationFilter,saveCurrentCropTypeFilter,saveCurrentCropFilter,saveTotalPagesFarmers } from 'src/redux/reducers/group.slice';
+import { saveCurrentFarmersToDisplay, saveFilteredFarmers, saveCurrentLocationFilter, saveCurrentCropTypeFilter, saveCurrentCropFilter, saveTotalPagesFarmers } from 'src/redux/reducers/group.slice';
 
 import { FaFilter } from "react-icons/fa";
 import { CiFilter } from "react-icons/ci";
@@ -115,7 +115,15 @@ export default function CropsPage() {
   const [selectedSection, setSelectedSection] = useState('');
   const [selectedFilter, setSelectedFilter] = useState(''); /**not using regular expressions here */
   const [selectedLocation, setSelectedLocation] = useState('');
+  const [searchTerm, setSearchTerm] = useState('');
   const [loadingPage,setLoadingPage] = useState(false)
+  const productNameOptions = Array.from(
+    new Set(
+      (Array.isArray(allProducts) ? allProducts : [])
+        .map((product) => (product?.name ?? '').toString().trim())
+        .filter((name) => name.length > 0)
+    )
+  );
 
   useEffect(()=>{
     setTimeout(()=>{
@@ -379,20 +387,67 @@ console.log("PRODUCE AND QUANTITY ARRAY IS HERE------>",produceAndQuantity);
 */}
 
 
+  const normalizeValue = (value) => (value ?? '').toString().toLowerCase();
+  const matches = (value, filter) => normalizeValue(value).includes(normalizeValue(filter));
+
+  const productsSource = Array.isArray(allProducts) ? allProducts : [];
+  const locationFilter = selectedLocation.trim();
+  const cropTypeFilter = selectedClass.trim();
+  const cropFilter = selectedSection.trim();
+  const searchFilter = searchTerm.trim();
+
+  const filteredProducts = productsSource.filter((product) => {
+    const matchesLocation =
+      !locationFilter ||
+      matches(product.locationName, locationFilter) ||
+      matches(product.location, locationFilter) ||
+      matches(product.country, locationFilter) ||
+      matches(product.origin, locationFilter);
+
+    const matchesCropType =
+      !cropTypeFilter ||
+      matches(product.type, cropTypeFilter) ||
+      matches(product.category, cropTypeFilter) ||
+      matches(product.cropType, cropTypeFilter);
+
+    const matchesCrop =
+      !cropFilter ||
+      matches(product.name, cropFilter) ||
+      matches(product.produce, cropFilter) ||
+      matches(product.crop, cropFilter) ||
+      matches(product.cropName, cropFilter);
+
+    const matchesSearch =
+      !searchFilter ||
+      matches(product.name, searchFilter) ||
+      matches(product.type, searchFilter) ||
+      matches(product.category, searchFilter) ||
+      matches(product.locationName, searchFilter) ||
+      matches(product.location, searchFilter);
+
+    return matchesLocation && matchesCropType && matchesCrop && matchesSearch;
+  });
+
   //setFarmersFromDB(produceAndQuantity.filter((item)=>(item.quantity > 0)))
   //WE ARE NOT USING PRODUCE AND QUANTITY ARRAY ANYMORE
 
-setFarmersFromDB(allProducts.map((product)=>({
-  ...product,
-  id:product._id,
-  image:
-  product.image && product.image !== '0'?product.image:imageArray.filter((item)=>(item.imageName.includes(product.name.toLowerCase())))?
-  imageArray.filter((item)=>(item.imageName && item.imageName.includes(product.name.toLowerCase())))[0] &&
-   imageArray.filter((item)=>(item.imageName &&  item.imageName.includes(product.name.toLowerCase() )))[0].image
-    :bergine  
-    })))
+  setFarmersFromDB(
+    filteredProducts.map((product) => {
+      const productName = (product.name || '').toLowerCase();
+      const matchedImage =
+        productName &&
+        imageArray.filter((item) => item.imageName && item.imageName.includes(productName))[0] &&
+        imageArray.filter((item) => item.imageName && item.imageName.includes(productName))[0].image;
+
+      return {
+        ...product,
+        id: product._id,
+        image: product.image && product.image !== '0' ? product.image : matchedImage || bergine,
+      };
+    })
+  );
  
-  }, [currentFarmersToDisplay,allProducts])
+  }, [currentFarmersToDisplay, allProducts, selectedLocation, selectedClass, selectedSection, searchTerm])
 
 
 console.log("OYA WHAT IS CITRON -->",farmersFromDB)
@@ -571,7 +626,7 @@ useEffect(()=>{
           }}>
          
               <Box sx={{ width: '100%', marginTop: '0%'}}>
-                <SmallCustomSearchBar   title={"Search Crops"} />
+                <SmallCustomSearchBar title={"Search Crops"} onChange={setSearchTerm} />
               </Box>
            </Grid>
 
@@ -646,18 +701,6 @@ useEffect(()=>{
                     onChange={(e) => {
                       const nextValue = e.target.value;
                       setSelectedLocation(nextValue);
-                      const locationFilter = nextValue === '' ? '' : nextValue;
-                      dispatch(
-                        filterFarmersByLocation(
-                          locationFilter,
-                          allFarmers,
-                          filteredFarmers,
-                          page,
-                          currentLocationFilter,
-                          currentCropFilter,
-                          currentCropTypeFilter
-                        )
-                      );
                     }}
                     labelId="select-location-label"
                     label="Select Location"
@@ -672,6 +715,7 @@ useEffect(()=>{
                     <MenuItem value="" disabled>
                       Select Location
                     </MenuItem>
+                    <MenuItem value={""}>All Location</MenuItem>
                     <MenuItem value={"Sénégal"}>Sénégal</MenuItem>
                     <MenuItem value={"Nigeria"}>Nigeria</MenuItem>
                     <MenuItem value={"Cameroon"}>Cameroon</MenuItem>
@@ -696,18 +740,6 @@ useEffect(()=>{
                     onChange={(e) => {
                       const nextValue = e.target.value;
                       setSelectedClass(nextValue);
-                      const cropTypeFilter = nextValue === '' ? '' : nextValue;
-                      dispatch(
-                        filterFarmersByCropType(
-                          cropTypeFilter,
-                          allFarmers,
-                          filteredFarmers,
-                          page,
-                          currentLocationFilter,
-                          currentCropFilter,
-                          currentCropTypeFilter
-                        )
-                      );
                     }}
                     labelId="select-crop-type-label"
                     label="Select Crop Type"
@@ -722,6 +754,7 @@ useEffect(()=>{
                     <MenuItem value="" disabled>
                       Select Crop Type
                     </MenuItem>
+                      <MenuItem value={""}>All Crop Types</MenuItem>
                 <MenuItem value={'Cash Crops'}>Cash Crops</MenuItem>
                 <MenuItem value={'Forage Crops'}>Forage Crops</MenuItem>
                 <MenuItem value={'Fibre Crops'}>Fibre Crops</MenuItem>
@@ -748,18 +781,6 @@ useEffect(()=>{
                    onChange={(e) => {
                      const nextValue = e.target.value;
                      setSelectedSection(nextValue);
-                     const cropFilter = nextValue === '' ? '' : nextValue;
-                     dispatch(
-                       filterFarmersByCrop(
-                         cropFilter,
-                         allFarmers,
-                         filteredFarmers,
-                         page,
-                         currentLocationFilter,
-                         currentCropFilter,
-                         currentCropTypeFilter
-                       )
-                     );
                    }}
                    labelId="select-crop-label"
                    label="Select Crop"
@@ -774,30 +795,14 @@ useEffect(()=>{
                    <MenuItem value="" disabled={true}>
                      Select Crop
                    </MenuItem>
-                   {/* <MenuItem value="">
-                     Clear Filter
-                   </MenuItem> */}
-                   <MenuItem value={"Mai"}>Maize</MenuItem>
-                   <MenuItem value={"Tomat"}>Tomato</MenuItem>
-                   <MenuItem value={"Potato"}>Potato</MenuItem>
-                   <MenuItem value={"Onion"}>Onions</MenuItem>
-                   <MenuItem value={"mouton"}>Sheep</MenuItem>
-                   <MenuItem value={"Oignon"}>Onions(French)</MenuItem>
-                  
-                   <MenuItem value={"gumbo"}>Gumbo</MenuItem>
-                   <MenuItem value={"Millet"}>Millet</MenuItem>
-                   <MenuItem value={"Okra"}>Okra</MenuItem>
-                   <MenuItem value={"Cocoyam"}>Cocoyam</MenuItem>
-                   <MenuItem value={"Pepper"}>Pepper</MenuItem>
-                   <MenuItem value={"bergine"}>Aubergine</MenuItem>
-                   
-                   <MenuItem value={"ulet"}>Chicken</MenuItem>
-                   <MenuItem value={"Cabbage"}>Cabbage</MenuItem>
-                   <MenuItem value={"vache"}>Cow</MenuItem>
-                  
-                   <MenuItem value={"âne"}>Donkey </MenuItem>
-                   <MenuItem value={"chiévres"}>Goat</MenuItem>
-                   <MenuItem value={"cheavel"}>Horse</MenuItem>
+                   <MenuItem value="">
+                     All Crops
+                   </MenuItem>
+                   {productNameOptions.map((name) => (
+                     <MenuItem key={name} value={name}>
+                       {name}
+                     </MenuItem>
+                   ))}
         
                  </Select>
                </FormControl>

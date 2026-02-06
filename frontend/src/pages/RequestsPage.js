@@ -38,7 +38,7 @@ export default function RequestsPage() {
 
   const [selectedClass, setSelectedClass] = useState(/.*/ );
   const [selectedSection, setSelectedSection] = useState(/.*/ );
-  const [selectedFilter, setSelectedFilter] = useState(''); /**not using regular expressions here */
+  const [selectedFilter, setSelectedFilter] = useState('All'); /**not using regular expressions here */
   const [selectedForm, setSelectedForm] = useState(/.*/ );
   const [selectedAgent, setSelectedAgent] = useState(/.*/ );
   const [loadingPage,setLoadingPage] = useState(false)
@@ -170,6 +170,12 @@ setTimeout(()=>{
   const handleAddStudentsClick = () => {
     setActiveButton('addStudents');
   };
+
+  const filterOptions = ['All', 'Pending', 'Approved', 'Activated', 'Denied', 'Closed'];
+  const normalizedFilter = selectedFilter && selectedFilter !== 'All' ? selectedFilter.toLowerCase() : null;
+  const filteredResponses = normalizedFilter
+    ? responsesFromDB.filter((item) => (item?.status || '').toLowerCase() === normalizedFilter)
+    : responsesFromDB;
 
   return (
     <>
@@ -375,22 +381,23 @@ setTimeout(()=>{
         <Select
           fullWidth
           displayEmpty
-          defaultValue=""
+          value={selectedFilter}
+          onChange={(event) => setSelectedFilter(event.target.value)}
           variant="outlined"
           size="small"
           inputProps={{ 'aria-label': 'Category Select',
           style: {
             
-            paddingLeft:"0.3rem"
+            paddingLeft:"2rem"
           },
            }}
           style={{ height: '100%' }}
         >
-          <MenuItem value="">All Categories</MenuItem>
-          <MenuItem value="Seeds">Seeds</MenuItem>
-          <MenuItem value="Fertilizers">Fertilizers</MenuItem>
-          <MenuItem value="Equipment">Equipment</MenuItem>
-          <MenuItem value="Pesticides">Pesticides</MenuItem>
+          {filterOptions.map((option) => (
+            <MenuItem key={option} value={option} sx={{paddingLeft:"1rem"}}>
+              {option}
+            </MenuItem>
+          ))}
         </Select>
       </Grid>
     </Grid>
@@ -418,10 +425,10 @@ setTimeout(()=>{
 
         { 
         
-       responsesFromDB.length > 0 ?  <FakeFormsStatsLong  forms={responsesFromDB}/> 
+       filteredResponses.length > 0 ?  <FakeFormsStatsLong  forms={filteredResponses}/> 
        :
        <center style={{marginTop:"2rem",marginBottom:"2rem"}}>
-          No Requests for this retailer.
+          No result for {selectedFilter}.
        </center>
 
           }

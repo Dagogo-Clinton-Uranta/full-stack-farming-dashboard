@@ -349,6 +349,7 @@ export default function DepositPage() {
                     <MenuItem value={false}>
                       Select Location
                     </MenuItem>
+                    <MenuItem value={''}>All Location</MenuItem>
                     <MenuItem value={"Sénégal"}>Sénégal</MenuItem>
                     <MenuItem value={"Nigeria"}>Nigeria</MenuItem>
                     <MenuItem value={"Cameroon"}>Cameroon</MenuItem>

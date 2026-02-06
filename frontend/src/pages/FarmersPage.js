@@ -410,10 +410,10 @@ useEffect(()=>{
                       Select Location
                     </MenuItem>
             
+                    <MenuItem value={''}>All Location</MenuItem>
                     <MenuItem value={"Sénégal"}>Sénégal</MenuItem>
                     <MenuItem value={"Nigeria"}>Nigeria</MenuItem>
                     <MenuItem value={"Cameroon"}>Cameroon</MenuItem>
-                    {/* <MenuItem value="">Clear Filter</MenuItem> */}
                    
                   </Select>
                 </FormControl>
@@ -488,9 +488,9 @@ useEffect(()=>{
                     <MenuItem value="" disabled>
                       Select Agent
                     </MenuItem>
-                    {/* <MenuItem value="">
-                     Clear Filter
-                    </MenuItem> */}
+                    <MenuItem value="">
+                     All Agents
+                    </MenuItem>
                 {
                   currentAgentsToDisplay &&  currentAgentsToDisplay.map( (item,index)=>(  
 
@@ -539,13 +539,13 @@ useEffect(()=>{
                      p: 1,
                      "@media (max-width: 768px)": { minWidth: "100%", width: "100%" }
                    }}
-                 >
-                   <MenuItem value="" disabled>
-                     Select Crop
-                   </MenuItem>
-                   {/* <MenuItem value="">
-                     Clear Filter
-                   </MenuItem> */}
+                >
+                  <MenuItem value="" disabled>
+                    Select Crop
+                  </MenuItem>
+                  <MenuItem value="">
+                    All Crops   
+                  </MenuItem>
                    <MenuItem value={"Mai"}>Maize</MenuItem>
                    <MenuItem value={"Tomat"}>Tomato</MenuItem>
                    <MenuItem value={"Potato"}>Potato</MenuItem>

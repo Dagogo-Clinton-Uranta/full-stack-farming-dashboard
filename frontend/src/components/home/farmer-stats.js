@@ -147,6 +147,14 @@ export default function FarmerStats({ farmers }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const classes = useStyles();
+  const sortedFarmers = React.useMemo(() => {
+    const list = Array.isArray(farmers) ? [...farmers] : [];
+    return list.sort((a, b) => {
+      const aDate = new Date(a?.onboardDate || a?.createdAt || a?.updatedAt || 0).getTime();
+      const bDate = new Date(b?.onboardDate || b?.createdAt || b?.updatedAt || 0).getTime();
+      return bDate - aDate;
+    });
+  }, [farmers]);
 
   const handleActionClick = (student) => {
     navigate('/dashboard/edit-student', { state: { student } });
@@ -201,7 +209,7 @@ export default function FarmerStats({ farmers }) {
         }}
         //getRowClassName={(params) =>(classes.row)}
         onCellClick={handleCellClick}
-        rows={farmers}
+        rows={sortedFarmers}
         rowHeight={80}
         disableSelectionOnClick
         columns={columns.map((col, index) => {

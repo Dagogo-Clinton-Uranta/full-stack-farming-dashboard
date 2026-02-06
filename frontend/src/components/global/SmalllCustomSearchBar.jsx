@@ -3,7 +3,7 @@ import { makeStyles } from '@material-ui/core/styles';
 import TextField from '@material-ui/core/TextField';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@mui/material';
-import { filterFarmersByName } from 'src/redux/actions/group.action';
+import { filterFarmersByName, filterProductsByName, filterRetailersByName } from 'src/redux/actions/group.action';
 import { useDispatch, useSelector } from 'react-redux';
 
 const useStyles = makeStyles((theme) => ({
@@ -47,7 +47,7 @@ const useStyles = makeStyles((theme) => ({
   },
 }));
 
-export default function SmallCustomSearchBar({title,functionality}) {
+export default function SmallCustomSearchBar({ title, functionality, onChange }) {
   const classes = useStyles();
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -60,6 +60,7 @@ export default function SmallCustomSearchBar({title,functionality}) {
     totalPagesFarmers,
     allFarmers,
     allProducts,
+    allRetailers,
     filteredFarmers,
     currentLocationFilter,
     currentCropFilter,
@@ -75,9 +76,20 @@ export default function SmallCustomSearchBar({title,functionality}) {
           disableUnderline: true,
         
         }}
-        onChange={(e)=>{
-          if(functionality === "farmers"){
-          dispatch(filterFarmersByName(e.target.value,allFarmers))
+        onChange={(e) => {
+          const value = e.target.value;
+          if (onChange) {
+            onChange(value);
+            return;
+          }
+          if (functionality === "farmers") {
+            dispatch(filterFarmersByName(value, allFarmers));
+          }
+          if (functionality === "products") {
+            dispatch(filterProductsByName(value, allProducts));
+          }
+          if (functionality === "retailers") {
+            dispatch(filterRetailersByName(value, allRetailers));
           }
         }}
       />

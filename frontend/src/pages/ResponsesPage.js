@@ -480,7 +480,7 @@ useEffect(()=>{
                     <MenuItem value="" disabled>
                       Select Form
                     </MenuItem>
-
+                    <MenuItem value={""}>All Forms</MenuItem>
                     <MenuItem value={"Questionnaire d'Utilisation du Conteneur UFarmX"}>Questionnaire d'Utilisation du Conteneur UFarmX</MenuItem>
                    
                     <MenuItem value={"Formulaire d'Arrivée des Cultures UFarmX"}> Formulaire d'Arrivée des Cultures UFarmX</MenuItem>
@@ -534,8 +534,8 @@ useEffect(()=>{
                     <MenuItem value="" disabled>
                       Select Agent
                     </MenuItem>
-                    <MenuItem value="__ALL__">
-                     Clear FIlter
+                    <MenuItem value={""}>
+                     All Agents
                     </MenuItem>
                 {
                   currentAgentsToDisplay &&  currentAgentsToDisplay.map( (item,index)=>(  
@@ -672,6 +672,7 @@ useEffect(()=>{
                     <MenuItem value="">
                       Filter Response Date
                     </MenuItem>
+                    <MenuItem value={""}>All Response Date</MenuItem>
                     <MenuItem value={"Ascending"}>Ascending</MenuItem>
                     <MenuItem value={"Descending"}>Descending</MenuItem>
                    

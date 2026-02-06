@@ -283,7 +283,11 @@ export default function ProduceStatsLong({ farmers }) {
           }}
           //getRowClassName={(params) =>(classes.row)}
           onCellClick={handleCellClick}
-          rows={[...(farmers || [])].sort((a, b) => new Date(a.updatedAt) - new Date(b.updatedAt))}
+          rows={[...(farmers || [])].sort((a, b) => {
+            const aDate = new Date(a?.updatedAt || a?.createdAt || 0).getTime();
+            const bDate = new Date(b?.updatedAt || b?.createdAt || 0).getTime();
+            return bDate - aDate;
+          })}
           rowHeight={80}
           disableSelectionOnClick
           columns={columns.map((col, index) => {
