@@ -86,8 +86,7 @@ const [selectedAgent, setSelectedAgent] = useState('');
     setLoadingPage(true)
     }
     ,1500)
-    },[])
-    
+    },[]) 
 
  /* const forcedId =  []
   currentFarmersToDisplay.forEach((item,index)=>{
@@ -135,7 +134,8 @@ const [selectedAgent, setSelectedAgent] = useState('');
   }, [currentFarmersToDisplay])
 
 
-
+console.log('current number farmers been displayed==============>>>>>>>>>>>> ',farmersFromDB.length)
+console.log('currentFarmersToDisplay==============>>>>>>>>>>>> ',currentFarmersToDisplay.length)
 
 
 
@@ -383,6 +383,11 @@ useEffect(()=>{
                     onChange={(e) => {
                       const nextValue = e.target.value;
                       const locationFilter = nextValue === '' ? '' : nextValue;
+                      // Clear crop filters when switching location
+                      setSelectedClass('');
+                      setSelectedSection('');
+                      dispatch(saveCurrentCropTypeFilter(/.*/));
+                      dispatch(saveCurrentCropFilter(/.*/));
                       setSelectedLocation(locationFilter);
                       dispatch(
                         filterFarmersByLocation(

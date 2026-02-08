@@ -3339,17 +3339,19 @@ export const filterFarmersByLocation = (selectedLocation, allFarmers, filteredFa
     // Filter by selectedLocation and other saved filters
 
        farmersFilteredByLocation = allFarmers
+        //  .filter(item => (
+        //    item.cropType && currentCropTypeFilterRegex.test(item.cropType)
+        //  ))
+        //  .filter(item => (
+        //    (item.farming_crop && currentCropFilterRegex.test(item.farming_crop)) ||
+        //    (item.crop_types && currentCropFilterRegex.test(item.crop_types)) ||
+        //    (item.what_crop_are_you_farming && currentCropFilterRegex.test(item.what_crop_are_you_farming)) ||
+        //    (item.produce && currentCropFilterRegex.test(item.produce))
+        //  ))
          .filter(item => (
-           item.cropType && currentCropTypeFilterRegex.test(item.cropType)
-         ))
-         .filter(item => (
-           (item.farming_crop && currentCropFilterRegex.test(item.farming_crop)) ||
-           (item.crop_types && currentCropFilterRegex.test(item.crop_types)) ||
-           (item.what_crop_are_you_farming && currentCropFilterRegex.test(item.what_crop_are_you_farming)) ||
-           (item.produce && currentCropFilterRegex.test(item.produce))
-         ))
-         .filter(item => (
-           item.locationName && selectedLocationRegex.test(item.locationName)
+           item.locationName && selectedLocationRegex.test(item.locationName) ||
+            item.location && selectedLocationRegex.test(item.location) ||
+            item.county && selectedLocationRegex.test(item.county)
          ));
       
   
@@ -3363,6 +3365,7 @@ export const filterFarmersByLocation = (selectedLocation, allFarmers, filteredFa
   dispatch(sectionFarmersFromPage(page,allFarmers,farmersFilteredByLocation))
   dispatch(saveCurrentFarmersToDisplay(farmersFilteredByLocation/*.slice(10 * (page - 1), (10 * (page - 1)) + 10)*/   ));
   dispatch(saveTotalPagesFarmers(Math.ceil(farmersFilteredByLocation.length / 10)));
+  console.log("farmersFilteredByLocationS--->",farmersFilteredByLocation.length)
   }
   else {
 
