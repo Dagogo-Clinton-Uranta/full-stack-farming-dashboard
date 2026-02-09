@@ -281,7 +281,7 @@ const RequestProductCard = ({requestProducts}) => {
                     <Typography
                       variant="subtitle1"
                       fontWeight={500}
-                      sx={{ whiteSpace: 'nowrap',marginLeft:"10rem",textAlign:"right"}}
+                      sx={{ whiteSpace: 'nowrap',marginLeft:"9rem",textAlign:"right"}}
                     >
                      ₦ {
                        requestProducts &&

@@ -313,7 +313,12 @@ const totalLand = calculateTotalLandForCurrentMonth(allFarmers);
 useEffect(() => {
   /*THIS USE EFFECT IS IMPORTANT TO ASSGIN AN ID SO MUI DATA GRID WILL ACCEPT THE DATA */
 const forcedId =  []
-allRetailers &&  allRetailers.slice(0,5).forEach((item,index)=>{
+
+const sortedRetailers = [...allRetailers].sort(
+  (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+);
+
+sortedRetailers &&  sortedRetailers.slice(0,5).forEach((item,index)=>{
  /*   console.log("Names are ", item);
   if(item.title === "Farmer Credit Analysis") {
     forcedId.push({
