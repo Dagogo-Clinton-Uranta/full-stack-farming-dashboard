@@ -412,10 +412,10 @@ useEffect(()=>{
                     }}
                   >
                     <MenuItem value="" disabled>
-                      Select Location
+                      Select Locations
                     </MenuItem>
             
-                    <MenuItem value={''}>All Location</MenuItem>
+                    <MenuItem value={''}>All Locations</MenuItem>
                     <MenuItem value={"Sénégal"}>Sénégal</MenuItem>
                     <MenuItem value={"Nigeria"}>Nigeria</MenuItem>
                     <MenuItem value={"Cameroon"}>Cameroon</MenuItem>

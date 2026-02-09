@@ -3306,56 +3306,54 @@ export const filterResponsesByForm = (selectedForm, allResponses, filteredRespon
 };
 
 
+const isAllFilter = (value) => {
+  if (value === undefined || value === null || value === '') return true;
+  if (value instanceof RegExp) return value.source === '.*';
+  if (typeof value === 'string') return value === '.*' || value === '/.*/';
+  return false;
+};
 
+const toRegex = (value) => (value instanceof RegExp ? value : new RegExp(value, 'i'));
+
+const matchesLocation = (item, regex) => {
+  const locationValue = item.locationName || item.location || item.county;
+  return locationValue ? regex.test(locationValue) : false;
+};
+
+const matchesCrop = (item, regex) =>
+  (item.farming_crop && regex.test(item.farming_crop)) ||
+  (item.crop_types && regex.test(item.crop_types)) ||
+  (item.what_crop_are_you_farming && regex.test(item.what_crop_are_you_farming)) ||
+  (item.produce && regex.test(item.produce));
 
 
 export const filterFarmersByLocation = (selectedLocation, allFarmers, filteredFarmers = [], page, currentLocationFilter, currentCropFilter, currentCropTypeFilter) => async (dispatch) => {
   
   dispatch(saveCurrentLocationFilter(selectedLocation));
 
-  // Function to escape special characters in the filter values for safe regex usage
-  const escapeRegExp = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const hasLocationFilter = !isAllFilter(selectedLocation);
+  const hasCropFilter = !isAllFilter(currentCropFilter);
+  const hasCropTypeFilter = !isAllFilter(currentCropTypeFilter);
 
-  // Create case-insensitive regular expressions for each filter criterion
-  const selectedLocationRegex = selectedLocation ? new RegExp(selectedLocation, 'i') : null;
-  const currentCropFilterRegex = new RegExp(currentCropFilter, 'i');
-  const currentCropTypeFilterRegex = new RegExp(currentCropTypeFilter, 'i');
+  const selectedLocationRegex = hasLocationFilter ? toRegex(selectedLocation) : null;
+  const currentCropFilterRegex = hasCropFilter ? toRegex(currentCropFilter) : null;
+  const currentCropTypeFilterRegex = hasCropTypeFilter ? toRegex(currentCropTypeFilter) : null;
 
   let farmersFilteredByLocation = allFarmers;
 
-  if (!selectedLocation) {
-    // Filter by other saved filters
-    farmersFilteredByLocation = allFarmers
-      .filter(item => (
-        item.cropType && currentCropTypeFilterRegex.test(item.cropType)
-      ))
-      .filter(item => (
-        (item.farming_crop && currentCropFilterRegex.test(item.farming_crop)) ||
-        (item.crop_types && currentCropFilterRegex.test(item.crop_types)) ||
-        (item.what_crop_are_you_farming && currentCropFilterRegex.test(item.what_crop_are_you_farming)) ||
-        (item.produce && currentCropFilterRegex.test(item.produce))
-      ));
-  } else {
-    // Filter by selectedLocation and other saved filters
+  if (hasCropTypeFilter) {
+    farmersFilteredByLocation = farmersFilteredByLocation.filter(
+      (item) => item.cropType && currentCropTypeFilterRegex.test(item.cropType)
+    );
+  }
 
-       farmersFilteredByLocation = allFarmers
-        //  .filter(item => (
-        //    item.cropType && currentCropTypeFilterRegex.test(item.cropType)
-        //  ))
-        //  .filter(item => (
-        //    (item.farming_crop && currentCropFilterRegex.test(item.farming_crop)) ||
-        //    (item.crop_types && currentCropFilterRegex.test(item.crop_types)) ||
-        //    (item.what_crop_are_you_farming && currentCropFilterRegex.test(item.what_crop_are_you_farming)) ||
-        //    (item.produce && currentCropFilterRegex.test(item.produce))
-        //  ))
-         .filter(item => (
-           item.locationName && selectedLocationRegex.test(item.locationName) ||
-            item.location && selectedLocationRegex.test(item.location) ||
-            item.county && selectedLocationRegex.test(item.county)
-         ));
-      
-  
-    }
+  if (hasCropFilter) {
+    farmersFilteredByLocation = farmersFilteredByLocation.filter((item) => matchesCrop(item, currentCropFilterRegex));
+  }
+
+  if (hasLocationFilter) {
+    farmersFilteredByLocation = farmersFilteredByLocation.filter((item) => matchesLocation(item, selectedLocationRegex));
+  }
 
   console.log("LOCATION O OO-->", farmersFilteredByLocation);
 
@@ -3384,43 +3382,28 @@ export const filterFarmersByCropType = (selectedClass, allFarmers, filteredFarme
   
   dispatch(saveCurrentCropTypeFilter(selectedClass));
 
-  // Function to escape special characters in the filter values for safe regex usage
-  const escapeRegExp = (str) =>( str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') );
-  
-  // Create case-insensitive regular expressions for each filter criterion
-  const selectedClassRegex = selectedClass ? new RegExp(selectedClass, 'i') : null;
-  const currentCropFilterRegex = new RegExp(currentCropFilter, 'i');
-  const currentLocationFilterRegex = new RegExp(currentLocationFilter, 'i');
+  const hasCropTypeFilter = !isAllFilter(selectedClass);
+  const hasCropFilter = !isAllFilter(currentCropFilter);
+  const hasLocationFilter = !isAllFilter(currentLocationFilter);
+
+  const selectedClassRegex = hasCropTypeFilter ? toRegex(selectedClass) : null;
+  const currentCropFilterRegex = hasCropFilter ? toRegex(currentCropFilter) : null;
+  const currentLocationFilterRegex = hasLocationFilter ? toRegex(currentLocationFilter) : null;
   
   let farmersFilteredByCropType = allFarmers;
 
-  if (!selectedClass) {
-    // Filter without selectedClass
-    farmersFilteredByCropType = allFarmers
-      .filter(item => (
-        item.locationName && currentLocationFilterRegex.test(item.locationName)
-      ))
-      .filter(item => (
-        (item.farming_crop && currentCropFilterRegex.test(item.farming_crop)) ||
-        (item.crop_types && currentCropFilterRegex.test(item.crop_types)) ||
-        (item.what_crop_are_you_farming && currentCropFilterRegex.test(item.what_crop_are_you_farming)) ||
-        (item.produce && currentCropFilterRegex.test(item.produce))
-      ));
-  } else {
-    // Filter with selectedClass
-    farmersFilteredByCropType = allFarmers
-      .filter(item => (
-        item.cropType && selectedClassRegex.test(item.cropType)
-      ))
-      .filter(item => (
-        (item.farming_crop && currentCropFilterRegex.test(item.farming_crop)) ||
-        (item.crop_types && currentCropFilterRegex.test(item.crop_types)) ||
-        (item.what_crop_are_you_farming && currentCropFilterRegex.test(item.what_crop_are_you_farming)) ||
-        (item.produce && currentCropFilterRegex.test(item.produce))
-      ))
-      .filter(item => (
-        item.locationName && currentLocationFilterRegex.test(item.locationName)
-      ));
+  if (hasCropTypeFilter) {
+    farmersFilteredByCropType = farmersFilteredByCropType.filter(
+      (item) => item.cropType && selectedClassRegex.test(item.cropType)
+    );
+  }
+
+  if (hasCropFilter) {
+    farmersFilteredByCropType = farmersFilteredByCropType.filter((item) => matchesCrop(item, currentCropFilterRegex));
+  }
+
+  if (hasLocationFilter) {
+    farmersFilteredByCropType = farmersFilteredByCropType.filter((item) => matchesLocation(item, currentLocationFilterRegex));
   }
 
   console.log("CROP TYPE OO-->", farmersFilteredByCropType);
@@ -3545,99 +3528,53 @@ export const filterProductsByName = (nameCharacters,allFarmers) => async (dispat
 
 
 
-export const filterFarmersByAgent = (agent_user_id,allFarmers,filteredFarmers,currentLocationFilter, currentCropFilter,selectedForm) => async (dispatch) => {
-             
-  const selectedFormFilterRegex = selectedForm ? new RegExp(selectedForm, 'i') : null;
- // const selectedSectionRegex = selectedSection ? new RegExp(selectedSection, 'i') : null;
-  const currentLocationFilterRegex = new RegExp(currentLocationFilter, 'i');
-  const currentCropFilterRegex = new RegExp(currentCropFilter, 'i');
- 
+export const filterFarmersByAgent = (agent_user_id, allFarmers, filteredFarmers, currentLocationFilter, currentCropFilter, currentCropTypeFilter) => async (dispatch) => {
+  const hasAgentFilter = !isAllFilter(agent_user_id);
+  const hasLocationFilter = !isAllFilter(currentLocationFilter);
+  const hasCropFilter = !isAllFilter(currentCropFilter);
+  const hasCropTypeFilter = !isAllFilter(currentCropTypeFilter);
 
-   let sortedFilteredFarmers  =  [...filteredFarmers] 
-   let sortedAllFarmers  = [...allFarmers]
+  const currentLocationFilterRegex = hasLocationFilter ? toRegex(currentLocationFilter) : null;
+  const currentCropFilterRegex = hasCropFilter ? toRegex(currentCropFilter) : null;
+  const currentCropTypeFilterRegex = hasCropTypeFilter ? toRegex(currentCropTypeFilter) : null;
 
-  //console.log("all Farmers BY AGENT I AM GETTING  IS---->",allFarmers)
- 
-  console.log("BY AGENT ID I GOT IS--->",agent_user_id)
+  let sortedFilteredFarmers = [...allFarmers];
 
+  console.log("BY AGENT ID I GOT IS--->", agent_user_id);
 
-
-if(!agent_user_id){
-  sortedFilteredFarmers = allFarmers
-    .filter(item => (
-      item.locationName && currentLocationFilterRegex.test(item.locationName)
-    ))
-    .filter(item => (
-      (item.farming_crop && currentCropFilterRegex.test(item.farming_crop)) ||
-      (item.crop_types && currentCropFilterRegex.test(item.crop_types)) ||
-      (item.what_crop_are_you_farming && currentCropFilterRegex.test(item.what_crop_are_you_farming)) ||
-      (item.produce && currentCropFilterRegex.test(item.produce))
-    ));
-  sortedAllFarmers = allFarmers;
-}
-else
-if (!selectedForm) {
-  // Filter by other saved filters
- sortedFilteredFarmers = allFarmers
-    .filter(item => (
-      item.locationName && currentLocationFilterRegex.test(item.locationName)
-    ))
-    .filter(item => (
-      (item.farming_crop && currentCropFilterRegex.test(item.farming_crop)) ||
-      (item.crop_types && currentCropFilterRegex.test(item.crop_types)) ||
-      (item.what_crop_are_you_farming && currentCropFilterRegex.test(item.what_crop_are_you_farming)) ||
-      (item.produce && currentCropFilterRegex.test(item.produce))
-    ));
-} else {
-
-  if(agent_user_id === `/.*/`){
-    sortedFilteredFarmers =  allFarmers.filter((item) => (
-      item.agent_user_id && selectedFormFilterRegex.test(item.agent_user_id)
-    ));
-
-    sortedAllFarmers = allFarmers
-   }
-
-else{ 
-  // Filter by selectedSection and other saved filters
- sortedFilteredFarmers = allFarmers
- .filter((item) => (
-  item.agent_user_id !==  null
- ))
- .filter((item) => (
-  agent_user_id  ===  item.agent_user_id
- ))
- .filter(item => (
-  (item.farming_crop && currentCropFilterRegex.test(item.farming_crop)) ||
-  (item.crop_types && currentCropFilterRegex.test(item.crop_types)) ||
-  (item.what_crop_are_you_farming && currentCropFilterRegex.test(item.what_crop_are_you_farming)) ||
-  (item.produce && currentCropFilterRegex.test(item.produce))
-))
-    .filter(item => (
-      item.locationName && currentLocationFilterRegex.test(item.locationName)
-    ));
-
+  if (hasAgentFilter) {
+    sortedFilteredFarmers = sortedFilteredFarmers.filter((item) => {
+      if (!item.agent_user_id) return false;
+      if (agent_user_id instanceof RegExp) return agent_user_id.test(item.agent_user_id);
+      return item.agent_user_id === agent_user_id;
+    });
   }
-}
 
-  console.log("SORTED FILTERED Farmers BY AGENT COMPLETED IS ---->",sortedFilteredFarmers)
+  if (hasCropTypeFilter) {
+    sortedFilteredFarmers = sortedFilteredFarmers.filter(
+      (item) => item.cropType && currentCropTypeFilterRegex.test(item.cropType)
+    );
+  }
 
-if(sortedFilteredFarmers.length > 0){
- dispatch(saveFilteredFarmers(sortedFilteredFarmers));
- //dispatch(sectionFarmersFromPage(page,allFarmers,sortedFilteredFarmers))
-dispatch(saveCurrentFarmersToDisplay(sortedFilteredFarmers/*.slice(10 * (page - 1), (10 * (page - 1)) + 10)*/  ));
- dispatch(saveTotalPagesFarmers(Math.ceil(sortedFilteredFarmers.length / 10)));
-}
-else{
+  if (hasCropFilter) {
+    sortedFilteredFarmers = sortedFilteredFarmers.filter((item) => matchesCrop(item, currentCropFilterRegex));
+  }
 
-  dispatch(clearFilteredFarmers([]));
-  //dispatch(sectionFarmersFromPage(page,[],[]))
-  dispatch(clearCurrentFarmersToDisplay([]) );
-  dispatch(saveTotalPagesFarmers(0));
-}
+  if (hasLocationFilter) {
+    sortedFilteredFarmers = sortedFilteredFarmers.filter((item) => matchesLocation(item, currentLocationFilterRegex));
+  }
 
+  console.log("SORTED FILTERED Farmers BY AGENT COMPLETED IS ---->", sortedFilteredFarmers);
 
-
+  if (sortedFilteredFarmers.length > 0) {
+    dispatch(saveFilteredFarmers(sortedFilteredFarmers));
+    dispatch(saveCurrentFarmersToDisplay(sortedFilteredFarmers/*.slice(10 * (page - 1), (10 * (page - 1)) + 10)*/));
+    dispatch(saveTotalPagesFarmers(Math.ceil(sortedFilteredFarmers.length / 10)));
+  } else {
+    dispatch(clearFilteredFarmers([]));
+    dispatch(clearCurrentFarmersToDisplay([]));
+    dispatch(saveTotalPagesFarmers(0));
+  }
 }
 
 
@@ -3647,44 +3584,30 @@ export const filterFarmersByCrop = (selectedSection, allFarmers, filteredFarmers
   
   dispatch(saveCurrentCropFilter(selectedSection));
   
-  const selectedSection2 = selectedSection.toLowerCase()
+  const selectedSection2 = typeof selectedSection === 'string' ? selectedSection.toLowerCase() : selectedSection;
 
+  const hasCropFilter = !isAllFilter(selectedSection);
+  const hasLocationFilter = !isAllFilter(currentLocationFilter);
+  const hasCropTypeFilter = !isAllFilter(currentCropTypeFilter);
 
-  // Function to escape special characters in the filter values for safe regex usage
-  const escapeRegExp = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-  // Create case-insensitive regular expressions for each filter criterion
-  const selectedSectionRegex = selectedSection2 ? new RegExp(selectedSection2, 'i') : null;
-  const currentLocationFilterRegex = new RegExp(currentLocationFilter, 'i');
-  const currentCropTypeFilterRegex = new RegExp(currentCropTypeFilter, 'i');
+  const selectedSectionRegex = hasCropFilter ? toRegex(selectedSection2) : null;
+  const currentLocationFilterRegex = hasLocationFilter ? toRegex(currentLocationFilter) : null;
+  const currentCropTypeFilterRegex = hasCropTypeFilter ? toRegex(currentCropTypeFilter) : null;
 
   let farmersFilteredByCrop = allFarmers;
 
-  if (!selectedSection) {
-    // Filter by other saved filters
-    farmersFilteredByCrop = allFarmers
-      .filter(item => (
-        item.locationName && currentLocationFilterRegex.test(item.locationName)
-      ))
-      .filter(item => (
-        item.cropType && currentCropTypeFilterRegex.test(item.cropType)
-      ));
-  } else {
-    // Filter by selectedSection and other saved filters
-    farmersFilteredByCrop = allFarmers
-      .filter(item => (
-        item.cropType && currentCropTypeFilterRegex.test(item.cropType)
-      ))
-      .filter(item => (
-        (item.farming_crop && selectedSectionRegex.test(item.farming_crop)) ||
-       
-        (item.crop_types && selectedSectionRegex.test(item.crop_types)) ||
-        (item.what_crop_are_you_farming && selectedSectionRegex.test(item.what_crop_are_you_farming)) ||
-        (item.produce && selectedSectionRegex.test(item.produce))
-      ))
-      .filter(item => (
-        item.locationName && currentLocationFilterRegex.test(item.locationName)
-      ));
+  if (hasCropTypeFilter) {
+    farmersFilteredByCrop = farmersFilteredByCrop.filter(
+      (item) => item.cropType && currentCropTypeFilterRegex.test(item.cropType)
+    );
+  }
+
+  if (hasCropFilter) {
+    farmersFilteredByCrop = farmersFilteredByCrop.filter((item) => matchesCrop(item, selectedSectionRegex));
+  }
+
+  if (hasLocationFilter) {
+    farmersFilteredByCrop = farmersFilteredByCrop.filter((item) => matchesLocation(item, currentLocationFilterRegex));
   }
 
   console.log("CROP ONLY OO----->", farmersFilteredByCrop);
