@@ -76,6 +76,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveChatGptAnswer,
   saveAllRequests,
   saveAllRetailers,
+  
   saveAllLoans,
   saveAllRetailerProducts,
   saveAllRequestsForOneRetailer,
@@ -83,6 +84,7 @@ import { isItLoading, saveAllGroup, saveEmployeer,
   saveProductsForRequestInFocus,
   clearCurrentRetailerFarmersToDisplay,
   saveRetailerInFocus,
+  clearRetailerInFocus,
   saveAllUsers,
   clearFilteredRetailers,
 
@@ -2292,12 +2294,33 @@ export const submitNewResponseIntake= (response,photo,setStep1,setStep2,setStep3
   .then( async(res) => {
 
 
+    function calculateAge(dateOfBirth) {
+      const today = new Date();
+      const dob = new Date(dateOfBirth);
+    
+      let age = today.getFullYear() - dob.getFullYear();
+    
+      const monthDifference = today.getMonth() - dob.getMonth();
+      const dayDifference = today.getDate() - dob.getDate();
+    
+      // If birthday hasn't happened yet this year, subtract 1
+      if (monthDifference < 0 || (monthDifference === 0 && dayDifference < 0)) {
+        age--;
+      }
+    
+      return age.toString();
+    }
+
+     let ageFromDateOfBirth = calculateAge(response.responseObject.age);
+
+
+
   /*CALCULATION OF CREDIT SCORE*/
 
   const farmerDetailsObject = {
 
     hasID:response.responseObject.hasID,
-    age:response.responseObject.age,
+    age:ageFromDateOfBirth||"21",
     educationLevel:response.responseObject.educationLevel,
     farmingExperience:response.responseObject.farmingExperience,
     familySize:response.responseObject && response.responseObject.noOfChildren && response.responseObject.noOfSpouse?(Number(response.responseObject.noOfChildren)?Number(response.responseObject.noOfChildren):0 )+ (Number(response.responseObject.noOfSpouse)?Number(response.responseObject.noOfSpouse):0  ) :0,
@@ -2325,8 +2348,10 @@ export const submitNewResponseIntake= (response,photo,setStep1,setStep2,setStep3
 if(creditScoreObject && creditScoreObject.data && creditScoreObject.data.riskScore){
 
   await axios.post(`${baseUrl}/api/responses/`,{
-    ...response,responseObject:{
+    ...response,
+    responseObject:{
       ...response.responseObject,
+      age:ageFromDateOfBirth||"21",
       photo:res,
      riskScore:creditScoreObject && creditScoreObject.data && creditScoreObject.data.riskScore
     }
@@ -2347,6 +2372,7 @@ if(creditScoreObject && creditScoreObject.data && creditScoreObject.data.riskSco
     otherNames: '',
     gender: '',
     age: '',
+    dateOfBirth:'',
     maritalStatus: '',
     noOfSpouse: '',
     noOfChildren: '',

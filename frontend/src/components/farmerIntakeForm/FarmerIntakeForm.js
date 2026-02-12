@@ -111,21 +111,32 @@ export default function FarmerIntakeForm() {
 
  
 
-  /*
-  age: "50"
-do_you_have_identification: "no"
-do_you_sell_to_who: "market"
-do_you_use_chemicals_what_chemical: "yes"
-family_size: "8"
-name_first__last: "Baba Aregbe"
-phone_number: "8144057649"
-size_of_farm: "8 acres"
-take_a_picture: ""
-typical_harvest_size: "45 bags"
-what_crop_are_you_farming: "maize"
-what_do_you_do_with_your_harvest: "sale and family use"
-would_you_be_interested_in_organic_farming_and_training:"yes"
-*/
+  function calculateAge(dateOfBirth) {
+     
+    if(!dateOfBirth){
+     
+      return "Please enter a date of birth!"
+
+    }
+
+    const today = new Date();
+    const dob = new Date(dateOfBirth);
+  
+    let age = today.getFullYear() - dob.getFullYear();
+  
+    const monthDifference = today.getMonth() - dob.getMonth();
+    const dayDifference = today.getDate() - dob.getDate();
+  
+    // If birthday hasn't happened yet this year, subtract 1
+    if (monthDifference < 0 || (monthDifference === 0 && dayDifference < 0)) {
+      age--;
+    }
+  
+    return age.toString();
+  }
+
+ 
+
 
 const [step1, setStep1] = useState(true);
 const [step2, setStep2] = useState(false);
@@ -168,6 +179,7 @@ const [step3, setStep3] = useState(false);
  const [otherNames, setOtherNames] = useState('');
  const [gender, setGender] = useState('');
  const [age, setAge] = useState('');
+ const [dateOfBirth, setDateOfBirth] = useState('');
  const [maritalStatus, setMaritalStatus] = useState('');
  const [noOfSpouse, setNoOfSpouse] = useState('');
  const [noOfChildren, setNoOfChildren] = useState('');
@@ -213,6 +225,7 @@ const [step3, setStep3] = useState(false);
   setOtherNames,
   setGender,
   setAge,
+  setDateOfBirth,
   setMaritalStatus,
   setNoOfSpouse,
   setNoOfChildren,
@@ -338,6 +351,7 @@ const getGeolocation = () =>{
      otherNames,
      gender,
      age,
+     dateOfBirth,
      maritalStatus,
      noOfChildren,
      noOfSpouse,
@@ -573,14 +587,14 @@ else{
  
  {
   
-  <FormControl
+ /* <FormControl
   sx={{
     width: "100%",
     maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" },
   }}
   variant="outlined"
 >
-<InputLabel id="age-label" shrink>Age</InputLabel>
+<InputLabel id="age-label" shrink>Date of Birth (YYYY/MM/DD) </InputLabel>
   <Select
     labelId="age-label"
     id="age-select"
@@ -598,7 +612,50 @@ else{
       </MenuItem>
     ))}
   </Select>
-  </FormControl>
+  </FormControl>*/
+
+
+
+  <div
+  style={{
+    width: "100%",
+    maxWidth: "20rem",
+    display: "flex",
+    flexDirection: "column",
+  }}
+>
+  <label
+    htmlFor="dob"
+    style={{ marginBottom: "0.4rem", fontSize: "0.9rem", color: "#555" }}
+  >
+    Date of Birth
+  </label>
+
+  <input
+    id="dob"
+    type="date"
+    value={age || ""}
+    max="2010-01-01"
+    tabIndex={getTabIndex(2, 0)}
+    onChange={(e) => {
+      console.log("NEW DOB VALUE IS--->",e.target.value)
+      setAge(e.target.value)
+      setDateOfBirth(e.target.value)
+    }}
+    style={{
+      height: "3rem",
+      minWidth:"28.2rem",
+       width:"100%",
+      padding: "0 1rem",
+      backgroundColor: "#F9FAFB",
+      border: "1px solid #D1D5DB",
+      borderRadius: "6px",
+      color: "#111",
+      fontSize: "0.9rem",
+    }}
+  />
+</div>
+
     }
 
 
@@ -2047,7 +2104,7 @@ else{
 
           <div style={{display:"inline-flex"}}>Full Name:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{firstName + " " + otherNames + " " + lastName}</span></div>
 
-          <div style={{display:"inline-flex"}}>Age:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{age}</span></div>
+          <div style={{display:"inline-flex"}}>Age:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{calculateAge(age)}</span></div>
 
 
             <div style={{display:"inline-flex"}}>No of Spouse:&nbsp;{' '}{' '} <span style={{fontWeight:"bold"}}>{noOfSpouse}</span></div>

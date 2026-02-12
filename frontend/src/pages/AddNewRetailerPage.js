@@ -9,11 +9,7 @@ import IMG from '../assets/images/loginbg.jpeg';
 import BONLOGO from '../assets/images/logo.png';
 import LoginForm from 'src/components/login/LoginForm';
 import { useNavigate } from 'react-router-dom';
-import { FaArrowCircleLeft } from "react-icons/fa";
-import RegisterForm from 'src/components/register/RegisterForm';
-import AddDepositForm from 'src/components/addDeposit/AddDepositForm';
-import AddFarmerForm from 'src/components/addFarmer/AddFarmerForm';
-import AddAgentForm from 'src/components/addAgent/AddAgentForm';
+
 import { useSelector } from 'react-redux';
 import { useEffect } from 'react';
 import AddNewRetailerForm from 'src/components/addNewRetailer/AddRetailerForm';

@@ -43,6 +43,7 @@ const retailerFarmersSchema =  mongoose.Schema({
         name:{type:String ,required:false },
         photo:{type:String ,required:false },
         age:{type:String ,required:false },
+        dateOfBirth:{type:String ,required:false },
         challenge:{type:String ,required:false },
         farm_size:{type:String ,required:false },
         location:{type:String ,required:false },

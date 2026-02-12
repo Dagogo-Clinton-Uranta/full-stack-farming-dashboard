@@ -117,7 +117,7 @@ const [selectedAgent, setSelectedAgent] = useState('');
   useEffect(() => {
     /*THIS USE EFFECT IS IMPORTANT TO ASSGIN AN ID SO MUI DATA GRID WILL ACCEPT THE DATA */
   const forcedId =  []
-  console.log("SLICING----",currentFarmersToDisplay.slice(80,90)  )
+  //console.log("SLICING----",currentFarmersToDisplay && currentFarmersToDisplay.slice(80,90))
     currentFarmersToDisplay.forEach((item,index)=>{
   
     forcedId.push({
