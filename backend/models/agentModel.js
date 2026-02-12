@@ -17,6 +17,7 @@ const agentsSchema =  mongoose.Schema({
         username:{type:String ,required:true ,default:0},
         gender:{type:String ,required:false },
         age:{type:String ,required:false },
+        type:{type:String ,required:false },
         country:{type:String ,required:false },
         location:{type:String ,required:false },
         created_by:{type:mongoose.Schema.Types.ObjectId,required:false, ref:'admindbs'},
