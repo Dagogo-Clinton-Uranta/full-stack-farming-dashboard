@@ -136,6 +136,8 @@ export default function ViewRetailersPage3() {
       status: 'Disbursed',
     },
   ];
+
+  const [productCategories,setProductCategories] = useState([])
   const [selectedAgent, setSelectedAgent] = useState(/.*/);
   const [loadingPage, setLoadingPage] = useState(false);
 
@@ -171,7 +173,7 @@ export default function ViewRetailersPage3() {
         for (const loan of loansByThisRetailer) {
           const returnedProductsArray = await fetchProductsForLoanInFocus(loan.productsForRequest)
          
-         
+        
 
           setProductsForloansByThisRetailer((prev) => [
             ...prev,
@@ -185,9 +187,35 @@ export default function ViewRetailersPage3() {
   }, [loansByThisRetailer]);
   
  
-    
+  useEffect(() => {
+    if (!allProductsForOneRetailer || !allProductsForOneRetailer.length) {
+      setProductCategories([]);
+      return;
+    }
   
-  console.log("OLD DIRTY BASTARDS===>", productsForloansByThisRetailer)
+    const categoriesFound = [];
+  
+    // Loop through main array
+    allProductsForOneRetailer.forEach((product) => {
+    
+        if (product?.category) {
+          categoriesFound.push(product.category);
+        }
+    
+    });
+  
+    // Create a unique set of categories
+    const uniqueCategories = Array.from(new Set(categoriesFound));
+  
+    setProductCategories(uniqueCategories);
+  
+  }, [allProductsForOneRetailer]);
+
+
+
+
+  
+  console.log("PRODUCT CATEGORIES THIS RETAILERS===>", allProductsForOneRetailer)
 
    
    //console.log("PRODUCTS GOTTEN BACK FOR REQUEST IN FOCUS--->",productsForRequestInFocus)
@@ -300,7 +328,7 @@ export default function ViewRetailersPage3() {
                     Partner Since:{' '}
                     <b>
                       {retailerInFocus.createdAt || retailerInFocus.updatedAt
-                        ? new Date(retailerInFocus.createdAt || retailerInFocus.updatedAt).toLocaleDateString('en-GB', {
+                        ? new Date(retailerInFocus.createdAt || retailerInFocus.updatedAt||new Date() ).toLocaleDateString('en-GB', {
                             month: 'short',
                             year: 'numeric',
                           })
@@ -330,10 +358,10 @@ export default function ViewRetailersPage3() {
               <MetricCard title="Total Loans Generated" value={loansByThisRetailer?loansByThisRetailer.length:0  } subtext="Lifetime" />
             </Grid>
             <Grid item xs={12} md={3}>
-              <MetricCard title="Total Disbursed" value={`₦${retailerInFocus?.totalDisbursed.toLocaleString()  || 0}`} subtext="All time" />
+              <MetricCard title="Total Disbursed" value={`₦${retailerInFocus?.totalDisbursed?.toLocaleString()  || 0}`} subtext="All time" />
             </Grid>
             <Grid item xs={12} md={3}>
-              <MetricCard title="Total Collected" value={`₦${retailerInFocus?.totalCollected.toLocaleString() || 0}`} subtext="84% collection rate" color="success" />
+              <MetricCard title="Total Collected" value={`₦${retailerInFocus?.totalCollected?.toLocaleString() || 0}`} subtext="84% collection rate" color="success" />
             </Grid>
             <Grid item xs={12} md={3}>
               <MetricCard title="Default Rate" value="0%" subtext="Healthy" color="success" />
@@ -377,7 +405,7 @@ export default function ViewRetailersPage3() {
                   Products Offered
                 </Typography>
                 <Box sx={{ display: 'flex', gap: 1 }}>
-                  {['Fertilizers', 'Seeds', 'Pesticides', 'Tools'].map((tag) => (
+                  {productCategories.length>0  && productCategories.map((tag) => (
                     <Chip key={tag} label={tag} variant="outlined" size="small" sx={{ borderRadius: 1.5 }} />
                   ))}
                 </Box>
@@ -392,7 +420,7 @@ export default function ViewRetailersPage3() {
                 All Loans Issued
               </Typography>
               <Typography variant="body2" color="text.secondary">
-                {loansByThisRetailer? loansByThisRetailer.length:0} total loan(s)
+                {loansByThisRetailer && loansByThisRetailer.length > 0? loansByThisRetailer.length:0} total loan(s)
               </Typography>
             </Box>
             <Table>
@@ -440,7 +468,7 @@ export default function ViewRetailersPage3() {
               
               :
               <TableBody>
-               <TableRow style={{display:"flex",justifyContent:"center",alignItems:"center",position:"relative",top:"1rem",left:"20rem",padidngTop:"3rem",paddingBottom:"3rem"}}>
+               <TableRow style={{display:"flex",justifyContent:"center",alignItems:"center",position:"relative",top:"1rem",left:"20rem",paddingTop:"3rem",paddingBottom:"3rem"}}>
                 <center>
                 No Loans Issued By This Retailer.
                 </center>
