@@ -27,7 +27,7 @@ const initialState = {
        specificResponse: [],
        allResponsesAdmin: [], 
        specificResponseToDisplay: {},
-       
+       currentRetailersToDislay:[],
        filteredResponses:[],
        filteredResponsesAdmin:[],
        allAgents: [], 
@@ -42,7 +42,8 @@ const initialState = {
        currentResponsesToDisplayAdmin:[],
        currentDepositsToDisplay:[],
        currentFormsToDisplay:[],
-      
+       currentRetailersToDisplay:[],
+
        totalPagesFarmers:1,
        totalPagesResponses:1,
        totalPagesResponsesAdmin:1,
@@ -55,6 +56,7 @@ const initialState = {
        totalPagesFilteredResponsesAdmin:1,
        totalPagesFilteredAgents:1,
        farmerInFocus:{},
+       retailerInFocus:{},
        loanInFocus:{},
        adminInFocus:{},
        inputToUpdateInFocus:{},
@@ -199,6 +201,9 @@ saveRequestInFocus: (state, action) => {
 },
   saveFarmerInFocus: (state, action) => {
     state.farmerInFocus = action.payload;
+},
+saveRetailerInFocus: (state, action) => {
+  state.retailerInFocus = action.payload;
 },
 saveLoanInFocus: (state, action) => {
   state.loanInFocus = action.payload;
@@ -347,6 +352,7 @@ saveAllProductsForOneRetailer: (state, action) => {
 saveAllRetailers: (state, action) => {
   state.allRetailers = action.payload;
 },
+
 saveAllLoans: (state, action) => {
   state.allLoans = action.payload;
 },
@@ -488,6 +494,7 @@ export const {
  saveAllRequestsForOneRetailer,
  saveAllProductsForOneRetailer,
  saveAllRetailers,
+ 
  saveAllLoans,
  saveFilteredResponses,
  saveFilteredResponsesAdmin,
@@ -513,6 +520,7 @@ export const {
  clearCurrentFormsToDisplay,
  saveFarmerInFocus,
  clearFarmerInFocus,
+ 
  saveLoanInFocus,
  clearLoanInFocus,
  saveAdminInFocus,
