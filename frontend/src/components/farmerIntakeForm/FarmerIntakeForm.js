@@ -618,8 +618,8 @@ else{
 
   <div
   style={{
-    width: "100%",
-    maxWidth: "20rem",
+    minWidth: "100%",
+    maxWidth: "21rem",
     display: "flex",
     flexDirection: "column",
   }}
@@ -706,7 +706,7 @@ else{
                 </div>
 
 
-                <div style={{marginTop:"0.5rem",position:"relative",top:"-1rem"}}>
+                <div style={{marginTop:"0.5rem",position:"relative",top:"0.4rem"}}>
                    Do you have a smartphone ?*
                   <div style={inputContainer2}>
                   <FormControl style={{position:"relative",left:"-0rem",top:"-0rem",scale:"0.9"}}>
@@ -808,6 +808,8 @@ else{
 {<FormControl
   sx={{
     width: "100%",
+    position:"relative",
+    top:"1.8rem",
     maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" },
   }}
   variant="outlined"
@@ -830,7 +832,7 @@ else{
     labelId="marital-status-label"  // Match with InputLabel's `id`
     id="hi"
     value={maritalStatus}
-    label=""
+    label="Marital Status"
     displayEmpty
     renderValue={(selected) => {
       if (selected.length === 0) {
@@ -855,7 +857,9 @@ else{
 
       {  
         <FormControl 
-      sx={{ width: "100%", maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" } }}
+      sx={{ width: "100%",  position:"relative",
+      top:"1.8rem",
+      maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" } }}
       variant="outlined"
     >
       {/* Label for Select */}
@@ -875,7 +879,7 @@ else{
         labelId="no-of-children-label"  // Match with InputLabel's `id`
         id="hi"
         value={noOfChildren}
-        label=""  // This label will be shown
+        label="No of Children"  // This label will be shown
         displayEmpty
         renderValue={(selected) => {
           if (selected.length === 0) {
@@ -903,6 +907,8 @@ else{
 {<FormControl
   sx={{
     width: "100%",
+    position:"relative",
+    top:"2rem",
     maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" },
   }}
   variant="outlined"
@@ -924,7 +930,7 @@ else{
     labelId="hi-3-label"  // Match with InputLabel's `id`
     id="hi"
     value={idTpye}
-    label=""
+    label="ID type"
     displayEmpty
     renderValue={(selected) => {
       if (selected.length === 0) {
@@ -950,34 +956,57 @@ else{
 
         {
 
-<Paper sx={{ width: '100%', maxWidth:{xs:"20rem",sm:"70%",md:"80%",lg:"100%"}  }}>
-<PhoneInput
-  country={'us'} // Default country (you can change to any valid country code)
-  value={phone}
-  required
-  onChange={setPhone} // Update the phone number on change
-  enableSearch={true} // Allow users to search for countries
-  placeholder="Enter phone number"
-  inputStyle={{
-    backgroundColor: "#F9FAFB", // Match your input background color
+<FormControl
+  fullWidth
+  sx={{
     width: '100%',
-    height: '3rem',
-    borderRadius: '0.1rem',
-    paddingLeft: '3rem',
-    color: 'black',
+    position:"relative",
+    top:"1rem",
+    maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" },
   }}
-  inputProps={{ tabIndex: getTabIndex(5, 1) }}
-  buttonStyle={{
-    backgroundColor: "#FFFFFF", // Match the select button background
-    borderRadius: '0.1rem',
-    height: '3rem',
-  }}
-  containerStyle={{
-    width: '100%',
-   
-  }}
-/>
-</Paper>
+>
+  <InputLabel
+    shrink
+    sx={{
+      position: "relative",
+      transform: "none",
+      fontSize: "0.9rem",
+      marginBottom: "0.5rem",
+      color: "rgba(0,0,0,0.6)"
+    }}
+  >
+    Phone Number
+  </InputLabel>
+
+  <Paper sx={{ width: '100%' }}>
+    <PhoneInput
+      country={'us'}
+      value={phone}
+      required
+      onChange={setPhone}
+      enableSearch={true}
+      placeholder="Enter phone number"
+      inputStyle={{
+        backgroundColor: "#F9FAFB",
+        width: '100%',
+        height: '3rem',
+        borderRadius: '0.5rem',
+        paddingLeft: '3rem',
+        color: 'black',
+      }}
+      inputProps={{ tabIndex: getTabIndex(5, 1) }}
+      buttonStyle={{
+        backgroundColor: "#FFFFFF",
+        borderRadius: '0.1rem',
+        height: '3rem',
+      }}
+      containerStyle={{
+        width: '100%',
+      }}
+    />
+  </Paper>
+</FormControl>
+
         }
 
 
