@@ -616,7 +616,7 @@ else{
 
 
 
-  <div
+ /* <div
   style={{
     minWidth: "100%",
     maxWidth: "21rem",
@@ -654,7 +654,42 @@ else{
       fontSize: "0.9rem",
     }}
   />
-</div>
+</div>*/
+
+
+<FormControl
+  sx={{
+    width: "100%",
+    maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" },
+  }}
+>
+  <TextField
+    id="dob"
+    type="date"
+    label="Date of Birth"
+    value={age || ""}
+    onChange={(e) => {
+      setAge(e.target.value);
+      setDateOfBirth(e.target.value);
+    }}
+    inputProps={{
+      max: "2010-01-01",
+      tabIndex: getTabIndex(2, 0),
+    }}
+    InputLabelProps={{
+      shrink: true, // 👈 Forces label to stay shrunk
+    }}
+    sx={{
+      backgroundColor: "#F9FAFB",
+      borderRadius: "0.5rem",
+      "& .MuiInputBase-root": {
+        height: "3rem",
+        padding:"1rem"
+      },
+    }}
+    fullWidth
+  />
+</FormControl>
 
     }
 
@@ -809,7 +844,7 @@ else{
   sx={{
     width: "100%",
     position:"relative",
-    top:"1.8rem",
+    top:"0rem",
     maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" },
   }}
   variant="outlined"
@@ -858,7 +893,7 @@ else{
       {  
         <FormControl 
       sx={{ width: "100%",  position:"relative",
-      top:"1.8rem",
+      top:"0.1rem",
       maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" } }}
       variant="outlined"
     >
@@ -908,7 +943,7 @@ else{
   sx={{
     width: "100%",
     position:"relative",
-    top:"2rem",
+    top:"0.3rem",
     maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" },
   }}
   variant="outlined"
@@ -961,7 +996,7 @@ else{
   sx={{
     width: '100%',
     position:"relative",
-    top:"1rem",
+    top:"0.1rem",
     maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" },
   }}
 >
