@@ -658,7 +658,7 @@ else{
 
 
 <FormControl
-  sx={{
+  sx={{ 
     width: "100%",
     maxWidth: { xs: "20rem", sm: "70%", md: "80%", lg: "100%" },
   }}
