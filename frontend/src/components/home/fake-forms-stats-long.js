@@ -175,7 +175,7 @@ const columns =
                   textAlign: 'center',
                 }}
               >
-                {params.row.riskScore && params.row.riskScore.toFixed(1)}
+                {params.row.riskScore && params.row.riskScore}
               </div>
 
               {/**the corresponding button  -START*/}
@@ -266,7 +266,7 @@ const columns =
                             : '#0A9C36',
                       }}
                     >
-                      Excellent
+                      Pink
                     </span>
                   )
                 ) : (
@@ -377,7 +377,7 @@ export default function FakeFormsStatsLong({ forms }) {
   const { isAgent, isAdmin, isSuperAdmin } = useSelector((state) => state.group);
   const { user } = useSelector((state) => state.auth);
 
-  //console.log('WHAT IS ENTERING REQUESTS TABLE?--->', forms);
+  console.log('WHAT IS ENTERING REQUESTS TABLE?--->', forms);
 
   ;
 
@@ -530,7 +530,7 @@ export default function FakeFormsStatsLong({ forms }) {
 
                       <span
                         onClick={() => {
-                          //console.log('WHAT IS RETAILER FARMER ID-->', params.row.retailer_farmer_id);
+                         
                           dispatch(saveRequestInFocus(params.row));
                           dispatch(fetchRetailerFarmerById(params.row.retailer_farmer_id||params.row.farmer)).then(() => {
                             setTimeout(() => {

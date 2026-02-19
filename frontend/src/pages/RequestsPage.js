@@ -28,9 +28,9 @@ export default function RequestsPage() {
      allRequests,
     totalPagesForms,
     currentAgentsToDisplay,
-    
+    allFarmers,
   } = useSelector((state) => state.group);
-  console.log("All agents-->", currentAgentsToDisplay)
+  //console.log("All Farmers---->", allFarmers)
   
    
   const { students } = useSelector((state) => state.student);
@@ -64,6 +64,8 @@ setTimeout(()=>{
   console.log('FORCED ID IS-->',forcedId)*/
 
   const[responsesFromDB,setResponsesFromDB] = useState([])
+  console.log('WHAT IS RESPONSES FROM DB--->', responsesFromDB);
+
 
   const farmer1 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724863974/farmer8_l3ewpm.png"
   const farmer2 = "https://res.cloudinary.com/deoprtt98/image/upload/v1724863990/farmer2_icjojq.png"
@@ -99,7 +101,7 @@ setTimeout(()=>{
 
   useEffect(() => {
     /*THIS USE EFFECT IS IMPORTANT TO ASSGIN AN ID SO MUI DATA GRID WILL ACCEPT THE DATA */
-  const forcedId =  []
+  let forcedId =  []
   //sort requests in order of createdAt here
   const sortedRequests = [...allRequests].sort(
     (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
@@ -108,34 +110,29 @@ setTimeout(()=>{
   console.log("ARE THEY IN ORDER OF LATEST ?--->",sortedRequests)
   
 
-  sortedRequests &&  sortedRequests.forEach((item,index)=>{
-   /*   console.log("Names are ", item);
-    if(item.title === "Farmer Credit Analysis") {
-      forcedId.push({
-        ...item,
-        title:"Kareem Balikis",
-        id:item.id ? item.id: item._id ? item._id: item.OriginalResponseId ? item.OriginalResponseId:item.name ? item.name: Math.random()
-      })
+   forcedId =  sortedRequests &&  sortedRequests.map((item,index)=>{
+ 
+    const matchingFarmer = allFarmers.filter((farmer)=>((farmer.farmerId === item.farmerId ||farmer._id === item.farmer) )) ?allFarmers.filter((farmer)=>( (farmer.farmerId === item.farmerId ||farmer._id === item.farmer) ))[0]:[]
 
+    console.log("OK SO WHAT IS MATCHING FARMER B4 PUTTING IT IN -->",matchingFarmer);
 
-      forcedId.push({
-        ...item,
-        title:"Sikir Adeta",
-        id: Math.random()
-
-    }*/
-    forcedId.push({
+   
+    return {
       ...item,
-      id:item._id
-    })
+      id:item._id,
+      ...matchingFarmer
+    } 
+
   })
 
   setResponsesFromDB(forcedId)
 
-  console.log("WHAT WE ARE PRESENTING FOR REQUESTS-->",allRequests);
-  console.log("ALL REQUESTS-->",allRequests);
-
+  console.log("RESPONSES FROM DB-->",forcedId);
+  console.log("RESPONSES FROM DB-->",forcedId);
+  
   }, [allRequests])
+
+  
 
 
 //useEffect(()=>{

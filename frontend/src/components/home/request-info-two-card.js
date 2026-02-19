@@ -96,7 +96,7 @@ export default function RequestInfoTwoCard() {
               {/* Location */}
               <Box display="flex" style={{position:"relative"}} alignItems="center" gap={0.5} mt={0.5} sx={{ justifyContent: { xs: "center", sm: "flex-start" } }}>
                 <LocationOnIcon fontSize="small" />
-                <Typography variant="body2">Dakar, Senegal</Typography>
+                <Typography variant="body2">{requestInFocus && requestInFocus.locationName?requestInFocus.locationName :requestInFocus && requestInFocus.location?requestInFocus.location:requestInFocus && requestInFocus.farmerLocation?requestInFocus.farmerLocation :"Dakar, Senegal"}</Typography>
               </Box>
             </Box>
 
@@ -104,12 +104,12 @@ export default function RequestInfoTwoCard() {
                <Box display="flex" alignItems="center" gap={1} mt={1} justifyContent={{ xs: "center", sm: "flex-start" }}>
                   <Typography variant="body1" sx={{ 
                     //color: "#739D2A", 
-                    color: farmerInFocus && farmerInFocus.riskScore?
+                    color: requestInFocus && requestInFocus.riskScore?
                           
-                    (farmerInFocus.riskScore< 4?
+                    (requestInFocus.riskScore< 4?
                     "#DF2007"
                     :
-                  farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
+                  requestInFocus.riskScore >=4 && requestInFocus.riskScore <7?
                    "#ED9E0B"
                    :
                   "#0A9C36"
@@ -117,18 +117,18 @@ export default function RequestInfoTwoCard() {
                     :
                     '#0A9C36',
                   fontWeight: "400" }}>
-                  {farmerInFocus && farmerInFocus.riskScore?farmerInFocus.riskScore :"7.0"}
+                  {requestInFocus && requestInFocus.riskScore?requestInFocus.riskScore :"7.0"}
                   </Typography>
                   
                   <Box
                     sx={{
                       //bgcolor: "#E9F4D7",
-                      backgroundColor: farmerInFocus && farmerInFocus.riskScore?
+                      backgroundColor: requestInFocus && requestInFocus.riskScore?
                           
-                        (farmerInFocus.riskScore< 4?
+                        (requestInFocus.riskScore< 4?
                         "#DF20074D"
                         :
-                      farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
+                      requestInFocus.riskScore >=4 && requestInFocus.riskScore <7?
                        "#ED9E0B4D"
                        :
                       "#0A9C364D"
@@ -136,12 +136,12 @@ export default function RequestInfoTwoCard() {
                         :
                         '#0A9C364D',
                       //color: "#739D2A",
-                      color: farmerInFocus && farmerInFocus.riskScore?
+                      color: requestInFocus && requestInFocus.riskScore?
                           
-                      (farmerInFocus.riskScore< 4?
+                      (requestInFocus.riskScore< 4?
                       "#DF2007"
                       :
-                    farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
+                    requestInFocus.riskScore >=4 && requestInFocus.riskScore <7?
                      "#ED9E0B"
                      :
                     "#0A9C36"
@@ -154,11 +154,11 @@ export default function RequestInfoTwoCard() {
                     }}
                   >
                     {
-                     farmerInFocus && farmerInFocus.riskScore?
-                    ( farmerInFocus.riskScore< 4?
+                     requestInFocus && requestInFocus.riskScore?
+                    ( requestInFocus.riskScore< 4?
                       "Poor"
                       :
-                    farmerInFocus.riskScore >=4 && farmerInFocus.riskScore <7?
+                    requestInFocus.riskScore >=4 && requestInFocus.riskScore <7?
                      "Good"
                      :
                     "Very Good"
@@ -174,15 +174,15 @@ export default function RequestInfoTwoCard() {
             <Stack spacing={0.5} mt={1} sx={{ alignItems: { xs: "center", sm: "flex-start" } }}>
               <Box display="flex" alignItems="center" gap={1}>
                 <EmailIcon fontSize="small" />
-                <Typography variant="body2">default@gmail.com</Typography>
+                <Typography variant="body2">{requestInFocus && requestInFocus.email?requestInFocus.email :"default@gmail.com"}</Typography>
               </Box>
               <Box display="flex" alignItems="center" gap={1}>
                 <PhoneIcon fontSize="small" />
-                <Typography variant="body2">{farmerInFocus && farmerInFocus.phoneNumber?farmerInFocus.phoneNumber :"773 990 101"}</Typography>
+                <Typography variant="body2">{requestInFocus && requestInFocus.phoneNumber?requestInFocus.phoneNumber:requestInFocus && requestInFocus.phone?requestInFocus.phone:requestInFocus && requestInFocus.phone_number?requestInFocus.phone_number    :"773 990 101"}</Typography>
               </Box>
               <Box display="flex" alignItems="center" gap={1}>
                 <CalendarTodayIcon fontSize="small" />
-                <Typography variant="body2">10 years in Business</Typography>
+                <Typography variant="body2">{requestInFocus && requestInFocus.farmingExperience?requestInFocus.farmingExperience:requestInFocus && requestInFocus.yearsInBusiness?requestInFocus.yearsInBusiness:requestInFocus && requestInFocus.businessTenure?requestInFocus.businessTenure  :"10 years in business"}</Typography>
               </Box>
             </Stack>
           </Box>
