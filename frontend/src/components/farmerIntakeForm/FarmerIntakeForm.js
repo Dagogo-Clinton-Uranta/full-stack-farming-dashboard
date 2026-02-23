@@ -362,7 +362,7 @@ const getGeolocation = () =>{
      cropsLivestock,
      farmSize,
      farmSizeUnit,
-     farmLocation,
+     //farmLocation,
      location:gpsLocation && `${gpsLocation.latitude},${gpsLocation.longitude}`,
      whereDoYouSell,
      market:whereDoYouSell,
@@ -424,6 +424,37 @@ const getGeolocation = () =>{
   const submitResponse = (updatedFields,photo) =>{
     console.log("UPDATED FIELDS --->",updatedFields)
     setLoading(true)
+
+
+
+
+    const {
+      offFarmIncome,
+      offFarmIncomeDetails,
+      farmerGroupMembershipDetails,
+      farmerGroups,
+       ...rest
+     } = updatedFields.responseObject
+ 
+ 
+     Object.entries(rest).forEach(([key, value]) => {
+       if (
+         value === null ||
+         value === undefined ||
+         (typeof value === "string" && value.trim() === "")
+       ) {
+         console.log("Empty field IS --->:", key, value);
+       }
+     });
+ 
+     const hasEmptyField = Object.entries(rest).some(([key, value]) => {
+       if (value === null || value === undefined) return true;
+     
+       if (typeof value === "string" && value.trim() === "") return true;
+     
+       return false;
+     });
+ 
    
 if(gpsLocation.longitude === null ||gpsLocation.latitude === null ){
  notifyErrorFxn("Please Fetch Co-ordinates, before Submitting!")
@@ -437,6 +468,15 @@ else if(updatedFields && updatedFields.responseObject &&  !updatedFields.respons
   notifyErrorFxn("Please fill in all fields before submitting!")
   setTimeout( ()=>{setLoading(false) },2500)
 }
+else if(hasEmptyField){
+
+  //please loop through and make sure no values of the updated fields object is empty
+
+  notifyErrorFxn("Please make sure to fill in all fields before submitting!")
+  setLoading(false)
+  return
+ }
+ 
 
 else{
    dispatch(submitNewResponseIntake(updatedFields,photo,setStep1,setStep2,setStep3,stateSetters))
