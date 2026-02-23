@@ -2265,7 +2265,45 @@ if(creditScoreObject && creditScoreObject.data && creditScoreObject.data.riskSco
 export const submitNewResponseIntake= (response,photo,setStep1,setStep2,setStep3,stateSetters) => async (dispatch) => {
   const uploadToS3 = async (file) => {
 
-    console.log("PABOUT TO SEND TO S3--->",file)
+    console.log("PABOUT TO SEND TO S3 FOR SUBMIT RESPONSE INTAKE--->",file)
+
+    const generateRandomSixNumbers = () => {
+      return Math.floor(100000 + Math.random() * 900000).toString();
+    };
+
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    
+    // Keep generating & checking until farmer does NOT exist
+    const ensureUniqueFarmerId = async () => {
+      let isUnique = false;
+
+      const MAX_ATTEMPTS = 10; // prevent infinite loop
+      let attempts = 0;
+    
+      while (!isUnique && attempts < MAX_ATTEMPTS) {
+        const farmerId = generateRandomSixNumbers();
+        response.responseObject.farmerId = farmerId;
+    
+        try {
+          const { data } = await axios.get(
+            `${baseUrl}/api/farmers/six-digit/${farmerId}`
+          );
+    
+          if (data.message && data.message === "farmer not found,proceed") {
+            isUnique = true; // exit loop
+          }
+
+          // If farmer exists → wait before retry
+      await sleep(300); // 300ms delay
+
+        } catch (error) {
+          console.error("Error checking farmerId:", error);
+          throw error;
+        }
+      }
+    };
+    
+    await ensureUniqueFarmerId();
 
 
     const params = {
@@ -2275,9 +2313,7 @@ export const submitNewResponseIntake= (response,photo,setStep1,setStep2,setStep3
       ContentType: 'image/png', // Ensure correct MIME type
     };
 
-
-
-     
+ 
     
     const data = await s3.upload( {
       Body: file, // Blob

@@ -123,6 +123,22 @@ const getFarmerById = asyncHandler(async (req,res)=>{
    throw new Error('Farmer not found')}
 })
 
+//@desc  Fetch single farmer by famer id
+//@route GET /api/farmers/sixdigit/:farmerId
+//@access Publiccount
+const getFarmerByFarmerId = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+  const objectId = new mongoose.Types.ObjectId(req.params.id)
+  const farmer = await Farmer.findOne({farmerId:req.params.farmerId})
+
+  console.log("GET FARMERS BY FARMER ID HAS BEEN HIT!!")
+  if(farmer){res.json(farmer)}
+   else{ res.status(200) /*with the custom error handler, if you dont put a res.status, it'll be 500 by default, and you don't have to res.json anymore, it'll just be handled, if yo throw a new error ? please study error handlers */
+   {res.json({message:"farmer not found,proceed"})}
+  
+  }
+})
+
 
 
 const getFarmerByPhone = asyncHandler(async (req,res)=>{
@@ -494,7 +510,7 @@ const getTopFarmers = asyncHandler(async (req,res)=>{
 })
 
 
-export {getFarmers,getFarmersForOneAgent,
+export {getFarmers,getFarmersForOneAgent,getFarmerByFarmerId,
   getAllFarmers,getFarmerByPhone,
    getFarmerById,deleteFarmer, createFarmer, 
    updateFarmer,updateFarmerInput,updateFarmerHarvest, updateFarmerStockCount,
