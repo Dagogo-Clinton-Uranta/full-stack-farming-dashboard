@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import { Grid, Container, Typography, FormControl, InputLabel, Box, Select, MenuItem, Button, CircularProgress } from '@mui/material';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate,useParams } from 'react-router-dom';
 
 import { useDispatch, useSelector } from 'react-redux';
@@ -80,6 +80,7 @@ const [selectedAgent, setSelectedAgent] = useState('');
   const [selectedFilter, setSelectedFilter] = useState(''); /**not using regular expressions here */
   const [selectedLocation, setSelectedLocation] = useState('');
   const [loadingPage,setLoadingPage] = useState(false)
+  const [searchValue, setSearchValue] = useState('');
 
   useEffect(()=>{
     setTimeout(()=>{
@@ -136,6 +137,34 @@ const [selectedAgent, setSelectedAgent] = useState('');
 
 console.log('current number farmers been displayed==============>>>>>>>>>>>> ',farmersFromDB.length)
 console.log('currentFarmersToDisplay==============>>>>>>>>>>>> ',currentFarmersToDisplay.length)
+
+const normalizeSearchValue = (value = '') =>
+  value
+    ?.toString()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+
+const searchedFarmers = useMemo(() => {
+  const normalizedQuery = normalizeSearchValue(searchValue);
+
+  if (!normalizedQuery) {
+    return farmersFromDB;
+  }
+
+  return farmersFromDB.filter((item) =>
+    [
+      item.name,
+      item.firstName,
+      item.lastName,
+      item.Name,
+      item['Name First & Last'],
+      item.phoneNumber,
+      item['Phone Number'],
+    ].some((field) => normalizeSearchValue(field)?.includes(normalizedQuery))
+  );
+}, [farmersFromDB, searchValue]);
 
 
 
@@ -309,7 +338,7 @@ useEffect(()=>{
           }}>
          
               <Box sx={{ width: '100%', marginTop: '0%'}}>
-                <SmallCustomSearchBar   title={"Search Farmers"} functionality={"farmers"} />
+                <SmallCustomSearchBar   title={"Search Farmers"} onChange={(value) => setSearchValue(value)}/>
               </Box>
            </Grid>
 
@@ -412,10 +441,10 @@ useEffect(()=>{
                     }}
                   >
                     <MenuItem value="" disabled>
-                      Select Location
+                      Select Locations
                     </MenuItem>
             
-                    <MenuItem value={''}>All Location</MenuItem>
+                    <MenuItem value={''}>All Locations</MenuItem>
                     <MenuItem value={"Sénégal"}>Sénégal</MenuItem>
                     <MenuItem value={"Nigeria"}>Nigeria</MenuItem>
                     <MenuItem value={"Cameroon"}>Cameroon</MenuItem>
@@ -624,11 +653,11 @@ useEffect(()=>{
 
         { 
         
-       farmersFromDB.length > 0 ?
-          <FarmerStatsLong  farmers={farmersFromDB}/> 
+       searchedFarmers.length > 0 ?
+          <FarmerStatsLong  farmers={searchedFarmers}/> 
           :
           <center style={{marginTop:"6rem"}}>
-           No Farmers To Display
+           {searchValue ? "No Farmers Match Your Search" : "No Farmers To Display"}
           </center>
           }
            </div>
