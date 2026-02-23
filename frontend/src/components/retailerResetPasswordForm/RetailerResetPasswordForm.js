@@ -514,7 +514,7 @@ const calculateCreditScoreAndRedirect = () => {
         value={searchValue}
         onChange={handleInputChange}
         onFocus={() => setIsDropdownOpen(true)}
-        // onBlur={handleBlur}
+         onBlur={() => {setTimeout(()=>{setIsDropdownOpen(false)},200) } }
         placeholder="Search Retailer"
         sx={{ color: "black", width: "100%" }}
         InputLabelProps={{ shrink: true }}
