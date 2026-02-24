@@ -292,6 +292,9 @@ setPicture) => async (dispatch) => {
     console.log("PABOUT TO SEND TO S3 FOR A NEW RETAILER--->",file)
 
 
+   
+
+
     const params = {
       Body: file, // Blob
       Bucket:process.env.REACT_APP_S3_BUCKET,
@@ -319,8 +322,33 @@ setPicture) => async (dispatch) => {
 
 console.log("RETAILERS RES IS --->",res)
 
+
+function calculateAge(dateOfBirth) {
+     
+  if(!dateOfBirth){
+   
+    return "Please enter a date of birth!"
+
+  }
+
+  const today = new Date();
+  const dob = new Date(dateOfBirth);
+
+  let age = today.getFullYear() - dob.getFullYear();
+
+  const monthDifference = today.getMonth() - dob.getMonth();
+  const dayDifference = today.getDate() - dob.getDate();
+
+  // If birthday hasn't happened yet this year, subtract 1
+  if (monthDifference < 0 || (monthDifference === 0 && dayDifference < 0)) {
+    age--;
+  }
+
+  return age.toString();
+}
+
   console.log("ADDING NEW Retailer")
-  axios.post(`${baseUrl}/api/retailers/admincreateretailer`,{...farmerInfo,photoUrl:res})
+  axios.post(`${baseUrl}/api/retailers/admincreateretailer`,{...farmerInfo,age:calculateAge(farmerInfo.dateOfBirth),photoUrl:res})
   .then((res)=>{
     console.log("we have refetched all retailers")
    dispatch(fetchAllRetailers())
@@ -368,11 +396,35 @@ setSelectedFile,
 setFile,
 setPicture
 ) => async (dispatch) => {
+
+  function calculateAge(dateOfBirth) {
+     
+    if(!dateOfBirth){
+     
+      return "Please enter a date of birth!"
+
+    }
+
+    const today = new Date();
+    const dob = new Date(dateOfBirth);
+  
+    let age = today.getFullYear() - dob.getFullYear();
+  
+    const monthDifference = today.getMonth() - dob.getMonth();
+    const dayDifference = today.getDate() - dob.getDate();
+  
+    // If birthday hasn't happened yet this year, subtract 1
+    if (monthDifference < 0 || (monthDifference === 0 && dayDifference < 0)) {
+      age--;
+    }
+  
+    return age.toString();
+  }
   
 
 
   console.log("ADDING NEW Retailer WITHOUT IMAGE")
-  axios.post(`${baseUrl}/api/retailers/admincreateretailer`,{...farmerInfo,photoUrl:""})
+  axios.post(`${baseUrl}/api/retailers/admincreateretailer`,{...farmerInfo,age:calculateAge(farmerInfo.dateOfBirth),photoUrl:""})
   .then((res)=>{
     console.log("we have refetched all retailers")
    dispatch(fetchAllRetailers())

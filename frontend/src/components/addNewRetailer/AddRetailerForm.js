@@ -269,6 +269,31 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
   const [retailerScoreLoading,setRetailerScoreLoading] = useState(false)
 
 
+
+  function calculateAge(dateOfBirth) {
+     
+    if(!dateOfBirth){
+     
+      return "Please enter a date of birth!"
+
+    }
+
+    const today = new Date();
+    const dob = new Date(dateOfBirth);
+  
+    let age = today.getFullYear() - dob.getFullYear();
+  
+    const monthDifference = today.getMonth() - dob.getMonth();
+    const dayDifference = today.getDate() - dob.getDate();
+  
+    // If birthday hasn't happened yet this year, subtract 1
+    if (monthDifference < 0 || (monthDifference === 0 && dayDifference < 0)) {
+      age--;
+    }
+  
+    return age.toString();
+  }
+
   const [missingFieldKeys, setMissingFieldKeys] = useState([]);
 
   const [formData, setFormData] = useState({
@@ -279,7 +304,7 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
     email: '',
     phone: '',
     gender: '',
-    age: '',
+    dateOfBirth: '',
     nationality: '',
     // Address & Location
     address: '',
@@ -356,6 +381,9 @@ would_you_be_interested_in_organic_farming_and_training:"yes"
       }
      
     }
+
+
+
 
     console.log("SEE FORM DATA HERE====>",formData)
 
@@ -1049,6 +1077,8 @@ if(allOptionalFieldsFilled && missingFields.length === 0){ //ALL FIELDS INCLUDIN
                         <FormHelperText style={{color:"red"}}>This field is required</FormHelperText>
                       )}
                       </FormControl>
+                      
+                      
                       <FormControl
                         sx={{
                           width: '100%',
@@ -1056,10 +1086,10 @@ if(allOptionalFieldsFilled && missingFields.length === 0){ //ALL FIELDS INCLUDIN
                         }}
                         variant="outlined"
                       >
-                        <InputLabel id="age-label" shrink>
+                       { /*  <InputLabel id="age-label" shrink>
                           Age
                         </InputLabel>
-                        <Select
+                      <Select
                           labelId="age-label"
                           id="age-select"
                           value={formData.age}
@@ -1087,11 +1117,48 @@ if(allOptionalFieldsFilled && missingFields.length === 0){ //ALL FIELDS INCLUDIN
                             </MenuItem>
                           ))}
                         </Select>
-
-                        {missingFieldKeys.includes('age') && (
+                        */}
+   
+                   <TextField
+                     id="dob"
+                     type="date"
+                     name="dateOfBirth"
+                     label="Date of Birth"
+                     value={formData.dateOfBirth}
+                     onChange={(e) => {
+                      handleChange(e)
+                       //setAge(e.target.value);
+                       //setDateOfBirth(e.target.value);
+                     }}
+                     inputProps={{
+                       max: "2010-01-01",
+                       tabIndex: getTabIndex(2, 0),
+                     }}
+                     InputLabelProps={{
+                       shrink: true, // 👈 Forces label to stay shrunk
+                     }}
+                     sx={{
+                       backgroundColor: "#F9FAFB",
+                       borderRadius: "0.5rem",
+                       "& .MuiInputBase-root": {
+                         height: "3rem",
+                         padding:"1rem"
+                       },
+                     }}
+                     fullWidth
+                     error={missingFieldKeys.includes('dateOfBirth')}
+                     helperText={
+                       missingFieldKeys.includes('dateOfBirth') ? 'This field is required' : ''
+                     }
+                   />
+                        {missingFieldKeys.includes('dateOfBirth') && (
                         <FormHelperText style={{color:"red"}}>This field is required</FormHelperText>
                       )}
                       </FormControl>
+
+
+
+
                       <FormControl
                         sx={{
                           width: '100%',
