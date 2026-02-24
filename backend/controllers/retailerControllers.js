@@ -159,6 +159,7 @@ const createdUser = await user.save()
 
 const retailer = new Retailer({
   age: req.body.age ?? " ", //checked
+  dateOfBirth: req.body.dateOfBirth ?? " ", //checked
   address: req.body.address ?? " ", //checked
   businessAddress: req.body.businessAddress ?? " ", //checked
   businessName: req.body.businessName ?? " ", //checked
