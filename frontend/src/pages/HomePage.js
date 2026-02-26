@@ -372,7 +372,7 @@ useEffect(()=>{
 
     let farmersFromDBArray = []
 
-    console.log("WHAT IS ALL FARMERS ANYWAY?===>", allFarmers.slice(0,5) )
+    //console.log("WHAT IS ALL FARMERS ANYWAY?===>", allFarmers && allFarmers.slice(0,5) )
   
    allFarmers && allFarmers.slice(0,5).forEach((item,index)=>(
   
@@ -400,7 +400,7 @@ useEffect(()=>{
         
            dispatch(saveCurrentFarmersToDisplay(allFarmers && allFarmers))
            /*dispatch(saveFilteredFarmers(allFarmers && allFarmers.slice(0,10)))*/
-           dispatch(saveTotalPagesFarmers(Math.ceil(allFarmers.length/10)))
+           dispatch(saveTotalPagesFarmers(Math.ceil(allFarmers && allFarmers.length/10)))
            console.log('FARMERS CLEARED UP!');
      
       },

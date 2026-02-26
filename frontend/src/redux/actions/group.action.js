@@ -716,7 +716,7 @@ export const sectionFarmersFromPage = (pageNumber,allFarmers,filteredFarmers,loc
     }
     else{
 
-  if(allFarmers.length){
+  if(allFarmers && allFarmers.length){
       dispatch(saveCurrentFarmersToDisplay(allFarmers/*.slice(allFarmers.length-10,allFarmers.length )*/ ));
       }
      /* else{
@@ -2311,7 +2311,17 @@ if(creditScoreObject && creditScoreObject.data && creditScoreObject.data.riskSco
 
 }
 
+export const fetchFarmerLocationFromBackend= (locationObject) => async (dispatch) => {
+ 
+  try{
 
+//complete code here, make sure to return res.data as
+  }
+  catch(err){
+    console.log("COULD NOT FETCH FARMER LOCATION FROM BACKEND...PLEASE TRY AGAIN",err)
+  }
+
+}
 
 
 export const submitNewResponseIntake= (response,photo,setStep1,setStep2,setStep3,stateSetters) => async (dispatch) => {

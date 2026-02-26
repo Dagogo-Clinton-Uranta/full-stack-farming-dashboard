@@ -6,6 +6,9 @@ import mongoose from 'mongoose'
 import RetailerFarmer from '../models/retailerFarmerModel.js'
 //const mongoose = require('mongoose')
 
+import NodeGeocoder from "node-geocoder";
+
+
 //@desc  Fetch all farmers in pages
 //@route GET /api/farmers
 //@access Public
@@ -107,6 +110,76 @@ console.log("count of farmer docs FOR THIS AGENT IS is --->",count)
 
   res.json({farmers,page,pages:Math.ceil(count/pageSize)})
 })
+
+
+
+// Configure geocoder (using OpenStreetMap - no API key required) 
+const geocoder = NodeGeocoder({
+  provider: "openstreetmap",
+});
+
+
+//@desc  Fetch the farmers location from their gps
+//@route POST /api/farmers/farmerlocation
+//@access Public
+const getFarmerLocation = asyncHandler(async (req, res) => {
+
+  res.header("Access-Control-Allow-Origin", "*");
+
+  const { lat, lon } = req.body;
+
+  if (!lat || !lon) {
+    res.status(400);
+    throw new Error("Latitude and Longitude are required");
+  }
+
+  try {
+    const geoResult = await geocoder.reverse({
+      lat: parseFloat(lat),
+      lon: parseFloat(lon),
+    });
+
+    console.log("WHAT IS THE LOCATION FROM OPEN MAPS-->:", geoResult);
+
+    if (!geoResult || geoResult.length === 0) {
+      return res.status(404).json({ message: "Location not found" });
+    }
+
+    const location = geoResult[0];
+
+   
+
+
+    res.json({
+      latitude: location.latitude,
+      longitude: location.longitude,
+      city: location.city,
+      state: location.state,
+      country: location.country,
+      zipcode: location.zipcode,
+      formattedAddress: location.formattedAddress,
+    });
+
+  } catch (error) {
+    console.error("Geocoding Error:", error.message);
+   // res.status(500);
+   // throw new Error("Failed to fetch location");
+
+
+     // Return default location if geocoding fails
+     res.json({
+      city: "Dakar",
+      state: "Dakar",
+      country: "Senegal",
+      formattedAddress: "Dakar, Senegal",
+    });
+
+
+  }
+
+});
+
+
 
 
 //@desc  Fetch single farmer
@@ -511,7 +584,7 @@ const getTopFarmers = asyncHandler(async (req,res)=>{
 
 
 export {getFarmers,getFarmersForOneAgent,getFarmerByFarmerId,
-  getAllFarmers,getFarmerByPhone,
+  getAllFarmers,getFarmerByPhone,getFarmerLocation,
    getFarmerById,deleteFarmer, createFarmer, 
    updateFarmer,updateFarmerInput,updateFarmerHarvest, updateFarmerStockCount,
     createFarmerReview ,getTopFarmers,

@@ -33,6 +33,7 @@
     "mongoose": "^5.13.22",
     "morgan": "^1.10.0",
     "multer": "^1.4.2",
+    "node-geocoder": "^4.4.1",
     "nodemailer": "^6.5.0",
     "request": "^2.88.2",
     "sendchamp-sdk": "^1.1.0",

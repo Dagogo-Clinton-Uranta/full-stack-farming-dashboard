@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Grid,
   Card,
@@ -23,6 +23,8 @@ import defaultFarmerPic from 'src/assets/images/farmer10.jpeg';
 import { useNavigate } from "react-router-dom";
 import { updateRequestDetails } from "src/redux/actions/group.action";
 import { saveRequestInFocus } from "src/redux/reducers/group.slice";
+import axios from "axios";
+import baseUrl from "src/redux/actions/baseUrl";
 
 export default function RequestInfoTwoCard() {
 
@@ -34,7 +36,84 @@ export default function RequestInfoTwoCard() {
   const [aiForm,setAiForm] = useState(false)
 
 
-  console.log("FARMER IN FOCUS IS (ON VIEW REQUESTS PAGE) -->",farmerInFocus)
+ const fetchFarmerLocation = async (lat, lon) => {
+  try {
+    const response = await axios.post(
+      `${baseUrl}/api/farmers/farmerlocation`,
+      {
+        lon: lon,
+        lat: lat,
+      }
+    );
+
+    const { city, state } = response.data;
+    console.log("CITY AND STATE ARE HERE--->",city,state)
+
+    return `${city}, ${state}`;
+
+  } catch (error) {
+    console.error("Error fetching farmer location:", error.response?.data || error.message);
+    throw error;
+  }
+};
+
+
+
+  const getCoordinatesAndFetch = async() => {
+    const gpsString =
+      requestInFocus?.locationName ||
+      requestInFocus?.location ||
+      requestInFocus?.farmerLocation;
+  
+    if (gpsString && gpsString.includes(",")) {
+      const [lat, lon] = gpsString.split(",").map(coord => coord.trim());
+   
+
+      console.log("FARMERS FETCHED LOCATION IS---> ",await fetchFarmerLocation(lat,lon))
+   
+   setFarmersFetchedLocation(await fetchFarmerLocation(lat,lon)) ; //axios call made here
+
+     //return setFarmersFetchedLocation(await fetchFarmerLocation(lat,lon)) ; //axios call made here
+    } 
+  
+    // fallback if no valid GPS string
+    return "Dakar, Senegal";
+  };
+
+
+  const [farmersFetchedLocation,setFarmersFetchedLocation] = useState(" ")
+
+
+
+  useEffect(async() => {
+    console.log("USE EFFECT WORKS--->")
+    const getLocation = async () => {
+      const gpsString =
+        requestInFocus?.locationName ||
+        requestInFocus?.location ||
+        requestInFocus?.farmerLocation;
+
+      if (gpsString && gpsString.includes(",")) {
+        const [lat, lon] = gpsString.split(",").map(coord => coord.trim());
+
+        try {
+          const { city, state } = await fetchFarmerLocation(lat, lon);
+          setFarmersFetchedLocation(`${city}, ${state}`);
+        
+        } catch (error) {
+          console.log("WHY IS LOCATION UNAVAILABLE--->",error)
+          setFarmersFetchedLocation("Location unavailable");
+        }
+      } else {
+        setFarmersFetchedLocation("Dakar, Senegal");
+      }
+    };
+
+
+    getLocation();
+  }, [requestInFocus]);
+
+  console.log("FARMER IN FOCUS IS (ON VIEW REQUESTS PAGE) -->",requestInFocus)
 
   const [currentRequest,setCurrentRequest] = useState(requestInFocus && requestInFocus)
 
@@ -55,6 +134,12 @@ export default function RequestInfoTwoCard() {
   
     return `${day}${suffix} ${month} ${year}`;
   }
+
+
+
+ 
+
+
 
   const updateRequestStatus = (requestObject)=>{
     console.log("UPDATING THE STATUS  OF THE REQUEST HAS BEGUN -->",requestObject)
@@ -96,7 +181,7 @@ export default function RequestInfoTwoCard() {
               {/* Location */}
               <Box display="flex" style={{position:"relative"}} alignItems="center" gap={0.5} mt={0.5} sx={{ justifyContent: { xs: "center", sm: "flex-start" } }}>
                 <LocationOnIcon fontSize="small" />
-                <Typography variant="body2">{requestInFocus && requestInFocus.locationName?requestInFocus.locationName :requestInFocus && requestInFocus.location?requestInFocus.location:requestInFocus && requestInFocus.farmerLocation?requestInFocus.farmerLocation :"Dakar, Senegal"}</Typography>
+                <Typography variant="body2">{farmersFetchedLocation && farmersFetchedLocation}</Typography>
               </Box>
             </Box>
 
