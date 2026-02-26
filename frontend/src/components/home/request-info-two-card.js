@@ -49,7 +49,7 @@ export default function RequestInfoTwoCard() {
     const { city, state } = response.data;
     console.log("CITY AND STATE ARE HERE--->",city,state)
 
-    return `${city}, ${state}`;
+    return {city,state};
 
   } catch (error) {
     console.error("Error fetching farmer location:", error.response?.data || error.message);
