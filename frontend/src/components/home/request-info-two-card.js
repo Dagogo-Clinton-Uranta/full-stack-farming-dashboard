@@ -85,7 +85,7 @@ export default function RequestInfoTwoCard() {
 
 
 
-  useEffect(async() => {
+  useEffect(() => {
     console.log("USE EFFECT WORKS--->")
     const getLocation = async () => {
       const gpsString =
@@ -98,7 +98,8 @@ export default function RequestInfoTwoCard() {
 
         try {
           const { city, state } = await fetchFarmerLocation(lat, lon);
-          setFarmersFetchedLocation(`${city}, ${state}`);
+         setFarmersFetchedLocation(`${city}, ${state}`);
+         
         
         } catch (error) {
           console.log("WHY IS LOCATION UNAVAILABLE--->",error)
