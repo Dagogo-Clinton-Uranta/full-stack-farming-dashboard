@@ -112,7 +112,7 @@ setTimeout(()=>{
 
    forcedId =  sortedRequests &&  sortedRequests.map((item,index)=>{
  
-    const matchingFarmer = allFarmers.filter((farmer)=>((farmer.farmerId === item.farmerId ||farmer._id === item.farmer) )) ?allFarmers.filter((farmer)=>( (farmer.farmerId === item.farmerId ||farmer._id === item.farmer) ))[0]:[]
+    const matchingFarmer = allFarmers && allFarmers.filter((farmer)=>((farmer.farmerId === item.farmerId ||farmer._id === item.farmer||farmer._id === item.farmerId ) )) ?allFarmers.filter((farmer)=>( (farmer.farmerId === item.farmerId ||farmer._id === item.farmer||farmer._id === item.farmerId) ))[0]:[]
 
     console.log("OK SO WHAT IS MATCHING FARMER B4 PUTTING IT IN -->",matchingFarmer);
 
@@ -133,7 +133,7 @@ setTimeout(()=>{
   }, [allRequests])
 
   
-
+console.log("OK SO WHAT IS RESPONSES FROM DB ---->",responsesFromDB)
 
 //useEffect(()=>{
 //  /**THIS USE EFFECT IS FOR INITIAL LOAD, USUALLY AFTER LOGIN, WITHOUT HAVING SELECTED A PAGE */
@@ -149,6 +149,8 @@ setTimeout(()=>{
 //  }
 //
 //},[page,selectedForm,selectedAgent,selectedFilter,filteredResponses])
+
+
 
 
 
@@ -169,10 +171,26 @@ setTimeout(()=>{
   };
 
   const filterOptions = ['All', 'Pending', 'Approved', 'Activated', 'Denied', 'Closed'];
-  const normalizedFilter = selectedFilter && selectedFilter !== 'All' ? selectedFilter.toLowerCase() : null;
+  const normalizedFilter = selectedFilter && selectedFilter !== 'All' ? selectedFilter.toLowerCase() : null
   const filteredResponses = normalizedFilter
     ? responsesFromDB.filter((item) => (item?.status || '').toLowerCase() === normalizedFilter)
-    : responsesFromDB;
+    : responsesFromDB
+
+    console.log("WHAT IS FILTERED RESPONSES ===>",filteredResponses)
+
+//    useEffect(()=>{
+//
+//      setNormalizedFilter(selectedFilter && selectedFilter !== 'All' ? selectedFilter.toLowerCase() : null)
+//    
+//    },[selectedFilter])
+//    
+//    
+//    useEffect(()=>{
+//
+//      setFilteredResponses(normalizedFilter
+//        ? responsesFromDB.filter((item) => (item?.status || '').toLowerCase() === normalizedFilter)
+//        : responsesFromDB)
+//    },[normalizedFilter])
 
   return (
     <>
@@ -379,7 +397,12 @@ setTimeout(()=>{
           fullWidth
           displayEmpty
           value={selectedFilter}
-          onChange={(event) => setSelectedFilter(event.target.value)}
+          onChange={(event) => {
+            setSelectedFilter(event.target.value)
+           
+
+          }
+          }
           variant="outlined"
           size="small"
           inputProps={{ 'aria-label': 'Category Select',

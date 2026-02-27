@@ -156,6 +156,7 @@ const columns =
         width: 120,
         height: 450,
         renderCell: (params) => {
+          console.log('WHAT IS RISK SCORE?--->', params.row.riskScore);
           return (
             <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0rem' }}>
               <div
@@ -266,7 +267,7 @@ const columns =
                             : '#0A9C36',
                       }}
                     >
-                      Pink
+                      Good
                     </span>
                   )
                 ) : (
@@ -377,6 +378,14 @@ export default function FakeFormsStatsLong({ forms }) {
   const { isAgent, isAdmin, isSuperAdmin } = useSelector((state) => state.group);
   const { user } = useSelector((state) => state.auth);
 
+  const sortedRows = React.useMemo(() => {
+    return [...(forms || [])].sort(
+      (a, b) =>
+        new Date(a.updatedAt || a.approvedDate) -
+        new Date(b.updatedAt || b.approvedDate)
+    );
+  }, [forms]);
+
   console.log('WHAT IS ENTERING REQUESTS TABLE?--->', forms);
 
   ;
@@ -390,7 +399,7 @@ export default function FakeFormsStatsLong({ forms }) {
   const [loading, setLoading] = React.useState(false);
 
   return (
-    <div style={{ height: 950, width: '100%' }}>
+    <div style={{ height: 1000, width: '100%' }}>
       {!classes.row ? (
         <CircularProgress />
       ) : (
@@ -435,8 +444,8 @@ export default function FakeFormsStatsLong({ forms }) {
           }}
           //getRowClassName={(params) =>(classes.row)}
           onCellClick={handleCellClick}
-          // rows={forms}
-          rows={[...(forms || [])].sort((a, b) => new Date(a.updatedAt || a.approvedDate) - new Date(b.updatedAt || b.approvedDate))}
+           rows={sortedRows}
+         //rows={[...(forms || [])].sort((a, b) => new Date(a.updatedAt || a.approvedDate) - new Date(b.updatedAt || b.approvedDate))}
           rowHeight={80}
           disableSelectionOnClick
           columns={columns.map((col, index) => {
