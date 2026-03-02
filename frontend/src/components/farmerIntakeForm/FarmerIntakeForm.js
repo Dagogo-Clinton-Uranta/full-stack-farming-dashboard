@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // @mui
 import { Link, Stack, IconButton, InputAdornment, TextField, Checkbox, Grid, Button, Avatar, FormControl, MenuItem, Select, Typography, Divider, CardMedia, FormControlLabel, RadioGroup, Radio, Chip, Paper, Box, FormGroup, InputLabel } from '@mui/material';
@@ -82,6 +82,18 @@ export default function FarmerIntakeForm() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const classes = useStyles();
+
+  const { user } = useSelector((state) => state.auth);
+
+  useEffect(()=>{
+
+    console.log("USER ONFARMER INTAKE FORM PAGE--->",user)
+
+   if(!user){
+    navigate('/login')
+   }
+
+  },[user])
 
 
   const inputContainer2 = {
@@ -345,6 +357,9 @@ const getGeolocation = () =>{
     farmerId:generateRandomSixNumbers(),
     is_deleted:false,
     responseObject:{
+      addedBy:user && (user.email||user.emailAddress),
+      addedByUserId:user && (user.user_id),
+      medium:"admin",
       farmerId:generateRandomSixNumbers(),//random string here,
      firstName,
      lastName,

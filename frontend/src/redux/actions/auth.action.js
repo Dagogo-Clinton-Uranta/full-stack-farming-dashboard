@@ -45,7 +45,7 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
 
       
     if(res.data && res.data.user &&  res.data.user._doc && res.data.user._doc.role &&  res.data.user._doc.role.includes("SuperAdmin") ){
-       dispatch(fetchAdminById(res.data.user._doc && res.data.user._doc._id))
+       dispatch(fetchAdminById(res.data.user._doc && res.data.user._doc._id,res.data.user._doc.email))
       dispatch(saveIsSuperAdmin(true))
       dispatch(saveIsAdmin(false))
       dispatch(saveIsAgent(false))
@@ -74,7 +74,7 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
   }
   else if(res.data && res.data.user &&  res.data.user._doc && res.data.user._doc.role &&  res.data.user._doc.includes("Admin")){
   
-    dispatch(fetchAdminById(res.data.user._doc && res.data.user._doc._id))
+    dispatch(fetchAdminById(res.data.user._doc && res.data.user._doc._id,res.data.user._doc.email))
     dispatch(saveIsSuperAdmin(false))
     dispatch(saveIsAdmin(true))
     dispatch(saveIsAgent(false))
@@ -150,7 +150,7 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
 };
 
 
-export const fetchAdminById = (id) => async (dispatch) => {
+export const fetchAdminById = (id,email) => async (dispatch) => {
   
   //dispatch(saveCurrentFarmersToDisplay([]));
   //dispatch(saveTotalPagesFarmers(0))
@@ -162,7 +162,7 @@ export const fetchAdminById = (id) => async (dispatch) => {
     console.log("results from ffetching admin by id--->",results)
     let userData  = {}
 
-     userData = results.data[0]
+     userData = {...results.data[0],email}
   
       console.log("results from ffetching agent by id DATA--->",userData)
 
