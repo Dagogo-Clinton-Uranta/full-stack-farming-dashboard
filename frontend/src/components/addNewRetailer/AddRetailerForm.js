@@ -565,7 +565,7 @@ if(allOptionalFieldsFilled && missingFields.length === 0){ //ALL FIELDS INCLUDIN
     agent_user_id: null,
     admin_user_id: formInFocus && formInFocus.user_id,
     last_updated_by: formInFocus && formInFocus.user_id,
-    farmerId: generateRandomSixNumbers(),
+    //retailerId: generateRandomSixNumbers(),
     is_deleted: false,
     ...riskScoreObject, // Merged risk data
     // responseObject: {

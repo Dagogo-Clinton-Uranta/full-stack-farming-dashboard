@@ -43,6 +43,23 @@ console.log("count of agent docs is --->",count)
 
 
   res.json({agents,page,pages:Math.ceil(count/pageSize)})
+}
+
+
+)//@desc  Fetch singl agent by agent id
+//@route GET /api/agents/three-digit/:agentId
+//@access Public
+const getAgentByAgentId = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+  const objectId = new mongoose.Types.ObjectId(req.params.id)
+  const agent = await Retailer.findOne({agentId:req.params.agentId})
+
+  console.log("GET agentS BY agent ID HAS BEEN HIT!!")
+  if(agent){res.json(agent)}
+   else{ res.status(200) /*with the custom error handler, if you dont put a res.status, it'll be 500 by default, and you don't have to res.json anymore, it'll just be handled, if yo throw a new error ? please study error handlers */
+   {res.json({message:"agent not found,proceed"})}
+  
+  }
 })
 
 
@@ -465,7 +482,7 @@ const getTopAgents = asyncHandler(async (req,res)=>{
 })
 
 
-export {getAgents,getAllAgents,getAgentByPhone, getAgentById,getAgentByIdQuery,deleteAgent, createAgent, updateAgent, updateAgentStockCount, createAgentReview ,getTopAgents}
+export {getAgents,getAllAgents,getAgentByPhone,getAgentByAgentId, getAgentById,getAgentByIdQuery,deleteAgent, createAgent, updateAgent, updateAgentStockCount, createAgentReview ,getTopAgents}
 //exports.getAgents = getAgents
 //exports.getAgentById = getAgentById
 //exports.deleteAgent = deleteAgent

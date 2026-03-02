@@ -347,8 +347,50 @@ function calculateAge(dateOfBirth) {
   return age.toString();
 }
 
-  console.log("ADDING NEW Retailer")
-  axios.post(`${baseUrl}/api/retailers/admincreateretailer`,{...farmerInfo,age:calculateAge(farmerInfo.dateOfBirth),photoUrl:res})
+
+
+const generateRandomFourNumbers = () => {
+  return Math.floor(1000 + Math.random() * 9000).toString();
+};
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+let retailerId = generateRandomFourNumbers();
+
+// Keep generating & checking until farmer does NOT exist
+const ensureUniqueFarmerId = async () => {
+  let isUnique = false;
+
+  const MAX_ATTEMPTS = 10; // prevent infinite loop
+  let attempts = 0;
+
+  while (!isUnique && attempts < MAX_ATTEMPTS) {
+     retailerId = generateRandomFourNumbers();
+    farmerInfo.retailerId = retailerId;
+
+    try {
+      const { data } = await axios.get(
+        `${baseUrl}/api/retailers/three-digit/${retailerId}`
+      );  
+
+      if (data.message && data.message === "retailer not found,proceed") {
+        isUnique = true; // exit loop
+      }
+
+      // If farmer exists → wait before retry
+  await sleep(300); // 300ms delay
+
+    } catch (error) {
+      console.error("Error checking farmerId:", error);
+      throw error;
+    }
+  }
+};
+
+await ensureUniqueFarmerId();
+
+
+  console.log("ADDING NEW Retailer WITH IMAGE")
+  axios.post(`${baseUrl}/api/retailers/admincreateretailer`,{...farmerInfo,retailerId,age:calculateAge(farmerInfo.dateOfBirth),photoUrl:res})
   .then((res)=>{
     console.log("we have refetched all retailers")
    dispatch(fetchAllRetailers())
@@ -420,11 +462,55 @@ setPicture
   
     return age.toString();
   }
+
+
+
+  const generateRandomFourNumbers = () => {
+    return Math.floor(1000 + Math.random() * 9000).toString();
+  };
+
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  
+  // Keep generating & checking until farmer does NOT exist
+  let retailerId = generateRandomFourNumbers();
+
+  // Keep generating & checking until farmer does NOT exist
+  const ensureUniqueFarmerId = async () => {
+    let isUnique = false;
+  
+    const MAX_ATTEMPTS = 10; // prevent infinite loop
+    let attempts = 0;
+  
+    while (!isUnique && attempts < MAX_ATTEMPTS) {
+       retailerId = generateRandomFourNumbers();
+      farmerInfo.retailerId = retailerId;
+  
+      try {
+        const { data } = await axios.get(
+          `${baseUrl}/api/retailers/three-digit/${retailerId}`
+        );  
+  
+        if (data.message && data.message === "retailer not found,proceed") {
+          isUnique = true; // exit loop
+        }
+  
+        // If farmer exists → wait before retry
+    await sleep(300); // 300ms delay
+  
+      } catch (error) {
+        console.error("Error checking farmerId:", error);
+        throw error;
+      }
+    }
+  };
+  
+  await ensureUniqueFarmerId();
+
   
 
 
   console.log("ADDING NEW Retailer WITHOUT IMAGE")
-  axios.post(`${baseUrl}/api/retailers/admincreateretailer`,{...farmerInfo,age:calculateAge(farmerInfo.dateOfBirth),photoUrl:""})
+  axios.post(`${baseUrl}/api/retailers/admincreateretailer`,{...farmerInfo,retailerId,age:calculateAge(farmerInfo.dateOfBirth),photoUrl:""})
   .then((res)=>{
     console.log("we have refetched all retailers")
    dispatch(fetchAllRetailers())

@@ -69,7 +69,21 @@ const getRetailerById = asyncHandler(async (req,res)=>{
    throw new Error('Retailer not found')}
 })
 
+//@desc  Fetch single retailer by retailer id
+//@route GET /api/retailers/three-digit/:retailerId
+//@access Public
+const getRetailerByRetailerId = asyncHandler(async (req,res)=>{
+  res.header("Access-Control-Allow-Origin","*")
+ 
+  const retailer = await Retailer.findOne({retailerId:req.params.retailerId})
 
+  console.log("GET retailerS BY retailer ID HAS BEEN HIT!!")
+  if(retailer){res.json(retailer)}
+   else{ res.status(200) /*with the custom error handler, if you dont put a res.status, it'll be 500 by default, and you don't have to res.json anymore, it'll just be handled, if yo throw a new error ? please study error handlers */
+   {res.json({message:"retailer not found,proceed"})}
+  
+  }
+})
 
 
 
@@ -185,7 +199,7 @@ const retailer = new Retailer({
   nin: req.body.nin ?? " ", //checked
   phoneNumber: req.body.phone ?? " ", //done
   proofOfAddressUrl: req.body.proofOfAddress ?? " ", //checked
-  retailer_user_id: new mongoose.Types.ObjectId(createdUser._id),
+  retailerId:  req.body.retailerId ?? " ",
   retailerRiskScore:req.body.retailerRiskScore ?? " ",
   shopOwnership: req.body.shopOwnership ?? " ", //checked
   shopPhotosUrl: req.body.shopPhotos ?? " ", //checked
@@ -881,7 +895,7 @@ const getAllRetailerProducts = asyncHandler(async (req,res)=>{
 
 
 
-export {getRetailers,getRetailerById,createRetailerByAdmin,addNewRetailer,getProducts,updateRetailer,updateRetailerPassword, getProductById,deleteRetailer, createProduct,addProduce,updateProduce, updateProduct, updateProductStockCount, createProductReview ,getTopProducts,getAllRetailerProducts}
+export {getRetailers,getRetailerById,getRetailerByRetailerId,createRetailerByAdmin,addNewRetailer,getProducts,updateRetailer,updateRetailerPassword, getProductById,deleteRetailer, createProduct,addProduce,updateProduce, updateProduct, updateProductStockCount, createProductReview ,getTopProducts,getAllRetailerProducts}
 //exports.getProducts = getProducts
 //exports.getProductById = getProductById
 //exports.deleteProduct = deleteProduct

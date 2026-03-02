@@ -1,7 +1,7 @@
 import express from 'express'
 //const express= require('express')
 
-import {getAgents, getAgentById,deleteAgent,createAgent, updateAgent,getTopAgents,createAgentReview, updateAgentStockCount, getAgentByPhone,getAllAgents, getAgentByIdQuery} from '../controllers/agentControllers.js'
+import {getAgents, getAgentById,deleteAgent,createAgent, updateAgent,getTopAgents,createAgentReview, updateAgentStockCount, getAgentByPhone,getAllAgents, getAgentByIdQuery, getAgentByAgentId} from '../controllers/agentControllers.js'
 //const {getAgents, getAgentById,deleteAgent,createAgent, updateAgent,getTopAgents,createAgentReview, updateAgentStockCount}= require('../controllers/productControllers.js')
 
 import {protect,admin} from '../Middleware/authMiddleware.js'
@@ -19,6 +19,8 @@ router.route('/byid').get(getAgentByIdQuery)
 router.route('/all').get(getAllAgents) 
 
 router.route('/byphone').get(getAgentByPhone)
+
+router.route('/three-digit/:agentId').get(getAgentByAgentId)
 
 
 router.route('/:id/reviews').post(/*protect,*/createAgentReview)
