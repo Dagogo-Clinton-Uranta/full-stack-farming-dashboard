@@ -60,10 +60,11 @@ export default function LogsPage() {
             {/* RETAILER TABLE */}
             {tabValue === 0 && (
               <>
-                <TableHeader columns={['Retailer ID', 'Name', 'Email', 'Phone', 'Timestamp']} />
+                <TableHeader columns={[ 'Timestamp','Retailer ID', 'Name', 'Email', 'Phone']} />
                 <TableBody>
                   {allRetailers?.map((retailer) => (
                     <TableRow key={retailer._id} hover>
+                      <TableCell>{new Date(retailer.updatedAt || retailer.createdAt).toLocaleString()}</TableCell>
                       <TableCell>{retailer._id}</TableCell>
                       <TableCell>{retailer.companyName ||
                           retailer.businessName ||
@@ -71,7 +72,7 @@ export default function LogsPage() {
                           ' '}</TableCell>
                       <TableCell>{retailer.email || retailer.companyEmail}</TableCell>
                       <TableCell>{retailer.phoneNumber}</TableCell>
-                      <TableCell>{new Date(retailer.updatedAt || retailer.createdAt).toLocaleString()}</TableCell>
+                      
                     </TableRow>
                   ))}
                 </TableBody>
@@ -81,13 +82,16 @@ export default function LogsPage() {
             {/* ADMIN TABLE */}
             {tabValue === 1 && (
               <>
-                <TableHeader columns={['Admin Name', 'Email', 'Timestamp']} />
+                <TableHeader columns={['Timestamp','Admin Name', 'Email','Action']} />
                 <TableBody>
                   {allAdmins?.map((admin) => (
+                    
                     <TableRow key={admin._id} hover>
+                       <TableCell>{new Date(admin.updatedAt || admin.createdAt).toLocaleString()}</TableCell>
                       <TableCell>{admin.firstName + ' ' + admin.lastName}</TableCell>
                       <TableCell>{admin.email || 'No email provided'}</TableCell>
-                      <TableCell>{new Date(admin.updatedAt || admin.createdAt).toLocaleString()}</TableCell>
+                      <TableCell>{""}</TableCell>
+                     
                     </TableRow>
                   ))}
                 </TableBody>
@@ -97,15 +101,16 @@ export default function LogsPage() {
             {/* AGENTS TABLE */}
             {tabValue === 2 && (
               <>
-                <TableHeader columns={['Agent ID', 'Name', 'Email', 'Phone', 'Timestamp']} />
+                <TableHeader columns={[ 'Timestamp','Agent ID', 'Name', 'Email', 'Phone']} />
                 <TableBody>
                   {currentAgentsToDisplay?.map((agent) => (
                     <TableRow key={agent._id} hover>
+                       <TableCell>{new Date(agent.updatedAt || agent.createdAt).toLocaleString()}</TableCell>s
                       <TableCell>{agent.agentId || agent._id}</TableCell>
                       <TableCell>{agent.agent + ' ' + agent.lastName}</TableCell>
                       <TableCell>{agent.email || 'No email provided'}</TableCell>
                       <TableCell>{agent.phoneNumber}</TableCell>
-                      <TableCell>{new Date(agent.updatedAt || agent.createdAt).toLocaleString()}</TableCell>
+                     
                     </TableRow>
                   ))}
                 </TableBody>

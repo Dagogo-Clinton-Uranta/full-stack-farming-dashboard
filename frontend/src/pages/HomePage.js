@@ -53,6 +53,8 @@ export default function HomePage() {
  
   useEffect(()=>{
 
+
+    console.log("WHAT IS USER NOW ??",user)
    if(!user || user && !user.user_id){
     navigate('/login')
    }

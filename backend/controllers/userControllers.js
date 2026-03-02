@@ -234,45 +234,46 @@ const authUser = asyncHandler(async (req, res) => {
 if( isValidEmail(email)){
   const user = await User.findOne({ email: email })
 
-  if(user){
-  console.log(user)
-    res.json({
-      user:user
-    })
-
-  }else{
-
-    res.status(401) 
-    throw new Error('invalid email or password')
-
-  }
-
-
-//COMMENT OUT THE FIND EMAIL ABOVE AND REPLACE WITH THIS ONE WHEN IT IS TIME
-//  user.matchPassword(password).then(async(passwordsMatched)=>{  
-//
-//    console.log("DID THE PASSWORDS MATCH??",passwordsMatched)
-//   
-//if(user && passwordsMatched===true ){ //this is how you match the password
-//    
-//  console.log({...user,token:generateToken(user._id)})
+// //LOGIN FOR WHEN WE DONT NEED BCRYPT
+// if(user){
+//  console.log(user)
 //    res.json({
-//      user:{...user,token: generateToken(user._id),}
+//      user:user
 //    })
-// 
+//
 //  }else{
 //
-//   // res.status(401) 
-//   // throw new Error('invalid email or password')
-//
-//   res.json({
-//    message:'invalid email or password'
-//
-//})
+//    res.status(401) 
+//    throw new Error('invalid email or password')
 //
 //  }
-//  
-//})
+
+
+//THE LOGIN FOR WHEN WE DO NEED BCRYPT
+  user.matchPassword(password).then(async(passwordsMatched)=>{  
+
+    console.log("DID THE PASSWORDS MATCH??",passwordsMatched)
+   
+if(user && passwordsMatched===true ){ //this is how you match the password
+    
+  console.log({...user,token:generateToken(user._id)})
+    res.json({
+      user:{...user,token: generateToken(user._id),}
+    })
+ 
+  }else{
+
+   // res.status(401) 
+   // throw new Error('invalid email or password')
+
+   res.json({
+    message:'invalid email or password'
+
+})
+
+  }
+  
+})
 
 
 }

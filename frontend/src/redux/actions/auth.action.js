@@ -23,19 +23,19 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
 
    .then((res)=>{
      //UNCOMMENT OUT THIS WHEN IT'S TIME TO INTEGRATE LOGIN, perhaps consider wrapping the rest of the code in an else block
-   // if(res.data.message){
-//
-   //   setLoading(false)
-   //   notifyErrorFxn("Invalid username/password,please try again")
-   //   return
-   // }
+   if(res.data.message){
+
+      setLoading(false)
+      notifyErrorFxn("Invalid username/password,please try again")
+      return
+    }
 
     console.log('res.data is-->',res.data)
 
     //UNCOMMENT OUT THIS WHEN IT'S TIME TO INTEGRATE LOGIN
-   // localStorage.setItem('userInfo',JSON.stringify({...res.data.user._doc,token:res.data.user.token}))
+    localStorage.setItem('userInfo',JSON.stringify({...res.data.user._doc,token:res.data.user.token}))
         
-   if(res.data && res.data.user && res.data.user.is_active === "false" ){
+   if(res.data && res.data.user && res.data.user._doc &&  res.data.user._doc.is_active === "false" ){
      
     setLoading(false)
     return notifyErrorFxn("This user is Inactive")
@@ -44,8 +44,8 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
 
 
       
-    if(res.data && res.data.user && res.data.user.role &&  res.data.user.role.includes("SuperAdmin") ){
-       dispatch(fetchAdminById(res.data.user && res.data.user._id))
+    if(res.data && res.data.user &&  res.data.user._doc && res.data.user._doc.role &&  res.data.user._doc.role.includes("SuperAdmin") ){
+       dispatch(fetchAdminById(res.data.user._doc && res.data.user._doc._id))
       dispatch(saveIsSuperAdmin(true))
       dispatch(saveIsAdmin(false))
       dispatch(saveIsAgent(false))
@@ -72,9 +72,9 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
 
 
   }
-  else if(res.data && res.data.user && res.data.user.role.includes("Admin")){
+  else if(res.data && res.data.user &&  res.data.user._doc && res.data.user._doc.role &&  res.data.user._doc.includes("Admin")){
   
-    dispatch(fetchAdminById(res.data.user && res.data.user._id))
+    dispatch(fetchAdminById(res.data.user._doc && res.data.user._doc._id))
     dispatch(saveIsSuperAdmin(false))
     dispatch(saveIsAdmin(true))
     dispatch(saveIsAgent(false))
@@ -95,7 +95,7 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
   setTimeout(()=>{navigate('/dashboard/home-regmgr')},3000)
     })
   }
-  else if(res.data && res.data.user && res.data.user.role.includes("Agent")){
+  else if(res.data && res.data.user    && res.data.user._doc && res.data.user._doc.role &&  res.data.user._doc.includes("Agent")){
     dispatch(fetchAllForms());
     dispatch(fetchAllFarmerProduce())
     //dispatch(fetchAllResponsesForOneAgent(res.data.user && res.data.user._id))
@@ -116,7 +116,7 @@ export const signin = (user, navigate, setLoading) => async (dispatch) => {
    
   }
 
-  else if(res.data && res.data.user && res.data.user.role.includes("Farmer")){
+  else if(res.data && res.data.user && res.data.user._doc && res.data.user._doc.role &&  res.data.user._doc.includes("Farmer")){
     
     dispatch(saveIsFarmer(true))
     dispatch(saveIsAgent(false))

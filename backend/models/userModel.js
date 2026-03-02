@@ -19,7 +19,7 @@ const userSchema =  mongoose.Schema({
 },{timestamps:true,strict:false })
 
 userSchema.methods.matchPassword = async function(enteredPassword){
-  return true//await bcrypt.compare(enteredPassword,this.password)
+  return await bcrypt.compare(enteredPassword,this.passWord)
 }
 
 userSchema.pre('save', async function(next){
