@@ -827,6 +827,9 @@ if(allOptionalFieldsFilled && missingFields.length === 0){ //ALL FIELDS INCLUDIN
     return
    }
     else{
+
+
+      
     dispatch(addNewRetailer(agentInfo, navigate, setLoading, resetForm));
   }
 
