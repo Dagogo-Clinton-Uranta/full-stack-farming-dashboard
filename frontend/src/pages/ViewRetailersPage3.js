@@ -445,9 +445,9 @@ export default function ViewRetailersPage3() {
 
                      sx={{cursor: 'pointer'}}
                     >
-                    <TableCell sx={{ fontWeight: 600 }}>{row.loanNumber && row.loanNumber.slice(0,6)}</TableCell>
-                    <TableCell>{row.farmerName && row.farmerName}</TableCell>
-                    <TableCell sx={{ fontWeight: 600 }}>{row.totalAmount && row.totalAmount}</TableCell>
+                    <TableCell sx={{ fontWeight: 600 }}>{row.loanNumber && row.loanNumber.slice(0,6)||row.disbursementReference && row.disbursementReference.slice(0,9)}</TableCell>
+                    <TableCell>{row.farmerName && row.farmerName||allFarmers && allFarmers.filter((item)=>(item._id === row.farmerId)).length>0 && (allFarmers.filter((item)=>(item._id === row.farmerId))[0].name ||allFarmers.filter((item)=>(item._id === row.farmerId))[0].firstName ) }</TableCell>
+                    <TableCell sx={{ fontWeight: 600 }}>{row.totalAmount && row.totalAmount||row.disbursedAmount && row.disbursedAmount }</TableCell>
                     <TableCell>{productsForloansByThisRetailer && productsForloansByThisRetailer[index] && productsForloansByThisRetailer[index][0] && productsForloansByThisRetailer[index][0].category}</TableCell>
                     <TableCell>{productsForloansByThisRetailer && productsForloansByThisRetailer[index] && productsForloansByThisRetailer[index][0] && productsForloansByThisRetailer[index][0].name}</TableCell>
                     <TableCell>{row.createdAt && new Date(row.createdAt).toLocaleDateString()}</TableCell>

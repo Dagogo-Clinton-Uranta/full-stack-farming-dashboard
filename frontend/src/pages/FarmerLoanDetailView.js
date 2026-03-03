@@ -122,14 +122,14 @@ setOurCurrentRetailerFarmer(allRetailerFarmers.filter((retailerFarmer)=>(retaile
               <Chip label="Good Standing" size="small" sx={{ bgcolor: '#ECFDF3', color: '#027A48', fontWeight: 600 }} />
             </Box>
             <Box sx={{ display: 'flex', gap: 3 }}>
-              <Typography variant="body2" color="text.secondary">ID: {ourCurrentRetailerFarmer.farmerId && ourCurrentRetailerFarmer.farmerId}</Typography>
+              <Typography variant="body2" color="text.secondary">ID: {ourCurrentRetailerFarmer && ourCurrentRetailerFarmer.farmerId && ourCurrentRetailerFarmer.farmerId}</Typography>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                 <LocalPhoneOutlined sx={{ fontSize: 16, color: '#667085' }} />
-                <Typography variant="body2" color="text.secondary">{ourCurrentRetailerFarmer.phoneNumber && ourCurrentRetailerFarmer.phoneNumber}</Typography>
+                <Typography variant="body2" color="text.secondary">{ourCurrentRetailerFarmer && ourCurrentRetailerFarmer.phoneNumber && ourCurrentRetailerFarmer.phoneNumber}</Typography>
               </Box>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                 <PlaceOutlined sx={{ fontSize: 16, color: '#667085' }} />
-                <Typography variant="body2" color="text.secondary">{ourCurrentRetailerFarmer.locationName && ourCurrentRetailerFarmer.locationName}</Typography>
+                <Typography variant="body2" color="text.secondary">{ourCurrentRetailerFarmer && ourCurrentRetailerFarmer.locationName && ourCurrentRetailerFarmer.locationName}</Typography>
               </Box>
             </Box>
           </Box>
