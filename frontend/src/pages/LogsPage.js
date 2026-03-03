@@ -65,7 +65,7 @@ export default function LogsPage() {
                   {allRetailers?.map((retailer) => (
                     <TableRow key={retailer._id} hover>
                       <TableCell>{new Date(retailer.updatedAt || retailer.createdAt).toLocaleString()}</TableCell>
-                      <TableCell>{retailer._id}</TableCell>
+                      <TableCell>{retailer.retailerId && retailer.retailerId}</TableCell>
                       <TableCell>{retailer.companyName ||
                           retailer.businessName ||
                           retailer.firstName + ' ' + retailer.lastName ||

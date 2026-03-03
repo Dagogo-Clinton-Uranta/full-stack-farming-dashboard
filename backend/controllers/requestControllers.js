@@ -382,6 +382,7 @@ const updateRequestDetails = asyncHandler(async (req,res)=>{
      farmerId:request.farmerId,
      paymentTerms:req.body.paymentTerms && req.body.paymentTerms,
      farmerName:req.body.farmerName && req.body.farmerName,
+     paymentSchedule:req.body.paymentSchedule ?req.body.paymentSchedule:[],
      retailerId:new mongoose.Types.ObjectId(req.body.retailer_id),
      requestId:new mongoose.Types.ObjectId(req.body._id),
      productsForRequest:request.products,

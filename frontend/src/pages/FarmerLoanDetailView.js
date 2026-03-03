@@ -137,7 +137,7 @@ setOurCurrentRetailerFarmer(allRetailerFarmers.filter((retailerFarmer)=>(retaile
 
         <Grid container spacing={4}>
           <Grid item xs={3}><DetailMetric label="Loans from Retailer" value={allLoansForThisFarmer?allLoansForThisFarmer.length:0} /></Grid>
-          <Grid item xs={3}><DetailMetric label="Loans from Retailer" value={allLoansForThisFarmer?`₦ ${totalMoneyInLoansForThisFarmer.toLocaleString()}`:"₦ 0"} /></Grid>
+          <Grid item xs={3}><DetailMetric label="Total Disbursed" value={allLoansForThisFarmer?`₦ ${totalMoneyInLoansForThisFarmer.toLocaleString()}`:"₦ 0"} /></Grid>
           <Grid item xs={3}><DetailMetric label="Total Repaid" value="₦ 0" color="success" /></Grid>
           <Grid item xs={3}><DetailMetric label="Outstanding" value="₦50,000" color="warning" /></Grid>
         </Grid>

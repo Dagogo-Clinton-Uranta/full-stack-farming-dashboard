@@ -465,7 +465,7 @@ export default function RequestInfoTwoCard() {
 
 
 
-{requestInFocus && requestInFocus.status && requestInFocus.status.toLowerCase() === "pending" &&
+{requestInFocus && requestInFocus.status && (requestInFocus.status.toLowerCase() === "pending" ||requestInFocus.status.toLowerCase() === "submitted")  &&
     
     <Box
     
@@ -1268,7 +1268,7 @@ export default function RequestInfoTwoCard() {
 
 
 
-{requestInFocus && requestInFocus.status && requestInFocus.status.toLowerCase() === "closed"&&
+{requestInFocus && requestInFocus.status && (requestInFocus.status.toLowerCase() === "closed" ||requestInFocus.status.toLowerCase() === "completed") &&
         
     <Box 
     sx={{

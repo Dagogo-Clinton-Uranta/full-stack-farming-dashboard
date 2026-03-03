@@ -569,7 +569,7 @@ const calculateCreditScoreAndRedirect = () => {
      <TextField
         fullWidth
         variant="outlined"
-        value={farmerInFocus &&  farmerInFocus._id? farmerInFocus._id:" "}
+        value={farmerInFocus &&  farmerInFocus.retailerId? farmerInFocus.retailerId:" "}
       
         placeholder="Retailer ID"
         sx={{ color: "black", width: "100%" }}

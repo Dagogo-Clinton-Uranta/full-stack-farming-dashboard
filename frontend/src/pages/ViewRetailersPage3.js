@@ -322,7 +322,7 @@ export default function ViewRetailersPage3() {
                 </Typography>
                 <Box sx={{ display: 'flex', gap: 3, mt: 1 }}>
                   <Typography variant="caption" color="text.secondary">
-                    Retailer ID: <b>{retailerInFocus._id}</b>
+                    Retailer ID: <b>{retailerInFocus.retailerId && retailerInFocus.retailerId}</b>
                   </Typography>
                   <Typography variant="caption" color="text.secondary">
                     Partner Since:{' '}
