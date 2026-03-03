@@ -674,7 +674,7 @@ export default function RequestInfoTwoCard() {
 
 
 
-{requestInFocus && requestInFocus.status && requestInFocus.status.toLowerCase() === "approved" &&
+{requestInFocus && requestInFocus.status && (requestInFocus.status.toLowerCase() === "approved" || requestInFocus.status.toLowerCase() === "admin_under_review") &&
        
        <Box 
        sx={{
@@ -1067,7 +1067,7 @@ export default function RequestInfoTwoCard() {
 
 
 
-{requestInFocus && requestInFocus.status && requestInFocus.status.toLowerCase() === "activated"&&
+{requestInFocus && requestInFocus.status && (requestInFocus.status.toLowerCase() === "activated" ) &&
         
     <Box 
     sx={{

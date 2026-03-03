@@ -153,7 +153,7 @@ export default function ViewRetailersPage3() {
   const [responsesFromDB, setResponsesFromDB] = useState([]);
   const [retailerProductsFromDB, setRetailerProductsFromDB] = useState([]);
 
-  const [loansByThisRetailer,setLoansByThisRetailer]  = useState(allLoans?.filter((item) => (item.retailerId === retailerInFocus._id))?allLoans?.filter((item) => (item.retailerId === retailerInFocus._id)).length:[])
+  const [loansByThisRetailer,setLoansByThisRetailer]  = useState(allLoans?.filter((item) => (item.retailerId === retailerInFocus._id))?allLoans?.filter((item) => (item.retailerId === retailerInFocus._id)):[])
   const [productsForloansByThisRetailer,setProductsForloansByThisRetailer] = useState([])
 
 
@@ -318,7 +318,7 @@ export default function ViewRetailersPage3() {
                   <Chip label="Active" size="small" sx={{ bgcolor: '#ECFDF3', color: '#027A48', fontWeight: 600 }} />
                 </Box>
                 <Typography variant="body2" color="text.secondary">
-                  {retailerInFocus && retailerInFocus.companyAddress && retailerInFocus.companyAddress.split(',').slice(-2).join(',') || 'Lagos, Ng'}
+                  {retailerInFocus && retailerInFocus.companyAddress &&  retailerInFocus.companyAddress.split(',').length && retailerInFocus.companyAddress.split(',').slice(-2).join(',') || 'Lagos, Ng'}
                 </Typography>
                 <Box sx={{ display: 'flex', gap: 3, mt: 1 }}>
                   <Typography variant="caption" color="text.secondary">
@@ -445,7 +445,7 @@ export default function ViewRetailersPage3() {
 
                      sx={{cursor: 'pointer'}}
                     >
-                    <TableCell sx={{ fontWeight: 600 }}>{row.loanNumber.slice(0,6)}</TableCell>
+                    <TableCell sx={{ fontWeight: 600 }}>{row.loanNumber && row.loanNumber.slice(0,6)}</TableCell>
                     <TableCell>{row.farmerName && row.farmerName}</TableCell>
                     <TableCell sx={{ fontWeight: 600 }}>{row.totalAmount && row.totalAmount}</TableCell>
                     <TableCell>{productsForloansByThisRetailer && productsForloansByThisRetailer[index] && productsForloansByThisRetailer[index][0] && productsForloansByThisRetailer[index][0].category}</TableCell>
