@@ -445,7 +445,7 @@ export default function ViewRetailersPage3() {
 
                      sx={{cursor: 'pointer'}}
                     >
-                    <TableCell sx={{ fontWeight: 600 }}>{row.loanNumber.slice(0,6)}</TableCell>
+                    <TableCell sx={{ fontWeight: 600 }}>{row.loanNumber?.slice(0,6)}</TableCell>
                     <TableCell>{row.farmerName && row.farmerName}</TableCell>
                     <TableCell sx={{ fontWeight: 600 }}>{row.totalAmount && row.totalAmount}</TableCell>
                     <TableCell>{productsForloansByThisRetailer && productsForloansByThisRetailer[index] && productsForloansByThisRetailer[index][0] && productsForloansByThisRetailer[index][0].category}</TableCell>
