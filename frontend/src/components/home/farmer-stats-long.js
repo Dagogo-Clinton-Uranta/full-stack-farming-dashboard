@@ -72,7 +72,36 @@ const columns = !isMobile
           );
         },
       },*/
-      
+       {
+        field: 'onboardDate', //params.row.onBOardDate is giving issues, so use createdAT
+        headerName: 'Date',
+        width: 240,
+        height: 450,
+        renderCell: (params) => {
+          return (
+            <div style={{ fontSize: '1rem', display: 'flex', flexDirection: 'column' }}>
+              {params.row.createdAt? new Date(params.row.createdAt).toDateString():params.row.createdAt && new Date(params.row.createdAt).toDateString() }
+
+              <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
+                {params.row.createdAt ?
+                  new Date(params.row.createdAt).toLocaleTimeString('en-US', {
+                    hour: 'numeric',
+                    minute: '2-digit',
+                    hour12: true,
+                  })
+                  :
+                params.row.createdAt &&
+                new Date(params.row.createdAt).toLocaleTimeString('en-US', {
+                    hour: 'numeric',
+                    minute: '2-digit',
+                    hour12: true,
+                  })
+                }
+              </div>
+            </div>
+          );
+        },
+      },
       {
         field: 'farmerName',
         headerName: 'Farmer',
@@ -161,36 +190,6 @@ const columns = !isMobile
           return (
             <div style={{ fontSize: '1rem' }}>
               {params.row.locationName?(params.row.locationName.length > 35? params.row.locationName.slice(0, 35) + '...': params.row.locationName ):params.row.location?(params.row.location.length > 35? params.row.location.slice(0, 35):params.row.location): ''}
-            </div>
-          );
-        },
-      },
-      {
-        field: 'onboardDate', //params.row.onBOardDate is giving issues, so use createdAT
-        headerName: 'Date',
-        width: 240,
-        height: 450,
-        renderCell: (params) => {
-          return (
-            <div style={{ fontSize: '1rem', display: 'flex', flexDirection: 'column' }}>
-              {params.row.createdAt? new Date(params.row.createdAt).toDateString():params.row.createdAt && new Date(params.row.createdAt).toDateString() }
-
-              <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
-                {params.row.createdAt ?
-                  new Date(params.row.createdAt).toLocaleTimeString('en-US', {
-                    hour: 'numeric',
-                    minute: '2-digit',
-                    hour12: true,
-                  })
-                  :
-                params.row.createdAt &&
-                new Date(params.row.createdAt).toLocaleTimeString('en-US', {
-                    hour: 'numeric',
-                    minute: '2-digit',
-                    hour12: true,
-                  })
-                }
-              </div>
             </div>
           );
         },

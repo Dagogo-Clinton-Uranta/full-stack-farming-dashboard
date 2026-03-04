@@ -69,7 +69,28 @@ const columns = !isMobile
           );
         },
       },*/
-     
+           {
+        field: 'createdAt',
+        headerName: 'Onboard Date',
+        width: 220,
+        height: 450,
+        renderCell: (params) => {
+          return (
+            <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
+              {params.row.createdAt && new Date(params.row.createdAt).toDateString()}
+
+              <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
+                {params.row.createdAt &&
+                  new Date(params.row.createdAt).toLocaleTimeString('en-US', {
+                    hour: 'numeric',
+                    minute: '2-digit',
+                    hour12: true,
+                  })}
+              </div>
+            </div>
+          );
+        },
+      },
       {
         field: 'firstName',
         headerName: 'Super Admin',
@@ -107,28 +128,6 @@ const columns = !isMobile
         height: 450,
         renderCell: (params) => {
           return <div style={{ fontsize: '1rem' }}>{params.row.location && params.row.location}</div>;
-        },
-      },
-      {
-        field: 'createdAt',
-        headerName: 'Onboard Date',
-        width: 220,
-        height: 450,
-        renderCell: (params) => {
-          return (
-            <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
-              {params.row.createdAt && new Date(params.row.createdAt).toDateString()}
-
-              <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
-                {params.row.createdAt &&
-                  new Date(params.row.createdAt).toLocaleTimeString('en-US', {
-                    hour: 'numeric',
-                    minute: '2-digit',
-                    hour12: true,
-                  })}
-              </div>
-            </div>
-          );
         },
       },
             {
