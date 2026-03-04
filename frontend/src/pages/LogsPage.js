@@ -12,11 +12,22 @@ import {
   TableRow,
   Paper,
 } from '@mui/material';
-import React, { useState } from 'react';
-import {  useSelector } from 'react-redux';
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+import {
+  fetchAgentsFromPage,
+  fetchAllResponsesForOneAgentAdminModule,
+  fetchFarmersForOneAgent,
+  fetchRetailerById,
+  fetchRetailerProductsForOneRetailer,
+} from 'src/redux/actions/group.action';
+import { saveAdminInFocus, saveAgentInFocus } from 'src/redux/reducers/group.slice';
 
 
 export default function LogsPage() {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const [tabValue, setTabValue] = useState(0);
 
@@ -24,9 +35,48 @@ export default function LogsPage() {
     setTabValue(newValue);
   };
   const { allRetailers,allAdmins,currentAgentsToDisplay } = useSelector((state) => state.group);
+
+  useEffect(() => {
+    dispatch(fetchAgentsFromPage(1, '', ''));
+  }, [dispatch]);
+
+  const handleRetailerView = (retailer) => {
+    const retailerId = retailer?._id || retailer?.retailerId;
+    if (!retailerId) return;
+
+    dispatch(fetchRetailerById(retailerId));
+    dispatch(fetchRetailerProductsForOneRetailer(retailerId));
+
+    setTimeout(() => {
+      navigate('/dashboard/view-retailer-3');
+    }, 700);
+  };
+
+  const handleAdminView = (admin) => {
+    const adminId = admin?._id || admin?.user_id;
+    if (!adminId) return;
+
+    dispatch(saveAdminInFocus(admin));
+    navigate('/dashboard/admin-profile');
+  };
+
+  const handleAgentView = (agent) => {
+    const agentUserId = agent?.user_id || agent?.agent_user_id;
+    const agentId = agent?._id || agent?.agentId || agentUserId;
+    if (!agentId) return;
+
+    dispatch(saveAgentInFocus(agent));
+
+    if (agentUserId) {
+      dispatch(fetchFarmersForOneAgent(agentUserId));
+      dispatch(fetchAllResponsesForOneAgentAdminModule(agentUserId));
+    }
+
+    navigate('/dashboard/agent-profile');
+  };
 // console.log("ALL RETAILERS LOGS============>>>>>>>>>>", allRetailers);   
-// console.log("ALL ADMINS LOGS============>>>>>>>>>>", allAdmins);
-// console.log("ALL AGENTS LOGS============>>>>>>>>>>", currentAgentsToDisplay);   
+console.log("ALL ADMINS LOGS============>>>>>>>>>>", allAdmins);
+console.log("ALL AGENTS LOGS============>>>>>>>>>>", currentAgentsToDisplay);   
   const TableHeader = ({ columns }) => (
     <TableHead sx={{ backgroundColor: '#f5f5f5' }}>
       <TableRow>
@@ -72,7 +122,14 @@ export default function LogsPage() {
                           ' '}</TableCell>
                       <TableCell>{retailer.email || retailer.companyEmail}</TableCell>
                       <TableCell>{retailer.phoneNumber}</TableCell>
-                      
+                      {/* <TableCell>
+                        <Typography
+                          onClick={() => handleRetailerView(retailer)}
+                          sx={{ color: '#0A6054', cursor: 'pointer'}}
+                        >
+                          View
+                        </Typography>
+                      </TableCell> */}
                     </TableRow>
                   ))}
                 </TableBody>
@@ -87,10 +144,17 @@ export default function LogsPage() {
                   {allAdmins?.map((admin) => (
                     
                     <TableRow key={admin._id} hover>
-                       <TableCell>{new Date(admin.updatedAt || admin.createdAt).toLocaleString()}</TableCell>
+                      <TableCell>{new Date(admin.updatedAt || admin.createdAt).toLocaleString()}</TableCell>
                       <TableCell>{admin.firstName + ' ' + admin.lastName}</TableCell>
                       <TableCell>{admin.email || 'No email provided'}</TableCell>
-                      <TableCell>{""}</TableCell>
+                      <TableCell>
+                        <Typography
+                          // onClick={() => handleAdminView(admin)}
+                          // sx={{ color: '#0A6054', cursor: 'pointer'}}
+                        >
+                          Pending to Approved
+                        </Typography>
+                      </TableCell>
                      
                     </TableRow>
                   ))}
@@ -105,12 +169,20 @@ export default function LogsPage() {
                 <TableBody>
                   {currentAgentsToDisplay?.map((agent) => (
                     <TableRow key={agent._id} hover>
-                       <TableCell>{new Date(agent.updatedAt || agent.createdAt).toLocaleString()}</TableCell>s
+                      <TableCell>{new Date(agent.updatedAt || agent.createdAt).toLocaleString()}</TableCell>
                       <TableCell>{agent.agentId || agent._id}</TableCell>
-                      <TableCell>{agent.agent + ' ' + agent.lastName}</TableCell>
+                      <TableCell>{`${agent.firstName || ''} ${agent.lastName || ''}`.trim()}</TableCell>
                       <TableCell>{agent.email || 'No email provided'}</TableCell>
                       <TableCell>{agent.phoneNumber}</TableCell>
-                     
+                      {/* <TableCell>
+                        <Typography
+                          onClick={() => handleAgentView(agent)}
+                          sx={{ color: '#0A6054', cursor: 'pointer'}}
+                        >
+                          View
+                        </Typography>
+                      </TableCell>
+                      */}
                     </TableRow>
                   ))}
                 </TableBody>
