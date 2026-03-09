@@ -20,6 +20,28 @@ const useStyles = makeStyles({
 
 const columns = !isMobile
   ? [
+          {
+        field: 'createdAt',
+        headerName: 'Onboard Date',
+        width: 190,
+        height: 450,
+        renderCell: (params) => {
+          return (
+            <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
+              {params.row.createdAt && new Date(params.row.createdAt).toDateString()}
+
+              <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
+                {params.row.createdAt &&
+                  new Date(params.row.createdAt).toLocaleTimeString('en-US', {
+                    hour: 'numeric',
+                    minute: '2-digit',
+                    hour12: true,
+                  })}
+              </div>
+            </div>
+          );
+        },
+      },
     {
       field: 'fullName',
       headerName: 'Agent Name',
@@ -79,28 +101,6 @@ const columns = !isMobile
             <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
               <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
                 {params.row.id && `${params.row.agentId  }`}
-              </div>
-            </div>
-          );
-        },
-      },
-      {
-        field: 'createdAt',
-        headerName: 'Onboard Date',
-        width: 190,
-        height: 450,
-        renderCell: (params) => {
-          return (
-            <div style={{ fontsize: '1rem', display: 'flex', flexDirection: 'column' }}>
-              {params.row.createdAt && new Date(params.row.createdAt).toDateString()}
-
-              <div style={{ fontSize: '0.6rem', display: 'flex', flexDirection: 'column' }}>
-                {params.row.createdAt &&
-                  new Date(params.row.createdAt).toLocaleTimeString('en-US', {
-                    hour: 'numeric',
-                    minute: '2-digit',
-                    hour12: true,
-                  })}
               </div>
             </div>
           );
