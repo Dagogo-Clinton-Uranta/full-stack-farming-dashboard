@@ -1,7 +1,7 @@
 import express from 'express'
 //const express= require('express')
 
-import {updateRequestDetails,getRequests,getAllRequests,getAllRequestsForOneAgent,getAllRequestsForOneRetailer,payOffRequest ,/*getDepositById,*/ createRequest,updateRequest, getLastThreeRequests, /*deleteRequests,updateRequests,getTopRequests,createRequestsReview, updateRequeststockCount, getRequestsByPhone,*/} from '../controllers/requestControllers.js'
+import {updateRequestDetails,getRequests,getAllRequests,getAllRequestsForOneAgent,getAllRequestsForOneRetailer,payOffRequest ,/*getDepositById,*/ createRequest,updateRequest, getLastThreeRequests, getRequestById} from '../controllers/requestControllers.js'
 //const {getRequests, getRequestsById,deleteRequests,createRequests, updateRequests,getTopRequests,createRequestsReview, updateRequeststockCount}= require('../controllers/productControllers.js')
 
 import {protect,admin} from '../Middleware/authMiddleware.js'
@@ -15,6 +15,7 @@ const router = express.Router()
 //@this is good commenting syntax,leting others know the routes
 //router.route('/ordermade').put(/*protect,admin,*/updateRequeststockCount)
 router.route('/').get(getRequests).post(/*protect,*/createRequest)
+router.route('/one-request/:id').get(getRequestById)
 
 router.route('/update').post(/*protect,*/updateRequest)
 router.route('/updaterequestdetails').post(/*protect,*/updateRequestDetails)
@@ -25,6 +26,9 @@ router.route('/all').get(getAllRequests)
 router.route('/oneretailer').get(getAllRequestsForOneRetailer)
 router.route('/oneagent').get(getAllRequestsForOneAgent)
 router.route('/lastthree').get(getLastThreeRequests)
+
+
+
 
 //router.route('/byphone').get(getRequestsByPhone)
 

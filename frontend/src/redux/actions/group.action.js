@@ -3132,8 +3132,19 @@ let requestsFromDBArray = [...pageRequests]
 //}
 
 
-export const fetchProductsForLoanInFocus = async (productIdArray) => {
-  const normalizedProductIdArray = productIdArray
+export const fetchProductsForLoanInFocus = async (requestId) => {
+
+
+  try {
+
+    const requestDetails = requestId && await axios.get(`${baseUrl}/api/requests/one-request/${requestId}`)
+
+
+   
+  
+    const productsArray = requestDetails?.data?.products || [];
+
+    const normalizedProductIdArray = productsArray
     ?.map(item => {
       if (typeof item === 'string') return item;
       if (typeof item === 'object' && item.product) return item.product;
@@ -3146,14 +3157,15 @@ export const fetchProductsForLoanInFocus = async (productIdArray) => {
     return [];
   }
 
-  try {
+    ///chat gpt add code above
+
     const results = await axios.post(
       `https://ufarmx-business-server.vercel.app/api/retailer-products/requestinfocus`,
       { productIdArray: normalizedProductIdArray }
     );
 
     const requestsFromDBArray = results.data || [];
-    console.log("SEXY DIRTY BASTARDS 2==", requestsFromDBArray);
+    console.log("DETAILS OF PRODUCTS FETCHED", requestsFromDBArray);
 
     return requestsFromDBArray;
   } catch (error) {

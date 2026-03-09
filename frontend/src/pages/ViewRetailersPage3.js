@@ -153,14 +153,14 @@ export default function ViewRetailersPage3() {
   const [responsesFromDB, setResponsesFromDB] = useState([]);
   const [retailerProductsFromDB, setRetailerProductsFromDB] = useState([]);
 
-  const [loansByThisRetailer,setLoansByThisRetailer]  = useState(allLoans?.filter((item) => (item.retailerId === retailerInFocus._id))?allLoans?.filter((item) => (item.retailerId === retailerInFocus._id)):[])
+  const [loansByThisRetailer,setLoansByThisRetailer]  = useState(allLoans?.filter((item) => (item.retailerId === (retailerInFocus && retailerInFocus._id ) ))?allLoans?.filter((item) => (item.retailerId === retailerInFocus && retailerInFocus._id)):[])
   const [productsForloansByThisRetailer,setProductsForloansByThisRetailer] = useState([])
 
 
 
   useEffect(()=>{
     setLoansByThisRetailer(
-      allLoans?.filter((item) => (item.retailerId === retailerInFocus._id))?allLoans?.filter((item) => (item.retailerId === retailerInFocus._id)):[]
+      allLoans?.filter((item) => (item.retailerId === (retailerInFocus && retailerInFocus._id )))?allLoans?.filter((item) => (item.retailerId === (retailerInFocus && retailerInFocus._id ))):[]
     )
   },[allLoans])
 
@@ -171,9 +171,9 @@ export default function ViewRetailersPage3() {
     const run = async () => {
       if (loansByThisRetailer?.length) {
         for (const loan of loansByThisRetailer) {
-          const returnedProductsArray = await fetchProductsForLoanInFocus(loan.productsForRequest)
+          const returnedProductsArray = await fetchProductsForLoanInFocus(loan.requestId) // we used to fetch with products array, but now we use requestId --> await fetchProductsForLoanInFocus(loan.productsForRequest)
          
-        
+          console.log("OKAY WHAT IS RETURNED PRODUCTS ARRAY--->",returnedProductsArray)
 
           setProductsForloansByThisRetailer((prev) => [
             ...prev,
@@ -185,6 +185,8 @@ export default function ViewRetailersPage3() {
   
     run();
   }, [loansByThisRetailer]);
+
+  
   
  
   useEffect(() => {
@@ -311,9 +313,9 @@ export default function ViewRetailersPage3() {
               <Grid item xs>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                   <Typography variant="h5" sx={{ fontWeight: 700 }}>
-                    {retailerInFocus.companyName ||
-                      retailerInFocus.businessName ||
-                      retailerInFocus.firstName + ' ' + retailerInFocus.lastName}
+                    {retailerInFocus && retailerInFocus.companyName ||
+                     retailerInFocus &&  retailerInFocus.businessName ||
+                     (retailerInFocus &&  retailerInFocus.firstName) + ' ' + (retailerInFocus &&  retailerInFocus.lastName)}
                   </Typography>
                   <Chip label="Active" size="small" sx={{ bgcolor: '#ECFDF3', color: '#027A48', fontWeight: 600 }} />
                 </Box>
